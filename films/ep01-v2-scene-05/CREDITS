@@ -1,0 +1,23 @@
+# Credits & Third-Party Asset Licences — *The Unforecast Downburst* (`ep01-v2-scene-05`)
+
+## Archival Photographic & Satellite Plates (Public Domain)
+- **Tyrrhenian Sea / Lipari Sea / Sicily (`PLATE-01`)**: NASA Terra MODIS — *Tyrrhenian Sea (MODIS 2020-07-01)*, NASA Goddard Space Flight Center via Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Tyrrhenian_Sea_(MODIS_2020-07-01).jpg`). Public Domain (US Government work). Natural coastlines only; no political borders drawn.
+- **Synoptic Hurricane Reference (`PLATE-03`)**: NASA MODIS — *Hurricane Beryl Savages the Grenadines (MODIS 2024-07-02)*, NASA Goddard Space Flight Center via Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Hurricane_Beryl_Savages_the_Grenadines_(MODIS_2024-07-02).jpg`). Public Domain (US Government work).
+- **Marine Convective Rain Shaft Reference (`PLATE-04`)**: NOAA Photo Library (`wea02191`) — *Rain shaft to left — rainfree base of thunderstorm to right (Key West, Florida)* via Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Wea02191_-_Flickr_-_NOAA_Photo_Library.jpg`). Public Domain (US Government work).
+
+## Documentary Fact Source
+- **UK Marine Accident Investigation Branch (MAIB)**, Report No. 22/2026 (published 19 November 2026). All meteorological findings, MetArea III / Lipari Sea forecast parameters, Beaufort force readings, and warning status statements are restricted to verified facts from this report and the supplied brief (see `FACTS.md`).
+
+## Audio Sample Libraries (all CC0 1.0)
+- **Versilian Studios Chamber Orchestra 2: Community Edition (VSCO 2 CE)** by Versilian Studios / Sam Gossner (`https://github.com/sgossner/VSCO-2-CE`): `upright` (upright piano), `cellos`, `violas`, `violins`, `violins_trem`, `contrabass`, `timpani`. Licensed under **CC0 1.0 Universal**.
+- **Versilian Community Sample Library (VCSL)** by Versilian Studios (`https://github.com/sgossner/VCSL`): `vibraphone_bowed`, `sus_cymbal`. Licensed under **CC0 1.0 Universal**.
+- **FreePats** (`https://freepats.zenvoid.org/`): `glass` (glass harp). Licensed under **CC0 1.0 Universal**.
+- Procedural foley and ambience beds synthesized in code via `core/audio/sfx.py`.
+
+## Narration Voice Engine
+- **Microsoft Edge Neural TTS (`edge-tts`)**, voice `en-US-BrianMultilingualNeural` (rate `-4%`), verified with `faster-whisper` (`small.en`).
+
+## Typefaces (all SIL Open Font License 1.1, self-hosted in `fonts/`)
+- **IBM Plex Mono** (400, 500, 600) — IBM Corp., SIL OFL 1.1 (`fonts/OFL-ibmplexmono.txt`).
+- **IBM Plex Sans** (400, 500, 600) — IBM Corp., SIL OFL 1.1 (`fonts/OFL-ibmplexsans.txt`).
+- **Source Serif 4** (600) — Adobe, SIL OFL 1.1 (`fonts/OFL-sourceserif4.txt`).

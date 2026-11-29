@@ -1,0 +1,27 @@
+[
+  {
+    "id": "v01",
+    "text": "Before midnight on August 18, the Mediterranean off Porticello was calm—smooth to slight seas under a general forecast of thunderstorms and moderate north-westerly breezes, Beaufort force 3 to 5, with occasional gusts to force 6.",
+    "say": "Before midnight on August eighteenth, the Mediterranean off Porticello was calm—smooth to slight seas under a general forecast of thunderstorms and moderate north-westerly breezes, Beaufort force three to five, with occasional gusts to force six.",
+    "asr": "Before midnight on August 18, the Mediterranean off Portocello was calm. Smooth to slight seas under a general forecast of thunderstorms and moderate northwesterly breezes, Beaufort forced three to five with occasional gusts to force six."
+  },
+  {
+    "id": "v02",
+    "text": "According to the MAIB's meteorological analysis, the forecasts for MetArea III were broadly accurate for the general weather pattern.",
+    "say": "According to the M A I B's meteorological analysis, the forecasts for Met Area three were broadly accurate for the general weather pattern.",
+    "asr": "According to the MAIB's meteorological analysis, the forecasts for MET Area 3 were broadly accurate for the general weather pattern."
+  },
+  {
+    "id": "v03",
+    "text": "What they did not—and practically could not—pinpoint was a localized convective downburst.",
+    "asr": "What they did not, and practically could not, pinpoint was a localized convective downburst."
+  },
+  {
+    "id": "v04",
+    "text": "Unlike a wide hurricane that builds over days, a downburst happens when rain-cooled air plunges vertically out of a storm cell, slams into the water, and explodes outward in a tight, horizontal jet."
+  },
+  {
+    "id": "v05",
+    "text": "No specific severe wind warning was issued for the Lipari Sea that night."
+  }
+]
