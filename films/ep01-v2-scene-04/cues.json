@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v01",
+    "t0": 0.71,
+    "t1": 6.725,
+    "en": "Most people assume that when a sailboat takes down its sails, the wind stops mattering."
+  },
+  {
+    "id": "v02",
+    "t0": 7.46,
+    "t1": 11.479,
+    "en": "On a ten-meter coastal cruiser, that is mostly true."
+  },
+  {
+    "id": "v03_1",
+    "t0": 16.46,
+    "t1": 20.34,
+    "en": "On a 56-meter superyacht with a 72-meter aluminum tower,"
+  },
+  {
+    "id": "v03_2",
+    "t0": 20.38,
+    "t1": 24.24,
+    "en": "a massive boom, spreaders, and miles of standing rigging,"
+  },
+  {
+    "id": "v03_3",
+    "t0": 24.28,
+    "t1": 29.739,
+    "en": "the bare rig itself acts like a permanent, rigid sail you can never take down."
+  },
+  {
+    "id": "v04_1",
+    "t0": 40.46,
+    "t1": 46.29,
+    "en": "On the night of August 18, Bayesian was anchored with her sails furled and her centerboard raised—"
+  },
+  {
+    "id": "v04_2",
+    "t0": 46.33,
+    "t1": 51.782,
+    "en": "a configuration that complied completely with her approved Stability Information Booklet."
+  },
+  {
+    "id": "v05",
+    "t0": 55.46,
+    "t1": 60.79,
+    "en": "Nobody on board had any reason to think that configuration was dangerous."
+  },
+  {
+    "id": "v06_1",
+    "t0": 63.71,
+    "t1": 66.64,
+    "en": "Because, as investigators would later uncover,"
+  },
+  {
+    "id": "v06_2",
+    "t0": 66.68,
+    "t1": 69.7,
+    "en": "nobody had ever tested it for what was about to hit them."
+  }
+]

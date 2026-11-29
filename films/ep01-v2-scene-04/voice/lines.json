@@ -1,0 +1,30 @@
+[
+  {
+    "id": "v01",
+    "text": "Most people assume that when a sailboat takes down its sails, the wind stops mattering.",
+    "asr": "Most people assume that when a sailboat takes down its sails, the wind stops maturing."
+  },
+  {
+    "id": "v02",
+    "text": "On a ten-meter coastal cruiser, that is mostly true."
+  },
+  {
+    "id": "v03",
+    "text": "On a 56-meter superyacht with a 72-meter aluminum tower, a massive boom, spreaders, and miles of standing rigging, the bare rig itself acts like a permanent, rigid sail you can never take down.",
+    "say": "On a fifty-six-meter superyacht with a seventy-two-meter aluminum tower, a massive boom, spreaders, and miles of standing rigging, the bare rig itself acts like a permanent, rigid sail you can never take down."
+  },
+  {
+    "id": "v04",
+    "text": "On the night of August 18, Bayesian was anchored with her sails furled and her centerboard raised—a configuration that complied completely with her approved Stability Information Booklet.",
+    "say": "On the night of August eighteenth, Bayesian was anchored with her sails furled and her centerboard raised—a configuration that complied completely with her approved Stability Information Booklet.",
+    "asr": "On the night of August 18th, Bayesian was anchored with her sails furled and her centerboard raised, a configuration that complied completely with her approved Stability Information Booklet."
+  },
+  {
+    "id": "v05",
+    "text": "Nobody on board had any reason to think that configuration was dangerous."
+  },
+  {
+    "id": "v06",
+    "text": "Because, as investigators would later uncover, nobody had ever tested it for what was about to hit them."
+  }
+]

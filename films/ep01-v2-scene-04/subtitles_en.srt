@@ -1,0 +1,39 @@
+1
+00:00:00,710 --> 00:00:06,725
+Most people assume that when a sailboat takes down its sails, the wind stops mattering.
+
+2
+00:00:07,460 --> 00:00:11,479
+On a ten-meter coastal cruiser, that is mostly true.
+
+3
+00:00:16,460 --> 00:00:20,340
+On a 56-meter superyacht with a 72-meter aluminum tower,
+
+4
+00:00:20,380 --> 00:00:24,240
+a massive boom, spreaders, and miles of standing rigging,
+
+5
+00:00:24,280 --> 00:00:29,739
+the bare rig itself acts like a permanent, rigid sail you can never take down.
+
+6
+00:00:40,460 --> 00:00:46,290
+On the night of August 18, Bayesian was anchored with her sails furled and her centerboard raised—
+
+7
+00:00:46,330 --> 00:00:51,782
+a configuration that complied completely with her approved Stability Information Booklet.
+
+8
+00:00:55,460 --> 00:01:00,790
+Nobody on board had any reason to think that configuration was dangerous.
+
+9
+00:01:03,710 --> 00:01:06,640
+Because, as investigators would later uncover,
+
+10
+00:01:06,680 --> 00:01:09,900
+nobody had ever tested it for what was about to hit them.

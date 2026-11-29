@@ -1,0 +1,19 @@
+CREDITS — Bare-Pole Stability · S/Y Bayesian (ep01-v2-scene-04)
+
+Fonts (SIL Open Font License 1.1, self-hosted in fonts/):
+- Inter — Rasmus Andersson / Google Fonts (https://github.com/google/fonts/tree/main/ofl/inter) · SIL OFL 1.1 (fonts/OFL-inter.txt)
+- JetBrains Mono — JetBrains / Google Fonts (https://github.com/google/fonts/tree/main/ofl/jetbrainsmono) · SIL OFL 1.1 (fonts/OFL-jetbrainsmono.txt)
+
+Audio Sample Libraries (CC0 1.0 Public Domain Dedication):
+- Versilian Community Sample Library (VCSL) — Versilian Studios (marimba, vibraphone_bowed, glockenspiel, glass) · CC0 1.0
+- FreePats Project — freepats.zenvoid.org (electric_bass, hihat) · CC0 1.0
+- VS Chamber Orchestra: Community Edition (VSCO 2 CE) — Versilian Studios (claves) · CC0 1.0
+
+Narration Synthesis:
+- Microsoft Edge Neural TTS (`en-US-BrianMultilingualNeural`) via edge-tts — Microsoft Online Speech Service (verify Microsoft terms for commercial use).
+
+Factual Reference Source:
+- UK Marine Accident Investigation Branch (MAIB), Report No. 22/2026 (published vessel dimensions and stability findings; see FACTS.md).
+
+3D Engine & Rendering Stack:
+- three.js r170 — MIT License (procedural 3D PBR model built from published dimensions; procedural HDR studio environment and procedural textures generated in code).
