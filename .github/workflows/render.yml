@@ -1,0 +1,277 @@
+name: Render Lemo-Opuscar
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: "Comma-separated scene folder names under films/ (e.g. ep01-v2-scene-01 or ep01-v2-scene-01,ep01-v2-scene-02)"
+        required: true
+      shards:
+        description: "Shards per scene ('auto' distributes up to 20 free concurrent jobs, or enter an integer 1-20)"
+        required: true
+        default: "auto"
+      fps:
+        description: "Frames per second"
+        required: true
+        default: "24"
+      size:
+        description: "Resolution WxH (even dimensions, e.g. 1920x1080 or 1080x1920)"
+        required: true
+        default: "1920x1080"
+      crf:
+        description: "x264 CRF (14 matches local video.mjs lossless-grade intermediate; 16-18 for smaller files)"
+        required: true
+        default: "14"
+      workers:
+        description: "Parallel headless browsers per runner (4 matches public ubuntu-latest 4 vCPU)"
+        required: true
+        default: "4"
+      release_tag:
+        description: "GitHub Release tag to publish stitched scene MP4s (avoids the 500 MB artifact cap)"
+        required: true
+        default: "renders-latest"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  plan:
+    name: plan shard matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      render_matrix: ${{ steps.build.outputs.render_matrix }}
+      scene_matrix: ${{ steps.build.outputs.scene_matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate scenes and build matrix
+        id: build
+        env:
+          INPUT_SCENES: ${{ inputs.scenes }}
+          INPUT_SHARDS: ${{ inputs.shards }}
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const scenes = (process.env.INPUT_SCENES || '')
+            .split(',')
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          if (!scenes.length) {
+            console.error('No scenes specified.');
+            process.exit(1);
+          }
+
+          for (const scene of scenes) {
+            if (!/^[a-zA-Z0-9._-]+$/.test(scene)) {
+              console.error(`Invalid scene name: "${scene}"`);
+              process.exit(1);
+            }
+            const indexPath = path.join('films', scene, 'index.html');
+            if (!fs.existsSync(indexPath)) {
+              console.error(`Missing ${indexPath}`);
+              process.exit(1);
+            }
+          }
+
+          const rawShards = (process.env.INPUT_SHARDS || 'auto').trim().toLowerCase();
+          let perScene;
+          if (rawShards === 'auto') {
+            perScene = Math.max(1, Math.min(10, Math.floor(20 / scenes.length)));
+          } else {
+            perScene = Number(rawShards);
+            if (!Number.isInteger(perScene) || perScene < 1 || perScene > 20) {
+              console.error(`Invalid shards "${rawShards}": use 'auto' or an integer 1..20`);
+              process.exit(1);
+            }
+          }
+
+          const renderInclude = [];
+          const sceneInclude = [];
+          for (const scene of scenes) {
+            sceneInclude.push({ scene, total_shards: perScene });
+            for (let i = 1; i <= perScene; i++) {
+              renderInclude.push({
+                scene,
+                shard: i,
+                shard_pad: String(i).padStart(2, '0'),
+                total_shards: perScene,
+              });
+            }
+          }
+
+          console.log(`Planned ${scenes.length} scene(s) x ${perScene} shard(s) = ${renderInclude.length} render job(s)`);
+          const out = process.env.GITHUB_OUTPUT;
+          fs.appendFileSync(out, `render_matrix=${JSON.stringify({ include: renderInclude })}\n`);
+          fs.appendFileSync(out, `scene_matrix=${JSON.stringify({ include: sceneInclude })}\n`);
+          EOF
+
+      - name: Ensure target GitHub Release exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG" --notes "Automated sharded renders from GitHub Actions."
+          fi
+
+  render:
+    name: ${{ matrix.scene }} shard ${{ matrix.shard_pad }}/${{ matrix.total_shards }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.render_matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout Lemo-Opuscar library
+        uses: actions/checkout@v4
+        with:
+          repository: lemomo-ai/lemo-opuscar
+          ref: ${{ vars.LEMO_OPUSCAR_REF || 'main' }}
+          path: _lib
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: _lib/package-lock.json
+
+      - name: Install Lemo-Opuscar Node dependencies
+        working-directory: _lib
+        run: npm ci --no-audit --no-fund
+
+      - name: Cache Playwright headless browser
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('_lib/package-lock.json') }}
+
+      - name: Install Playwright chromium-headless-shell
+        working-directory: _lib
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+          else
+            node node_modules/playwright-core/cli.js install-deps chromium-headless-shell
+          fi
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Render shard
+        env:
+          LEMO_ANGLE: swiftshader
+        run: |
+          node scripts/render-shard.mjs "$GITHUB_WORKSPACE/films/${{ matrix.scene }}" \
+            --lib "$GITHUB_WORKSPACE/_lib" \
+            --fps "${{ inputs.fps }}" \
+            --size "${{ inputs.size }}" \
+            --workers "${{ inputs.workers }}" \
+            --crf "${{ inputs.crf }}" \
+            --shard "${{ matrix.shard }}/${{ matrix.total_shards }}" \
+            --out "seg-${{ matrix.shard_pad }}.mp4" \
+            --meta "seg-${{ matrix.shard_pad }}.json"
+
+      - name: Verify shard frame count
+        run: |
+          expected=$(node -e "const m=require('./seg-${{ matrix.shard_pad }}.json'); console.log(m.expectedFrames);")
+          if [ "$expected" -eq 0 ]; then
+            echo "Empty shard; skipping ffprobe check"
+            exit 0
+          fi
+          frames=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames \
+            -of default=noprint_wrappers=1 "seg-${{ matrix.shard_pad }}.mp4" | cut -d= -f2)
+          echo "shard ${{ matrix.shard_pad }}: frames=$frames expected=$expected"
+          test "$frames" = "$expected" || { echo "FAIL: expected $expected frames, got $frames"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.scene }}-${{ matrix.shard_pad }}
+          path: |
+            seg-${{ matrix.shard_pad }}.json
+            seg-${{ matrix.shard_pad }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: stitch ${{ matrix.scene }}
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.scene_matrix) }}
+    steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-${{ matrix.scene }}-*
+          merge-multiple: true
+          path: segments
+
+      - name: Concatenate segments losslessly
+        run: |
+          : > concat.txt
+          for i in $(seq 1 "${{ matrix.total_shards }}"); do
+            pad=$(printf '%02d' "$i")
+            if [ -f "segments/seg-$pad.mp4" ]; then
+              echo "file 'segments/seg-$pad.mp4'" >> concat.txt
+            fi
+          done
+          test -s concat.txt || { echo "FAIL: no segment MP4 files found"; exit 1; }
+          cat concat.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i concat.txt -c copy "${{ matrix.scene }}-video.mp4"
+
+      - name: Verify stitched video
+        run: |
+          total=$(node -e "const m=require('./segments/seg-01.json'); console.log(m.totalFrames);")
+          fps=$(node -e "const m=require('./segments/seg-01.json'); console.log(m.fps);")
+          frames=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames \
+            -of default=noprint_wrappers=1 "${{ matrix.scene }}-video.mp4" | cut -d= -f2)
+          duration=$(ffprobe -v error -show_entries format=duration \
+            -of default=noprint_wrappers=1 "${{ matrix.scene }}-video.mp4" | cut -d= -f2)
+          echo "stitched ${{ matrix.scene }}: frames=$frames expected=$total duration=${duration}s fps=$fps"
+          test "$frames" = "$total" || { echo "FAIL: expected $total frames, got $frames"; exit 1; }
+          python3 -c "import sys; d=float('$duration'); exp=$total/float('$fps'); sys.exit(0 if abs(d-exp) < 0.15 else 1)" \
+            || { echo "FAIL: expected duration ~$total/$fps, got ${duration}s"; exit 1; }
+          ls -lh "${{ matrix.scene }}-video.mp4"
+
+      - name: Upload stitched MP4 to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          for attempt in 1 2 3; do
+            if gh release upload "$TAG" "${{ matrix.scene }}-video.mp4" -R "$REPO" --clobber; then
+              exit 0
+            fi
+            echo "upload attempt $attempt failed, retrying..."
+            sleep $((attempt * 3))
+          done
+          exit 1
+
+      - name: Clean up intermediate shard artifacts
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+          SCENE: ${{ matrix.scene }}
+          REPO: ${{ github.repository }}
+        run: |
+          ids=$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.name | startswith(\"seg-${SCENE}-\")) | .id")
+          for id in $ids; do
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id" || true
+          done
