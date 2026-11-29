@@ -1,0 +1,21 @@
+# Third-Party Assets & Licences — ep01-v2-scene-07
+
+## Typography (SIL Open Font License 1.1)
+- **Inter** (`fonts/Inter-VF.ttf`, `fonts/OFL-inter.txt`) — Rasmus Andersson, Google Fonts · SIL OFL 1.1
+- **IBM Plex Mono** (`fonts/IBMPlexMono-Medium.ttf`, `fonts/IBMPlexMono-Regular.ttf`, `fonts/OFL-ibmplexmono.txt`) — IBM Corp., Google Fonts · SIL OFL 1.1
+
+## Instrument Samples (CC0 1.0 Public Domain Dedication)
+- **VS Chamber Orchestra: Community Edition (VSCO 2 CE)** — Versilian Studios · CC0 1.0
+  - Used for: harp, cellos_pizz, contrabass_pizz, cellos, violins_trem, glockenspiel
+- **Versilian Community Sample Library (VCSL)** — Versilian Studios · CC0 1.0
+  - Used for: marimba, vibraphone
+
+## Voice Synthesis
+- **Microsoft Edge Neural TTS (`en-US-BrianMultilingualNeural`)** via `edge-tts` (LGPL-3.0 client; Microsoft online speech service — user is responsible for commercial licensing terms of the voice service).
+- Speech-to-text verification via `faster-whisper` (`small.en`, MIT).
+
+## 3D & Rendering Libraries
+- **Three.js** (`three` r170) — MIT License.
+
+## Technical Fact Source
+- **UK Marine Accident Investigation Branch (MAIB) Report No. 22/2026** (factual parameters cited in `FACTS.md` and on screen).

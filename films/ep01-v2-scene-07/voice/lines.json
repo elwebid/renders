@@ -1,0 +1,30 @@
+[
+  {
+    "id": "v01",
+    "text": "In less than fifteen seconds, Bayesian heeled violently to starboard and laid flat on the water.",
+    "asr": "In less than 15 seconds, Bayesian healed violently to starboard and laid flat on the water."
+  },
+  {
+    "id": "v02",
+    "text": "Once she crossed a critical threshold—modeled at roughly 73 degrees in her probable condition that night—her righting stability vanished completely.",
+    "say": "Once she crossed a critical threshold—modeled at roughly seventy-three degrees in her probable condition that night—her righting stability vanished completely.",
+    "asr": "Once she crossed a critical threshold, modeled at roughly 73 degrees in her probable condition that night, her writing stability vanished completely."
+  },
+  {
+    "id": "v03",
+    "text": "Even if the gust had stopped instantly, gravity could no longer pull the hull back upright."
+  },
+  {
+    "id": "v04",
+    "text": "With the starboard side submerged, seawater poured rapidly into deck openings."
+  },
+  {
+    "id": "v05",
+    "text": "Roughly eighteen minutes after the knockdown, Bayesian sank to the seabed fifty meters below."
+  },
+  {
+    "id": "v06",
+    "text": "Even the final line of defense failed to operate automatically: none of the liferafts auto-inflated or released, forcing the surviving crew to deploy a raft manually in pitch darkness and pull survivors from the water.",
+    "asr": "Even the final line of defense failed to operate automatically. None of the life rafts auto-inflated or released, forcing the surviving crew to deploy a raft manually in pitch darkness and pull survivors from the water."
+  }
+]

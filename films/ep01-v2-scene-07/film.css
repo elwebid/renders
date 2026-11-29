@@ -1,0 +1,202 @@
+/* Color-Coded Mechanism typography & overlay layer (STYLE.md §4: three levels only). */
+.o { position: absolute; white-space: nowrap; }
+
+/* Tertiary: figure line (top left) */
+.kick {
+  font: 500 13px/1 "Plex Mono", monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8C867D;
+}
+.fk { left: 112px; top: 88px; }
+
+/* Primary: headlines & comparison numerals */
+.head { position: absolute; transform-origin: 0 0; white-space: nowrap; }
+.head.t1 {
+  font: 650 62px/1.04 "Inter", sans-serif;
+  letter-spacing: -.028em;
+  color: #25282D;
+}
+.head.t1 .sub-line {
+  font: 400 20px/1.35 "Inter", sans-serif;
+  color: #5E5A54;
+  margin-top: 14px;
+  letter-spacing: 0;
+}
+.head.ratio .big {
+  font: 640 132px/0.96 "Inter", sans-serif;
+  letter-spacing: -.04em;
+  color: #25282D;
+}
+.head.ratio .big span {
+  font-weight: 400;
+  font-size: 74px;
+  margin-left: 10px;
+  color: #E8472A;
+}
+.head.ratio .rl {
+  font: 500 22px/1.3 "Inter", sans-serif;
+  color: #25282D;
+  margin-top: 14px;
+}
+.head.ratio .rm {
+  font: 500 14px/1.3 "Plex Mono", monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #8C867D;
+  margin-top: 10px;
+}
+
+/* Part labels: grow out of the part (leader -> colour dot -> text) */
+.co { position: absolute; white-space: nowrap; line-height: 1; }
+.co .nm { font: 600 30px/1.04 "Inter", sans-serif; letter-spacing: -.012em; color: #25282D; }
+.co .d { font: 400 18px/1.3 "Inter", sans-serif; color: #5E5A54; margin-top: 8px; }
+.co .d .mono-val { font: 500 17px/1 "Plex Mono", monospace; color: #25282D; }
+.dot {
+  position: absolute;
+  width: 18px; height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.4px rgba(37,40,45,.5);
+}
+
+/* Tertiary mono data tags */
+.stag {
+  position: absolute;
+  font: 500 16px/1 "Plex Mono", monospace;
+  color: #3E3B37;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+
+/* Synchronized Parameter Gauge Panel (STYLE.md §8 Parameter drag / frame 3 grammar) */
+.panel {
+  position: absolute;
+  right: 96px;
+  top: 118px;
+  width: 430px;
+}
+.panel .p-kick {
+  font: 500 13px/1 "Plex Mono", monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8C867D;
+}
+.panel .p-title {
+  font: 620 32px/1.12 "Inter", sans-serif;
+  letter-spacing: -.02em;
+  color: #25282D;
+  margin-top: 14px;
+}
+.panel .ro-list { margin-top: 22px; }
+.ro {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 430px;
+  padding: 13px 0 11px;
+  border-top: 1px solid #DCD7CE;
+}
+.ro .k { font: 500 17px/1 "Inter", sans-serif; color: #25282D; }
+.ro .note { font: 400 13px/1.25 "Inter", sans-serif; color: #8C867D; margin-top: 5px; }
+.ro .v { font: 500 28px/1 "Plex Mono", monospace; color: #25282D; letter-spacing: -.02em; }
+.ro .v u { text-decoration: none; font-size: 14px; color: #8C867D; margin-left: 5px; letter-spacing: 0; }
+.ro .v.acc { color: #E8472A; }
+.ro .v.reg { color: #8A97D4; }
+.ro .v.trans { color: #5C8E7E; }
+.ro .v.energy { color: #B88B24; }
+
+.chart-head {
+  font: 500 15px/1 "Inter", sans-serif;
+  color: #25282D;
+  margin-top: 20px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.chart-head span {
+  font: 500 12px/1 "Plex Mono", monospace;
+  letter-spacing: .08em;
+  color: #8C867D;
+  text-transform: uppercase;
+}
+.chart-box {
+  position: relative;
+  width: 430px;
+  height: 210px;
+}
+
+/* Colour Legend Strip (compact horizontal key for the 3 systems during overview shots) */
+.legend {
+  position: absolute;
+  left: 112px;
+  top: 126px;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+.leg-item {
+  display: flex;
+  align-items: center;
+  font: 500 14px/1 "Plex Mono", monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #5E5A54;
+}
+.sw {
+  display: inline-block;
+  width: 13px; height: 13px;
+  border-radius: 3px;
+  margin-right: 9px;
+  box-shadow: inset 0 0 0 1px rgba(37,40,45,.25);
+}
+
+/* Subtitles: single-language English, bottom left, no plate (DIRECTOR.md §1 + STYLE.md §4) */
+.subs {
+  position: absolute;
+  left: 112px;
+  bottom: 54px;
+  max-width: 1280px;
+  white-space: nowrap;
+}
+.subs .en {
+  font: 500 28px/1.3 "Inter", sans-serif;
+  color: #25282D;
+  letter-spacing: -.005em;
+}
+
+/* Engineering drawing title block (bottom left, after narration ends) */
+.tb {
+  position: absolute;
+  left: 112px;
+  bottom: 56px;
+  width: 720px;
+}
+.tb .row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 5px 0;
+}
+.tb .rule {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1.3px;
+  background: #25282D;
+  transform-origin: 0 0;
+  display: block;
+}
+.tb .rule.end { position: relative; }
+.tb .k {
+  width: 136px;
+  flex: none;
+  font: 500 13px/1 "Plex Mono", monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8C867D;
+}
+.tb .v { white-space: nowrap; color: #25282D; }
+.tb .v1 { font: 600 25px/1 "Inter", sans-serif; letter-spacing: -.012em; }
+.tb .v2 { font: 500 22px/1 "Inter", sans-serif; color: #4A4742; }
+.tb .v3 { font: 500 20px/1 "Plex Mono", monospace; color: #5E5A54; letter-spacing: .02em; }
