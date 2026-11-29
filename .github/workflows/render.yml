@@ -116,7 +116,8 @@ jobs:
           TAG: ${{ inputs.release_tag }}
         run: |
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "$TAG" --notes "Automated sharded renders from GitHub Actions."
+            gh release create "$TAG" --title "$TAG" --notes "Automated sharded renders from GitHub Actions." || \
+            gh release view "$TAG" >/dev/null 2>&1
           fi
 
   render:
