@@ -1,0 +1,55 @@
+1
+00:00:03,500 --> 00:00:09,310
+In the months after the sinking, builders insisted the yacht was safe if operated properly,
+
+2
+00:00:09,350 --> 00:00:12,684
+while local prosecutors examined the crew.
+
+3
+00:00:15,200 --> 00:00:19,490
+The UK MAIB commissioned the Wolfson Unit at the University of Southampton
+
+4
+00:00:19,530 --> 00:00:22,709
+to rebuild Bayesian's exact physics.
+
+5
+00:00:28,400 --> 00:00:31,610
+Under the rules used when Bayesian was certified,
+
+6
+00:00:31,650 --> 00:00:35,230
+her approved Stability Information Booklet calculated vanishing stability
+
+7
+00:00:35,270 --> 00:00:40,861
+between 84 and 92 degrees—but only under sail, with the centerboard down.
+
+8
+00:00:41,400 --> 00:00:46,452
+It never modeled sitting at anchor with sails furled and centerboard raised.
+
+9
+00:00:53,000 --> 00:00:56,830
+When the Wolfson Unit ran those numbers, the margin collapsed:
+
+10
+00:00:56,870 --> 00:01:01,290
+a beam gust above 63 knots was enough to push her past 73 degrees
+
+11
+00:01:01,330 --> 00:01:04,159
+into an unrecoverable capsize.
+
+12
+00:01:10,200 --> 00:01:12,850
+As Chief Inspector Rob Loder concluded,
+
+13
+00:01:12,890 --> 00:01:16,050
+the crew did not ignore a red line in the manual—
+
+14
+00:01:16,090 --> 00:01:19,268
+the red line was never printed in the manual.

@@ -1,0 +1,25 @@
+# Third-Party Assets & Licences — The Missing Red Line (ep01-v2-scene-08)
+
+## Archival Imagery
+- NASA Terra MODIS — "Tyrrhenian Sea (MODIS 2020-07-01)", US Government Public Domain (17 U.S.C. § 105), via Wikimedia Commons:
+  https://commons.wikimedia.org/wiki/File:Tyrrhenian_Sea_(MODIS_2020-07-01).jpg
+
+## Documentary Sources
+- UK Marine Accident Investigation Branch (MAIB), Report No. 22/2026 (including University of Southampton Wolfson Unit Technical Report 2980mp-ms Rev 9, March 2026). Full claim-by-claim citations are listed in `FACTS.md`.
+
+## Audio Sample Libraries (All CC0 1.0 Public Domain)
+- Versilian Studios Chamber Orchestra 2: Community Edition (VSCO 2 CE — upright piano, violins, violins_trem, violas, cellos, contrabass, timpani) by Sam Gossner, CC0 1.0:
+  https://github.com/sgossner/VSCO-2-CE
+- Versilian Community Sample Library (VCSL — bowed vibraphone, harp, suspended cymbal), CC0 1.0:
+  https://github.com/sgossner/VCSL
+- FreePats Glass Harp, CC0 1.0:
+  https://freepats.zenvoid.org/
+
+## Fonts (Self-Hosted, SIL Open Font License 1.1)
+- IBM Plex Mono (OFL 1.1) — https://github.com/google/fonts/tree/main/ofl/ibmplexmono
+- IBM Plex Sans (OFL 1.1) — https://github.com/google/fonts/tree/main/ofl/ibmplexsans
+- Source Serif 4 (OFL 1.1) — https://github.com/google/fonts/tree/main/ofl/sourceserif4
+
+## Voice Synthesis
+- Microsoft Edge Neural TTS (`en-US-BrianMultilingualNeural`) via `edge-tts` (LGPL-3.0)
+- Verification via `faster-whisper` (`small.en`, MIT)

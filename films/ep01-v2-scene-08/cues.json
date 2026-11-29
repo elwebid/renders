@@ -1,0 +1,100 @@
+[
+  {
+    "id": "S1a",
+    "line": "v01",
+    "en": "In the months after the sinking, builders insisted the yacht was safe if operated properly,",
+    "t0": 3.5,
+    "t1": 9.31
+  },
+  {
+    "id": "S1b",
+    "line": "v01",
+    "en": "while local prosecutors examined the crew.",
+    "t0": 9.35,
+    "t1": 12.684
+  },
+  {
+    "id": "S2a",
+    "line": "v02",
+    "en": "The UK MAIB commissioned the Wolfson Unit at the University of Southampton",
+    "t0": 15.2,
+    "t1": 19.49
+  },
+  {
+    "id": "S2b",
+    "line": "v02",
+    "en": "to rebuild Bayesian's exact physics.",
+    "t0": 19.53,
+    "t1": 22.709
+  },
+  {
+    "id": "S3a",
+    "line": "v03",
+    "en": "Under the rules used when Bayesian was certified,",
+    "t0": 28.4,
+    "t1": 31.61
+  },
+  {
+    "id": "S3b",
+    "line": "v03",
+    "en": "her approved Stability Information Booklet calculated vanishing stability",
+    "t0": 31.65,
+    "t1": 35.23
+  },
+  {
+    "id": "S3c",
+    "line": "v03",
+    "en": "between 84 and 92 degrees—but only under sail, with the centerboard down.",
+    "t0": 35.27,
+    "t1": 40.861
+  },
+  {
+    "id": "S4a",
+    "line": "v04",
+    "en": "It never modeled sitting at anchor with sails furled and centerboard raised.",
+    "t0": 41.4,
+    "t1": 46.452
+  },
+  {
+    "id": "S5a",
+    "line": "v05",
+    "en": "When the Wolfson Unit ran those numbers, the margin collapsed:",
+    "t0": 53,
+    "t1": 56.83
+  },
+  {
+    "id": "S5b",
+    "line": "v05",
+    "en": "a beam gust above 63 knots was enough to push her past 73 degrees",
+    "t0": 56.87,
+    "t1": 61.29
+  },
+  {
+    "id": "S5c",
+    "line": "v05",
+    "en": "into an unrecoverable capsize.",
+    "t0": 61.33,
+    "t1": 64.159
+  },
+  {
+    "id": "S6a",
+    "line": "v06",
+    "en": "As Chief Inspector Rob Loder concluded,",
+    "t0": 70.2,
+    "t1": 72.85
+  },
+  {
+    "id": "S6b",
+    "line": "v06",
+    "en": "the crew did not ignore a red line in the manual—",
+    "t0": 72.89,
+    "t1": 76.05
+  },
+  {
+    "id": "S6c",
+    "line": "v06",
+    "en": "the red line was never printed in the manual.",
+    "t0": 76.09,
+    "t1": 79.268
+  }
+]

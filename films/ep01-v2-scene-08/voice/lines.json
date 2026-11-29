@@ -1,0 +1,32 @@
+[
+  {
+    "id": "v01",
+    "text": "In the months after the sinking, builders insisted the yacht was safe if operated properly, while local prosecutors examined the crew."
+  },
+  {
+    "id": "v02",
+    "text": "The UK MAIB commissioned the Wolfson Unit at the University of Southampton to rebuild Bayesian's exact physics.",
+    "say": "The U K M A I B commissioned the Wolfson Unit at the University of Southampton to rebuild Bayesian's exact physics.",
+    "asr": "The UKMAIB commissioned the Wolfson Unit at the University of Southampton to rebuild Bayesian's exact physics."
+  },
+  {
+    "id": "v03",
+    "text": "Under the rules used when Bayesian was certified, her approved Stability Information Booklet calculated vanishing stability between 84 and 92 degrees—but only under sail, with the centerboard down.",
+    "say": "Under the rules used when Bayesian was certified, her approved Stability Information Booklet calculated vanishing stability between eighty-four and ninety-two degrees—but only under sail, with the centerboard down.",
+    "asr": "Under the rules used when Bayesian was certified, her approved Stability Information Booklet calculated vanishing stability between 84 and 92 degrees, but only under sale with the centerboard down."
+  },
+  {
+    "id": "v04",
+    "text": "It never modeled sitting at anchor with sails furled and centerboard raised."
+  },
+  {
+    "id": "v05",
+    "text": "When the Wolfson Unit ran those numbers, the margin collapsed: a beam gust above 63 knots was enough to push her past 73 degrees into an unrecoverable capsize.",
+    "say": "When the Wolfson Unit ran those numbers, the margin collapsed: a beam gust above sixty-three knots was enough to push her past seventy-three degrees into an unrecoverable capsize."
+  },
+  {
+    "id": "v06",
+    "text": "As Chief Inspector Rob Loder concluded, the crew did not ignore a red line in the manual—the red line was never printed in the manual.",
+    "asr": "As Chief Inspector Rob Loader concluded, the crew did not ignore a red line in the manual. The red line was never printed in the manual."
+  }
+]
