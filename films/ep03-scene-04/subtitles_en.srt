@@ -1,0 +1,55 @@
+1
+00:00:01,960 --> 00:00:05,949
+Here is the physics that kept the plug in place for two months.
+
+2
+00:00:08,960 --> 00:00:11,800
+Because a plug door is slightly wider than the hole,
+
+3
+00:00:11,840 --> 00:00:14,520
+cabin air pressure during flight actually pushes the panel outward
+
+4
+00:00:14,560 --> 00:00:19,451
+against its twelve stop pads—clamping it tighter the higher the plane climbs.
+
+5
+00:00:25,960 --> 00:00:30,700
+It is physically impossible for cabin pressure alone to push the plug straight out.
+
+6
+00:00:35,960 --> 00:00:39,040
+There is only one way a door plug can leave the airplane:
+
+7
+00:00:39,080 --> 00:00:44,437
+it has to slide straight upward first, lifting its stop fittings clear of the frame pads.
+
+8
+00:00:49,960 --> 00:00:52,920
+That is the sole job of four small retention bolts—
+
+9
+00:00:52,960 --> 00:00:56,499
+two upper guide-track bolts and two lower arrestor bolts.
+
+10
+00:00:59,960 --> 00:01:03,320
+Without those four bolts, every takeoff, landing, vibration,
+
+11
+00:01:03,360 --> 00:01:06,800
+and pressurization cycle allowed the panel to ratchet upward—
+
+12
+00:01:06,840 --> 00:01:10,695
+millimeter by millimeter—across 153 flights.
+
+13
+00:01:11,960 --> 00:01:18,660
+On Flight 154, climbing through 14,830 feet, the stop fittings finally cleared the pads,
+
+14
+00:01:18,700 --> 00:01:23,713
+and thousands of pounds of cabin air pressure blew the panel clean off the airplane.

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "v01",
+    "t0": 1.96,
+    "t1": 5.949,
+    "en": "Here is the physics that kept the plug in place for two months."
+  },
+  {
+    "id": "v02_1",
+    "t0": 8.96,
+    "t1": 11.8,
+    "en": "Because a plug door is slightly wider than the hole,"
+  },
+  {
+    "id": "v02_2",
+    "t0": 11.84,
+    "t1": 14.52,
+    "en": "cabin air pressure during flight actually pushes the panel outward"
+  },
+  {
+    "id": "v02_3",
+    "t0": 14.56,
+    "t1": 19.451,
+    "en": "against its twelve stop pads—clamping it tighter the higher the plane climbs."
+  },
+  {
+    "id": "v03",
+    "t0": 25.96,
+    "t1": 30.7,
+    "en": "It is physically impossible for cabin pressure alone to push the plug straight out."
+  },
+  {
+    "id": "v04_1",
+    "t0": 35.96,
+    "t1": 39.04,
+    "en": "There is only one way a door plug can leave the airplane:"
+  },
+  {
+    "id": "v04_2",
+    "t0": 39.08,
+    "t1": 44.437,
+    "en": "it has to slide straight upward first, lifting its stop fittings clear of the frame pads."
+  },
+  {
+    "id": "v05_1",
+    "t0": 49.96,
+    "t1": 52.92,
+    "en": "That is the sole job of four small retention bolts—"
+  },
+  {
+    "id": "v05_2",
+    "t0": 52.96,
+    "t1": 56.499,
+    "en": "two upper guide-track bolts and two lower arrestor bolts."
+  },
+  {
+    "id": "v06_1",
+    "t0": 59.96,
+    "t1": 63.32,
+    "en": "Without those four bolts, every takeoff, landing, vibration,"
+  },
+  {
+    "id": "v06_2",
+    "t0": 63.36,
+    "t1": 66.8,
+    "en": "and pressurization cycle allowed the panel to ratchet upward—"
+  },
+  {
+    "id": "v06_3",
+    "t0": 66.84,
+    "t1": 70.695,
+    "en": "millimeter by millimeter—across 153 flights."
+  },
+  {
+    "id": "v07_1",
+    "t0": 71.96,
+    "t1": 78.66,
+    "en": "On Flight 154, climbing through 14,830 feet, the stop fittings finally cleared the pads,"
+  },
+  {
+    "id": "v07_2",
+    "t0": 78.7,
+    "t1": 83.713,
+    "en": "and thousands of pounds of cabin air pressure blew the panel clean off the airplane."
+  }
+]
