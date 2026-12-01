@@ -1,0 +1,68 @@
+{
+  "BPM": 96,
+  "DUR": 45,
+  "T": {
+    "start": 0,
+    "record": 0,
+    "card": 38.5,
+    "dotsStart": 2,
+    "highlight": 6.86,
+    "dotsDone": 8.93,
+    "v01End": 11.904,
+    "people": 14,
+    "ringsStart": 15.5,
+    "ringsDone": 18,
+    "v02End": 18.278,
+    "contrast": 21,
+    "leftCol": 21.5,
+    "rightCol": 24.5,
+    "geometry": 27.5,
+    "plugIn": 28.8,
+    "pressure": 30.5,
+    "boltsStart": 31,
+    "boltsDone": 34,
+    "headline": 38.5,
+    "fadeOut": 44.5,
+    "end": 45
+  },
+  "VO": [
+    {
+      "id": "v01",
+      "t": 2,
+      "t0": 2,
+      "dur": 9.904
+    },
+    {
+      "id": "v02",
+      "t": 14.5,
+      "t0": 14.5,
+      "dur": 3.778
+    },
+    {
+      "id": "v03",
+      "t": 21.5,
+      "t0": 21.5,
+      "dur": 9.148
+    }
+  ],
+  "vo": [
+    {
+      "id": "v01",
+      "t": 2,
+      "t0": 2,
+      "dur": 9.904
+    },
+    {
+      "id": "v02",
+      "t": 14.5,
+      "t0": 14.5,
+      "dur": 3.778
+    },
+    {
+      "id": "v03",
+      "t": 21.5,
+      "t0": 21.5,
+      "dur": 9.148
+    }
+  ]
+}

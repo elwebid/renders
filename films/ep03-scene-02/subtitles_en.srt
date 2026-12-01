@@ -1,0 +1,27 @@
+1
+00:00:01,960 --> 00:00:06,800
+By the night of Flight 1282, registration N704AL had logged
+
+2
+00:00:06,840 --> 00:00:10,280
+510 flight hours across 154 flights
+
+3
+00:00:10,320 --> 00:00:12,624
+since leaving Boeing's factory.
+
+4
+00:00:14,460 --> 00:00:19,038
+Only seven passengers and one flight attendant suffered minor injuries.
+
+5
+00:00:21,460 --> 00:00:25,520
+To understand why a missing-bolt defect hid, silently for two months—
+
+6
+00:00:25,560 --> 00:00:28,140
+and why it finally failed six minutes out of Portland—
+
+7
+00:00:28,180 --> 00:00:31,368
+we have to look at the clever geometry of a plug door.

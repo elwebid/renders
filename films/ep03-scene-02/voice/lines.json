@@ -1,0 +1,18 @@
+[
+  {
+    "id": "v01",
+    "say": "By the night of Flight twelve eighty-two, registration N seven oh four A L had logged five hundred ten flight hours across one hundred fifty-four flights since leaving Boeing's factory.",
+    "text": "By the night of Flight 1282, registration N704AL had logged 510 flight hours across 154 flights since leaving Boeing's factory."
+  },
+  {
+    "id": "v02",
+    "say": "Only seven passengers and one flight attendant suffered minor injuries.",
+    "text": "Only seven passengers and one flight attendant suffered minor injuries."
+  },
+  {
+    "id": "v03",
+    "say": "To understand why a missing-bolt defect hid, silently for two months \u2014 and why it finally failed six minutes out of Portland \u2014 we have to look at the clever geometry of a plug door.",
+    "text": "To understand why a missing-bolt defect hid silently for two months\u2014and why it finally failed six minutes out of Portland\u2014we have to look at the clever geometry of a plug door.",
+    "asr": "To understand why a missing bolt defect hid, silently for two months, and why it finally failed six minutes out of Portland, we have to look at the clever geometry of a plug door."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "v01_1",
+    "t0": 1.96,
+    "t1": 6.8,
+    "en": "By the night of Flight 1282, registration N704AL had logged"
+  },
+  {
+    "id": "v01_2",
+    "t0": 6.84,
+    "t1": 10.28,
+    "en": "510 flight hours across 154 flights"
+  },
+  {
+    "id": "v01_3",
+    "t0": 10.32,
+    "t1": 12.624,
+    "en": "since leaving Boeing's factory."
+  },
+  {
+    "id": "v02",
+    "t0": 14.46,
+    "t1": 19.038,
+    "en": "Only seven passengers and one flight attendant suffered minor injuries."
+  },
+  {
+    "id": "v03_1",
+    "t0": 21.46,
+    "t1": 25.52,
+    "en": "To understand why a missing-bolt defect hid, silently for two months—"
+  },
+  {
+    "id": "v03_2",
+    "t0": 25.56,
+    "t1": 28.14,
+    "en": "and why it finally failed six minutes out of Portland—"
+  },
+  {
+    "id": "v03_3",
+    "t0": 28.18,
+    "t1": 31.368,
+    "en": "we have to look at the clever geometry of a plug door."
+  }
+]
