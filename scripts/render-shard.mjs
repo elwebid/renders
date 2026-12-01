@@ -96,10 +96,20 @@ const fail = msg => {
   process.exit(1);
 };
 
-// Probe window.DUR once
-const probe = await openDemo(dir, { w: W, h: H, q: Q });
-const DUR = await probe.page.evaluate(() => window.DUR);
-await probe.browser.close();
+// Prefer DUR from the scene's timeline.json: probing it through the page opens
+// a browser whose GPU process lingers, and the worker browsers' screenshots
+// then starve past Playwright's 30 s timeout on SwiftShader. Fall back to the
+// page probe only when no usable DUR is on disk.
+let DUR = NaN;
+try {
+  const tlj = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'), 'utf8'));
+  DUR = Number(tlj.DUR ?? tlj.end);
+} catch {}
+if (!(DUR > 0)) {
+  const probe = await openDemo(dir, { w: W, h: H, q: Q });
+  DUR = await probe.page.evaluate(() => window.DUR);
+  await probe.browser.close();
+}
 if (!(DUR > 0)) fail(`window.DUR must be a positive number of seconds (got ${DUR})`);
 
 const TOTAL = Math.round(DUR * FPS);
