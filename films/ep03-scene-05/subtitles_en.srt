@@ -1,0 +1,59 @@
+1
+00:00:01,960 --> 00:00:05,391
+How do four bolts vanish on a brand-new airliner?
+
+2
+00:00:06,960 --> 00:00:10,760
+The NTSB traced the chain back three and a half months before the accident,
+
+3
+00:00:10,800 --> 00:00:14,794
+to Boeing’s final assembly factory in Renton, Washington.
+
+4
+00:00:16,960 --> 00:00:21,480
+On September 18, 2023, workers needed to repair damaged rivets
+
+5
+00:00:21,520 --> 00:00:25,218
+on the fuselage frame delivered by Spirit AeroSystems.
+
+6
+00:00:26,960 --> 00:00:31,000
+To reach those rivets, the left mid-exit door plug had to be opened
+
+7
+00:00:31,040 --> 00:00:33,897
+— removing the four vertical retention bolts.
+
+8
+00:00:35,960 --> 00:00:40,480
+Under Boeing’s rules, removing a part requires formal removal documentation
+
+9
+00:00:40,520 --> 00:00:44,011
+so quality inspectors verify its reinstallation.
+
+10
+00:00:45,960 --> 00:00:50,346
+On September 18, that removal paperwork was never created.
+
+11
+00:00:51,960 --> 00:00:57,017
+The next day, September 19, the plug was closed without the four bolts.
+
+12
+00:00:58,960 --> 00:01:02,440
+Because the computer system never knew the plug had been opened,
+
+13
+00:01:02,480 --> 00:01:04,786
+no inspection sign-off triggered.
+
+14
+00:01:06,960 --> 00:01:10,500
+The interior cabin wall went up, hiding the empty holes,
+
+15
+00:01:10,540 --> 00:01:13,911
+and N704AL rolled out the factory doors.

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "v01",
+    "t0": 1.96,
+    "t1": 5.391,
+    "en": "How do four bolts vanish on a brand-new airliner?"
+  },
+  {
+    "id": "v02_1",
+    "t0": 6.96,
+    "t1": 10.76,
+    "en": "The NTSB traced the chain back three and a half months before the accident,"
+  },
+  {
+    "id": "v02_2",
+    "t0": 10.8,
+    "t1": 14.794,
+    "en": "to Boeing’s final assembly factory in Renton, Washington."
+  },
+  {
+    "id": "v03_1",
+    "t0": 16.96,
+    "t1": 21.48,
+    "en": "On September 18, 2023, workers needed to repair damaged rivets"
+  },
+  {
+    "id": "v03_2",
+    "t0": 21.52,
+    "t1": 25.218,
+    "en": "on the fuselage frame delivered by Spirit AeroSystems."
+  },
+  {
+    "id": "v04_1",
+    "t0": 26.96,
+    "t1": 31,
+    "en": "To reach those rivets, the left mid-exit door plug had to be opened"
+  },
+  {
+    "id": "v04_2",
+    "t0": 31.04,
+    "t1": 33.897,
+    "en": "— removing the four vertical retention bolts."
+  },
+  {
+    "id": "v05_1",
+    "t0": 35.96,
+    "t1": 40.48,
+    "en": "Under Boeing’s rules, removing a part requires formal removal documentation"
+  },
+  {
+    "id": "v05_2",
+    "t0": 40.52,
+    "t1": 44.011,
+    "en": "so quality inspectors verify its reinstallation."
+  },
+  {
+    "id": "v06",
+    "t0": 45.96,
+    "t1": 50.346,
+    "en": "On September 18, that removal paperwork was never created."
+  },
+  {
+    "id": "v07",
+    "t0": 51.96,
+    "t1": 57.017,
+    "en": "The next day, September 19, the plug was closed without the four bolts."
+  },
+  {
+    "id": "v08_1",
+    "t0": 58.96,
+    "t1": 62.44,
+    "en": "Because the computer system never knew the plug had been opened,"
+  },
+  {
+    "id": "v08_2",
+    "t0": 62.48,
+    "t1": 64.786,
+    "en": "no inspection sign-off triggered."
+  },
+  {
+    "id": "v09_1",
+    "t0": 66.96,
+    "t1": 70.5,
+    "en": "The interior cabin wall went up, hiding the empty holes,"
+  },
+  {
+    "id": "v09_2",
+    "t0": 70.54,
+    "t1": 73.911,
+    "en": "and N704AL rolled out the factory doors."
+  }
+]
