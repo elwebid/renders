@@ -13,13 +13,13 @@
   },
   {
     "id": "v03",
-    "text": "Remarkably, every single person survived — in large part because seat 26A, right next to the hole, was empty.",
-    "say": "Remarkably, every single person survived — in large part because seat twenty-six A, right next to the hole, was empty."
+    "text": "Remarkably, every single person survived \u2014 in large part because seat 26A, right next to the hole, was empty.",
+    "say": "Remarkably, every single person survived \u2014 in large part because seat twenty-six A, right next to the hole, was empty."
   },
   {
     "id": "v04",
-    "text": "On June 24, 2025, the NTSB adopted its final report, AIR-25-04 — and answered a baffling question: if four critical bolts were missing from day one, how did this jet fly 153 times before the wall blew out?",
-    "say": "On June twenty-fourth, twenty twenty-five, the N T S B adopted its final report, A I R twenty-five oh four — and answered a baffling question: if four critical bolts were missing from day one, how did this jet fly one hundred fifty-three times before the wall blew out?",
-    "asr": "On June 24, 2025, the NTSB adopted its final report, A.I.R. 2504, and answered a baffling question. If four critical bolts were missing from day one, how did this jet fly 153 times before the wall blew out?"
+    "text": "On June 24, 2025, the NTSB adopted its final report, AIR-25-04 \u2014 and answered a baffling question: if four critical bolts were missing from day one, how did this jet fly 153 times before the wall blew out?",
+    "say": "On June twenty-fourth, twenty twenty-five, the N T S B adopted its final report, A, I, R, twenty-five oh four \u2014 and answered a baffling question: if four critical bolts were missing from day one, how did this jet fly one hundred fifty-three times before the wall blew out?",
+    "asr": "On June 24, 2025, the NTSB adopted its final report, AIR-2504 \u2014 and answered a baffling question: if four critical bolts were missing from day one, how did this jet fly 153 times before the wall blew out?"
   }
 ]

@@ -35,5 +35,5 @@ On June 24, 2025, the NTSB adopted its final report, AIR-25-04 —
 and answered a baffling question: if four critical bolts were missing from day one,
 
 10
-00:00:40,700 --> 00:00:43,400
+00:00:40,700 --> 00:00:42,900
 how did this jet fly 153 times before the wall blew out?
