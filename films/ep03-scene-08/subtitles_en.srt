@@ -1,0 +1,51 @@
+1
+00:00:01,960 --> 00:00:06,460
+When the NTSB issued its probable cause on June 24, 2025,
+
+2
+00:00:06,500 --> 00:00:09,760
+Chair Jennifer Homendy stressed that Flight 1282 was not the story
+
+3
+00:00:09,800 --> 00:00:13,720
+of one forgetful mechanic—it was an institutional collapse.
+
+4
+00:00:13,960 --> 00:00:18,640
+The board blamed Boeing's inadequate training, guidance, and oversight—
+
+5
+00:00:18,680 --> 00:00:24,454
+specifically its failure to fix repetitive, well-documented breakdowns in its parts-removal process.
+
+6
+00:00:29,960 --> 00:00:33,900
+And it named the Federal Aviation Administration as a contributing factor,
+
+7
+00:00:33,940 --> 00:00:36,140
+citing ineffective surveillance and audit planning
+
+8
+00:00:36,180 --> 00:00:39,581
+that failed to force Boeing to close those known gaps.
+
+9
+00:00:57,960 --> 00:01:00,160
+The fallout reshaped the industry:
+
+10
+00:01:00,200 --> 00:01:02,580
+The FAA grounded the MAX 9 fleet,
+
+11
+00:01:02,620 --> 00:01:06,520
+Boeing paid roughly 443 million dollars in airline compensation,
+
+12
+00:01:06,560 --> 00:01:08,980
+and moved to bring fuselage manufacturing back in-house
+
+13
+00:01:09,020 --> 00:01:13,430
+through a 4.7-billion-dollar acquisition of Spirit AeroSystems.
