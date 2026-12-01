@@ -1,0 +1,32 @@
+[
+ {
+  "id": "v01",
+  "say": "On January 5, Flight 1282 departed Portland at 5:07 p.m. bound for Ontario, California.",
+  "text": "On January 5, Flight 1282 departed Portland at 5:07 p.m. bound for Ontario, California.",
+  "asr": "On January 5th, Flight 1282 departed Portland at 5.07 pm bound for Ontario, California."
+ },
+ {
+  "id": "v02",
+  "say": "Just six minutes later, climbing through 14,830 feet, the door plug departed the fuselage\u2014later found intact in a Portland schoolteacher's backyard, giving NTSB metallurgists unmistakable proof the four bolts were never there during flight.",
+  "text": "Just six minutes later, climbing through 14,830 feet, the door plug departed the fuselage\u2014later found intact in a Portland schoolteacher's backyard, giving NTSB metallurgists unmistakable proof the four bolts were never there during flight.",
+  "asr": "Just six minutes later, climbing through 14,830 feet, the door plug departed the fuselage, later found intact in a Portland schoolteacher's backyard, giving NTSB metallurgists unmistakable proof the four bolts were never there during flight."
+ },
+ {
+  "id": "v03",
+  "say": "The cockpit door flew open from the pressure surge, wind deafened the flight deck, and the aircraft peaked at 16,320 feet at 5:13 and 41 seconds before the pilots initiated an immediate emergency descent.",
+  "text": "The cockpit door flew open from the pressure surge, wind deafened the flight deck, and the aircraft peaked at 16,320 feet at 5:13 and 41 seconds before the pilots initiated an immediate emergency descent.",
+  "asr": "The cockpit door flew open from the pressure surge, wind deafened the flight deck, and the aircraft peaked at 16,320 feet at 513 and 41 seconds before the pilots initiated an immediate emergency descent."
+ },
+ {
+  "id": "v04",
+  "say": "Fifteen seconds later, they dialed the autopilot down from 23,000 feet to 10,000 feet\u2014breathable air.",
+  "text": "Fifteen seconds later, they dialed the autopilot down from 23,000 feet to 10,000 feet\u2014breathable air.",
+  "asr": "15 seconds later, they dialed the autopilot down from 23,000 feet to 10,000 feet, breathable air."
+ },
+ {
+  "id": "v05",
+  "say": "By 5:17, the jet passed below 10,000 feet, turned north back to Portland, and touched down safely on Runway 28 Left at 5:26 and 46 seconds\u2014less than twenty minutes after takeoff.",
+  "text": "By 5:17, the jet passed below 10,000 feet, turned north back to Portland, and touched down safely on Runway 28 Left at 5:26 and 46 seconds\u2014less than twenty minutes after takeoff.",
+  "asr": "By 517, the jet passed below 10,000 feet, turned north back to Portland, and touched down safely on runway 28 left at 526 and 46 seconds, less than 20 minutes after takeoff."
+ }
+]

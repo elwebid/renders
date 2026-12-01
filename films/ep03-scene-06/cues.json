@@ -1,0 +1,86 @@
+[
+  {
+    "id": "v01_1",
+    "t0": 1.96,
+    "t1": 6.8,
+    "en": "On January 5, Flight 1282 departed Portland at 5:07 p.m."
+  },
+  {
+    "id": "v01_2",
+    "t0": 6.84,
+    "t1": 9.948,
+    "en": "bound for Ontario, California."
+  },
+  {
+    "id": "v02_1",
+    "t0": 10.96,
+    "t1": 14.9,
+    "en": "Just six minutes later, climbing through 14,830 feet,"
+  },
+  {
+    "id": "v02_2",
+    "t0": 14.94,
+    "t1": 16.92,
+    "en": "the door plug departed the fuselage—"
+  },
+  {
+    "id": "v02_3",
+    "t0": 16.96,
+    "t1": 19.78,
+    "en": "later found intact in a Portland schoolteacher's backyard,"
+  },
+  {
+    "id": "v02_4",
+    "t0": 19.82,
+    "t1": 24.965,
+    "en": "giving NTSB metallurgists unmistakable proof the four bolts were never there during flight."
+  },
+  {
+    "id": "v03_1",
+    "t0": 26.96,
+    "t1": 31.42,
+    "en": "The cockpit door flew open from the pressure surge, wind deafened the flight deck,"
+  },
+  {
+    "id": "v03_2",
+    "t0": 31.46,
+    "t1": 36.46,
+    "en": "and the aircraft peaked at 16,320 feet at 5:13 and 41 seconds"
+  },
+  {
+    "id": "v03_3",
+    "t0": 36.5,
+    "t1": 40.243,
+    "en": "before the pilots initiated an immediate emergency descent."
+  },
+  {
+    "id": "v04_1",
+    "t0": 42.96,
+    "t1": 47.3,
+    "en": "Fifteen seconds later, they dialed the autopilot down from 23,000 feet"
+  },
+  {
+    "id": "v04_2",
+    "t0": 47.34,
+    "t1": 50.665,
+    "en": "to 10,000 feet—breathable air."
+  },
+  {
+    "id": "v05_1",
+    "t0": 52.96,
+    "t1": 58.44,
+    "en": "By 5:17, the jet passed below 10,000 feet, turned north back to Portland,"
+  },
+  {
+    "id": "v05_2",
+    "t0": 58.48,
+    "t1": 60.84,
+    "en": "and touched down safely on Runway 28 Left"
+  },
+  {
+    "id": "v05_3",
+    "t0": 60.88,
+    "t1": 66.186,
+    "en": "at 5:26 and 46 seconds—less than twenty minutes after takeoff."
+  }
+]
