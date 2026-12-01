@@ -1,0 +1,31 @@
+1
+00:00:01,960 --> 00:00:08,475
+Just like the Dali investigation, Flight 1282 exposed a frustrating black-box blind spot.
+
+2
+00:00:09,960 --> 00:00:14,780
+Because the aircraft’s Cockpit Voice Recorder was only required to store two hours of audio—
+
+3
+00:00:14,820 --> 00:00:18,660
+and power remained on after landing without the breaker being pulled in time—
+
+4
+00:00:18,700 --> 00:00:22,347
+the entire audio recording of the emergency was overwritten.
+
+5
+00:00:23,960 --> 00:00:30,059
+Investigators lost firsthand cockpit audio of how the crew communicated over the roaring decompression.
+
+6
+00:00:31,960 --> 00:00:36,780
+In AIR-25-04, the NTSB sharply reiterated its years-long demand
+
+7
+00:00:36,820 --> 00:00:41,660
+that the FAA mandate 25-hour cockpit voice recorders not only on new airliners,
+
+8
+00:00:41,700 --> 00:00:44,764
+but retrofitted across the existing commercial fleet.
