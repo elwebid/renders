@@ -31,6 +31,16 @@ on:
         required: true
         default: "renders-latest"
 
+# Concurrency guard: two renders must never overwrite each other.
+# A second dispatch for the same release tag queues behind the running
+# one instead of running over it (cancel-in-progress is false on
+# purpose — cancelling would kill the first render mid-flight).
+# The main defence is a unique release tag per render
+# (renders-<episode>-<YYYYMMDD-HHMM>-<short-id>); this is the backstop.
+concurrency:
+  group: render-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   actions: write
