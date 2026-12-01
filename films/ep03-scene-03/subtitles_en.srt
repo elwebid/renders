@@ -1,0 +1,43 @@
+1
+00:00:01,960 --> 00:00:05,900
+The Boeing 737-9 MAX is built with an optional emergency exit
+
+2
+00:00:05,940 --> 00:00:07,927
+just behind the wings.
+
+3
+00:00:12,960 --> 00:00:17,980
+High-density budget airlines activate that exit to meet evacuation rules.
+
+4
+00:00:23,960 --> 00:00:27,280
+Airlines like Alaska, which fly with fewer seats, do not need it—
+
+5
+00:00:27,320 --> 00:00:29,800
+so the manufacturer fills the cutout with a structural panel
+
+6
+00:00:29,840 --> 00:00:31,820
+called a Mid Exit Door plug,
+
+7
+00:00:31,860 --> 00:00:35,172
+then hides it behind a standard interior wall and window.
+
+8
+00:00:45,960 --> 00:00:49,283
+From the outside, it looks like solid fuselage.
+
+9
+00:00:53,960 --> 00:00:56,940
+Mechanically, however, it is a hinged plug panel engineered
+
+10
+00:00:56,980 --> 00:00:59,980
+to stay locked against twelve heavy metal stop pads
+
+11
+00:01:00,020 --> 00:01:02,333
+built into the airplane’s frame.
