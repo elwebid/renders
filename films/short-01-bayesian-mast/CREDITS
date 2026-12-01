@@ -1,0 +1,22 @@
+CREDITS — Short 01: Bayesian's Bare Mast (Line-Art Cutaway, 9:16 Vertical Short)
+
+Fonts (self-hosted in fonts/):
+- IBM Plex Sans (IBMPlexSans-VF.ttf) — Mike Abbink, Bold Monday / IBM, SIL Open Font License 1.1 (fonts/OFL-IBMPlexSans.txt)
+- IBM Plex Mono (IBMPlexMono-Regular.ttf, IBMPlexMono-Medium.ttf) — Mike Abbink, Bold Monday / IBM, SIL Open Font License 1.1 (fonts/OFL-IBMPlexMono.txt)
+
+Sampled Instrument Libraries (via core/audio/sampler.py):
+- Versilian Community Sample Library (VCSL) — Versilian Studios, CC0 1.0 Public Domain (vibraphone, glockenspiel, harp)
+- VSCO 2 Community Edition (VSCO 2 CE) — Versilian Studios, CC0 1.0 Public Domain (contrabass pizzicato)
+- Karoryfer Samples — Karoryfer Lecolds, CC0 / royalty-free public domain samples (jazz bass)
+
+Voice Engine:
+- Microsoft Edge Neural TTS (`en-US-BrianMultilingualNeural`) via `edge-tts` (`core/tts/tts_zh.py`)
+- Verification: `faster-whisper` (`small.en`) via `core/tts/asr_check.py`
+
+3D Engine & Rendering:
+- Three.js (MIT License)
+- Procedural 3D model, edge-tracing shader, 2D architectural overlays, and procedural foley generated in code for this film.
+
+Technical Data Sources:
+- UK Marine Accident Investigation Branch (MAIB), Report No. 22/2026 (Loss of S/Y Bayesian)
+- Wolfson Unit for Marine Technology and Industrial Aerodynamics (University of Southampton) wind-heeling & stability analysis cited in UK MAIB Report No. 22/2026.

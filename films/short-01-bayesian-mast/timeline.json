@@ -1,0 +1,110 @@
+{
+  "end": 38.0,
+  "fps": 24,
+  "vo": [
+    {
+      "id": "v01",
+      "vo": 0.15,
+      "dur": 5.279,
+      "end": 5.429,
+      "en": "A viewer guessed the hull pushed this superyacht over\u2014but the bare mast alone caused half the tipping force."
+    },
+    {
+      "id": "v02",
+      "vo": 5.75,
+      "dur": 6.782,
+      "end": 12.532,
+      "en": "Even with zero sails up, Bayesian's 237-foot aluminum mast stood as tall as a 20-story building."
+    },
+    {
+      "id": "v03",
+      "vo": 12.85,
+      "dur": 9.145,
+      "end": 21.995,
+      "en": "According to the UK MAIB's Wolfson Unit study, that mast generated 50 percent of the total wind-heeling moment\u2014with the rigging and furled sails causing most of the rest."
+    },
+    {
+      "id": "v04",
+      "vo": 22.55,
+      "dur": 6.1,
+      "end": 28.65,
+      "en": "Because wind pushed so high up, it acted like a giant crowbar\u2014while the mast's shape even created aerodynamic lift."
+    },
+    {
+      "id": "v05",
+      "vo": 29.15,
+      "dur": 5.732,
+      "end": 34.882,
+      "en": "With her heavy centerboard raised at anchor, she rolled past 73 degrees in under 15 seconds."
+    },
+    {
+      "id": "v06",
+      "vo": 35.25,
+      "dur": 2.025,
+      "end": 37.275,
+      "en": "Watch the full breakdown linked below."
+    }
+  ],
+  "subs": [
+    {
+      "t0": 0.15,
+      "t1": 2.7,
+      "en": "A viewer guessed the hull pushed this superyacht over\u2014"
+    },
+    {
+      "t0": 2.7,
+      "t1": 5.55,
+      "en": "but the bare mast alone caused half the tipping force."
+    },
+    {
+      "t0": 5.75,
+      "t1": 8.2,
+      "en": "Even with zero sails up,"
+    },
+    {
+      "t0": 8.2,
+      "t1": 12.68,
+      "en": "Bayesian's 237-ft aluminum mast stood as tall as a 20-story building."
+    },
+    {
+      "t0": 12.85,
+      "t1": 16.0,
+      "en": "According to the UK MAIB's Wolfson Unit study,"
+    },
+    {
+      "t0": 16.0,
+      "t1": 19.25,
+      "en": "that mast generated 50% of the total wind-heeling moment\u2014"
+    },
+    {
+      "t0": 19.25,
+      "t1": 22.15,
+      "en": "with the rigging and furled sails causing most of the rest."
+    },
+    {
+      "t0": 22.55,
+      "t1": 25.85,
+      "en": "Because wind pushed so high up, it acted like a giant crowbar\u2014"
+    },
+    {
+      "t0": 25.85,
+      "t1": 28.8,
+      "en": "while the mast's shape even created aerodynamic lift."
+    },
+    {
+      "t0": 29.15,
+      "t1": 31.8,
+      "en": "With her heavy centerboard raised at anchor,"
+    },
+    {
+      "t0": 31.8,
+      "t1": 35.05,
+      "en": "she rolled past 73\u00b0 in under 15 seconds."
+    },
+    {
+      "t0": 35.25,
+      "t1": 37.85,
+      "en": "Watch the full breakdown linked below."
+    }
+  ]
+}
