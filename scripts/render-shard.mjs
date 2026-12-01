@@ -232,7 +232,7 @@ try {
       });
       for (let f = a; f < b && !dead && !abort; f++) {
         await page.evaluate(t => window.render(t), f / FPS);
-        const buf = await page.screenshot({ type: 'jpeg', quality: JQ });
+        const buf = await page.screenshot({ type: 'jpeg', quality: JQ, timeout: 120000 });  // 120 s: on SwiftShader a 1920x1080 capture routinely takes 30-60 s; the 30 s default kills slow-but-healthy frames
         if (dead) break;
         if (!ff.stdin.write(buf)) {
           await Promise.race([new Promise(r => ff.stdin.once('drain', r)), closed]);
