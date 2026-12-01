@@ -1,0 +1,39 @@
+1
+00:00:00,710 --> 00:00:06,090
+Six minutes after taking off from Portland on January 5, 2024,
+
+2
+00:00:06,130 --> 00:00:09,990
+a two-month-old Boeing 737 MAX 9 was climbing cleanly
+
+3
+00:00:10,030 --> 00:00:15,151
+through 14,830 feet with 177 people on board.
+
+4
+00:00:15,460 --> 00:00:19,020
+Without warning, a 63-pound section of the fuselage wall
+
+5
+00:00:19,060 --> 00:00:22,723
+right beside Row 26 tore open into the night sky.
+
+6
+00:00:22,960 --> 00:00:25,710
+Remarkably, every single person survived — in large part
+
+7
+00:00:25,750 --> 00:00:29,808
+because seat 26A, right next to the hole, was empty.
+
+8
+00:00:29,960 --> 00:00:35,300
+On June 24, 2025, the NTSB adopted its final report, AIR-25-04 —
+
+9
+00:00:35,340 --> 00:00:40,660
+and answered a baffling question: if four critical bolts were missing from day one,
+
+10
+00:00:40,700 --> 00:00:43,400
+how did this jet fly 153 times before the wall blew out?

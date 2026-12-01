@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v01_1",
+    "t0": 0.71,
+    "t1": 6.09,
+    "en": "Six minutes after taking off from Portland on January 5, 2024,"
+  },
+  {
+    "id": "v01_2",
+    "t0": 6.13,
+    "t1": 9.99,
+    "en": "a two-month-old Boeing 737 MAX 9 was climbing cleanly"
+  },
+  {
+    "id": "v01_3",
+    "t0": 10.03,
+    "t1": 15.151,
+    "en": "through 14,830 feet with 177 people on board."
+  },
+  {
+    "id": "v02_1",
+    "t0": 15.46,
+    "t1": 19.02,
+    "en": "Without warning, a 63-pound section of the fuselage wall"
+  },
+  {
+    "id": "v02_2",
+    "t0": 19.06,
+    "t1": 22.723,
+    "en": "right beside Row 26 tore open into the night sky."
+  },
+  {
+    "id": "v03_1",
+    "t0": 22.96,
+    "t1": 25.71,
+    "en": "Remarkably, every single person survived — in large part"
+  },
+  {
+    "id": "v03_2",
+    "t0": 25.75,
+    "t1": 29.808,
+    "en": "because seat 26A, right next to the hole, was empty."
+  },
+  {
+    "id": "v04_1",
+    "t0": 29.96,
+    "t1": 35.3,
+    "en": "On June 24, 2025, the NTSB adopted its final report, AIR-25-04 —"
+  },
+  {
+    "id": "v04_2",
+    "t0": 35.34,
+    "t1": 40.66,
+    "en": "and answered a baffling question: if four critical bolts were missing from day one,"
+  },
+  {
+    "id": "v04_3",
+    "t0": 40.7,
+    "t1": 42.9,
+    "en": "how did this jet fly 153 times before the wall blew out?"
+  }
+]

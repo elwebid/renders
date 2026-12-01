@@ -1,0 +1,25 @@
+[
+  {
+    "id": "v01",
+    "text": "Six minutes after taking off from Portland on January 5, 2024, a two-month-old Boeing 737 MAX 9 was climbing cleanly through 14,830 feet with 177 people on board.",
+    "say": "Six minutes after taking off from Portland on January fifth, twenty twenty-four, a two-month-old Boeing seven thirty-seven MAX nine was climbing cleanly through fourteen thousand eight hundred thirty feet with one hundred seventy-seven people on board.",
+    "asr": "Six minutes after taking off from Portland on January 5th, 2024, a two-month-old Boeing 737 MAX 9 was climbing cleanly through 14,830 feet, with 177 people on board."
+  },
+  {
+    "id": "v02",
+    "text": "Without warning, a 63-pound section of the fuselage wall right beside Row 26 tore open into the night sky.",
+    "say": "Without warning, a sixty-three-pound section of the fuselage wall right beside Row twenty-six tore open into the night sky.",
+    "asr": "Without warning, a 63-pound section of the fuselage wall right beside row 26 Torr open into the night sky."
+  },
+  {
+    "id": "v03",
+    "text": "Remarkably, every single person survived — in large part because seat 26A, right next to the hole, was empty.",
+    "say": "Remarkably, every single person survived — in large part because seat twenty-six A, right next to the hole, was empty."
+  },
+  {
+    "id": "v04",
+    "text": "On June 24, 2025, the NTSB adopted its final report, AIR-25-04 — and answered a baffling question: if four critical bolts were missing from day one, how did this jet fly 153 times before the wall blew out?",
+    "say": "On June twenty-fourth, twenty twenty-five, the N T S B adopted its final report, A I R twenty-five oh four — and answered a baffling question: if four critical bolts were missing from day one, how did this jet fly one hundred fifty-three times before the wall blew out?",
+    "asr": "On June 24, 2025, the NTSB adopted its final report, A.I.R. 2504, and answered a baffling question. If four critical bolts were missing from day one, how did this jet fly 153 times before the wall blew out?"
+  }
+]
