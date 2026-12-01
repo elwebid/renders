@@ -1,0 +1,29 @@
+[
+ {
+  "id": "v01",
+  "say": "Good engineering doesn't rely on humans never making mistakes\u2014it assumes humans will make mistakes and builds hardware that catches them.",
+  "text": "Good engineering doesn't rely on humans never making mistakes\u2014it assumes humans will make mistakes and builds hardware that catches them.",
+  "asr": "Good engineering doesn't rely on humans never making mistakes. It assumes humans will make mistakes and builds hardware that catches them."
+ },
+ {
+  "id": "v02",
+  "say": "Among the NTSB's nineteen new safety recommendations, eight went directly to Boeing, including an urgent push to finish redesigning the mid-exit door plug.",
+  "text": "Among the NTSB's nineteen new safety recommendations, eight went directly to Boeing, including an urgent push to finish redesigning the mid-exit door plug."
+ },
+ {
+  "id": "v03",
+  "say": "Working with Spirit AeroSystems, Boeing developed a hardware modification adding two secondary retention devices\u2014",
+  "text": "Working with Spirit AeroSystems, Boeing developed a hardware modification adding two secondary retention devices\u2014"
+ },
+ {
+  "id": "v04",
+  "say": "so the plug physically cannot creep upward even if the primary bolts are left out,",
+  "text": "so the plug physically cannot creep upward even if the primary bolts are left out,"
+ },
+ {
+  "id": "v05",
+  "say": "and cannot be closed unnoticed during factory assembly\u2014with fleet-wide rollout slated to begin in 2026.",
+  "text": "and cannot be closed unnoticed during factory assembly\u2014with fleet-wide rollout slated to begin in 2026.",
+  "asr": "and cannot be closed unnoticed during factory assembly with fleet-wide rollouts slated to begin in 2026."
+ }
+]

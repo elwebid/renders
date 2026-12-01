@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v01_1",
+    "t0": 1.96,
+    "t1": 5.3,
+    "en": "Good engineering doesn't rely on humans never making mistakes—"
+  },
+  {
+    "id": "v01_2",
+    "t0": 5.34,
+    "t1": 9.486,
+    "en": "it assumes humans will make mistakes and builds hardware that catches them."
+  },
+  {
+    "id": "v02_1",
+    "t0": 9.96,
+    "t1": 14.4,
+    "en": "Among the NTSB's nineteen new safety recommendations, eight went directly to Boeing,"
+  },
+  {
+    "id": "v02_2",
+    "t0": 14.44,
+    "t1": 19.462,
+    "en": "including an urgent push to finish redesigning the mid-exit door plug."
+  },
+  {
+    "id": "v03_1",
+    "t0": 21.96,
+    "t1": 24.4,
+    "en": "Working with Spirit AeroSystems,"
+  },
+  {
+    "id": "v03_2",
+    "t0": 24.44,
+    "t1": 29.09,
+    "en": "Boeing developed a hardware modification adding two secondary retention devices—"
+  },
+  {
+    "id": "v04_1",
+    "t0": 31.96,
+    "t1": 34.28,
+    "en": "so the plug physically cannot creep upward"
+  },
+  {
+    "id": "v04_2",
+    "t0": 34.32,
+    "t1": 36.957,
+    "en": "even if the primary bolts are left out,"
+  },
+  {
+    "id": "v05_1",
+    "t0": 51.96,
+    "t1": 54.66,
+    "en": "and cannot be closed unnoticed during factory assembly—"
+  },
+  {
+    "id": "v05_2",
+    "t0": 54.7,
+    "t1": 58.973,
+    "en": "with fleet-wide rollout slated to begin in 2026."
+  }
+]

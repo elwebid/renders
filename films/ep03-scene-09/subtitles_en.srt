@@ -1,0 +1,39 @@
+1
+00:00:01,960 --> 00:00:05,300
+Good engineering doesn't rely on humans never making mistakes—
+
+2
+00:00:05,340 --> 00:00:09,486
+it assumes humans will make mistakes and builds hardware that catches them.
+
+3
+00:00:09,960 --> 00:00:14,400
+Among the NTSB's nineteen new safety recommendations, eight went directly to Boeing,
+
+4
+00:00:14,440 --> 00:00:19,462
+including an urgent push to finish redesigning the mid-exit door plug.
+
+5
+00:00:21,960 --> 00:00:24,400
+Working with Spirit AeroSystems,
+
+6
+00:00:24,440 --> 00:00:29,090
+Boeing developed a hardware modification adding two secondary retention devices—
+
+7
+00:00:31,960 --> 00:00:34,280
+so the plug physically cannot creep upward
+
+8
+00:00:34,320 --> 00:00:36,957
+even if the primary bolts are left out,
+
+9
+00:00:51,960 --> 00:00:54,660
+and cannot be closed unnoticed during factory assembly—
+
+10
+00:00:54,700 --> 00:00:58,973
+with fleet-wide rollout slated to begin in 2026.
