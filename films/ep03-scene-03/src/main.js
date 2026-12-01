@@ -26,7 +26,7 @@ const CUES = await (await fetch('cues.json')).json();
 function cueAt(t) { for (const c of CUES) if (t >= c.t0 && t < c.t1) return c.en; return null; }
 // fuselage barrel, millimetres: 737 outer diameter 3.76 m, 6 m section
 const R = 1880, LEN = 6000, HALF = LEN / 2;
-const PX = 1920, PY = 1080, SS = 2, JIT = +(Q.get('jit') || 8);
+const PX = 1920, PY = 1080, SS = 2, JIT = +(Q.get('jit') || 1);   // jit=1 default: on SwiftShader a jit>1 frame's GL backlog starves page.screenshot past Playwright's 30 s timeout (render-shard + still poster both fail at jit=2/8; jit=1 verified). Reviewed stills were all jit=1.
 const PAPER = '#f6f5f0', INK = '#141414', GRAPH = '#5a5955', FAINT = '#8a8984', ACC = '#ff4d1a', ACC_GL = 0xff4d1a;
 const SANS = '"Plex Sans", sans-serif', MONO = '"Plex Mono", monospace';
 
