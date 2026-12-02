@@ -1,3 +1,25 @@
-Radar Sweep Documentary · Episode 3, Scene 1
-NTSB AIR-25-04 (JUN 2025)
-Narration: Microsoft en-US-BrianMultilingualNeural, +10%
+CREDITS — Episode 3, Scene 3: "How a Door Plug Locks — And Escapes" (ep03-scene-03)
+
+3D Geometry & Materials
+- Boeing 737-9 Mid Exit Door (MED) plug, fuselage surround bay, 12 stop pads/fittings,
+  Row 26 cabin wall, active-exit comparison door, procedural PBR textures, and studio loft
+  PMREM reflections: original procedural Three.js code written for this film (schematic model
+  grounded in NTSB AIR-25-04; no proprietary aircraft CAD or airline logos).
+
+Voice Narration
+- Microsoft Neural TTS (en-US-BrianMultilingualNeural) via edge-tts (online speech service;
+  check Microsoft terms before commercial distribution).
+
+Audio Samples (CC0 1.0)
+- FreePats project (freepats.zenvoid.org) — CC0
+- VS Chamber Orchestra: Community Edition (Versilian Studios) — CC0
+- Versilian Community Sample Library (Versilian Studios) — CC0
+
+Fonts (SIL Open Font License 1.1)
+- Inter (Rasmus Andersson / Google Fonts) — OFL 1.1 (fonts/OFL-inter.txt)
+- JetBrains Mono (JetBrains / Google Fonts) — OFL 1.1 (fonts/OFL-jetbrainsmono.txt)
+
+Factual Source
+- National Transportation Safety Board (NTSB), Aviation Investigation Report NTSB/AIR-25-04
+  (Accident No. DCA24MA063, adopted June 24, 2025): https://www.ntsb.gov/investigations/Pages/DCA24MA063.aspx
+  (U.S. federal government work — public domain).

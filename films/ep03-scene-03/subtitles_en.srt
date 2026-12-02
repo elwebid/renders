@@ -1,79 +1,66 @@
 1
-00:00:01,960 --> 00:00:05,260
+00:00:00,520 --> 00:00:07,604
 A mid-exit door plug fills an optional emergency exit
-
-2
-00:00:05,300 --> 00:00:08,480
 that lower-density airlines like Alaska don't use,
 
-3
-00:00:08,520 --> 00:00:11,302
+2
+00:00:07,620 --> 00:00:11,821
 hidden behind a normal cabin wall at Row 26.
 
-4
-00:00:11,960 --> 00:00:15,212
+3
+00:00:14,320 --> 00:00:17,754
 And here is why it didn't blow out on Flight One.
 
-5
-00:00:15,960 --> 00:00:20,053
+4
+00:00:17,920 --> 00:00:22,271
 A plug door is slightly wider than the hole in the fuselage.
 
+5
+00:00:22,720 --> 00:00:28,560
+In flight, cabin air pressure slams it
+outward against twelve steel stop pads...
+
 6
-00:00:20,960 --> 00:00:23,940
-In flight, cabin air pressure slams it outward
-
-7
-00:00:23,980 --> 00:00:26,420
-against twelve steel stop pads...
-
-8
-00:00:26,460 --> 00:00:28,462
+00:00:28,560 --> 00:00:31,914
 locking it tighter the higher the plane climbs.
 
-9
-00:00:29,460 --> 00:00:32,813
+7
+00:00:32,320 --> 00:00:35,875
 Cabin pressure alone can never push it straight out.
 
-10
-00:00:33,960 --> 00:00:37,020
-There is only one way a door plug can leave the airplane:
+8
+00:00:37,120 --> 00:00:40,656
+There is only one way a door plug can escape:
 
-11
-00:00:37,060 --> 00:00:39,440
+9
+00:00:40,820 --> 00:00:46,700
 it has to slide straight upward first,
-
-12
-00:00:39,480 --> 00:00:41,742
 lifting its fittings clear of those twelve pads.
 
-13
-00:00:47,960 --> 00:00:52,080
+10
+00:00:49,120 --> 00:00:53,856
 Stopping that upward slide is the only job of four small bolts—
 
+11
+00:00:54,120 --> 00:00:58,623
+two upper guide-track bolts, and two lower arrestor bolts.
+
+12
+00:01:01,720 --> 00:01:08,133
+With all four missing, every takeoff, landing,
+and pressurization cycle ratcheted the panel upward—
+
+13
+00:01:08,720 --> 00:01:14,535
+fraction of a millimeter by fraction
+of a millimeter—for 153 flights...
+
 14
-00:00:52,120 --> 00:00:55,252
-two upper guide-track bolts and two lower arrestor bolts.
-
-15
-00:00:56,960 --> 00:01:00,900
-With all four missing, every takeoff, landing, and pressurization cycle
-
-16
-00:01:00,940 --> 00:01:02,740
-ratcheted the panel upward—fraction of a millimeter
-
-17
-00:01:02,780 --> 00:01:06,980
-by fraction of a millimeter—for 153 flights...
-
-18
-00:01:07,020 --> 00:01:09,356
+00:01:14,535 --> 00:01:17,904
 until Flight 154 cleared the lip.
 
-19
-00:01:11,960 --> 00:01:15,000
+15
+00:01:20,320 --> 00:01:26,750
 Which raises an even bigger question:
-
-20
-00:01:15,040 --> 00:01:17,747
 how do four bolts vanish inside a Boeing factory?
+

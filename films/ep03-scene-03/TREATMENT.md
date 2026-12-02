@@ -1,147 +1,130 @@
-# TREATMENT — Episode 3, Scene 3 (REDO): "The Stop-Pad Paradox & 4 Missing Bolts"
+# TREATMENT — Episode 3, Scene 3: "How a Door Plug Locks — And Escapes"
 
-90 s, 16:9 (1920×1080), 24 fps, `styles/teardown`. Hero scene.
-Voice: `en-US-BrianMultilingualNeural`, +10%, 9 lines, −14 LUFS.
-Facts: NTSB AIR-25-04 only (see FACTS.md). Plug geometry ILLUSTRATIVE
-(footnote on screen); fuselage Ø 3.76 m is the only dimensioned figure.
+- **Project folder**: `films/ep03-scene-03/`
+- **Style**: `styles/teardown/STYLE.md` (**Exploded Teardown** — Three.js WebGL2 PBR `MeshPhysicalMaterial`, studio key + camera-tracking cool rim + top fill + procedural studio loft PMREM reflections, GTAO ambient occlusion, physical depth of field, high-threshold bloom, vignette, dark graphite seamless sweep `#34363a → #0d0e10`).
+- **Format**: **90.0 s** (`2,160` frames at `24 fps`), 16:9 (`1920×1080`), single-language English.
+- **Voice**: `en-US-BrianMultilingualNeural` (Microsoft Neural via `edge-tts`, 15 Whisper-verified clips totaling `62.98 s`), honoring exact **`0.600 s` pauses** at both `"..."` ellipses (`28.040–28.640 s` and `74.015–74.615 s`), mastered to **−14 LUFS** (true peak ≤ −1 dBTP).
+- **Model disclosure**: `SCHEMATIC MODEL · NTSB AIR-25-04` (per `STYLE.md` §2, no proprietary Boeing CAD is used; every count and engineering fact comes from NTSB AIR-25-04).
 
-REDO vs v1 Scene 4: same subject and style, new voiceover (9 lines, opens
-on plug-vs-active-door and ends on the factory open loop), and the plug
-moved from the CROWN to the SIDE at window-line height — the correction
-Firman made in redo Scene 1 (side-view diagram reference). CUT centre
-THC = −0.75 (window line −0.55, plug top edge just below it); SLIDE =
-(0, −sin THC, −cos THC) (up the skin toward the crown); LIFT =
-(0, cos THC, −sin THC) (radially out). Guide-track bolts are the UPPER
-pair (CUT.th1 = −0.56); arrestor bolts the LOWER pair (CUT.th0 = −0.94)
-— the reverse of v1's th mapping, because th now decreases away from
-the crown. Template: v1 Scene 4 project (copied whole; v1 Scene 3
-preserved at `ep03-scene-03-v1/`).
+---
 
-## Three candidate structures
+## 1. Three Candidate Structures (and Choice)
 
-1. **Orbit + explode (CHOSEN, as v1).** Two-shot opening (plug vs active
-   door), the door exits, the closed assembly orbits; it explodes apart
-   on one axis (plug slides UP off the pads, bolts float out); the camera
-   dives into the gap to show the stop pads; the bolts seat, ghost out,
-   and the ratchet plays as a repeated small upward step with a cycle
-   counter; it blows off on Flight 154; end card asks the factory
-   question.
-2. **"How it works" path.** Follow the force: pressure arrow → plug →
-   pads → bolts, one continuous camera path through the layers. Strong
-   for the paradox, weak for the ratchet (the creep needs repetition,
-   not a single pass).
-3. **Before/after.** The same assembly twice — with bolts (locked, panel
-   cannot rise) vs without bolts (ratchets up, blows off). Clear contrast
-   but doubles the model work and the film's second half repeats the first.
+1. **Mechanical Paradox & Failure-Mode Investigation — Lateral Exploded-Axis Teardown (CHOSEN)**
+   Open live in a studio packshot of a curved Boeing 737-9 mid-fuselage bay where a ghosted Active Emergency Exit Door separates along the horizontal exploded axis to reveal the flush, sealed MED plug concealed behind the Row 26 cabin wall. Peel back the Row 26 sidewall and thermal blanket along the lateral X-axis to expose the bare machined door structure; pivot to an edge-on profile proving the plug is wider than the cutout; wave-illuminate all 12 steel stop pads; hold an exact `0.600 s` Near-Silence #1 before surging outward cabin pressure vectors to prove pressure locks the door tighter; demonstrate the sole vertical upward escape trajectory clearing the 12 pads; dive inside the hardware gap in macro to dissolve 4 ghost bolts and expose 4 empty crimson bolt holes (2 upper guide-track, 2 lower arrestor); step back to a precision stop-pad lip elevation where 153 pressurization cycles visibly ratchet the plug upward millimeter by millimeter; hold an exact `0.600 s` Near-Silence #2 perched fractions of a millimeter from clearing; unleash Flight 154's lip clearance and explosive outward separation; and end suspended in austere exploded stillness (the plug never closes back!) on the factory cliffhanger.
+   - *Why chosen*: Honors every `STYLE.md` invariant (one continuous studio camera, PBR materials, anchored 3D leaders, perspective dimension lines, studio seamless sweep, mallet/foley sound palette) while triggering a distinct, high-retention visual beat every 5–7.5 seconds and differing from the Corne keyboard demo across all 6 structural dimensions.
 
-## Chosen structure (1) — sections
+2. **Vertical Stack Disassembly of the Door Plug Alone (Rejected)**
+   Lay the MED plug flat on the studio floor like the keyboard demo and explode skin, frame, stops, and interior wall upward along Y.
+   - *Why rejected*: Too close to the demo's vertical Y-stack cliché, loses the intuitive physical orientation of "outward cabin pressure" vs "straight upward escape", and weakens the Row 26 cabin-wall concealment reveal.
 
-| t | Beat | Picture | Voice |
+3. **Pure Cross-Section Schematic Animation (Rejected)**
+   Lock the camera into a flat orthographic side cutaway throughout all 90 seconds to diagram forces like a textbook.
+   - *Why rejected*: Violates `STYLE.md` §1 ("photographed, not drawn", "camera never stops travelling: orbit outside, macro inside") and `DIRECTOR.md` §8 (insufficient camera variety and physical presence).
+
+---
+
+## 2. Logline & Arc
+
+- **Logline**: Built wider than the hole it seals, a 63-pound Boeing 737-9 mid-exit door plug is clamped tighter by cabin air pressure against twelve steel stop pads—making upward travel its only escape path, a path left completely unguarded by four missing bolts across 153 ratcheting flights until Flight 154 cleared the lip.
+- **Arc**:
+  - **Setup (`0.0 – 14.4 s`)**: Active emergency exit vs sealed MED plug → orbit inside cabin → Row 26 sidewall and thermal blanket peel away along the horizontal exploded axis.
+  - **The Paradox (`14.4 – 36.8 s`)**: Plug wider than fuselage opening (perspective dimensions) → 12 machined steel stop pads wave-illuminate → `0.600 s` Near-Silence #1 → outward cabin pressure clamps the plug tighter as altitude climbs; outward push rebounds locked.
+  - **The Escape Geometry & Missing Hardware (`36.8 – 61.6 s`)**: Vertical upward slide clears all 12 pads → macro dive inside the hardware cavity dissolving 2 upper guide-track ghost bolts and 2 lower arrestor ghost bolts to expose 4 empty crimson bolt holes (`0 OF 4 INSTALLED`).
+  - **Climax & Unresolved Ending (`61.6 – 90.0 s`)**: 153 pressurization cycles ratchet the unbolted plug upward toward the steel lip → `0.600 s` Near-Silence #2 → Flight 154 clears the lip and blasts outward off the frame → austere exploded stillness suspending the factory question.
+
+---
+
+## 3. Benchmark (Grammar Only)
+
+- **Reference works**: Industrial hardware-launch exploded films (controlled three-quarter studio orbits, precision chamfer speculars, monotone-eased macro stops) paired with aviation forensic failure reconstructions (clinical mechanical clarity, unhurried diagnostic pacing, physical load-path visualization).
+- **What to learn**: Physically accurate part-to-part clearance (zero interpenetration when fittings clear stop pads), camera-tracked cool rim lights carving silhouettes off dark graphite, letting one crisp mechanical motion carry each 6-second beat, and pairing near-silences with decisive material foley.
+- **What not to take**: No product logos or airline liveries, no cheerful tech-launch major-chord triumph, no demo props/keyboard geometry/vertical Y-stack layout/end-card closure, no glossy sci-fi HUD boxes.
+
+---
+
+## 4. "Not the Demo Again" Check (`DIRECTOR.md` §11 — 6 of 6 Differ)
+
+| Dimension | `styles/teardown` Demo (*21 Keys*) | Our Film (`ep03-scene-03`) |
+|---|---|---|
+| **Structure** | Closed hero → vertical 6-layer explode → macro tour → reassemble closed → dimensions → card | Active-vs-plug comparison → lateral X-axis peel → force-lock paradox → upward escape path → crimson fault macro → 153-cycle creep → violent blowout (never closes) |
+| **Opening** | Grazing macro dolly across keycap tops + one 4 mm keystroke | High-contrast 3/4 studio hero of 737-9 fuselage bay as Active Emergency Exit splits off to reveal the flush MED plug |
+| **Signature Shot** | All 6 vertical keyboard layers exploded with right-column labels | Close-quarter stop-pad lip elevation with live vernier gauge & 153-cycle pressurization ratchet pausing 0.60 s before Flight 154 clears the lip |
+| **Camera Path** | Outside orbit → dive under PCB → rise through switch plate → pull back to closed top 3/4 | Exterior 3/4 → 155° interior cabin orbit → edge-on overlap profile → 12-pad sweep → vertical clearance elevation → upper-to-lower internal bolt macro → blowout tracking pull-back |
+| **Score Shape** | 96 BPM, D minor → upbeat 4-on-the-floor groove → bright D major triumph | 100 BPM (1 beat = exact 0.600 s), C minor → stark mechanical mallet pulse → airy hollow vibraphone/glass inside bolt cavity → accelerating ratchet ostinato → dead silence → explosive release → unresolved dark C-minor fifth |
+| **Ending** | Closes cleanly back into one object with exterior dimensions + LemoLab card | Stays violently separated apart from the bare 12 pads & 4 glowing crimson holes; austere diagnostic readout (`0 OF 4 BOLTS INSTALLED · NTSB AIR-25-04`), no LemoLab sign-off |
+
+---
+
+## 5. Shot & Camera Grammar (One Continuous Monotone-Interpolated Camera, 12 Visual Beats)
+
+One continuous studio camera (`CAM` monotone cubic track — zero cuts to black, zero split screens). Coordinate convention: `+X` outboard (exploded teardown axis), `-X` inboard (cabin side), `+Y` upward (escape axis), `+Z` forward / `-Z` aft; 1 unit = 10 mm.
+
+| Beat | Time (`s`) | Framing & Subject | Camera Move | Mechanical Action & Native Move |
+|---|---|---|---|---|
+| **B1 · Plug vs Active Door** | `0.00 – 7.20` | Exterior 3/4 studio hero (`dist ~305`, view offset right) | Grazing sweep + smooth exterior orbit (`az 38° → 62°`) | Active Emergency Exit Door (with handle recess & escape slide bustle) separates outboard along `+X` and ghosts out as sealed MED Plug seats flush |
+| **B2 · Row 26 Cabin Wall Peel** | `7.20 – 14.40` | Interior 3/4 cabin view (`az 62° → 228°`) showing Row 26 wall & Seat 26A | Sweeping 166° continuous orbit around fuselage rim into cabin interior, pulling back as layers separate | Row 26 interior sidewall & quilted thermal blanket explode inboard along `-X` in smooth ease-in-out cubed stagger, revealing primed MED plug web |
+| **B3 · Wider Than the Hole** | `14.40 – 22.80` | High-oblique edge profile looking straight along the jamb overlap (`az 228° → 166°`) | Arcing high profile push framing plug flange vs fuselage cutout | Plug offsets slightly inboard to show physical overlap; `#ff6b3d` perspective **dimensions drawn on the thing** (`FUSELAGE OPENING` vs `PLUG STOP SPAN · WIDER`) |
+| **B4 · 12 Steel Stop Pads** | `22.80 – 28.04` | Interior three-quarter edge framing both FWD (6) and AFT (6) machined steel stop pads | Controlled medium-close crane pan down the jamb column | **Wave lift / pulse**: all 12 hardened steel stop pads illuminate sequentially `01→12` as the plug seats outboard into steel-on-steel contact |
+| **Pause 1 (0.600 s)** | `28.04 – 28.64` | Held tight macro on seated stop-pad lip interface | Rock-still hold | **Exact 0.600 s pause & Near-Silence #1** (`"...twelve steel stop pads..."`) |
+| **B5 · Outward Pressure Clamp** | `28.64 – 36.80` | Dynamic 3/4 cabin-side angle seeing full plug web + 12 clamped pads | Slow commanding push-orbit (`az 198° → 226°`) | 18 glowing cyan outward cabin pressure vectors surge along `+X`; all 12 stop pads glow warm `#ff6b3d` clamping load; outward test-push rebounds dead-solid |
+| **B6 · Upward-Only Escape Path** | `36.80 – 48.60` | Clean lateral-interior elevation focusing on upper/mid stop pads + guide rail (>45% frame height) | Level elevation track + subtle vertical rise matching plug climb | **One real motion**: vertical guide rail lights up; plug slides straight `+Y` until all 12 plug fittings physically clear the gaps above the 12 fuselage pads, holds clear, then resets |
+| **B7 · Macro: 2 Upper Guide-Track Holes** | `48.60 – 54.40` | Tight physical-DoF macro inside upper hardware bay (`dist ~78`, practical interior fill up) | **Dive inside the gap** to rock-still macro hold on upper FWD & AFT guide-track bosses | 2 translucent machined ghost bolts appear in the upper guide-track bores, slide out and dissolve, revealing **2 glowing empty crimson bolt holes** |
+| **B8 · Macro: 2 Lower Arrestor Holes → All 4** | `54.40 – 61.60` | Vertical macro glide down frame to lower arrestor hinges, then pull back to frame all 4 corners | **Vertical crane track down** (`Y +52 → -54`) → medium interior reveal (`dist ~225`) | 2 lower ghost arrestor bolts dissolve exposing **2 lower empty crimson bolt holes**; pull-back frames all **4 empty crimson bolt holes** (`0 OF 4 BOLTS INSTALLED`) |
+| **B9 · Cycles 001 → 085 Ratchet** | `61.60 – 68.80` | Signature close-quarter side elevation: FWD mid/upper stop-pad lip + crimson upper bore + 3D vernier gauge | Rock-still precision diagnostic framing with subtle vertical tracking | Rhythmic blue pressurization swells + elastic hull flex ratchet the unbolted plug upward cycle by cycle (`001 → 085`), leaving micro witness ticks |
+| **B10 · Cycles 086 → 153 Creep** | `68.80 – 74.02` | Tighter creeping macro push onto the exact steel stop-pad top lip (`dist ~118 → 86`) | Slow inexorable push-in matching climbing overlap margin | Accelerating ratchet ticks (`086 → 153`) drive the plug fitting to a hair's-breadth (97%) of clearing the steel stop-pad lip |
+| **Pause 2 (0.600 s)** | `74.02 – 74.62` | Frozen extreme macro on the 3% remaining lip engagement | Dead-still freeze | **Exact 0.600 s pause & Near-Silence #2** (`"...for 153 flights..."`) |
+| **B11 · Flight 154 Release** | `74.62 – 80.60` | Explosive clearance → fast axial pull-back & sweeping studio orbit tracking ejected plug | **Fast pull-back** (`dist 86 → 360`) + sweeping exterior-oblique orbit (`az 142° → 42°`) | Final upward slip clears the steel lip at `74.62 s`; at `75.55 s` violent pressure burst blasts the 63-lb plug straight outboard (`+X`) off the fuselage frame! |
+| **B12 · Factory Question Stillness** | `80.60 – 90.00` | High 3/4 wide studio drift (`dist 360 → 395`, view offset left for austere diagnostic plate) | Slow decelerating studio drift (`az 42° → 24°`) | Detached plug hovers frozen apart from the gaping fuselage bay (12 intact bare steel pads + 4 glowing crimson bores); diagnostic readout settles without reclosing |
+
+---
+
+## 6. Cue Map & Voiceover Lock (100 BPM · C Minor · 1 Beat = 0.600 s · 1 Bar = 2.400 s · 150 Beats = 90.000 s)
+
+| Clip | Start (`s`) | Dur (`s`) | End (`s`) | Next Gap | Text |
+|---|---:|---:|---:|---:|---|
+| `v01` | `0.600` | `6.444` | `7.044` | `0.656 s` | A mid-exit door plug fills an optional emergency exit that lower-density airlines like Alaska don't use, |
+| `v02` | `7.700` | `3.561` | `11.261` | `3.139 s` | hidden behind a normal cabin wall at Row 26. |
+| `v03` | `14.400` | `2.794` | `17.194` | `0.806 s` | And here is why it didn't blow out on Flight One. |
+| `v04` | `18.000` | `3.711` | `21.711` | `1.089 s` | A plug door is slightly wider than the hole in the fuselage. |
+| `v05` | `22.800` | `5.240` | `28.040` | **`0.600 s`** | In flight, cabin air pressure slams it outward against twelve steel stop pads... |
+| `v06` | `28.640` | `2.714` | `31.354` | `1.046 s` | locking it tighter the higher the plane climbs. |
+| `v07` | `32.400` | `2.915` | `35.315` | `1.885 s` | Cabin pressure alone can never push it straight out. |
+| `v08` | `37.200` | `2.896` | `40.096` | `0.804 s` | There is only one way a door plug can escape: |
+| `v09` | `40.900` | `5.240` | `46.140` | `3.060 s` | it has to slide straight upward first, lifting its fittings clear of those twelve pads. |
+| `v10` | `49.200` | `4.096` | `53.296` | `0.904 s` | Stopping that upward slide is the only job of four small bolts— |
+| `v11` | `54.200` | `3.863` | `58.063` | `3.737 s` | two upper guide-track bolts, and two lower arrestor bolts. |
+| `v12` | `61.800` | `5.773` | `67.573` | `1.227 s` | With all four missing, every takeoff, landing, and pressurization cycle ratcheted the panel upward— |
+| `v13` | `68.800` | `5.215` | `74.015` | **`0.600 s`** | fraction of a millimeter by fraction of a millimeter—for 153 flights... |
+| `v14` | `74.615` | `2.729` | `77.344` | `3.056 s` | until Flight 154 cleared the lip. |
+| `v15` | `80.400` | `5.790` | `86.190` | `3.810 s` | Which raises an even bigger question: how do four bolts vanish inside a Boeing factory? |
+
+---
+
+## 7. Sound Design Table (`STYLE.md` §7 Palette — Every Row Present in `mix.py`)
+
+| Section (`s`) | Ambience Bed | Main Foley (synced to `events.json`) | Music State (`100 BPM`, C minor) |
 |---|---|---|---|
-| 0–12 | Plug vs active door | Two-shot: plug assembly left, active exit door right (muted steel, handle + window, no accent); title; door slides out at 12 | v01 — what the plug is, Row 26 |
-| 12–16 | Why not Flight One | Hero hold on the closed assembly, slow push | v02 — bridge line |
-| 16–21 | Wider than the hole | Plug edges overlap the frame; "WIDER THAN THE HOLE" callout; camera push | v03 — slightly wider than the hole |
-| 21–29.5 | Pressure clamps it | Pressure arrows push the plug OUTWARD onto the 12 pads; pads light one by one (they sit just outside the plug's footprint so they stay visible while it is seated) | v04 — slams outward, tighter the higher it climbs |
-| 29.5–34 | Impossible out | Plug strains straight out against the pads, does not move; red X over the outward push | v05 — pressure alone can never push it out |
-| 34–46 | The only escape | Bolts lift out first (36), then the plug slides UP (37.6) and lifts off the pads (38.6); camera dives into the gap (40.5, FOV 36, interior point light so the cutout does not read as a black void); plug returns (46) | v06 — only way out is sliding straight up |
-| 48–57 | Four bolts | Bolts float in and seat (48–53): 2 upper guide-track, 2 lower arrestor, each labelled; model shifted left again for the label column | v07 — the sole job of four small bolts |
-| 57–69 | Ratchet | Bolts ghost OUT (missing, opacity 0.18); 4 empty CRIMSON bolt holes show; panel creeps up in 6 steps, cycle counter 1 → 153 top-left | v08 — ratcheted up mm by mm across 153 flights |
-| 69–72 | Blow-off | Fittings clear the pads; panel blows off fast and tumbles | (end of v08) |
-| 72–80 | Blow-off aftermath | Plug flies clear (up + away from the camera); v09 asks the question over the open hole | v09 — the factory open loop (Scene 5) |
-| 80–90 | End card | Question card: "HOW DO FOUR BOLTS VANISH INSIDE A BOEING FACTORY?" + "14,830 FT · FLIGHT 154" (gated on T.card, not T.q1 — at 72 the plug still overlaps the card text) | — |
+| **Act I · Comparison & Peel (`0.0 – 14.4`)** | Quiet warm studio room tone | Light air sweep, aluminum hatch unlatch click, active-door swoosh-out, Row 26 composite wall slide + quilted foil rustle, label ticks | Crisp dry marimba 8th-note pulse (Cm9 → Abmaj7), subtle bowed vibraphone harmonic bed, soft closed hi-hat |
+| **Act II · Wider & 12 Pads (`14.4 – 28.04`)** | Studio room tone | Fine drafting pen hiss on perspective dimension lines, 12 sequential steel stop-pad metallic pings panned FWD/AFT, heavy steel-on-steel seat clank | Marimba 16th precision ostinato + round electric bass + tight dry claves & muted synthetic kick |
+| **Near-Silence #1 (`28.04 – 28.64`)** | Bare studio room tone ONLY | Complete drop before lock impact (exact 0.600 s breath) | **Gated to zero** |
+| **Act IIb · Pressure Clamp (`28.64 – 36.8`)** | Pressurized low-mid cabin air hum | Heavy steel lock-seat thud (1st hit after silence!), pressurized pneumatic whoosh swell, damped rebound clunk on blocked outward test | Deep electric bass swell + tense bowed vibraphone chord + metered synthetic kick pulse |
+| **Act III · Upward Escape (`36.8 – 48.6`)** | Studio room tone | Guide-roller steel slide hiss, vertical clearance chime, crisp return seat click, label ticks | Sparse crystalline glass harmonics + precision marimba arpeggio ascending |
+| **Act IV · 4 Crimson Holes (`48.6 – 61.6`)** | Lifted hollow interior cavity resonance | Camera dive air swoosh (J-cut 0.35 s early!), metallic hollow-bore pings (`4×`), ghost-bolt dissolve shimmers | Sustained airy bowed vibraphone (Cm/G) + high glockenspiel/glass pings on each empty bolt bore, lean sub heartbeat |
+| **Act V · 153-Cycle Creep (`61.6 – 74.02`)** | Rising rhythmic pressurization air bed | Accelerating machined ratchet clicks (`001 → 153`), subtle cyclic pneumatic exhale/inhale pulses, metallic lip friction ticks | Accelerating polyrhythmic marimba + dry claves + tightening synthetic kick driving tension straight into Cycle 153 |
+| **Near-Silence #2 (`74.02 – 74.62`)** | Bare studio room tone ONLY | Dead-stop razor breath before Flight 154 lip clearance (exact 0.600 s) | **Gated to zero** |
+| **Act VI · Flight 154 Release & Question (`74.62 – 90.0`)** | Hollow wind-rush decay back into austere studio quiet | Sharp steel lip-clearance snap (`74.62 s` — 1st hit after silence!), violent decompression pressure blast + heavy 63-lb metallic blowout separation (`75.55 s`), fast pull-back swoosh | Deep sub impact → stark decaying bowed vibraphone + lonely glass open fifth (C–G–D) that never resolves to major |
 
-## Style notes (teardown, adapted to this subject)
+---
 
-- Native 3D studio packshot: dark graphite seamless, warm key + cool rim,
-  soft contact shadow, PBR metal plug + frame. No 2D slides.
-- Explode on ONE axis (vertical, the plug's escape direction) — the
-  mechanism is the axis.
-- Labels: two-digit index in the accent + name + one spec line, leader
-  from a dot on the part. Dimension lines in perspective, never a table.
-- Accent: one warm accent (`#ff6b3d`) — the plug itself is the one accent
-  detail on the product (orange PBR, like the demo's orange key); the pads
-  get the accent only when lit (emissive); label indices, pressure arrows,
-  the counter and the EMPTY BOLT HOLES (crimson) use it too. No other
-  colour. The active door is muted steel grey, no accent.
-- No perspective dimension lines: no sourced dimension fits the model
-  (the Ø cannot be drawn across a section), so sourced numbers ride in
-  the label specs instead. "Wider than the hole" is a callout, not a
-  dimension — no invented width figure.
-- Subtitles: centred strip, bottom, no box; hold ≥ max(1.8 s, speech + 0.6 s).
-  A soft dark gradient scrim + a black outline on the text — the skin is
-  near-white in places and the soft shadow alone did not hold (t_53 still).
-- Sound: tuned mallets + round bass + dry percussion; foley is the
-  material (metal clacks, bolt clicks, ratchet ticks, blow-off whoosh);
-  ≥2 near-silences before the explode and before the blow-off.
-- Camera: continuous moves, no cuts to black; orbit → dive → macro →
-  pull back. Monotone interpolation, no overshoot.
-- Model is ILLUSTRATIVE (no CAD files exist for this part): built from
-  published dimensions only (fuselage Ø 3.76 m, plug 63 lb, 12 pads,
-  4 bolts). Footnote on screen. No invented numbers.
-- Stills-review fixes carried from v1 (2026-12-01): camera pulled back
-  (hero dist 600) and the model shifted left/right by view offset so
-  labels sit over dark ground; pads moved outside the plug's footprint;
-  plug fittings and bolts do NOT cast shadows — when the plug flies off,
-  their 16 small shadows landed on the skin as a distracting grid
-  (t_74/t_87 stills, fixed); bolts shortened; skin roughness up /
-  exposure down (was blowing out).
-- Render cost: the teardown post (ssaa + GTAO + DoF gather) is far heavier
-  than hardcore-info's edge shader — a full-quality frame exceeds the
-  30 s evaluate timeout locally. `?post=fast` (ssaa 1, no AO, no DoF)
-  renders at ~7 s/frame locally; mid measured 21 s/frame (only slightly
-  softer — AO contact shading, mild DoF — not worth 3x). All reviewed
-  stills are post=fast, and the Actions render uses fast as the main.js
-  default (at workers=1 a 216-frame shard lands at ~54 min, inside the
-  90-min job limit; mid would exceed it).
+## 8. Typography, Labels & Subtitle Design (`STYLE.md` §3–4)
 
-## STILLS ROUNDS 2026-12-02 (r1–r5 → final_)
-
-- r1 (12 times): base build. Found: (1) active door renders near-black — its
-  steel (metalness .8) catches no light from the rig; (2) dive camera at
-  [60,200,20] is head-on into the plug face — plug fills the frame, cutout
-  reads as a black void; (3) label leaders cross (02/04) — the de-collision
-  keeps label order, not anchor order; (4) end card at T.q1 (72) overlaps the
-  blown-off plug, which still looms over the card text at 75; (5) crimson bolt
-  holes invisible at 62.0.
-- r2: door material lightened (metalness .25), dive eye moved to [170,200,40],
-  end card gated on T.card (80.0), label de-collision sorted by anchor height,
-  holes enlarged (r 4.5) + emissive 1.5. Door still dark; dive angle now
-  oblique (barrel diagonal); holes still invisible.
-- r3: door gets a dedicated RectAreaLight (doorLight, 3.0, fades with the
-  door) + matte material (#d5d9de, metalness .1) — door now reads as light
-  steel. Dive eye changed to head-on along LIFT [0,298,150] at 250 — plug
-  centred, gap below — but inner light at 8000 blows the interior white.
-- r4: inner light 8000 → 2000 (warm grey interior with visible stringers, no
-  whiteout); dive target follows the lifted plug ([0,116,12]). Dive + end
-  card now read. Holes STILL invisible at 62.0 — byte-identical stills across
-  r1/r2/r4 proved they contribute zero pixels.
-- Holes diagnosis (probes): opaque material renders the rings fine (4 crimson
-  rings, exactly at the bolt seats); transparent:true hides them regardless of
-  opacity or emissive. Cause: the rings sit 1 unit proud of the plug/skin and
-  lose the depth test to the surface behind them in the transparent pass (the
-  opaque probe renders first and wins; the ghosted bolts work because they
-  float 30 units clear). Fix: holeM depthTest:false + renderOrder 10 — the
-  rings draw like decals. Verified by probe4 (8149 px differ from r4_62.0).
-- r5: holes visible at 38.5/41.0/62.0/70.0/82.0 (4 crimson rings at the bolt
-  seats; at 62.0 two on the plug face, two on the dark band at the bottom
-  edge). final_ (12 times, current code): door lit, leaders parallel, dive
-  centred with warm interior, blow-off frame shows the open hole + 4 crimson
-  rings, end card clear of the plug at 82.0.
-- Known minor: at 80–90 the blown-off plug's top corner crosses the top-right
-  footnote for a few seconds; the footnote is a minor element — left as is.
-
-- Fix round (Firman, 2026-12-02 15:04 — "Fix them, then render"): (1) footnote
-  now fades out before the end card (t < T.card, fade 79.5–80) — the blown-off
-  plug's top corner no longer crosses it; the card carries its own source line.
-  (2) bolts re-oriented radially: the shank was Y-vertical (a v1 crown-plug
-  leftover — on the side plug Y is tangential), so the heads read as dark
-  hexagons ON the plug face in the dive. Each bolt group now rotates
-  rotation.x = −th so local Y aligns with the radial direction, seats 2 units
-  out along its own radius, and lifts straight out along that radius
-  (per-bolt userData.seat/rad in render()); explode lift raised 30 → 60 so the
-  bolts float clear in front of the plug face (plug sits 25 out) instead of
-  poking 5 proud of it; ratchet lift stays 30. Verified fix_41.0 (bolts read as
-  hex-head bolts floating clear of the plug), fix_51.0 (bolts mid-seating),
-  fix_62.0 (ghosted bolts rise radially), fix_82.0 (footnote gone, card clean).
-  Check chain re-run after the fixes: export 20 cues, subcheck 20 OK,
-  readcheck 17 OK 0 BAD, events 36 dur 90, mix 91.00 s peak 0.900.
+- **Fonts (self-hosted OFL)**: `Inter` (variable 100–900) for names & subtitles; `JetBrains Mono` (variable 100–800) for indices, specs, counters, and dimension plates.
+- **Colour tokens**:
+  - Background sweep: `#34363a → #232528 → #0d0e10`
+  - Ink primary: `#f1efe9`; Spec ink: `rgba(241,239,233,0.62)`
+  - Measured accent: `#ff6b3d` (indices, perspective dimension lines, vertical clearance axis)
+  - Fault crimson: `#e8382e` (reserved exclusively for the 4 empty crimson bolt holes, `0 OF 4 BOLTS`, and Flight 154 threshold clearance)
+  - Pneumatic pressure accent: `#6bc4ff` (outward cabin air pressure vectors & pressurization cycle gauge)
+- **Subtitles**: Single-language English centered at the bottom (`y = 996`), `500 32px Inter`, warm white `#f1efe9` with soft shadow (`rgba(0,0,0,0.82)`, `shadowBlur = 16`), no solid box, max width `<= 1480 px` (verified by `subcheck`), every cue held `>= max(1.8 s, speech + 0.6 s)` with zero overlap, exported simultaneously to `subtitles_en.srt`.
+- **Labels**: Two-digit index in `#ff6b3d` (or `#e8382e` for the 4 missing bolts), `500 28px Inter` name, `400 17px JetBrains Mono` single spec line, anchored via dot + diagonal-to-horizontal leader projected from live 3D world coordinates every frame, every label verified by `readcheck.mjs`.

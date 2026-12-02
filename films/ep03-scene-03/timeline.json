@@ -1,141 +1,801 @@
 {
-  "BPM": 96,
-  "DUR": 90,
+  "dur": 90,
+  "fps": 24,
+  "bpm": 100,
+  "beat": 0.6,
   "T": {
     "start": 0,
-    "hero": 0,
-    "title": 2.5,
-    "doorOut": 12,
-    "wider": 16,
-    "pressure": 21,
-    "padsStart": 22.5,
-    "padsDone": 26.35,
-    "strain": 29.5,
-    "explode": 34,
-    "boltsOut": 36,
-    "slide": 37.6,
-    "lift": 38.6,
-    "gapIn": 40.5,
-    "return": 46,
-    "boltsIn": 48,
-    "boltsSeated": 53,
-    "ratchet": 57,
-    "ratchetEnd": 69,
-    "blowOff": 69,
-    "q1": 72,
-    "card": 80,
+    "activeSplit": 1.2,
+    "activeGone": 5.8,
+    "orbitCabin": 7.2,
+    "wallPeel": 10.2,
+    "wallGone": 14.1,
+    "profileStart": 14.4,
+    "plugInspect": 16.8,
+    "dimsIn": 17.6,
+    "dimsOut": 22.5,
+    "padsStart": 22.8,
+    "padWave": 24.2,
+    "plugSeat": 26.1,
+    "sil1A": 28.04,
+    "sil1B": 28.64,
+    "pressureOn": 28.64,
+    "pushTest": 33,
+    "pressureOff": 36.4,
+    "escapeStart": 36.8,
+    "slideUpA": 41.2,
+    "slideClear": 43.8,
+    "slideDown": 46,
+    "diveIn": 48.6,
+    "upperStop": 50.4,
+    "upperPull": 51.6,
+    "lowerGlide": 54,
+    "lowerStop": 55.4,
+    "lowerPull": 56.2,
+    "fourReveal": 58.2,
+    "creepStart": 61.8,
+    "creepMid": 68.4,
+    "creepHold": 74.015,
+    "sil2A": 74.015,
+    "sil2B": 74.615,
+    "f154Clear": 74.615,
+    "f154Blowout": 75.55,
+    "pullBack": 76.2,
+    "endingCard": 81.2,
     "end": 90
   },
-  "VO": [
-    {
-      "id": "v01",
-      "t": 2,
-      "t0": 2,
-      "dur": 8.582
-    },
-    {
-      "id": "v02",
-      "t": 12,
-      "t0": 12,
-      "dur": 2.452
-    },
-    {
-      "id": "v03",
-      "t": 16,
-      "t0": 16,
-      "dur": 3.293
-    },
-    {
-      "id": "v04",
-      "t": 21,
-      "t0": 21,
-      "dur": 6.742
-    },
-    {
-      "id": "v05",
-      "t": 29.5,
-      "t0": 29.5,
-      "dur": 2.553
-    },
-    {
-      "id": "v06",
-      "t": 34,
-      "t0": 34,
-      "dur": 7.022
-    },
-    {
-      "id": "v07",
-      "t": 48,
-      "t0": 48,
-      "dur": 6.532
-    },
-    {
-      "id": "v08",
-      "t": 57,
-      "t0": 57,
-      "dur": 11.636
-    },
-    {
-      "id": "v09",
-      "t": 72,
-      "t0": 72,
-      "dur": 5.027
-    }
-  ],
   "vo": [
     {
       "id": "v01",
-      "t": 2,
-      "t0": 2,
-      "dur": 8.582
+      "t": 0.6,
+      "dur": 6.444,
+      "text": "A mid-exit door plug fills an optional emergency exit that lower-density airlines like Alaska don't use,"
     },
     {
       "id": "v02",
-      "t": 12,
-      "t0": 12,
-      "dur": 2.452
+      "t": 7.7,
+      "dur": 3.561,
+      "text": "hidden behind a normal cabin wall at Row 26."
     },
     {
       "id": "v03",
-      "t": 16,
-      "t0": 16,
-      "dur": 3.293
+      "t": 14.4,
+      "dur": 2.794,
+      "text": "And here is why it didn't blow out on Flight One."
     },
     {
       "id": "v04",
-      "t": 21,
-      "t0": 21,
-      "dur": 6.742
+      "t": 18,
+      "dur": 3.711,
+      "text": "A plug door is slightly wider than the hole in the fuselage."
     },
     {
       "id": "v05",
-      "t": 29.5,
-      "t0": 29.5,
-      "dur": 2.553
+      "t": 22.8,
+      "dur": 5.24,
+      "text": "In flight, cabin air pressure slams it outward against twelve steel stop pads..."
     },
     {
       "id": "v06",
-      "t": 34,
-      "t0": 34,
-      "dur": 7.022
+      "t": 28.64,
+      "dur": 2.714,
+      "text": "locking it tighter the higher the plane climbs."
     },
     {
       "id": "v07",
-      "t": 48,
-      "t0": 48,
-      "dur": 6.532
+      "t": 32.4,
+      "dur": 2.915,
+      "text": "Cabin pressure alone can never push it straight out."
     },
     {
       "id": "v08",
-      "t": 57,
-      "t0": 57,
-      "dur": 11.636
+      "t": 37.2,
+      "dur": 2.896,
+      "text": "There is only one way a door plug can escape:"
     },
     {
       "id": "v09",
-      "t": 72,
-      "t0": 72,
-      "dur": 5.027
+      "t": 40.9,
+      "dur": 5.24,
+      "text": "it has to slide straight upward first, lifting its fittings clear of those twelve pads."
+    },
+    {
+      "id": "v10",
+      "t": 49.2,
+      "dur": 4.096,
+      "text": "Stopping that upward slide is the only job of four small bolts—"
+    },
+    {
+      "id": "v11",
+      "t": 54.2,
+      "dur": 3.863,
+      "text": "two upper guide-track bolts, and two lower arrestor bolts."
+    },
+    {
+      "id": "v12",
+      "t": 61.8,
+      "dur": 5.773,
+      "text": "With all four missing, every takeoff, landing, and pressurization cycle ratcheted the panel upward—"
+    },
+    {
+      "id": "v13",
+      "t": 68.8,
+      "dur": 5.215,
+      "text": "fraction of a millimeter by fraction of a millimeter—for 153 flights..."
+    },
+    {
+      "id": "v14",
+      "t": 74.615,
+      "dur": 2.729,
+      "text": "until Flight 154 cleared the lip."
+    },
+    {
+      "id": "v15",
+      "t": 80.4,
+      "dur": 5.79,
+      "text": "Which raises an even bigger question: how do four bolts vanish inside a Boeing factory?"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "v01",
+      "t0": 0.52,
+      "t1": 7.604,
+      "text": "A mid-exit door plug fills an optional emergency exit\nthat lower-density airlines like Alaska don't use,"
+    },
+    {
+      "id": "v02",
+      "t0": 7.62,
+      "t1": 11.821,
+      "text": "hidden behind a normal cabin wall at Row 26."
+    },
+    {
+      "id": "v03",
+      "t0": 14.32,
+      "t1": 17.754,
+      "text": "And here is why it didn't blow out on Flight One."
+    },
+    {
+      "id": "v04",
+      "t0": 17.92,
+      "t1": 22.271,
+      "text": "A plug door is slightly wider than the hole in the fuselage."
+    },
+    {
+      "id": "v05",
+      "t0": 22.72,
+      "t1": 28.56,
+      "text": "In flight, cabin air pressure slams it\noutward against twelve steel stop pads..."
+    },
+    {
+      "id": "v06",
+      "t0": 28.56,
+      "t1": 31.914,
+      "text": "locking it tighter the higher the plane climbs."
+    },
+    {
+      "id": "v07",
+      "t0": 32.32,
+      "t1": 35.875,
+      "text": "Cabin pressure alone can never push it straight out."
+    },
+    {
+      "id": "v08",
+      "t0": 37.12,
+      "t1": 40.656,
+      "text": "There is only one way a door plug can escape:"
+    },
+    {
+      "id": "v09",
+      "t0": 40.82,
+      "t1": 46.7,
+      "text": "it has to slide straight upward first,\nlifting its fittings clear of those twelve pads."
+    },
+    {
+      "id": "v10",
+      "t0": 49.12,
+      "t1": 53.856,
+      "text": "Stopping that upward slide is the only job of four small bolts—"
+    },
+    {
+      "id": "v11",
+      "t0": 54.12,
+      "t1": 58.623,
+      "text": "two upper guide-track bolts, and two lower arrestor bolts."
+    },
+    {
+      "id": "v12",
+      "t0": 61.72,
+      "t1": 68.133,
+      "text": "With all four missing, every takeoff, landing,\nand pressurization cycle ratcheted the panel upward—"
+    },
+    {
+      "id": "v13",
+      "t0": 68.72,
+      "t1": 74.535,
+      "text": "fraction of a millimeter by fraction\nof a millimeter—for 153 flights..."
+    },
+    {
+      "id": "v14",
+      "t0": 74.535,
+      "t1": 77.904,
+      "text": "until Flight 154 cleared the lip."
+    },
+    {
+      "id": "v15",
+      "t0": 80.32,
+      "t1": 86.75,
+      "text": "Which raises an even bigger question:\nhow do four bolts vanish inside a Boeing factory?"
+    }
+  ],
+  "lbl": {
+    "active": [
+      0.95,
+      5.6
+    ],
+    "plugInit": [
+      1.9,
+      6.7
+    ],
+    "layers": {
+      "t0": 10.2,
+      "step": 0.14,
+      "t1": 14.55
+    },
+    "dimHole": [
+      17.5,
+      22.4
+    ],
+    "dimPlug": [
+      18.2,
+      22.4
+    ],
+    "pads": [
+      23.3,
+      28
+    ],
+    "pressure": [
+      28.9,
+      36.2
+    ],
+    "locked": [
+      32.3,
+      36.4
+    ],
+    "upAxis": [
+      37.7,
+      46.8
+    ],
+    "cleared": [
+      42.1,
+      46.8
+    ],
+    "upperB": [
+      49.4,
+      54
+    ],
+    "lowerB": [
+      54.3,
+      58.65
+    ],
+    "allFour": [
+      57.85,
+      61.9
+    ],
+    "creepHud": [
+      62.2,
+      74
+    ],
+    "f154Tag": [
+      75.8,
+      80.6
+    ],
+    "endPlate": [
+      81.4,
+      89.8
+    ]
+  },
+  "ev": [
+    {
+      "t": 0.2,
+      "type": "sweep"
+    },
+    {
+      "t": 0.95,
+      "type": "label",
+      "id": "active"
+    },
+    {
+      "t": 1.2,
+      "type": "activeSplit"
+    },
+    {
+      "t": 1.9,
+      "type": "label",
+      "id": "plugInit"
+    },
+    {
+      "t": 4.9,
+      "type": "plugClick"
+    },
+    {
+      "t": 10.2,
+      "type": "wallPeel"
+    },
+    {
+      "t": 10.2,
+      "type": "label",
+      "id": "layer0"
+    },
+    {
+      "t": 10.34,
+      "type": "label",
+      "id": "layer1"
+    },
+    {
+      "t": 10.48,
+      "type": "label",
+      "id": "layer2"
+    },
+    {
+      "t": 10.549999999999999,
+      "type": "foilPeel"
+    },
+    {
+      "t": 10.62,
+      "type": "label",
+      "id": "layer3"
+    },
+    {
+      "t": 16.8,
+      "type": "slideSoft"
+    },
+    {
+      "t": 17.5,
+      "type": "dim",
+      "id": "dimHole"
+    },
+    {
+      "t": 18.2,
+      "type": "dim",
+      "id": "dimPlug"
+    },
+    {
+      "t": 23.3,
+      "type": "label",
+      "id": "pads"
+    },
+    {
+      "t": 24.2,
+      "type": "padPing",
+      "n": 0,
+      "pan": -0.45
+    },
+    {
+      "t": 24.33,
+      "type": "padPing",
+      "n": 1,
+      "pan": -0.45
+    },
+    {
+      "t": 24.46,
+      "type": "padPing",
+      "n": 2,
+      "pan": -0.45
+    },
+    {
+      "t": 24.59,
+      "type": "padPing",
+      "n": 3,
+      "pan": -0.45
+    },
+    {
+      "t": 24.72,
+      "type": "padPing",
+      "n": 4,
+      "pan": -0.45
+    },
+    {
+      "t": 24.85,
+      "type": "padPing",
+      "n": 5,
+      "pan": -0.45
+    },
+    {
+      "t": 24.98,
+      "type": "padPing",
+      "n": 6,
+      "pan": 0.45
+    },
+    {
+      "t": 25.11,
+      "type": "padPing",
+      "n": 7,
+      "pan": 0.45
+    },
+    {
+      "t": 25.24,
+      "type": "padPing",
+      "n": 8,
+      "pan": 0.45
+    },
+    {
+      "t": 25.37,
+      "type": "padPing",
+      "n": 9,
+      "pan": 0.45
+    },
+    {
+      "t": 25.5,
+      "type": "padPing",
+      "n": 10,
+      "pan": 0.45
+    },
+    {
+      "t": 25.63,
+      "type": "padPing",
+      "n": 11,
+      "pan": 0.45
+    },
+    {
+      "t": 26.1,
+      "type": "seatClank"
+    },
+    {
+      "t": 28.64,
+      "type": "clampLock"
+    },
+    {
+      "t": 28.79,
+      "type": "pressureSwell",
+      "dur": 6.5
+    },
+    {
+      "t": 28.9,
+      "type": "label",
+      "id": "pressure"
+    },
+    {
+      "t": 32.3,
+      "type": "label",
+      "id": "locked"
+    },
+    {
+      "t": 33,
+      "type": "pushBlock"
+    },
+    {
+      "t": 34.15,
+      "type": "pushBlock"
+    },
+    {
+      "t": 37.7,
+      "type": "label",
+      "id": "upAxis"
+    },
+    {
+      "t": 41.2,
+      "type": "slideUp"
+    },
+    {
+      "t": 42.1,
+      "type": "label",
+      "id": "cleared"
+    },
+    {
+      "t": 43.8,
+      "type": "clearChime"
+    },
+    {
+      "t": 46,
+      "type": "slideDown"
+    },
+    {
+      "t": 47.05,
+      "type": "seatSoft"
+    },
+    {
+      "t": 48.25,
+      "type": "dive"
+    },
+    {
+      "t": 49.4,
+      "type": "label",
+      "id": "upperB"
+    },
+    {
+      "t": 50.4,
+      "type": "borePing",
+      "n": 0,
+      "pan": -0.35
+    },
+    {
+      "t": 51.6,
+      "type": "boltVanish",
+      "n": 0,
+      "pan": -0.35
+    },
+    {
+      "t": 52.050000000000004,
+      "type": "boltVanish",
+      "n": 1,
+      "pan": 0.35
+    },
+    {
+      "t": 54,
+      "type": "travel"
+    },
+    {
+      "t": 54.3,
+      "type": "label",
+      "id": "lowerB"
+    },
+    {
+      "t": 55.4,
+      "type": "borePing",
+      "n": 2,
+      "pan": -0.35
+    },
+    {
+      "t": 56.2,
+      "type": "boltVanish",
+      "n": 2,
+      "pan": -0.35
+    },
+    {
+      "t": 56.650000000000006,
+      "type": "boltVanish",
+      "n": 3,
+      "pan": 0.35
+    },
+    {
+      "t": 57.85,
+      "type": "label",
+      "id": "allFour"
+    },
+    {
+      "t": 58.2,
+      "type": "fourHit"
+    },
+    {
+      "t": 62.2,
+      "type": "ratchet",
+      "u": 0,
+      "pan": -0.22
+    },
+    {
+      "t": 62.2,
+      "type": "label",
+      "id": "creepHud"
+    },
+    {
+      "t": 62.4,
+      "type": "cycleBed",
+      "dur": 11.4
+    },
+    {
+      "t": 62.962,
+      "type": "ratchet",
+      "u": 0.03,
+      "pan": 0.22
+    },
+    {
+      "t": 63.508,
+      "type": "ratchet",
+      "u": 0.061,
+      "pan": -0.22
+    },
+    {
+      "t": 63.995,
+      "type": "ratchet",
+      "u": 0.091,
+      "pan": 0.22
+    },
+    {
+      "t": 64.446,
+      "type": "ratchet",
+      "u": 0.121,
+      "pan": -0.22
+    },
+    {
+      "t": 64.874,
+      "type": "ratchet",
+      "u": 0.152,
+      "pan": 0.22
+    },
+    {
+      "t": 65.282,
+      "type": "ratchet",
+      "u": 0.182,
+      "pan": -0.22
+    },
+    {
+      "t": 65.676,
+      "type": "ratchet",
+      "u": 0.212,
+      "pan": 0.22
+    },
+    {
+      "t": 66.057,
+      "type": "ratchet",
+      "u": 0.242,
+      "pan": -0.22
+    },
+    {
+      "t": 66.429,
+      "type": "ratchet",
+      "u": 0.273,
+      "pan": 0.22
+    },
+    {
+      "t": 66.791,
+      "type": "ratchet",
+      "u": 0.303,
+      "pan": -0.22
+    },
+    {
+      "t": 67.145,
+      "type": "ratchet",
+      "u": 0.333,
+      "pan": 0.22
+    },
+    {
+      "t": 67.492,
+      "type": "ratchet",
+      "u": 0.364,
+      "pan": -0.22
+    },
+    {
+      "t": 67.833,
+      "type": "ratchet",
+      "u": 0.394,
+      "pan": 0.22
+    },
+    {
+      "t": 68.168,
+      "type": "ratchet",
+      "u": 0.424,
+      "pan": -0.22
+    },
+    {
+      "t": 68.498,
+      "type": "ratchet",
+      "u": 0.455,
+      "pan": 0.22
+    },
+    {
+      "t": 68.824,
+      "type": "ratchet",
+      "u": 0.485,
+      "pan": -0.22
+    },
+    {
+      "t": 69.144,
+      "type": "ratchet",
+      "u": 0.515,
+      "pan": 0.22
+    },
+    {
+      "t": 69.461,
+      "type": "ratchet",
+      "u": 0.545,
+      "pan": -0.22
+    },
+    {
+      "t": 69.774,
+      "type": "ratchet",
+      "u": 0.576,
+      "pan": 0.22
+    },
+    {
+      "t": 70.083,
+      "type": "ratchet",
+      "u": 0.606,
+      "pan": -0.22
+    },
+    {
+      "t": 70.389,
+      "type": "ratchet",
+      "u": 0.636,
+      "pan": 0.22
+    },
+    {
+      "t": 70.691,
+      "type": "ratchet",
+      "u": 0.667,
+      "pan": -0.22
+    },
+    {
+      "t": 70.991,
+      "type": "ratchet",
+      "u": 0.697,
+      "pan": 0.22
+    },
+    {
+      "t": 71.288,
+      "type": "ratchet",
+      "u": 0.727,
+      "pan": -0.22
+    },
+    {
+      "t": 71.582,
+      "type": "ratchet",
+      "u": 0.758,
+      "pan": 0.22
+    },
+    {
+      "t": 71.873,
+      "type": "ratchet",
+      "u": 0.788,
+      "pan": -0.22
+    },
+    {
+      "t": 72.162,
+      "type": "ratchet",
+      "u": 0.818,
+      "pan": 0.22
+    },
+    {
+      "t": 72.449,
+      "type": "ratchet",
+      "u": 0.848,
+      "pan": -0.22
+    },
+    {
+      "t": 72.733,
+      "type": "ratchet",
+      "u": 0.879,
+      "pan": 0.22
+    },
+    {
+      "t": 73.015,
+      "type": "ratchet",
+      "u": 0.909,
+      "pan": -0.22
+    },
+    {
+      "t": 73.296,
+      "type": "ratchet",
+      "u": 0.939,
+      "pan": 0.22
+    },
+    {
+      "t": 73.574,
+      "type": "ratchet",
+      "u": 0.97,
+      "pan": -0.22
+    },
+    {
+      "t": 73.85,
+      "type": "ratchet",
+      "u": 1,
+      "pan": 0.22
+    },
+    {
+      "t": 74.615,
+      "type": "lipClear"
+    },
+    {
+      "t": 75.55,
+      "type": "blowout"
+    },
+    {
+      "t": 75.8,
+      "type": "label",
+      "id": "f154Tag"
+    },
+    {
+      "t": 76.2,
+      "type": "pull"
+    },
+    {
+      "t": 81.2,
+      "type": "endTone"
+    },
+    {
+      "t": 81.4,
+      "type": "label",
+      "id": "endPlate"
     }
   ]
 }

@@ -1,1 +1,109 @@
-[{"id":"v01","say":"A mid-exit door plug fills an optional emergency exit that lower-density airlines like Alaska don't use, hidden behind a normal cabin wall at Row 26.","text":"A mid-exit door plug fills an optional emergency exit that lower-density airlines like Alaska don't use, hidden behind a normal cabin wall at Row 26."},{"id":"v02","say":"And here is why it didn't blow out on Flight One.","text":"And here is why it didn't blow out on Flight One."},{"id":"v03","say":"A plug door is slightly wider than the hole in the fuselage.","text":"A plug door is slightly wider than the hole in the fuselage."},{"id":"v04","say":"In flight, cabin air pressure slams it outward against twelve steel stop pads... locking it tighter the higher the plane climbs.","text":"In flight, cabin air pressure slams it outward against twelve steel stop pads... locking it tighter the higher the plane climbs."},{"id":"v05","say":"Cabin pressure alone can never push it straight out.","text":"Cabin pressure alone can never push it straight out."},{"id":"v06","say":"There is only one way a door plug can escape: it has to slide straight upward first, lifting its fittings clear of those twelve pads.","text":"There is only one way a door plug can escape: it has to slide straight upward first, lifting its fittings clear of those twelve pads."},{"asr":"Stopping that upward slide is the only job of four small bolts, two upper guide track bolts, and two lower arrester bolts.","id":"v07","say":"Stopping that upward slide is the only job of four small bolts, two upper guide-track bolts, and two lower arrestor bolts.","text":"Stopping that upward slide is the only job of four small bolts—two upper guide-track bolts, and two lower arrestor bolts."},{"asr":"With all four missing, every takeoff, landing and pressurization cycle ratcheted the panel upward, fraction of a millimeter by fraction of a millimeter, for 153 flights, until flight 154 cleared the lip.","id":"v08","say":"With all four missing, every takeoff, landing, and pressurization cycle ratcheted the panel upward, fraction of a millimeter by fraction of a millimeter, for one hundred fifty-three flights... until Flight one hundred fifty-four cleared the lip.","text":"With all four missing, every takeoff, landing, and pressurization cycle ratcheted the panel upward—fraction of a millimeter by fraction of a millimeter—for 153 flights... until Flight 154 cleared the lip."},{"asr":"Which raises an even bigger question. How do four bolts vanish inside a bowing factory?","id":"v09","say":"Which raises an even bigger question: how do four bolts vanish inside a Boeing factory?","text":"Which raises an even bigger question: how do four bolts vanish inside a Boeing factory?"}]
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-3%",
+    "text": "A mid-exit door plug fills an optional emergency exit that lower-density airlines like Alaska don't use,",
+    "say": "A mid-exit door plug fills an optional emergency exit that lower-density airlines like Alaska don't use,"
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-3%",
+    "text": "hidden behind a normal cabin wall at Row 26.",
+    "say": "hidden behind a normal cabin wall at Row twenty-six."
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "And here is why it didn't blow out on Flight One.",
+    "say": "And here is why it didn't blow out on Flight One."
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-3%",
+    "text": "A plug door is slightly wider than the hole in the fuselage.",
+    "say": "A plug door is slightly wider than the hole in the fuselage."
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "In flight, cabin air pressure slams it outward against twelve steel stop pads...",
+    "say": "In flight, cabin air pressure slams it outward against twelve steel stop pads..."
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "locking it tighter the higher the plane climbs.",
+    "say": "locking it tighter the higher the plane climbs."
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "Cabin pressure alone can never push it straight out.",
+    "say": "Cabin pressure alone can never push it straight out."
+  },
+  {
+    "id": "v08",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "There is only one way a door plug can escape:",
+    "say": "There is only one way a door plug can escape:"
+  },
+  {
+    "id": "v09",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-3%",
+    "text": "it has to slide straight upward first, lifting its fittings clear of those twelve pads.",
+    "say": "it has to slide straight upward first, lifting its fittings clear of those twelve pads."
+  },
+  {
+    "id": "v10",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "Stopping that upward slide is the only job of four small bolts—",
+    "say": "Stopping that upward slide is the only job of four small bolts—"
+  },
+  {
+    "id": "v11",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "two upper guide-track bolts, and two lower arrestor bolts.",
+    "say": "two upper guide-track bolts, and two lower arrestor bolts.",
+    "asr": "2 upper guide track bolts and 2 lower arrester bolts."
+  },
+  {
+    "id": "v12",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-3%",
+    "text": "With all four missing, every takeoff, landing, and pressurization cycle ratcheted the panel upward—",
+    "say": "With all four missing, every takeoff, landing, and pressurization cycle ratcheted the panel upward—"
+  },
+  {
+    "id": "v13",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "fraction of a millimeter by fraction of a millimeter—for 153 flights...",
+    "say": "fraction of a millimeter by fraction of a millimeter—for one hundred fifty-three flights...",
+    "asr": "Fraction of a millimeter by fraction of a millimeter, for 153 flights."
+  },
+  {
+    "id": "v14",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "until Flight 154 cleared the lip.",
+    "say": "until Flight one fifty-four cleared the lip."
+  },
+  {
+    "id": "v15",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Which raises an even bigger question: how do four bolts vanish inside a Boeing factory?",
+    "say": "Which raises an even bigger question: how do four bolts vanish inside a Boeing factory?"
+  }
+]

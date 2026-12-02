@@ -1,14 +1,18 @@
-// Subtitle single-line width verification (measured with the scene font (Plex Sans 500 32px)).
+// Check rendered subtitle pixel widths using the real loaded Inter font.
+// Usage: node films/ep03-scene-03/tools/subcheck.mjs films/ep03-scene-03
 import path from 'path';
-const LIB = process.env.LIB || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
-const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
-const dir = path.resolve(process.argv[2] || '.');
+import { openDemo, closeServer } from '../../../core/render/page.mjs';
+
+const dir = path.resolve(process.argv[2] || 'films/ep03-scene-03');
 const { browser, page } = await openDemo(dir, { q: 'nogl=1', gl: false });
-const r = await page.evaluate(() => window.SUBCHECK);
+const res = await page.evaluate(() => window.SUBCHECK);
 await browser.close();
 closeServer();
-console.log(`safe width ${r.safe}px (single-line English subtitles)`);
-for (const c of r.cues) {
-  console.log(`${c.ok ? 'OK  ' : 'WIDE'} ${c.id.padEnd(6)} ${String(c.we).padStart(4)}px  ${c.en}`);
+
+let widest = 0;
+for (const c of res.cues) {
+  widest = Math.max(widest, c.maxW);
+  if (!c.ok) console.error(`OVERFLOW ${c.id}: ${c.maxW}px > ${res.safe}px | ${c.lines.join(' / ')}`);
 }
-process.exit(r.ok ? 0 : 1);
+console.log(`subcheck: ${res.cues.length} cues · widest ${widest}px / ${res.safe}px · ${res.ok ? 'OK' : 'FAIL'}`);
+process.exit(res.ok ? 0 : 1);
