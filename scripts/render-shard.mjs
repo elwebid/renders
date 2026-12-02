@@ -293,3 +293,4 @@ console.log(
   `${((Date.now() - t0) / 1000).toFixed(0)}s`
 );
 closeServer();
+process.exit(0); // files are on disk; exit explicitly — a lingering browser helper process must not hold the runner
