@@ -38,25 +38,25 @@
   {
     "id": "v04_1",
     "t0": 27.46,
-    "t1": 34.7,
+    "t1": 32.16,
     "en": "When the NTSB released its final report, AIR-25-04,"
   },
   {
     "id": "v04_2",
-    "t0": 34.74,
-    "t1": 37.86,
+    "t0": 32.2,
+    "t1": 35.5,
     "en": "investigators solved the strangest paradox of the entire case:"
   },
   {
     "id": "v04_3",
-    "t0": 37.9,
-    "t1": 40.42,
+    "t0": 35.54,
+    "t1": 37.96,
     "en": "what held an unbolted door shut for two months..."
   },
   {
     "id": "v04_4",
-    "t0": 40.46,
-    "t1": 42.9,
+    "t0": 38,
+    "t1": 40.545,
     "en": "and why did it suddenly let go on Flight 154?"
   }
 ]

@@ -1,1 +1,25 @@
-[{"asr":"For, critical bolts were missing from this brand new Boeing 737 the day it left the factory, and yet it flew 153 normal flights without a single warning.","id":"v01","say":"Four, critical bolts were missing from this brand-new Boeing 737 the day it left the factory... and yet it flew 153 normal flights without a single warning.","text":"Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory... and yet it flew 153 normal flights without a single warning."},{"id":"v02","say":"Then, six minutes after takeoff from Portland at 14,830 feet, a 63-pound section of the cabin wall tore straight off beside Row 26.","text":"Then, six minutes after takeoff from Portland at 14,830 feet, a 63-pound section of the cabin wall tore straight off beside Row 26."},{"asr":"Every single one of the 177 people on board survived, largely because seat 26A was empty.","id":"v03","say":"Every single one of the 177 people on board survived—largely because seat 26A was empty.","text":"Every single one of the 177 people on board survived—largely because seat 26A was empty."},{"asr":"When the NTSB released its final report, A, I, R, 25-04, investigators solved the strangest paradox of the entire case. What held an unbolted door shut for two months? And why did it suddenly let go on Flight 154?","id":"v04","say":"When the NTSB released its final report, A. I. R. 25-04, investigators solved the strangest paradox of the entire case: what held an unbolted door shut for two months... and why did it suddenly let go on Flight 154?","text":"When the NTSB released its final report, AIR-25-04, investigators solved the strangest paradox of the entire case: what held an unbolted door shut for two months... and why did it suddenly let go on Flight 154?"}]
+[
+ {
+  "asr": "For, critical bolts were missing from this brand new Boeing 737 the day it left the factory, and yet it flew 153 normal flights without a single warning.",
+  "id": "v01",
+  "say": "Four, critical bolts were missing from this brand-new Boeing 737 the day it left the factory... and yet it flew 153 normal flights without a single warning.",
+  "text": "Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory... and yet it flew 153 normal flights without a single warning."
+ },
+ {
+  "id": "v02",
+  "say": "Then, six minutes after takeoff from Portland at 14,830 feet, a 63-pound section of the cabin wall tore straight off beside Row 26.",
+  "text": "Then, six minutes after takeoff from Portland at 14,830 feet, a 63-pound section of the cabin wall tore straight off beside Row 26."
+ },
+ {
+  "asr": "Every single one of the 177 people on board survived, largely because seat 26A was empty.",
+  "id": "v03",
+  "say": "Every single one of the 177 people on board survived\u2014largely because seat 26A was empty.",
+  "text": "Every single one of the 177 people on board survived\u2014largely because seat 26A was empty."
+ },
+ {
+  "id": "v04",
+  "say": "When the NTSB released its final report, A, I, R, 25-04, investigators solved the strangest paradox of the entire case: what held an unbolted door shut for two months... and why did it suddenly let go on Flight 154?",
+  "text": "When the NTSB released its final report, AIR-25-04, investigators solved the strangest paradox of the entire case: what held an unbolted door shut for two months... and why did it suddenly let go on Flight 154?",
+  "asr": "When the NTSB released its final report, our 25-04 investigators solved the strangest paradox of the entire case, what held an unbolted door shut for two months, and why did it suddenly let go on Flight 154?"
+ }
+]

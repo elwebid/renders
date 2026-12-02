@@ -63,7 +63,7 @@ def bed_gain(t):
 bed = buf()
 # Low strings: contrabass D2 + A2 held, cellos tightening after the tear
 for t0, f, g in [(0.0, 73.42, 0.14), (0.0, 110.0, 0.10), (17.64, 73.42, 0.16),
-                 (27.5, 87.31, 0.14), (37.9, 82.41, 0.12)]:
+                 (27.5, 87.31, 0.14), (35.56, 82.41, 0.12)]:   # 35.56 = T.q1 (re-timed with the comma-form v04)
     if t0 >= T['card']:
         break
     add(bed, strings(f, 8.0, g) * bed_gain(t0), t0, 1.0, 0.0)

@@ -23,17 +23,17 @@ Every single one of the 177 people on board survived—
 largely because seat 26A was empty.
 
 7
-00:00:27,460 --> 00:00:34,700
+00:00:27,460 --> 00:00:32,160
 When the NTSB released its final report, AIR-25-04,
 
 8
-00:00:34,740 --> 00:00:37,860
+00:00:32,200 --> 00:00:35,500
 investigators solved the strangest paradox of the entire case:
 
 9
-00:00:37,900 --> 00:00:40,420
+00:00:35,540 --> 00:00:37,960
 what held an unbolted door shut for two months...
 
 10
-00:00:40,460 --> 00:00:42,900
+00:00:38,000 --> 00:00:40,545
 and why did it suddenly let go on Flight 154?

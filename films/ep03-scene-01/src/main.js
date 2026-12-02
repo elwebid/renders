@@ -49,14 +49,14 @@ composer.addPass(grade);
 const scanDir = new THREE.Vector2(1, 0);   // the scan sweeps along the fuselage axis (+X)
 const U = {
   S: { value: -700 }, SP: { value: -1e6 }, D: { value: scanDir }, BI: { value: 0 }, RL: { value: 1 }, AMB: { value: 0.22 }, CB: { value: 1 },
-  DAYA: { value: 0 }, GLINT: { value: 0 },
+  DAYA: { value: 0 }, GLINT: { value: 0 }, EST: { value: 1 },
   L: { value: new THREE.Vector3(-0.55, 0.62, 0.56).normalize() },
   tel: { value: new THREE.Vector2(0, 0) },
   camPos: { value: new THREE.Vector3() },
   PR_: { value: 0 }, PA: { value: 0 },
 };
 const SCAN_GLSL = /* glsl */`
-  uniform float S; uniform float SP; uniform vec2 D; uniform float BI; uniform float RL; uniform float AMB; uniform float DAYA; uniform float GLINT;
+  uniform float S; uniform float SP; uniform vec2 D; uniform float BI; uniform float RL; uniform float AMB; uniform float DAYA; uniform float GLINT; uniform float EST;
   uniform vec3 L; uniform vec2 tel; uniform vec3 camPos;
   uniform float PR_; uniform float PA;
   float scanD(vec3 wp){ float x = dot(wp.xz, D); float d = S - x; return d > 0. ? d : SP - x; }
@@ -83,15 +83,18 @@ function surfMat({ base = 0.02, gain = 1, panel = false, warm = 0 } = {}) {
         vec3 V = normalize(camPos - wp);
         float d = scanD(wp), db = beamD(wp);
         float beam = beamF(db, 1.6) * BI, halo = beamF(db, 10.) * BI;
-        float glow = glowF(d, 70.), trail = glowF(d, 400.);
+        float glow = glowF(d, 70.), trail = glowF(d, 1500.);
         float pg = pingF(wp, 8.);
         float lam = clamp(dot(n, L), 0., 1.);
         float rim = pow(1. - clamp(dot(n, V), 0., 1.), 3.);
         vec3 EC = ${warm ? 'WARM' : 'ECHO'};
         vec3 col = vec3(${base.toFixed(3)}) * (0.25 + lam) * 0.25 * AMB * (1. + DAYA);
-        col += EC * (0.08 + lam * 0.85 + rim * 0.35) * (beam * 1.4 + halo * 0.4 + glow * 0.55 + trail * 0.07 + pg * 0.6) * ${gain.toFixed(2)};
+        // EST (establishing light): the whole aircraft readable from Frame 1, fades
+        // as the scan takes over — warm for lit windows, cool for the skin.
+        col += ${warm ? 'WARM' : 'vec3(0.55, 0.65, 0.80)'} * 0.12 * EST * (0.25 + lam);
+        col += EC * (0.08 + lam * 0.85 + rim * 0.35) * (beam * 1.4 + halo * 0.4 + glow * 0.55 + trail * 0.15 + pg * 0.6) * ${gain.toFixed(2)};
         col += vec3(1.) * beam * 0.4;
-        col += vec3(0.50, 0.70, 1.0) * rim * RL * (0.55 + DAYA * 0.25);
+        col += vec3(0.50, 0.70, 1.0) * rim * RL * (0.9 + DAYA * 0.25);
         col += vec3(1.0, 0.78, 0.52) * GLINT * (0.35 + rim) * ${warm ? '1.0' : '0.0'};
         ${panel ? `
         float pl = max(lineAA(vUv.y * 20., 0.8), lineAA(vUv.x * 24., 0.8));
@@ -117,19 +120,21 @@ const addEdges = (mesh, k = 1, thr = 25) => { const e = new THREE.LineSegments(n
 // ---------- model ----------
 // Barrel: radius 188, axis along X, nose at -X. A point at angle th (0 = crown)
 // is (x, 188*cos(th), -188*sin(th)) in asm-local coords.
-const R = 188, CUT = { th0: -0.07, th1: 0.31, x0: -38, x1: 38 };
-const SLIDE = new THREE.Vector3(0, Math.sin(0.12), Math.cos(0.12));   // up the skin
-const LIFT = new THREE.Vector3(0, Math.cos(0.12), -Math.sin(0.12));    // radially out
+const R = 188, CUT = { th0: -0.94, th1: -0.56, x0: -38, x1: 38 };   // plug on the SIDE at window-line height (th -0.55), not the crown — matches the real door and the side-view diagram
+const THC = -0.75;   // plug centre angle (th 0 = crown, th -0.55 = window line)
+const SLIDE = new THREE.Vector3(0, -Math.sin(THC), -Math.cos(THC));   // up the skin toward the crown
+const LIFT = new THREE.Vector3(0, Math.cos(THC), -Math.sin(THC));    // radially out
 const asm = new THREE.Group();
 asm.rotation.z = -0.17;   // 10 deg nose-up (climb); nose is at -X
 asm.rotation.x = 0.10;    // slight bank toward the camera
 scene.add(asm);
 const L = {}; for (const k of ['frame', 'pads', 'plug', 'bolts', 'ghost']) { L[k] = new THREE.Group(); asm.add(L[k]); }
-const skin = surfMat({ base: 0.03, gain: 1, panel: true });
-const liner = surfMat({ base: 0.008, gain: 0.5 });
-const beamM = surfMat({ base: 0.03, gain: 1.2 });
-const plugM = surfMat({ base: 0.02, gain: 1, warm: 1 });
-const winM = surfMat({ base: 0.004, gain: 0.4 });
+const skin = surfMat({ base: 0.09, gain: 1, panel: true });
+const liner = surfMat({ base: 0.04, gain: 0.5 });
+const beamM = surfMat({ base: 0.09, gain: 1.2 });
+const cutM = surfMat({ base: 0.09, gain: 1.4, warm: 1 });   // frame beams: glint warm at the tear
+const plugM = surfMat({ base: 0.05, gain: 1.2, warm: 1 });
+const winM = surfMat({ base: 0.22, gain: 1, warm: 1 });    // lit windows: warm, readable after the scan
 function cylSeg(r, x0, x1, th0, th1) {
   const g = new THREE.CylinderGeometry(r, r, x1 - x0, 48, 1, true, th0 + Math.PI / 2, th1 - th0);
   g.rotateZ(Math.PI / 2); g.translate((x0 + x1) / 2, 0, 0); return g;
@@ -154,9 +159,9 @@ L.frame.add(new THREE.Mesh(cylSeg(R, CUT.x1, 450, CUT.th0, CUT.th1), skin));
 L.frame.add(new THREE.Mesh(flipSeg(cylSeg(R - 4, -450, 450, CUT.th1, 2 * Math.PI + CUT.th0)), liner));
 L.frame.add(new THREE.Mesh(flipSeg(cylSeg(R - 4, -450, CUT.x0, CUT.th0, CUT.th1)), liner));
 L.frame.add(new THREE.Mesh(flipSeg(cylSeg(R - 4, CUT.x1, 450, CUT.th0, CUT.th1)), liner));
-// frame beams around the cutout
+// frame beams around the cutout (warm: they glint when the plug leaves)
 for (const [x0, x1, th0, th1] of [[-42, 42, CUT.th1 - 0.02, CUT.th1 + 0.02], [-42, 42, CUT.th0 - 0.02, CUT.th0 + 0.02], [-42, -38, CUT.th0, CUT.th1], [38, 42, CUT.th0, CUT.th1]])
-  L.frame.add(new THREE.Mesh(cylSeg(R + 1, x0, x1, th0, th1), beamM));
+  L.frame.add(new THREE.Mesh(cylSeg(R + 1, x0, x1, th0, th1), cutM));
 // nose cone (lathe, rounded) and tail taper — rotateZ(-PI/2) so the lathe
 // axis (+Y) points along +X; the nose profile runs y 0 → -220 (tip at -670),
 // the tail profile runs y 0 → +200 (tip at +650).
@@ -174,36 +179,41 @@ for (const [x0, x1, th0, th1] of [[-42, 42, CUT.th1 - 0.02, CUT.th1 + 0.02], [-4
 {
   const fin = new THREE.Mesh(new THREE.BoxGeometry(110, 170, 6), beamM);
   fin.position.set(430, 150, 0); fin.rotation.z = -0.35; L.frame.add(fin); addEdges(fin, 0.8);
-  const wing = new THREE.Mesh(new THREE.BoxGeometry(300, 4, 110), beamM);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(360, 6, 140), beamM);
   wing.position.set(-40, -140, 120); wing.rotation.y = -0.42; L.frame.add(wing); addEdges(wing, 0.6);
+  // engine nacelle under the wing (a 737 side profile without one reads wrong)
+  const eng = new THREE.Mesh(new THREE.CylinderGeometry(30, 30, 90, 24), skin);
+  eng.geometry.rotateZ(Math.PI / 2); eng.position.set(-60, -185, 100); L.frame.add(eng); addEdges(eng, 0.6);
 }
-// window band: small dark quads along the NEAR side (th < 0 → z > 0), cockpit windows near the nose
+// window band: warm lit quads along the NEAR side (th < 0 → z > 0), cockpit windows near the nose
+// the plug has no windows — the window line is interrupted at the door (x -42..42)
 for (let i = 0; i < 22; i++) {
   const x = -340 + i * 30;
-  const w = new THREE.Mesh(new THREE.BoxGeometry(16, 10, 2), winM);
+  if (x >= -42 && x <= 42) continue;
+  const w = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 2), winM);
   w.position.set(x, (R + 1) * Math.cos(-0.55), -(R + 1) * Math.sin(-0.55)); w.rotation.x = 0.55; L.frame.add(w);
 }
 for (const [x, th] of [[-430, -0.35], [-430, -0.55], [-415, -0.45]]) {
   const w = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 2), winM);
   w.position.set(x, (R + 1) * Math.cos(th), -(R + 1) * Math.sin(th)); w.rotation.x = -th; L.frame.add(w);
 }
-// stop pads: 12, on the frame rim just OUTSIDE the plug's footprint
+// stop pads: 12, on the frame rim just OUTSIDE the plug's footprint (keyed to CUT/THC)
 const PAD_POS = [];
-for (const x of [-25, 0, 25]) { PAD_POS.push([x, 0.38]); PAD_POS.push([x, -0.14]); }
-for (const x of [-48, 48]) for (const th of [0.0, 0.12, 0.24]) PAD_POS.push([x, th]);
+for (const x of [-25, 0, 25]) { PAD_POS.push([x, CUT.th1 + 0.07]); PAD_POS.push([x, CUT.th0 - 0.07]); }
+for (const x of [-48, 48]) for (const th of [THC - 0.12, THC, THC + 0.12]) PAD_POS.push([x, th]);
 PAD_POS.forEach(([x, th]) => {
   const p = new THREE.Mesh(new THREE.BoxGeometry(9, 7, 6), beamM);
   p.position.set(x, (R - 3) * Math.cos(th), -(R - 3) * Math.sin(th)); p.rotation.x = -th; L.pads.add(p);
 });
 // plug: slightly larger than the hole, radius R+2, with 12 stop fittings on its rim
-const plugGeo = cylSeg(R + 2, -42, 42, -0.11, 0.35);
+const plugGeo = cylSeg(R + 2, -42, 42, CUT.th0 - 0.04, CUT.th1 + 0.04);
 {
   L.plug.add(new THREE.Mesh(plugGeo, plugM));
   for (const x of [-25, 0, 25]) for (const th of [CUT.th1, CUT.th0]) {
     const f = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 5), plugM);
     f.position.set(x, (R + 2) * Math.cos(th), -(R + 2) * Math.sin(th)); f.rotation.x = -th; L.plug.add(f);
   }
-  for (const x of [CUT.x0, CUT.x1]) for (const th of [0.0, 0.12, 0.24]) {
+  for (const x of [CUT.x0, CUT.x1]) for (const th of [THC - 0.12, THC, THC + 0.12]) {
     const f = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 5), plugM);
     f.position.set(x, (R + 2) * Math.cos(th), -(R + 2) * Math.sin(th)); f.rotation.x = -th; L.plug.add(f);
   }
@@ -286,10 +296,11 @@ function fbm2(x, z) {
   deck.position.y = -700;
   scene.add(deck);
 }
-// range rings around the plug station (line circles in the YZ plane)
+// range rings around the plug station (line circles in the XY plane, facing the
+// side camera — in the YZ plane they collapse to a vertical line from the side)
 for (const r of [260, 380, 520]) {
   const pts = [];
-  for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; pts.push(new THREE.Vector3(0, r * Math.cos(a), r * Math.sin(a))); }
+  for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; pts.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), 0)); }
   const geo = new THREE.BufferGeometry().setFromPoints(pts);
   const ring = new THREE.Line(geo, lineMat(0.5));
   asm.add(ring);
@@ -324,32 +335,64 @@ for (const r of [260, 380, 520]) {
 }
 
 // ---------- motion ----------
-// The scan sweeps along the fuselage axis in surges on the beat (0.625 s),
-// from S=-350 (already past the nose at ignition, so Frame 1 is in motion)
-// to S=+700 (tail revealed) over 0.2–17 s.
+// The scan sweeps along the fuselage axis in ONE steady motion (smoothstep,
+// 0.2–17 s), from S=-350 (already past the nose at ignition, so Frame 1 is
+// in motion) to S=+700 (tail revealed), then drifts slowly. RE-STAGE 2026-12-02:
+// the beat-surge version advanced in per-beat jumps that read as stutter at
+// 24 fps — a steady sweep glides instead.
 const BEAT = 60 / 96;
 function scanS(t) {
-  const b = (t - T.ignite) / BEAT;
-  if (b <= 0) return -350;
-  if (b >= 27) return 700 + (b - 27) * BEAT * 30;
-  const k = Math.floor(b), f = b - k;
-  const p = 0.4 * b + 0.6 * (k + eo(clamp(f / 0.7)));
-  return -350 + 1050 * clamp(p / 27, 0, 1);
+  if (t >= 17.0) return 700 + (t - 17.0) * 30;
+  const u = clamp((t - T.ignite) / (17.0 - T.ignite), 0, 1);
+  const k = u * u * (3 - 2 * u);   // smoothstep: no per-beat jumps
+  return -350 + 1050 * k;
 }
 const tearK = t => eio(seg(t, T.tear, T.tear + 0.56));          // the plug lifts out fast
-const plugLift = t => 150 * tearK(t) + 40 * seg(t, T.tear + 0.56, 30);  // then drifts clear (stays in frame)
+const plugLift = t => 180 * tearK(t) + 40 * seg(t, T.tear + 0.56, 30);  // then drifts clear (stays in frame)
 const plugSlide = t => 18 * eio(seg(t, T.tear, T.tear + 0.4));  // a short slide up the skin first
 const markerK = (i, t) => eio(seg(t, T.bolts + i * 1.5, T.bolts + i * 1.5 + 0.5));  // one per beat
 const pingK = t => eio(seg(t, T.ping, T.ping + 0.4));
 
-// ---------- camera: pure translation dolly, fixed orientation ----------
-const CAM0 = new THREE.Vector3(800, 910, 1600), LOOK0 = new THREE.Vector3(0, 0, 0);
-const FWD = LOOK0.clone().sub(CAM0).normalize();
+// ---------- camera: side profile first, then zoom in to the plug ----------
+// RE-STAGE 2026-12-02 (Firman, pointing at the 737 side-view diagram: "I was
+// thinking more like this one"): the film opens on a SIDE PROFILE — the whole
+// aircraft horizontal, nose left, tail right, wing + engine below, fin above —
+// exactly like the diagram. Then the camera pushes in and orbits slightly
+// toward the front as it closes on the plug station, so the plug (now on the
+// side at window-line height) reads as a door leaving the side of the plane.
+// CAMERA SHIFT 2026-12-02 (Firman: "shift the camera for better view"): the
+// pure abeam profile (az 0.0, level) was flat — a technical diagram, not a film
+// shot. The opening is now a gentle 3/4 front-side view (az 0.18, h 220) so the
+// nose cone and the top of the fuselage read in 3D, while the whole aircraft
+// still sits in profile and the plug stays clearly on the visible side.
+// Keyframed path, smoothstep between keys; lookAt drifts up toward the plug
+// as we close in.
+// [t, azimuth, horizontal radius, height, fov, lookY] — azimuth 0 = directly abeam.
+const CAM_KEYS = [
+  [0.0, 0.18, 2000, 220, 36, 0],
+  [6.0, 0.20, 1800, 250, 34, 0],
+  [17.64, 0.25, 1500, 350, 30, 80],
+  [30.0, 0.28, 1450, 380, 30, 100],
+  [45.0, 0.26, 1500, 400, 30, 0],
+];
+function camAt(t) {
+  const K = CAM_KEYS;
+  if (t <= K[0][0]) return K[0].slice(1);
+  for (let i = 0; i < K.length - 1; i++) {
+    const [t0, ...a] = K[i], [t1, ...b] = K[i + 1];
+    if (t <= t1) {
+      const u = clamp((t - t0) / (t1 - t0), 0, 1);
+      const k = u * u * (3 - 2 * u);
+      return a.map((v, j) => lerp(v, b[j], k));
+    }
+  }
+  return K[K.length - 1].slice(1);
+}
 function setCamera(t) {
-  const d = 2.0 * (t - 1.2 * (1 - Math.exp(-t / 1.2)));
-  camera.position.copy(CAM0).addScaledVector(FWD, d);
-  camera.lookAt(LOOK0.clone().addScaledVector(FWD, d));
-  camera.fov = lerp(34, 30, eio(seg(t, 0, 45)));
+  const [az, rad, h, fov, lookY] = camAt(t);
+  camera.position.set(rad * Math.sin(az), h, rad * Math.cos(az));
+  camera.lookAt(0, lookY, 0);
+  camera.fov = fov;
   camera.updateProjectionMatrix();
 }
 
@@ -404,13 +447,13 @@ function wipe(x, y, w, h, k) {
 }
 function plugWorld() {
   // the plug's centre in world coords (asm rotation applied)
-  const p = new THREE.Vector3(0, (R + 2) * Math.cos(0.12), -(R + 2) * Math.sin(0.12));
+  const p = new THREE.Vector3(0, (R + 2) * Math.cos(THC), -(R + 2) * Math.sin(THC));
   p.addScaledVector(LIFT, plugLift(curT)).addScaledVector(SLIDE, plugSlide(curT));
   return asm.localToWorld(p);
 }
 function cutoutWorld() {
   // the empty bolt-hole station in world coords (where the plug used to sit)
-  const p = new THREE.Vector3(0, (R + 2) * Math.cos(0.12), -(R + 2) * Math.sin(0.12));
+  const p = new THREE.Vector3(0, (R + 2) * Math.cos(THC), -(R + 2) * Math.sin(THC));
   return asm.localToWorld(p);
 }
 let curT = 0;
@@ -486,8 +529,8 @@ function drawOverlay(t) {
     text('end-q1', ENDCARD.q1, 124, 690, `700 44px ${SANS}`, INK, {});
     c.restore();
   }
-  if (t >= 40.0) {
-    const k2 = eo(seg(t, 40.0, 41.0));
+  if (t >= T.q2) {
+    const k2 = eo(seg(t, T.q2, T.q2 + 1.0));
     c.save(); c.globalAlpha = k2;
     text('end-q2', ENDCARD.q2, 124, 752, `700 44px ${SANS}`, WARM, {});
     c.strokeStyle = WARM; c.lineWidth = 2;
@@ -534,8 +577,9 @@ window.render = t => {
   // scan state
   const st = scanS(t);
   U.S.value = st; U.SP.value = -1e6;
-  U.BI.value = seg(t, T.ignite, T.ignite + 0.18) * (1 - 0.55 * seg(t, 5.6, 7.2));
-  U.AMB.value = 0.15 + 0.05 * seg(t, 0, 10);
+  U.BI.value = seg(t, T.ignite, T.ignite + 0.18) * (1 - 0.6 * seg(t, 16, 19));  // beam stays bright through the sweep
+  U.AMB.value = 0.50 + 0.10 * seg(t, 0, 10);   // RE-STAGE: lifted so the whole aircraft reads from Frame 1 (§9 "too dark to read")
+  U.EST.value = 1 - seg(t, 4, 10);   // establishing light: full at the open, gone by 10 s once the scan owns the picture
   U.GLINT.value = eio(seg(t, T.tear, T.tear + 0.6)) * (1 - seg(t, 30, 34));
   U.tel.value.set(0, 0);
   // radial ping at the tear (rings run out across the cloud deck)
