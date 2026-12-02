@@ -1,43 +1,79 @@
 1
-00:00:01,960 --> 00:00:05,900
-The Boeing 737-9 MAX is built with an optional emergency exit
+00:00:01,960 --> 00:00:05,260
+A mid-exit door plug fills an optional emergency exit
 
 2
-00:00:05,940 --> 00:00:07,927
-just behind the wings.
+00:00:05,300 --> 00:00:08,480
+that lower-density airlines like Alaska don't use,
 
 3
-00:00:12,960 --> 00:00:17,980
-High-density budget airlines activate that exit to meet evacuation rules.
+00:00:08,520 --> 00:00:11,302
+hidden behind a normal cabin wall at Row 26.
 
 4
-00:00:23,960 --> 00:00:27,280
-Airlines like Alaska, which fly with fewer seats, do not need it—
+00:00:11,960 --> 00:00:15,212
+And here is why it didn't blow out on Flight One.
 
 5
-00:00:27,320 --> 00:00:29,800
-so the manufacturer fills the cutout with a structural panel
+00:00:15,960 --> 00:00:20,053
+A plug door is slightly wider than the hole in the fuselage.
 
 6
-00:00:29,840 --> 00:00:31,820
-called a Mid Exit Door plug,
+00:00:20,960 --> 00:00:23,940
+In flight, cabin air pressure slams it outward
 
 7
-00:00:31,860 --> 00:00:35,172
-then hides it behind a standard interior wall and window.
+00:00:23,980 --> 00:00:26,420
+against twelve steel stop pads...
 
 8
-00:00:45,960 --> 00:00:49,283
-From the outside, it looks like solid fuselage.
+00:00:26,460 --> 00:00:28,462
+locking it tighter the higher the plane climbs.
 
 9
-00:00:53,960 --> 00:00:56,940
-Mechanically, however, it is a hinged plug panel engineered
+00:00:29,460 --> 00:00:32,813
+Cabin pressure alone can never push it straight out.
 
 10
-00:00:56,980 --> 00:00:59,980
-to stay locked against twelve heavy metal stop pads
+00:00:33,960 --> 00:00:37,020
+There is only one way a door plug can leave the airplane:
 
 11
-00:01:00,020 --> 00:01:02,333
-built into the airplane’s frame.
+00:00:37,060 --> 00:00:39,440
+it has to slide straight upward first,
+
+12
+00:00:39,480 --> 00:00:41,742
+lifting its fittings clear of those twelve pads.
+
+13
+00:00:47,960 --> 00:00:52,080
+Stopping that upward slide is the only job of four small bolts—
+
+14
+00:00:52,120 --> 00:00:55,252
+two upper guide-track bolts and two lower arrestor bolts.
+
+15
+00:00:56,960 --> 00:01:00,900
+With all four missing, every takeoff, landing, and pressurization cycle
+
+16
+00:01:00,940 --> 00:01:02,740
+ratcheted the panel upward—fraction of a millimeter
+
+17
+00:01:02,780 --> 00:01:06,980
+by fraction of a millimeter—for 153 flights...
+
+18
+00:01:07,020 --> 00:01:09,356
+until Flight 154 cleared the lip.
+
+19
+00:01:11,960 --> 00:01:15,000
+Which raises an even bigger question:
+
+20
+00:01:15,040 --> 00:01:17,747
+how do four bolts vanish inside a Boeing factory?

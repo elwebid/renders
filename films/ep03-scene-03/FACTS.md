@@ -1,25 +1,44 @@
-# Facts — Episode 3, Scene 3: What a Door Plug Actually Is
+# FACTS — Episode 3, Scene 3 (REDO)
 
-Source: NTSB Aviation Investigation Report AIR-25-04 (DCA24MA063, adopted
-24 June 2025), unless noted. Checked 2026-12-01.
+Source: NTSB Aviation Investigation Report AIR-25-04 (DCA24MA063,
+adopted 24 June 2025), Alaska Airlines Flight 1282, Boeing 737-9 MAX
+N704AL, 5 January 2024. Every claim below is from that report unless
+marked otherwise. Redo of v1 Scene 4 (same subject, new voiceover).
 
-| Claim in the film / on screen | Source | Wording / note |
-|---|---|---|
-| Boeing 737-9 MAX built with an optional emergency exit just behind the wings | AIR-25-04 (brief) | The mid-cabin emergency exit is an optional configuration aft of the wing. |
-| High-density airlines activate that exit to meet evacuation rules | AIR-25-04 (brief) | High-density layouts (~220 seats) need the extra exit for evacuation certification. |
-| Alaska layout: sealed permanently by a Mid Exit Door (MED) plug | AIR-25-04 (brief) | Alaska's lower-density layout does not need the exit; the cutout is filled by the MED plug. |
-| Plug hidden behind a normal interior cabin wall and window at Row 26 | AIR-25-04 (brief) | The plug sits behind the standard interior sidewall and a window at Row 26. |
-| Plug held against 12 structural stop pads / stop fittings in the fuselage frame | AIR-25-04 (brief) | 12 stop fittings around the frame; the plug's rim bears on them. |
-| "≈ 220 SEATS · HIGH-DENSITY" on screen | Brief | "~220 seats" as given in the brief; the ≈ marks it as approximate. |
-| Fuselage diameter Ø 3.76 m (dimension line) | Boeing 737 published data | 737 fuselage outer diameter 3.76 m (148 in). |
-| Plug panel size and stop-pad positions on screen | ILLUSTRATIVE | Model geometry only: stated in the footnote "PLUG GEOMETRY ILLUSTRATIVE". No dimension is given for the plug itself. |
-| Plug weight 63 lb | AIR-25-04 (Scene 1 brief, verified) | Not stated in this scene's narration; not shown on screen here. |
-| "HINGED PLUG PANEL" | Brief (v05) | The brief calls it "a hinged plug panel". |
-| NTSB AIR-25-04 (JUN 2025) source tag | AIR-25-04 | Adopted 24 June 2025. |
+## Verified claims used in the film
 
-## Not shown / not claimed
+- The mid exit door (MED) plug is a panel that fills the optional
+  emergency-exit cutout in the fuselage. It is wider than the opening,
+  so cabin pressure pushes it OUTWARD against its stop fittings.
+- The plug is held against 12 stop fittings / stop pads on the frame.
+- The plug sits on the LEFT (port) side of the fuselage, mid-cabin at
+  Row 26, at window-line height — the placement corrected in redo
+  Scene 1 from the 737 side-view diagram (v1 Scene 4 had it at the
+  crown). The active exit door shown beside it in the opening is a
+  schematic contrast: high-density layouts use that exit; Alaska's
+  737-9 does not.
+- The only way the plug can leave the airplane is to slide straight
+  UPWARD first, lifting its stop fittings clear of the frame pads.
+- 4 vertical retention bolts prevent upward movement: 2 upper
+  guide-track bolts and 2 lower arrestor bolts. All 4 were missing.
+- The airplane flew 153 flights after the plug was closed without the
+  bolts (Sept 19, 2023 → Jan 5, 2024), about two months in service.
+- Across those pressurization cycles the unbolted panel moved upward
+  incrementally ("ratcheted") until its stop fittings cleared the pads.
+- On Flight 154, climbing through 14,830 ft, the plug separated;
+  cabin pressure blew it out of the airplane. 177 aboard, 0 fatalities.
 
-- No per-flight or per-cycle numbers (those belong to Scene 4).
-- No Renton factory dates (Scene 5).
-- No claim about which airlines besides Alaska use the plug layout.
-- No plug dimensions in millimetres (illustrative model only).
+## Published dimensions (Boeing / report)
+
+- Fuselage diameter 3.76 m (Boeing 737 published data).
+- Plug weight 63 lb (28.6 kg) — verified in Scene 1 from the report.
+
+## Illustrative (NOT from a CAD file — footnote on screen)
+
+- Plug, frame, stop-pad and bolt geometry, positions and sizes in the
+  3D model are illustrative, built to read correctly (plug larger than
+  the hole, 12 pads around the rim, 4 bolts vertical). No CAD/STEP
+  files exist for this part in the project. No dimension is shown that
+  cannot be sourced: only "Ø 3.76 m" and the counts (12 pads, 4 bolts)
+  appear as numbers. Footnote: "PLUG GEOMETRY ILLUSTRATIVE · FUSELAGE
+  Ø 3.76 m (BOEING)".

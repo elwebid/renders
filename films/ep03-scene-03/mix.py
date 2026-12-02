@@ -1,10 +1,11 @@
-"""What a Door Plug Actually Is: Episode 3, Scene 3 — Score, Foley, Voice & Mix (75.00 s).
-96 BPM (4/4), D minor, 30 bars = 75.00 s.
-Follows styles/hardcore-info/STYLE.md strictly: tuned mallets and plucks
-(vibraphone, glockenspiel, pizzicato bass) plus a quiet plotter tick in 16ths,
-foley from picture events, two near-silences (27.5-28.7 s, before the plug seats;
-57.5-58.5 s, before the stop pads light), voice about 10 dB above the bed, bed
-ducked under the voice. Mastering to -14 LUFS happens in mux.sh.
+"""The Stop-Pad Paradox & 4 Missing Bolts: Episode 3, Scene 3 (REDO) — Score, Foley, Voice & Mix (90.00 s).
+96 BPM (4/4), D major, 36 bars = 90.00 s.
+Follows styles/teardown/STYLE.md strictly: tuned mallets (marimba, vibraphone,
+glockenspiel), a round bass, a short synthetic kick and small dry percussion;
+foley is the material (metal clacks, bolt clicks, ratchet ticks, blow-off whoosh),
+two near-silences (33.4-34.0 s, before the explode; 68.4-69.0 s, before the
+blow-off), voice about 10 dB above the bed, bed ducked under the voice.
+Mastering to -14 LUFS happens in mux.sh.
 """
 import os, sys, json
 import numpy as np
@@ -26,7 +27,6 @@ T, VO, BPM = TL['T'], TL['VO'], TL['BPM']
 
 BEAT = 60.0 / BPM   # 0.625 s
 BAR = 4.0 * BEAT    # 2.50 s
-SIXTEENTH = BEAT / 4.0
 N = int((DUR + 1.0) * SR)
 rng = np.random.default_rng(1282)
 
@@ -41,7 +41,7 @@ def gliss(f0, f1, d, gain=1.0):
     phase = 2 * np.pi * (f0 * tt + (f1 - f0) * tt ** 2 / (2 * d))
     return np.sin(phase).astype(np.float32) * env_exp(d, d * 0.6) * gain
 
-SILENCES = [(27.5, 28.7), (57.5, 58.5)]   # before the plug seats; before the pads light
+SILENCES = [(33.4, 34.0), (68.4, 69.0)]   # before the explode; before the blow-off
 def bed_gain(t):
     g = 1.0
     for a, bnd in SILENCES:
@@ -51,40 +51,43 @@ def bed_gain(t):
         g *= max(0.0, 1.0 - (t - T['card']) / 4.0)
     return g
 
-# ---------------- Bed: vibraphone plucks + pizzicato bass + plotter tick ----------------
+# ---------------- Bed: marimba + vibraphone + round bass + kick/claves ----------------
 bed = buf()
-# Vibraphone: sparse D-minor-pentatonic phrase, one pluck per beat on the half-bars
-PHRASE = [587.33, 698.46, 880.0, 698.46, 523.25, 587.33, 440.0, 523.25,
-          587.33, 880.0, 1046.5, 698.46, 587.33, 523.25, 440.0, 349.23]
+# Marimba: D-major phrase, one pluck per beat (D F# A B C# D E F#)
+PHRASE = [587.33, 739.99, 880.0, 987.77, 1108.7, 1174.7, 1318.5, 1174.7,
+          1108.7, 987.77, 880.0, 739.99, 587.33, 659.25, 739.99, 587.33]
 for i, f in enumerate(PHRASE):
-    t0 = 2.0 + i * BAR / 2.0
-    if t0 > 66.0:
+    t0 = 2.0 + i * BEAT
+    if t0 >= T['card']:
         break
-    x = tone(f, 0.9, 0.45, 0.16) + tone(f * 2.0, 0.9, 0.20, 0.05)
-    add(bed, x, t0, 1.0, -0.2 if i % 2 == 0 else 0.2)
-# Pizzicato bass: D2 on bar starts, A2 on beat 3
-for bar in range(30):
+    add(bed, tone(f, 0.5, 0.22, 0.16) * bed_gain(t0), t0, 1.0, 0.0)
+# Vibraphone: sparse chord tones on the half-bars (D major 7)
+for i, f in enumerate([1174.7, 987.77, 880.0, 739.99]):
+    t0 = 4.0 + i * BAR * 2
+    if t0 >= T['card']:
+        break
+    add(bed, tone(f, 1.2, 0.6, 0.10) * bed_gain(t0), t0, 1.0, 0.0)
+# Round bass: roots per bar (D A Bm G, repeating)
+ROOTS = [73.42, 110.0, 98.0, 98.0, 73.42, 110.0, 98.0, 82.41]
+for i, f in enumerate(ROOTS):
+    t0 = i * BAR * 2
+    if t0 >= T['card']:
+        break
+    add(bed, tone(f, 1.8, 0.5, 0.22) * bed_gain(t0), t0, 1.0, 0.0)
+# Kick on 1 and 3, claves on 2 and 4 (soft, dry)
+for bar in range(36):
     t0 = bar * BAR
-    if t0 > 70.0:
+    if t0 >= T['card']:
         break
-    add(bed, tone(73.42, 0.4, 0.22, 0.28), t0, 1.0, -0.1)
-    add(bed, tone(110.0, 0.35, 0.20, 0.20), t0 + 2 * BEAT, 1.0, 0.1)
-# Plotter tick in 16ths: the pen ticking as the drawing writes itself
-for i in range(int(DUR / SIXTEENTH)):
-    t0 = i * SIXTEENTH
-    if t0 > 73.0:
-        break
-    add(bed, tone(2400.0, 0.03, 0.012, 0.035), t0, 1.0, 0.5 if i % 4 == 0 else -0.5)
-# One bright chord at the end card (D major): bowed vibraphone
-for f, g in [(293.66, 0.20), (369.99, 0.15), (440.0, 0.15), (587.33, 0.10)]:
-    add(bed, tone(f, 2.5, 1.6, g), T['card'], 1.0)
-for i, f in enumerate([1174.66, 1567.98, 1760.0]):
-    add(bed, tone(f, 0.6, 0.25, 0.06), T['card'] + 0.4 + i * 0.35, 1.0)
-
-# Apply the bed gain envelope (near-silences + end-card fade)
-env = np.array([bed_gain(i / SR) for i in range(N)], dtype=np.float32)
-env = uniform_filter1d(env, size=int(0.08 * SR))
-bed *= env[:, None]
+    for b, g in [(0, 0.30), (2, 0.30)]:
+        add(bed, tone(55.0, 0.18, 0.07, g) * bed_gain(t0 + b * BEAT), t0 + b * BEAT, 1.0, 0.0)
+    for b in [1, 3]:
+        add(bed, tone(2000.0, 0.03, 0.012, 0.06) * bed_gain(t0 + b * BEAT), t0 + b * BEAT, 1.0, 0.0)
+# End card: D-major chord + glockenspiel sparkle
+for f, g in [(587.33, 0.20), (739.99, 0.18), (880.0, 0.16)]:
+    add(bed, tone(f, 4.0, 1.5, g), T['card'], 1.0, 0.0)
+for i, f in enumerate([1174.7, 1318.5, 1568.0]):
+    add(bed, tone(f, 0.8, 0.4, 0.12), T['card'] + 0.4 + i * 0.3, 1.0, 0.0)
 
 # ---------------- Foley from events.json ----------------
 foley = buf()
@@ -92,41 +95,78 @@ for e in EV:
     typ, t0 = e['type'], float(e['t'])
     d = float(e.get('d', 0.0))
     pan = float(e.get('pan', 0.0))
-    if typ == 'sweep':
-        # the section plane sweeping across the barrel: soft filtered noise, L->R
-        sw = bp(noise(d + 0.2), 300, 2400) * env_exp(d + 0.2, 0.5) * 0.35
-        add(foley, sw, t0, 1.0, pan)
-        add(foley, gliss(220.0, 440.0, d, 0.10), t0, 1.0, pan)
-    elif typ == 'type':
-        # plotter writing the title: a run of short pen ticks
-        n = max(1, int(d / 0.07))
-        for i in range(n):
-            add(foley, tone(1800.0, 0.03, 0.012, 0.12), t0 + i * 0.07, 1.0, pan)
-    elif typ == 'tick':
-        # a single glockenspiel tick (a label lands, a pad lights)
-        g = 0.22 if e.get('accent') else 0.14
-        add(foley, tone(2093.0, 0.25, 0.12, g), t0, 1.0, pan)
-    elif typ == 'lift':
-        # the door lifting out: airy whoosh, rising
-        whoosh = bp(noise(d + 0.3), 500, 4000) * env_exp(d + 0.3, 0.45) * 0.4
-        add(foley, whoosh, t0, 1.0, pan)
-        add(foley, gliss(330.0, 660.0, d, 0.08), t0, 1.0, pan)
-    elif typ == 'zip':
-        # the plug sliding in from inside: a zip of rising bandpassed noise
-        z = bp(noise(d + 0.2), 400, 3200) * env_exp(d + 0.2, 0.7) * 0.35
+    if typ == 'title':
+        for i in range(6):
+            add(foley, tone(1800.0, 0.03, 0.012, 0.10), t0 + i * 0.07, 1.0, pan)
+    elif typ == 'doorOut':
+        # the active door sliding away: a soft dry slide
+        z = bp(noise(1.0), 500, 3000) * env_exp(1.0, 0.45) * 0.25
         add(foley, z, t0, 1.0, pan)
-        add(foley, gliss(180.0, 520.0, d, 0.12), t0, 1.0, pan)
+    elif typ == 'wider':
+        # the wider-than-the-hole callout: one dry tick
+        add(foley, tone(1800.0, 0.05, 0.02, 0.22), t0, 1.0, pan)
+    elif typ == 'pressure':
+        # cabin air pressing the plug outward: a low airy swell
+        sw = bp(noise(2.0), 200, 1200) * env_exp(2.0, 0.8) * 0.22
+        add(foley, sw, t0, 1.0, pan)
+    elif typ == 'pad':
+        # one stop pad lights: a short metallic tick, panned across the rim
+        p = -0.8 + (e.get('n', 0) / 11.0) * 1.6
+        add(foley, tone(2093.0, 0.25, 0.12, 0.20), t0, 1.0, p)
+        add(foley, tone(1568.0, 0.15, 0.08, 0.10), t0, 1.0, p)
+    elif typ == 'strain':
+        # the plug straining against the pads: a low creak (filtered noise swell)
+        cr = bp(noise(1.5), 120, 600) * env_exp(1.5, 0.6) * 0.30
+        add(foley, cr, t0, 1.0, pan)
+        add(foley, gliss(90.0, 70.0, 1.5, 0.12), t0, 1.0, pan)
+    elif typ == 'boltOut':
+        # the four bolts lifting out together: a metallic clink
+        add(foley, tone(2500.0, 0.05, 0.02, 0.30), t0, 1.0, pan)
+        add(foley, tone(1200.0, 0.2, 0.08, 0.18), t0 + 0.05, 1.0, pan)
+    elif typ == 'slide':
+        # the plug sliding up off the pads: a dry metal slide
+        z = bp(noise(1.2), 600, 3600) * env_exp(1.2, 0.5) * 0.32
+        add(foley, z, t0, 1.0, pan)
+        add(foley, gliss(220.0, 520.0, 1.2, 0.10), t0, 1.0, pan)
+    elif typ == 'lift':
+        # the plug lifting clear: an airy whoosh, rising
+        whoosh = bp(noise(1.5), 500, 4000) * env_exp(1.5, 0.45) * 0.35
+        add(foley, whoosh, t0, 1.0, pan)
+        add(foley, gliss(330.0, 660.0, 1.5, 0.08), t0, 1.0, pan)
+    elif typ == 'dive':
+        # the camera diving into the gap: a swoosh starting just before
+        whoosh = bp(noise(1.0), 400, 3200) * env_exp(1.0, 0.4) * 0.30
+        add(foley, whoosh, t0, 1.0, pan)
+    elif typ == 'return':
+        # the plug settling back: a soft thud
+        add(foley, tone(55.0, 0.5, 0.18, 0.5), t0, 1.0, pan)
+        add(foley, tone(1200.0, 0.1, 0.04, 0.15), t0, 1.0, pan)
+    elif typ == 'boltIn':
+        # one bolt seating: a click + a low thock
+        add(foley, tone(2500.0, 0.04, 0.015, 0.35), t0, 1.0, pan)
+        add(foley, tone(180.0, 0.15, 0.06, 0.25), t0, 1.0, pan)
     elif typ == 'seat':
-        # the plug seats: a click, a low knock, and a short metallic ring
+        # all four home: a click, a low knock, a short metallic ring
         add(foley, tone(2500.0, 0.04, 0.015, 0.4), t0, 1.0, pan)
         add(foley, tone(55.0, 0.5, 0.18, 0.6), t0, 1.0, pan)
         for f, g in [(523.25, 0.25), (791.0, 0.15)]:
             add(foley, tone(f, 0.9, 0.35, g), t0, 1.0, pan)
-    elif typ == 'ruler':
-        # the dimension line / title-block rules growing: a ratchet of ticks
-        n = max(1, int(d / 0.09))
-        for i in range(n):
-            add(foley, tone(1500.0, 0.03, 0.012, 0.10), t0 + i * 0.09, 1.0, pan)
+    elif typ == 'ghost':
+        # the bolts ghosting out: a soft shimmer (high, quiet)
+        add(foley, tone(3136.0, 0.8, 0.4, 0.08), t0, 1.0, pan)
+        add(foley, tone(2637.0, 0.8, 0.4, 0.06), t0 + 0.1, 1.0, pan)
+    elif typ == 'ratchet':
+        # one ratchet step: a short dry metallic click
+        add(foley, tone(1800.0, 0.05, 0.02, 0.28), t0, 1.0, pan)
+        add(foley, tone(900.0, 0.08, 0.03, 0.15), t0, 1.0, pan)
+    elif typ == 'blowOff':
+        # the panel blowing clean off: a big whoosh + a bang
+        whoosh = bp(noise(1.2), 300, 5000) * env_exp(1.2, 0.35) * 0.55
+        add(foley, whoosh, t0, 1.0, pan)
+        add(foley, tone(50.0, 0.8, 0.25, 0.8), t0, 1.0, pan)
+        add(foley, tone(3000.0, 0.06, 0.02, 0.35), t0, 1.0, pan)
+    elif typ == 'card':
+        pass
 
 # ---------------- Voice ----------------
 voice = buf()

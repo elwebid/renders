@@ -1,5 +1,5 @@
 #!/bin/sh
-# One-command build: What a Door Plug Actually Is · Episode 3, Scene 3 (75.0 s · 1920x1080 · 24 fps)
+# One-command build: The Stop-Pad Paradox & 4 Missing Bolts · Episode 3, Scene 3 (REDO) (90.0 s · 1920x1080 · 24 fps)
 # Usage: sh films/ep03-scene-03/build.sh   (or: sh build.sh from this folder)
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -28,7 +28,7 @@ if [ ! -f "$HERE/fonts/IBMPlexSans.ttf" ] || [ ! -f "$HERE/fonts/IBMPlexMono.ttf
 fi
 
 # 2. Voice synthesis (en-US-BrianMultilingualNeural, +10%) + Whisper small.en verification
-if [ "${VOICE:-0}" = "1" ] || [ ! -f "$HERE/voice/v05.wav" ]; then
+if [ "${VOICE:-0}" = "1" ] || [ ! -f "$HERE/voice/v09.wav" ]; then
   "$PY" core/tts/tts_zh.py "$HERE/voice/lines.json" "$HERE/voice" --voice en-US-BrianMultilingualNeural --rate +10%
 fi
 WHISPER_MODEL=small.en "$PY" core/tts/asr_check.py "$HERE/voice/lines.json" "$HERE/voice" --lang en
@@ -43,17 +43,19 @@ node core/render/events.mjs "$HERE"
 # 4. Score + procedural foley + narration mix
 "$PY" "$HERE/mix.py" "$HERE/out/mix.wav"
 
-# 5. Render 75.0 s 1920x1080 24 fps picture (skipped if SKIP_VIDEO=1 and out/video.mp4 already exists)
+# 5. Render 90.0 s 1920x1080 24 fps picture (skipped if SKIP_VIDEO=1 and out/video.mp4 already exists)
+# NOTE: picture renders go through GitHub Actions (elwebid/renders) — see AGENTS.md.
+# Local video.mjs is for proof checks only.
 if [ "${SKIP_VIDEO:-0}" != "1" ] || [ ! -f "$HERE/out/video.mp4" ]; then
   node core/render/video.mjs "$HERE" --fps 24 --workers "$WORKERS" --out "$HERE/out/video.mp4"
 fi
 
-# 6. Master to -14 LUFS (grain=0: flat line-art style, no film grain)
+# 6. Master to -14 LUFS (grain=0: studio packshot, no film grain)
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/$NAME.mp4" 24 0
 
-# 7. Clean signature poster frame (stop pads lighting, with the pressure arrows, without subtitles)
-node core/render/still.mjs "$HERE" 60.0 --q 'nosub=1&jit=2' --prefix poster_ --out "$HERE/out"   # jit=2: a full-jit still exceeds Playwright's 30 s evaluate timeout on this VM's SwiftShader
-ffmpeg -v error -y -i "$HERE/out/poster_60.jpg" -q:v 2 "$HERE/poster.jpg"
+# 7. Poster: extract from the delivered MP4 (a local still.mjs poster exceeds
+# Playwright's 30 s screenshot timeout on this VM's SwiftShader — see Scene 3).
+# ffmpeg -ss 60 -i "$HERE/$NAME.mp4" -vframes 1 "$HERE/out/poster_60.jpg"
 
 # 8. Final mastered MP4 verification (final mix speech check)
 "$PY" "$HERE/tools/final_asr.py" "$HERE/$NAME.mp4"
