@@ -1,33 +1,108 @@
-# Treatment — Episode 3, Scene 1: The Door Plug (Alaska Airlines Flight 1282)
+# TREATMENT — Episode 3, Scene 1 (REDO): "Four Missing Bolts"
 
-**Style:** Radar Sweep Documentary (`styles/dark-documentary`) — black ground, scan reveal, echo geometry, instrument readings, one warm accent, two near-silences. 45.0 s, 1920×1080, 24 fps, narration `en-US-BrianMultilingualNeural` at +10%, mastered −14 LUFS.
+45 s, 16:9 (1920x1080), 24 fps, `styles/dark-documentary`, Brian −14 LUFS.
+This is a REDO of the delivered v1 Scene 1 (Canvas 2D, preserved at
+`~/workspace/ep03/ep03-scene-01-v1/`). The redo follows the Zero-Margin
+ruleset installed 2026-12-02: Rule 2 — the style's §10 engine is three.js
+WebGL2, never downgraded; Rule 8 — narration at 0.2 s, a visual beat every
+5–8 s, 0.6 s pauses at ellipses; Rule 6 — 3 keyframe stills inspected
+before export. The v1 script is replaced by the crisis-first script in the
+brief (narration at 0.2 s, Frame 1 in motion matching the thumbnail).
 
-## The question
+## Structure (chosen): the scan finds the plug, the plug lets go
 
-A two-month-old jet, flying cleanly, loses a 63-pound piece of its own wall six minutes after takeoff — and nobody dies. The scene must make the viewer feel the ordinariness of the climb before the wall opens, then land the two facts that carry the whole episode: seat 26A was empty, and four bolts were missing from day one.
+Three candidates considered:
+1. **The scan finds the plug, the plug lets go (CHOSEN)** — one continuous
+   shot: the scan reveals the climbing fuselage, the plug tears out on the
+   narration, the bolt holes flash, the paradox lands on the end card.
+2. Radar scope + altitude trace (rejected: that was Scene 6's instrument
+   pair; this scene needs the aircraft itself, Frame 1 matching the
+   thumbnail).
+3. Paper trail of the factory (rejected: that is Scene 5's archive table;
+   the cold open needs motion, not documents).
 
-## Three candidate structures
+Beats (film t, narration):
+- 0.0–0.2: black. The scan ignites at 0.2 with the first word. Frame 1 is
+  already in motion: the scan plane is mid-sweep across the fuselage.
+- 0.2–8: the scan reveals the climbing fuselage (nose → mid-cabin), cold
+  rim, range rings around the plug station, survey grid on the cloud deck
+  below. Title "Four Missing Bolts" written by the scan bar. Big reading
+  "14,830 FT" counts in. (v01: the four bolts were missing from the day
+  it left the factory... 153 flights without a warning.)
+- 8–14: the scan reaches the mid-cabin plug. On "tore straight off" the
+  plug lifts radially outward with wireframe motion-echoes, a struck
+  metallic ring and a radial ping. The cutout goes black. Reading:
+  "63 LB · MID-CABIN DOOR PLUG" + "ROW 26". (v02)
+- 14–22: the camera pulls back a touch; the 4 bolt-hole markers flash
+  crimson (#FF8C78), one per beat, at the empty bolt positions. Readings:
+  "177 ABOARD" / "0 FATALITIES" / "SEAT 26A · EMPTY". (v03)
+- 22–32: the 153 counter: "153" counts up beside "FLIGHTS · WITHOUT FOUR
+  ESSENTIAL BOLTS". The fuselage holds, scanned, echoes fading. (v04
+  first half: the report, the paradox.)
+- 32–45: the scan rewrites — the fuselage dims to echoes; the end card:
+  "WHAT HELD AN UNBOLTED DOOR SHUT FOR TWO MONTHS?" / "AND WHY DID IT
+  SUDDENLY LET GO ON FLIGHT 154?" Source tag lower-left: "FORENSIC
+  RECONSTRUCTION · NTSB AIR-25-04". Echoes fade to black from 44.5.
+  (v04 second half.)
 
-1. **Climb → blowout → seat → question.** The climb is the long shot (0–15 s), the blowout is a hard cut, the empty seat is the emotional beat, the bolt count is the closing question. Chosen: it follows the narration exactly and spends the most time where the facts are (the climb that looked normal).
-2. **Cold open on the hole, then rewind.** Opens on the empty fuselage frame, then rewinds to the climb. Rejected: the hole means nothing until the viewer has seen the jet whole and climbing.
-3. **Investigation-first.** Opens on the NTSB report and the bolt count, then reconstructs the flight. Rejected: it answers the question before asking it, and the scene's job is to ask it.
+Visual beats (Rule 8, every 5–8 s): scan ignite 0.2; fuselage met ~2.0;
+title ~4.0; plug tear ~10; radial ping ~13; bolt markers 16/19/22;
+153 counter ~27; end card ~36; fade to black 44.5.
 
-## Chosen structure (45.0 s)
+## Engine
 
-| Beat | Time | Picture | Voice |
-|---|---|---|---|
-| Scan reveal | 0–0.75 | Black; the scan ignites, sweeps left to right, the 737 profile resolves into echo lines; range rings | — |
-| The climb | 0.75–14.4 | The jet climbs through the frame; altitude telemetry counts 0 → 14,830 FT; title writes in by the scan bar | v01 — the ordinary climb |
-| The beat before | 14.4–15.5 | Near-silence 1; the bed drops away; the scan holds | — |
-| The blowout | 15.5–22.0 | Hard cut; the plug panel (warm accent) tears away with wireframe after-images; radial ping from the hole; red readout: LEFT MED PLUG SEPARATION · RAPID DECOMPRESSION; altitude freezes at 14,830 | v02 — without warning |
-| The empty seat | 23.0–29.1 | Fuselage row strip 24–28; seat 26A outlined, UNOCCUPIED; 177 ABOARD · 0 FATALITIES | v03 — everybody survived |
-| The question | 30.0–44.4 | Near-silence 2 (29.2–30.0); comparison panel: 4 BOLTS MISSING FROM DAY ONE beside 153 FLIGHTS; the question holds | v04 — the NTSB report and the baffling question |
-| End card | 43.5–45.0 | THE DOOR PLUG · EPISODE 3; echoes fade to black | — |
+three.js WebGL2 per §10 — NOT the v1 Canvas 2D build. Adapted from the
+demo's scan shader (shared uniforms S/SP/D/BI/RL/AMB, `scanD()` two-scan
+function, `surfMat` with rim `(1 − n·v)³`, `lineMat` additive edges,
+`ghostMat` motion echoes) and its overlay (`scanWrite` text written by a
+scan bar). Fuselage + plug geometry reuses the Scene 4 model (same units:
+1 unit = 10 mm, barrel radius 188, cutout th −0.07…0.31), re-skinned with
+the scan shader; the studio packshot lighting, PBR materials and post
+are replaced by the scan + cold rim + echoes. EffectComposer bloom per
+§10, kept cheap (PR=1, no MSAA — see Staging). One WebGL canvas (no scan
+wipes in a single-shot scene) + 2D overlay canvas for type and subtitles.
+NOGL fast path for readcheck (three.js rule from Episode 3).
 
-## Style discipline
+Palette: ground black; echo #B3DBFF; scan front white; one warm accent
+#F2C48D for the plug (the target); warning red #FF8C78 only for the
+bolt-hole markers and the over-limit readouts; text #EEF2F6 / #C4CED8 /
+#96A2B0. Dusk sky (Jan 5, 17:07 PST — sunset ~16:40 in Portland): deep
+night blue-black above, cloud deck below, stars that never flicker
+(camera translates only, never rotates).
 
-- One warm accent only: the plug panel and the number 153. Warning red only on the separation readout.
-- Every number is a reading next to its object (altitude on the climb gauge, 177 aboard on the manifest line, 4 and 153 on the comparison panel). No invented numbers: the altitude trace is the verified 14,830 ft; the cabin-pressure trace is shown crossing a threshold line with no scale.
-- No cross-dissolves: scan wipes, a hard cut on the blowout, scan rewrites.
-- Source tag lower-left throughout: `FORENSIC RECONSTRUCTION · NTSB AIR-25-04 (JUN 2025)`.
-- The aircraft is a line-drawn side profile built from published dimensions (737-9, 42.1 m long) — recognisable parts (nose, cockpit windows, wing and engines, tail fin), not boxes. The film says on screen that it is a reconstruction.
+Type: title Plex Sans 200, 50–70 px, sentence case, never centred;
+readings Plex Mono 300, 14–17 px, all caps, tracked; big numbers thin
+sans 50–150 px. Every text written by a scan bar (clip grows left to
+right, 1 px bright edge). Subtitles bottom-left, English-only, 30 px
+(the Episode 3 form), dark plate, warm left edge. Source tag lower-left
+mono 15 px, as briefed.
+
+Sound: dark-documentary palette (Scene 6's mix adapted): low strings +
+bowed vibraphone, wind, sonar ping per scan surge, struck metallic ring
+at the plug tear, quindar beeps for readings, two near-silences (before
+the plug tear, before the end card), voice ~10 dB above bed, −14 LUFS.
+
+## Staging (final, after stills rounds)
+
+Accepted 2026-12-02 after 6 stills rounds (r1–r6). Keyframes inspected: 0.5 (Frame 1 in motion),
+5.0 (scan + title), 13.5 (altitude reading), 18.5 (the tear), 23.0/25.5 (bolt markers),
+28.0 (leader line), 31.0 (AIR-25-04), 44.0 (end card).
+
+- Camera: CAM0 (800, 910, 1600), LOOK0 (0, 0, 0), fov 34 → 30, translation-only dolly.
+  Whole aircraft fits with sky around it; fuselage ~31% of frame height at key moments.
+- Scan: ignites at S = −350 (already past the nose, so Frame 1 is in motion), sweeps to +700
+  by ~17 s in beat surges (0.625 s). Nose cone reads as a proper rounded nose with panel grid.
+- Windows on the near side (th −0.55); wing at z +120; lathe profiles with rotateZ(−π/2).
+- Skin base 0.03, AMB 0.22 — the unscanned body stays dark per the style but readable as a
+  silhouette with a cold rim; §9 "too dark to read" avoided by the rim + readings.
+- The tear (17.64, on the word "tore"): plug lifts 150 + 40 drift, warm (GLINT), with two
+  wireframe motion-echo ghosts; it stays in frame through 31 s. Cutout reads dark with the
+  frame beams (gain 1.2) around it and the 12 stop pads visible.
+- Bolt markers: 4 crimson rings (r 10, tube 1.8) + centre dots at the empty bolt holes,
+  flashing one per 1.5 s from 21.0, holding dim after. Leader line "4 BOLTS · MISSING"
+  points at the cutout station (fixed: proj() of the world point — the first build
+  destructured world coords directly, pointing at the frame edge).
+- Readings: 153 (6.2–12.0, ticking count-up, id null), 14,830 FT (13.0–17.0),
+  63 LB (17.64–21.0), 177 ABOARD · 0 FATALITIES / SEAT 26A · EMPTY (21.0–27.0),
+  AIR-25-04 (27.5–36.0). End card plate widened to 1420 so Q1 fits inside it.
+- Stills cost ~1.3–1.8 s each locally (scan shader, PR=1, no MSAA) — cheap; workers=2 is safe.

@@ -1,62 +1,62 @@
 [
   {
     "id": "v01_1",
-    "t0": 0.71,
-    "t1": 6.09,
-    "en": "Six minutes after taking off from Portland on January 5, 2024,"
+    "t0": 0.16,
+    "t1": 6.06,
+    "en": "Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory..."
   },
   {
     "id": "v01_2",
-    "t0": 6.13,
-    "t1": 9.99,
-    "en": "a two-month-old Boeing 737 MAX 9 was climbing cleanly"
-  },
-  {
-    "id": "v01_3",
-    "t0": 10.03,
-    "t1": 15.151,
-    "en": "through 14,830 feet with 177 people on board."
+    "t0": 6.1,
+    "t1": 9.673,
+    "en": "and yet it flew 153 normal flights without a single warning."
   },
   {
     "id": "v02_1",
-    "t0": 15.46,
-    "t1": 19.02,
-    "en": "Without warning, a 63-pound section of the fuselage wall"
+    "t0": 9.76,
+    "t1": 15.54,
+    "en": "Then, six minutes after takeoff from Portland at 14,830 feet,"
   },
   {
     "id": "v02_2",
-    "t0": 19.06,
-    "t1": 22.723,
-    "en": "right beside Row 26 tore open into the night sky."
+    "t0": 15.58,
+    "t1": 19.993,
+    "en": "a 63-pound section of the cabin wall tore straight off beside Row 26."
   },
   {
     "id": "v03_1",
-    "t0": 22.96,
-    "t1": 25.71,
-    "en": "Remarkably, every single person survived — in large part"
+    "t0": 20.16,
+    "t1": 25.02,
+    "en": "Every single one of the 177 people on board survived—"
   },
   {
     "id": "v03_2",
-    "t0": 25.75,
-    "t1": 29.808,
-    "en": "because seat 26A, right next to the hole, was empty."
+    "t0": 25.06,
+    "t1": 27.38,
+    "en": "largely because seat 26A was empty."
   },
   {
     "id": "v04_1",
-    "t0": 29.96,
-    "t1": 35.3,
-    "en": "On June 24, 2025, the NTSB adopted its final report, AIR-25-04 —"
+    "t0": 27.46,
+    "t1": 34.7,
+    "en": "When the NTSB released its final report, AIR-25-04,"
   },
   {
     "id": "v04_2",
-    "t0": 35.34,
-    "t1": 40.66,
-    "en": "and answered a baffling question: if four critical bolts were missing from day one,"
+    "t0": 34.74,
+    "t1": 37.86,
+    "en": "investigators solved the strangest paradox of the entire case:"
   },
   {
     "id": "v04_3",
-    "t0": 40.7,
+    "t0": 37.9,
+    "t1": 40.42,
+    "en": "what held an unbolted door shut for two months..."
+  },
+  {
+    "id": "v04_4",
+    "t0": 40.46,
     "t1": 42.9,
-    "en": "how did this jet fly 153 times before the wall blew out?"
+    "en": "and why did it suddenly let go on Flight 154?"
   }
 ]

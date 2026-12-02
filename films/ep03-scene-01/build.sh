@@ -1,5 +1,5 @@
 #!/bin/sh
-# One-command build: The Door Plug · Episode 3, Scene 1 (45.0 s · 1920x1080 · 24 fps)
+# One-command build: Four Missing Bolts · Episode 3, Scene 1 (REDO) (45.0 s · 1920x1080 · 24 fps)
 # Usage: sh films/ep03-scene-01/build.sh   (or: sh build.sh from this folder)
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -17,13 +17,14 @@ export LEMO_ANGLE
 cd "$LIB"
 mkdir -p "$HERE/out" "$HERE/stills" "$HERE/voice" "$HERE/fonts"
 
-# 1. Self-hosted OFL fonts (IBM Plex Sans & JetBrains Mono)
-if [ ! -f "$HERE/fonts/IBMPlexSans.ttf" ] || [ ! -f "$HERE/fonts/JetBrainsMono.ttf" ]; then
+# 1. Self-hosted OFL fonts (IBM Plex Sans & IBM Plex Mono)
+if [ ! -f "$HERE/fonts/IBMPlexSans.ttf" ] || [ ! -f "$HERE/fonts/IBMPlexMono.ttf" ] || [ ! -f "$HERE/fonts/IBMPlexMono-SemiBold.ttf" ]; then
   GF="https://github.com/google/fonts/raw/main/ofl"
   curl -sfL -o "$HERE/fonts/IBMPlexSans.ttf" "$GF/ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf"
   curl -sfL -o "$HERE/fonts/OFL-ibmplexsans.txt" "$GF/ibmplexsans/OFL.txt"
-  curl -sfL -o "$HERE/fonts/JetBrainsMono.ttf" "$GF/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
-  curl -sfL -o "$HERE/fonts/OFL-jetbrainsmono.txt" "$GF/jetbrainsmono/OFL.txt"
+  curl -sfL -o "$HERE/fonts/IBMPlexMono.ttf" "$GF/ibmplexmono/IBMPlexMono-Regular.ttf"
+  curl -sfL -o "$HERE/fonts/IBMPlexMono-SemiBold.ttf" "$GF/ibmplexmono/IBMPlexMono-SemiBold.ttf"
+  curl -sfL -o "$HERE/fonts/OFL-ibmplexmono.txt" "$GF/ibmplexmono/OFL.txt"
 fi
 
 # 2. Voice synthesis (en-US-BrianMultilingualNeural, +10%) + Whisper small.en verification
@@ -36,23 +37,25 @@ WHISPER_MODEL=small.en "$PY" core/tts/asr_check.py "$HERE/voice/lines.json" "$HE
 node "$HERE/tools/export.mjs" "$HERE"
 "$PY" core/render/srt.py "$HERE/out/cues_srt.json" "$HERE/subtitles_en.srt"
 node "$HERE/tools/subcheck.mjs" "$HERE"
-node core/render/readcheck.mjs "$HERE" --step 0.1 > "$HERE/out/readcheck.txt" && echo "readcheck ok" || { tail -20 "$HERE/out/readcheck.txt"; exit 1; }
+node core/render/readcheck.mjs "$HERE" --step 0.1 --q 'nogl=1' > "$HERE/out/readcheck.txt" && echo "readcheck ok" || { tail -20 "$HERE/out/readcheck.txt"; exit 1; }
 node core/render/events.mjs "$HERE"
 
 # 4. Score + procedural foley + narration mix
 "$PY" "$HERE/mix.py" "$HERE/out/mix.wav"
 
 # 5. Render 45.0 s 1920x1080 24 fps picture (skipped if SKIP_VIDEO=1 and out/video.mp4 already exists)
+# NOTE: picture renders go through GitHub Actions (elwebid/renders) — see AGENTS.md.
+# Local video.mjs is for proof checks only.
 if [ "${SKIP_VIDEO:-0}" != "1" ] || [ ! -f "$HERE/out/video.mp4" ]; then
   node core/render/video.mjs "$HERE" --fps 24 --workers "$WORKERS" --out "$HERE/out/video.mp4"
 fi
 
-# 6. Master to -14 LUFS (grain=0: flat vector style, no film grain)
+# 6. Master to -14 LUFS (grain=0: dark documentary, no film grain)
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/$NAME.mp4" 24 0
 
-# 7. Clean signature poster frame (climb at 8.0 s, without subtitles)
-node core/render/still.mjs "$HERE" 8.0 --q 'nosub=1' --prefix poster_ --out "$HERE/out"
-ffmpeg -v error -y -i "$HERE/out/poster_8.jpg" -q:v 2 "$HERE/poster.jpg"
+# 7. Poster: extract from the delivered MP4 (a local still.mjs poster exceeds
+# Playwright's 30 s screenshot timeout on this VM's SwiftShader — see Scene 3).
+# ffmpeg -ss 60 -i "$HERE/$NAME.mp4" -vframes 1 "$HERE/out/poster_60.jpg"
 
 # 8. Final mastered MP4 verification (final mix speech check)
 "$PY" "$HERE/tools/final_asr.py" "$HERE/$NAME.mp4"

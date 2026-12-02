@@ -1,548 +1,572 @@
-// The Door Plug: Episode 3, Scene 1 — Alaska Airlines Flight 1282 (45.0 s, 1920x1080, 24 fps)
-// Radar Sweep Documentary grammar, Canvas 2D, deterministic render(t).
-// Black until a scan passes. The 737 profile resolves into echo lines; the altitude
-// telemetry counts to 14,830 ft; at 15.5 s a hard cut tears the plug out (warm accent);
-// seat 26A is empty; the film ends on the comparison 4 bolts / 153 flights.
-import { T, DUR, VO } from './timeline.js';
+// Episode 3, Scene 1 (REDO) — "Four Missing Bolts" (45.00 s)
+// dark-documentary, three.js WebGL2 per STYLE.md §10 (Rule 2 — never downgrade).
+// The scan reveals a climbing 737 at 14,830 ft; the mid-cabin plug tears out
+// on the narration; the four empty bolt holes flash crimson.
+// Units: 1 unit = 10 mm (fuselage radius 188 = Ø 3.76 m). Geometry reuses the
+// Scene 4 model (cylSeg barrel + plug + pads), re-skinned with the demo's
+// scan shader; the studio packshot lighting and PBR are gone.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { clamp, lerp, seg, ss, eio, eo } from '/core/lib.js';
+import * as TL from './timeline.js';
 
-const Q = new URLSearchParams(location.search);
-const NOSUB = Q.get('nosub') === '1';
+const { T, DUR, VO, READS, ENDCARD } = TL;
 const W = 1920, H = 1080;
-const cv = document.getElementById('c');
-const ctx = cv.getContext('2d');
+const Q = new URLSearchParams(location.search);
+const NOGL = Q.get('nogl') === '1';   // readcheck fast path: TEXTS only, no WebGL
+const JIT = +(Q.get('jit') || 1);      // pixel ratio; default 1 (SwiftShader)
 
-// ---------- palette (STYLE.md §3) ----------
-const C = {
-  echo: '#B3DBFF', scan: '#FFFFFF', warm: '#F2C48D', red: '#FF8C78',
-  t1: '#EEF2F6', t2: '#C4CED8', t3: '#96A2B0',
-  grid: 'rgba(179,219,255,0.10)', ring: 'rgba(179,219,255,0.35)',
-  plate: 'rgba(5,8,12,0.72)',
+// ---------- renderer / post ----------
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(JIT); renderer.setSize(W, H);
+renderer.toneMapping = THREE.NoToneMapping;
+document.getElementById('stage').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+const camera = new THREE.PerspectiveCamera(34, W / H, 2.5, 30000);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * JIT, H * JIT, { type: THREE.HalfFloatType, samples: 0 }));
+composer.setPixelRatio(JIT); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.5, 0.6));
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, fade: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform sampler2D tDiffuse; uniform float fade;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+      vec2 q = vUv - .5; c *= 1. - dot(q, q) * 0.85;
+      c = c / (1. + c * 0.25);
+      c *= fade;
+      c += (h(gl_FragCoord.xy) - .5) * (1.0 / 255.);
+      gl_FragColor = vec4(max(c, 0.), 1.); }`,
+});
+composer.addPass(grade);
+
+// ---------- scan uniforms (demo grammar) ----------
+const scanDir = new THREE.Vector2(1, 0);   // the scan sweeps along the fuselage axis (+X)
+const U = {
+  S: { value: -700 }, SP: { value: -1e6 }, D: { value: scanDir }, BI: { value: 0 }, RL: { value: 1 }, AMB: { value: 0.22 }, CB: { value: 1 },
+  DAYA: { value: 0 }, GLINT: { value: 0 },
+  L: { value: new THREE.Vector3(-0.55, 0.62, 0.56).normalize() },
+  tel: { value: new THREE.Vector2(0, 0) },
+  camPos: { value: new THREE.Vector3() },
+  PR_: { value: 0 }, PA: { value: 0 },
 };
+const SCAN_GLSL = /* glsl */`
+  uniform float S; uniform float SP; uniform vec2 D; uniform float BI; uniform float RL; uniform float AMB; uniform float DAYA; uniform float GLINT;
+  uniform vec3 L; uniform vec2 tel; uniform vec3 camPos;
+  uniform float PR_; uniform float PA;
+  float scanD(vec3 wp){ float x = dot(wp.xz, D); float d = S - x; return d > 0. ? d : SP - x; }
+  float beamD(vec3 wp){ return S - dot(wp.xz, D); }
+  float beamF(float d, float w){ return exp(-(d*d)/(w*w)); }
+  float glowF(float d, float len){ return d > 0. ? exp(-d/len) : 0.; }
+  float pingF(vec3 wp, float w){ float r = length(wp.xz - tel); float x = (r - PR_) / w; return PA * exp(-x*x) ; }
+  float pingTrail(vec3 wp){ float r = length(wp.xz - tel); float x = PR_ - r; return x > 0. ? PA * exp(-x / 160.) : 0.; }
+  const vec3 ECHO = vec3(0.70, 0.86, 1.0);
+  const vec3 WARM = vec3(0.95, 0.77, 0.55);
+`;
+const LINE_AA = `float lineAA(float v, float px){ float f = abs(fract(v - .5) - .5); return 1. - smoothstep(0., px, f / max(fwidth(v), 1e-5)); }`;
 
-// ---------- helpers ----------
-const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
-const lerp = (a, b, t) => a + (b - a) * t;
-const ss = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
-const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
-const eio = t => { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-function mulberry(a) {
-  return function () {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-// ---------- subtitles (cues.json, written by tools/export.mjs) ----------
-const CUES = await (await fetch('cues.json')).json();
-function cueAt(t) { for (const c of CUES) if (t >= c.t0 && t < c.t1) return c.en; return null; }
-
-// ---------- scan ----------
-// 14 beat surges (96 bpm, 0.625 s/beat) from x=-50 to x=1970, 0.25–9.00 s.
-function scanX(t) {
-  const b = (t - T.sweep0) / 0.625;
-  if (b <= 0) return -50;
-  if (b >= 14) return 1970;
-  const i = Math.floor(b), f = b - i;
-  return -50 + (i + (1 - Math.pow(1 - f, 3))) * (2020 / 14);
-}
-
-// ---------- text, written by a scan bar (STYLE.md §4) ----------
-// Clip grows left to right with a 1 px bright edge leading. Returns width drawn.
-function scanWrite(txt, x, y, font, col, t, t0, dur) {
-  const size = parseFloat((font.match(/(\d+(?:\.\d+)?)px/) || [0, 16])[1]);
-  const p = ss(seg(t, t0, t0 + dur));
-  if (p <= 0) return 0;
-  ctx.save();
-  ctx.font = font;
-  const w = ctx.measureText(txt).width;
-  ctx.beginPath();
-  ctx.rect(x - 4, y - size - 8, w * p + 8, size + 20);
-  ctx.clip();
-  ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  ctx.fillText(txt, x, y);
-  ctx.restore();
-  if (p < 1) {
-    ctx.fillStyle = C.scan;
-    ctx.fillRect(x + w * p, y - size, 1.5, size + 6);
-  }
-  return w;
-}
-function mono(s, x, y, size, col, align = 'left', weight = 300) {
-  ctx.fillStyle = col; ctx.font = `${weight} ${size}px "JBM", monospace`;
-  ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
-}
-function plex(s, x, y, size, col, align = 'left', weight = 200) {
-  ctx.fillStyle = col; ctx.font = `${weight} ${size}px "Plex", sans-serif`;
-  ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
-}
-function leader(x1, y1, x2, y2, col = C.t3) {
-  ctx.strokeStyle = col; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-}
-
-// ---------- the aircraft (line-drawn side profile, published dimensions: 737-9, 42.1 m) ----------
-// Nose right, tail left. Drawn in jet-local coordinates: origin at the fuselage centre,
-// x from -550 (tail) to +550 (nose), fuselage radius 56. The MED plug sits at local x +192
-// (aft of the wing, beside Row 26). Caller applies translate/rotate/scale; the path is
-// built and stroked inside that transform so tilt and scale actually apply.
-const JET = { cx: 870, cy: 540, len: 1100, r: 56, plugLX: 192 };
-function jetPath(g) {
-  const r = JET.r;
-  g.beginPath();
-  g.moveTo(-520, -r * 0.55);                          // tail top
-  g.lineTo(360, -r);                                  // roof line
-  g.quadraticCurveTo(490, -r * 0.98, 550, -r * 0.42); // nose curve
-  g.quadraticCurveTo(568, 0, 550, r * 0.42);
-  g.quadraticCurveTo(490, r * 0.98, 360, r);
-  g.lineTo(-520, r * 0.55);
-  g.closePath();
-}
-function drawJet(g, jx, jy, s, tilt, stroke, lw, withPlug) {
-  g.save();
-  g.translate(jx, jy); g.rotate(tilt); g.scale(s, s);
-  jetPath(g);
-  g.strokeStyle = stroke; g.lineWidth = lw; g.stroke();
-  // cockpit windows
-  g.strokeStyle = stroke; g.lineWidth = lw * 0.8;
-  g.beginPath();
-  g.moveTo(432, -JET.r * 0.62); g.lineTo(462, -JET.r * 0.62);
-  g.moveTo(466, -JET.r * 0.60); g.lineTo(492, -JET.r * 0.52);
-  g.stroke();
-  // passenger windows: a dotted line along the roof
-  g.fillStyle = stroke;
-  for (let i = 0; i < 26; i++) {
-    const wx = -400 + i * 34;
-    if (wx > 380) break;
-    g.fillRect(wx, -JET.r * 0.52, 7, 5);
-  }
-  // wing (swept, below the fuselage) + engines
-  g.strokeStyle = stroke; g.lineWidth = lw;
-  g.beginPath();
-  g.moveTo(-60, JET.r * 0.7);
-  g.lineTo(-260, 210); g.lineTo(-190, 210); g.lineTo(90, JET.r * 0.7);
-  g.stroke();
-  for (const ex of [-150, -30]) {
-    g.beginPath();
-    g.ellipse(ex, 128, 46, 20, 0, 0, Math.PI * 2);
-    g.stroke();
-  }
-  // tail fin + horizontal stabiliser
-  g.beginPath();
-  g.moveTo(-510, -JET.r * 0.55);
-  g.lineTo(-620, -JET.r * 3.1);
-  g.lineTo(-520, -JET.r * 3.1);
-  g.lineTo(-460, -JET.r * 0.55);
-  g.stroke();
-  g.beginPath();
-  g.moveTo(-490, JET.r * 0.3);
-  g.lineTo(-660, JET.r * 0.9);
-  g.lineTo(-610, JET.r * 0.95);
-  g.lineTo(-440, JET.r * 0.55);
-  g.stroke();
-  // MED plug panel outline (left side, aft of wing) — drawn only while attached
-  if (withPlug) {
-    const px = JET.plugLX, py = -8;
-    g.strokeStyle = stroke; g.lineWidth = lw * 0.9;
-    g.strokeRect(px - 26, py - JET.r * 0.72, 52, JET.r * 1.1);
-    g.beginPath();
-    g.moveTo(px - 26, py - JET.r * 0.72 + 18); g.lineTo(px + 26, py - JET.r * 0.72 + 18);
-    g.moveTo(px - 26, py + JET.r * 0.38 - 18); g.lineTo(px + 26, py + JET.r * 0.38 - 18);
-    g.stroke();
-  }
-  g.restore();
-}
-
-// ---------- stars (deterministic, never flicker) ----------
-const stars = (() => {
-  const r = mulberry(1282), out = [];
-  for (let i = 0; i < 260; i++) out.push([r() * W, r() * 620, 0.6 + r() * 1.1, 0.25 + r() * 0.5]);
-  return out;
-})();
-
-// ---------- the climb scene, drawn to an offscreen canvas ----------
-const scene = document.createElement('canvas');
-scene.width = W; scene.height = H;
-const sc = scene.getContext('2d');
-function drawClimbScene(t) {
-  sc.clearRect(0, 0, W, H);
-  sc.fillStyle = '#000'; sc.fillRect(0, 0, W, H);
-  // stars + a dim Milky Way band (appear only where the scan has passed — same clip as the jet)
-  for (const [x, y, r, a] of stars) {
-    sc.fillStyle = `rgba(238,242,246,${a.toFixed(2)})`;
-    sc.beginPath(); sc.arc(x, y, r, 0, Math.PI * 2); sc.fill();
-  }
-  sc.strokeStyle = 'rgba(179,219,255,0.10)'; sc.lineWidth = 1;
-  sc.beginPath();
-  for (let x = -40; x <= W + 40; x += 8) {
-    const y = 300 + 120 * Math.sin(x * 0.004) + 40 * Math.sin(x * 0.011);
-    x === -40 ? sc.moveTo(x, y) : sc.lineTo(x, y);
-  }
-  sc.stroke();
-  // survey grid
-  sc.strokeStyle = C.grid;
-  for (let x = 0; x <= W; x += 120) { sc.beginPath(); sc.moveTo(x, 0); sc.lineTo(x, H); sc.stroke(); }
-  for (let y = 0; y <= H; y += 120) { sc.beginPath(); sc.moveTo(0, y); sc.lineTo(W, y); sc.stroke(); }
-  // range rings around the aircraft centre
-  sc.strokeStyle = C.ring;
-  for (const rr of [220, 380, 540]) {
-    sc.beginPath(); sc.arc(JET.cx, JET.cy, rr, 0, Math.PI * 2); sc.stroke();
-  }
-  // jet: two wireframe after-images behind the scan, then the jet itself (cold rim)
-  const tilt = -0.05 * (1 - ss(seg(t, 12.0, 14.4))); // nose-up while climbing, level by the event
-  drawJet(sc, JET.cx - 90, JET.cy + 26, 1, tilt, 'rgba(179,219,255,0.10)', 1, false);
-  drawJet(sc, JET.cx - 45, JET.cy + 12, 1, tilt, 'rgba(179,219,255,0.18)', 1.2, false);
-  drawJet(sc, JET.cx, JET.cy, 1, tilt, 'rgba(179,219,255,0.35)', 2.5, true);
-  drawJet(sc, JET.cx, JET.cy, 1, tilt, C.echo, 1.4, true);
-}
-
-// ---------- telemetry ----------
-function altitudeAt(t) {
-  // climbs 0 → 14,830 ft across the voice line, freezes at the event
-  const p = eio(seg(t, 0.75, 14.431));
-  return Math.round(14830 * p);
-}
-function drawTelemetry(t) {
-  const x = 1560, rx = 1840, y0 = 210;
-  const alt = altitudeAt(t);
-  // big altitude number, right-aligned so it can never clip at the frame edge
-  const p = ss(seg(t, 0.9, 2.2));
-  ctx.save();
-  ctx.globalAlpha = p;
-  plex(alt.toLocaleString('en-US'), rx, y0, 92, t >= T.event ? C.red : C.t1, 'right', 200);
-  mono('ALT · FT', rx, y0 + 34, 16, C.t3, 'right');
-  ctx.restore();
-  if (t >= T.event) {
-    mono('HOLD', rx, y0 + 68, 16, C.red, 'right', 400);
-    leader(rx - 70, y0 + 56, rx, y0 + 56, C.red);
-  }
-  // manifest lines, written in as the climb settles
-  const lines = [
-    ['FLT', 'AS1282'],
-    ['REG', 'N704AL · 737-9 MAX'],
-    ['DEP', 'PDX · 17:07 PST'],
-    ['ABOARD', '177'],
-  ];
-  lines.forEach(([k, v], i) => {
-    const ly = y0 + 92 + i * 40;
-    scanWrite(k, x, ly, '300 16px "JBM", monospace', C.t3, t, 3.0 + i * 0.5, 0.8);
-    scanWrite(v, x + 92, ly, '300 16px "JBM", monospace', C.t2, t, 3.2 + i * 0.5, 0.8);
+// Surfaces: near-black base, lit only by the scan terms, cold rim (1-n·v)^3.
+// warm=1 swaps the echo colour for the warm accent (the plug, the target).
+function surfMat({ base = 0.02, gain = 1, panel = false, warm = 0 } = {}) {
+  return new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: `varying vec3 wp; varying vec3 nrm; varying vec2 vUv; void main(){ vec4 w = modelMatrix*vec4(position,1.); wp=w.xyz; nrm=normalize(mat3(modelMatrix)*normal); vUv=uv; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: SCAN_GLSL + LINE_AA + /* glsl */`
+      varying vec3 wp; varying vec3 nrm; varying vec2 vUv;
+      void main(){
+        vec3 n = normalize(nrm); if (!gl_FrontFacing) n = -n;
+        vec3 V = normalize(camPos - wp);
+        float d = scanD(wp), db = beamD(wp);
+        float beam = beamF(db, 1.6) * BI, halo = beamF(db, 10.) * BI;
+        float glow = glowF(d, 70.), trail = glowF(d, 400.);
+        float pg = pingF(wp, 8.);
+        float lam = clamp(dot(n, L), 0., 1.);
+        float rim = pow(1. - clamp(dot(n, V), 0., 1.), 3.);
+        vec3 EC = ${warm ? 'WARM' : 'ECHO'};
+        vec3 col = vec3(${base.toFixed(3)}) * (0.25 + lam) * 0.25 * AMB * (1. + DAYA);
+        col += EC * (0.08 + lam * 0.85 + rim * 0.35) * (beam * 1.4 + halo * 0.4 + glow * 0.55 + trail * 0.07 + pg * 0.6) * ${gain.toFixed(2)};
+        col += vec3(1.) * beam * 0.4;
+        col += vec3(0.50, 0.70, 1.0) * rim * RL * (0.55 + DAYA * 0.25);
+        col += vec3(1.0, 0.78, 0.52) * GLINT * (0.35 + rim) * ${warm ? '1.0' : '0.0'};
+        ${panel ? `
+        float pl = max(lineAA(vUv.y * 20., 0.8), lineAA(vUv.x * 24., 0.8));
+        col += ECHO * pl * (beam * 0.8 + glow * 0.45 + trail * 0.26 + pg * 0.5) * 0.55;` : ''}
+        gl_FragColor = vec4(col, 1.);
+      }`,
   });
-  // cabin-pressure trace (bottom right): flat, then a sharp drop at the event
-  const bx = 1420, by = 880, bw = 420, bh = 90;
-  ctx.strokeStyle = C.t3; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
-  mono('CABIN ΔP', bx + 8, by - 10, 14, C.t3);
-  ctx.setLineDash([4, 4]); ctx.strokeStyle = C.red;
-  ctx.beginPath(); ctx.moveTo(bx, by + 30); ctx.lineTo(bx + bw, by + 30); ctx.stroke();
-  ctx.setLineDash([]);
-  mono('THRESHOLD', bx + bw - 92, by + 22, 12, C.red);
-  ctx.strokeStyle = C.echo; ctx.lineWidth = 2;
-  ctx.beginPath();
-  // the flat trace draws on progressively through the climb, then drops at the event
-  const endX = bx + bw * 0.55 * seg(t, 0.75, 14.4);
-  ctx.moveTo(bx, by + 62);
-  ctx.lineTo(endX, by + 62);
-  if (t >= T.event) {
-    ctx.lineTo(bx + bw * 0.58, by + 78);
-    ctx.lineTo(bx + bw, by + 80);
+}
+const lineMat = (k = 1) => new THREE.ShaderMaterial({
+  uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `varying vec3 wp; void main(){ vec4 w = modelMatrix*vec4(position,1.); wp=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: SCAN_GLSL + `varying vec3 wp; void main(){ float d = scanD(wp), db = beamD(wp);
+    float a = beamF(db, 2.) * 1.2 * BI + glowF(d, 90.) * 0.55 + glowF(d, 600.) * 0.24 + pingF(wp, 8.) * 0.8 + RL * (0.17 + DAYA * 0.05);
+    gl_FragColor = vec4(ECHO * a * ${k.toFixed(2)}, 1.); }`,
+});
+const ghostMat = () => new THREE.ShaderMaterial({
+  uniforms: { gA: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `void main(){ gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform float gA; void main(){ gl_FragColor = vec4(vec3(0.70, 0.86, 1.0) * gA, 1.); }`,
+});
+const addEdges = (mesh, k = 1, thr = 25) => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, thr), lineMat(k)); e.position.copy(mesh.position); e.rotation.copy(mesh.rotation); e.scale.copy(mesh.scale); mesh.parent.add(e); return e; };
+
+// ---------- model ----------
+// Barrel: radius 188, axis along X, nose at -X. A point at angle th (0 = crown)
+// is (x, 188*cos(th), -188*sin(th)) in asm-local coords.
+const R = 188, CUT = { th0: -0.07, th1: 0.31, x0: -38, x1: 38 };
+const SLIDE = new THREE.Vector3(0, Math.sin(0.12), Math.cos(0.12));   // up the skin
+const LIFT = new THREE.Vector3(0, Math.cos(0.12), -Math.sin(0.12));    // radially out
+const asm = new THREE.Group();
+asm.rotation.z = -0.17;   // 10 deg nose-up (climb); nose is at -X
+asm.rotation.x = 0.10;    // slight bank toward the camera
+scene.add(asm);
+const L = {}; for (const k of ['frame', 'pads', 'plug', 'bolts', 'ghost']) { L[k] = new THREE.Group(); asm.add(L[k]); }
+const skin = surfMat({ base: 0.03, gain: 1, panel: true });
+const liner = surfMat({ base: 0.008, gain: 0.5 });
+const beamM = surfMat({ base: 0.03, gain: 1.2 });
+const plugM = surfMat({ base: 0.02, gain: 1, warm: 1 });
+const winM = surfMat({ base: 0.004, gain: 0.4 });
+function cylSeg(r, x0, x1, th0, th1) {
+  const g = new THREE.CylinderGeometry(r, r, x1 - x0, 48, 1, true, th0 + Math.PI / 2, th1 - th0);
+  g.rotateZ(Math.PI / 2); g.translate((x0 + x1) / 2, 0, 0); return g;
+}
+function flipSeg(g) {
+  const ng = g.index ? g.toNonIndexed() : g;
+  const p = ng.attributes.position, n = ng.attributes.normal;
+  for (let i = 0; i < p.count; i += 3) {
+    for (const a of [p, n]) {
+      const ax = a.getX(i + 1), ay = a.getY(i + 1), az = a.getZ(i + 1);
+      a.setXYZ(i + 1, a.getX(i + 2), a.getY(i + 2), a.getZ(i + 2));
+      a.setXYZ(i + 2, ax, ay, az);
+    }
   }
-  ctx.stroke();
+  ng.computeVertexNormals(); return ng;
+}
+const at = (th, r) => new THREE.Vector3(0, r * Math.cos(th), -r * Math.sin(th));
+// Long barrel with a real cutout at mid-cabin (x -38..38, th -0.07..0.31).
+L.frame.add(new THREE.Mesh(cylSeg(R, -450, 450, CUT.th1, 2 * Math.PI + CUT.th0), skin));
+L.frame.add(new THREE.Mesh(cylSeg(R, -450, CUT.x0, CUT.th0, CUT.th1), skin));
+L.frame.add(new THREE.Mesh(cylSeg(R, CUT.x1, 450, CUT.th0, CUT.th1), skin));
+L.frame.add(new THREE.Mesh(flipSeg(cylSeg(R - 4, -450, 450, CUT.th1, 2 * Math.PI + CUT.th0)), liner));
+L.frame.add(new THREE.Mesh(flipSeg(cylSeg(R - 4, -450, CUT.x0, CUT.th0, CUT.th1)), liner));
+L.frame.add(new THREE.Mesh(flipSeg(cylSeg(R - 4, CUT.x1, 450, CUT.th0, CUT.th1)), liner));
+// frame beams around the cutout
+for (const [x0, x1, th0, th1] of [[-42, 42, CUT.th1 - 0.02, CUT.th1 + 0.02], [-42, 42, CUT.th0 - 0.02, CUT.th0 + 0.02], [-42, -38, CUT.th0, CUT.th1], [38, 42, CUT.th0, CUT.th1]])
+  L.frame.add(new THREE.Mesh(cylSeg(R + 1, x0, x1, th0, th1), beamM));
+// nose cone (lathe, rounded) and tail taper — rotateZ(-PI/2) so the lathe
+// axis (+Y) points along +X; the nose profile runs y 0 → -220 (tip at -670),
+// the tail profile runs y 0 → +200 (tip at +650).
+{
+  const pts = [];
+  for (let i = 0; i <= 10; i++) { const k = i / 10; pts.push(new THREE.Vector2(R * Math.pow(1 - k * k, 0.6), -k * 220)); }
+  const nose = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), skin);
+  nose.geometry.rotateZ(-Math.PI / 2); nose.position.x = -450; L.frame.add(nose); addEdges(nose, 0.6);
+  const tp = [];
+  for (let i = 0; i <= 8; i++) { const k = i / 8; tp.push(new THREE.Vector2(R * (1 - k * 0.75), k * 200)); }
+  const tail = new THREE.Mesh(new THREE.LatheGeometry(tp, 48), skin);
+  tail.geometry.rotateZ(-Math.PI / 2); tail.position.x = 450; L.frame.add(tail); addEdges(tail, 0.6);
+}
+// tail fin (vertical stabiliser) and wing (swept, near side, toward the camera)
+{
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(110, 170, 6), beamM);
+  fin.position.set(430, 150, 0); fin.rotation.z = -0.35; L.frame.add(fin); addEdges(fin, 0.8);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(300, 4, 110), beamM);
+  wing.position.set(-40, -140, 120); wing.rotation.y = -0.42; L.frame.add(wing); addEdges(wing, 0.6);
+}
+// window band: small dark quads along the NEAR side (th < 0 → z > 0), cockpit windows near the nose
+for (let i = 0; i < 22; i++) {
+  const x = -340 + i * 30;
+  const w = new THREE.Mesh(new THREE.BoxGeometry(16, 10, 2), winM);
+  w.position.set(x, (R + 1) * Math.cos(-0.55), -(R + 1) * Math.sin(-0.55)); w.rotation.x = 0.55; L.frame.add(w);
+}
+for (const [x, th] of [[-430, -0.35], [-430, -0.55], [-415, -0.45]]) {
+  const w = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 2), winM);
+  w.position.set(x, (R + 1) * Math.cos(th), -(R + 1) * Math.sin(th)); w.rotation.x = -th; L.frame.add(w);
+}
+// stop pads: 12, on the frame rim just OUTSIDE the plug's footprint
+const PAD_POS = [];
+for (const x of [-25, 0, 25]) { PAD_POS.push([x, 0.38]); PAD_POS.push([x, -0.14]); }
+for (const x of [-48, 48]) for (const th of [0.0, 0.12, 0.24]) PAD_POS.push([x, th]);
+PAD_POS.forEach(([x, th]) => {
+  const p = new THREE.Mesh(new THREE.BoxGeometry(9, 7, 6), beamM);
+  p.position.set(x, (R - 3) * Math.cos(th), -(R - 3) * Math.sin(th)); p.rotation.x = -th; L.pads.add(p);
+});
+// plug: slightly larger than the hole, radius R+2, with 12 stop fittings on its rim
+const plugGeo = cylSeg(R + 2, -42, 42, -0.11, 0.35);
+{
+  L.plug.add(new THREE.Mesh(plugGeo, plugM));
+  for (const x of [-25, 0, 25]) for (const th of [CUT.th1, CUT.th0]) {
+    const f = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 5), plugM);
+    f.position.set(x, (R + 2) * Math.cos(th), -(R + 2) * Math.sin(th)); f.rotation.x = -th; L.plug.add(f);
+  }
+  for (const x of [CUT.x0, CUT.x1]) for (const th of [0.0, 0.12, 0.24]) {
+    const f = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 5), plugM);
+    f.position.set(x, (R + 2) * Math.cos(th), -(R + 2) * Math.sin(th)); f.rotation.x = -th; L.plug.add(f);
+  }
+}
+// motion echoes of the plug (wireframe ghosts at earlier lift positions)
+const ghostA = ghostMat(), ghostB = ghostMat();
+for (const gm of [ghostA, ghostB]) {
+  const g = new THREE.Mesh(plugGeo, gm);
+  L.ghost.add(g);
+}
+// bolt-hole markers: 4 crimson rings at the empty bolt positions (2 upper
+// guide-track th -0.07, 2 lower arrestor th 0.31). No bolt meshes: the bolts
+// are missing, so only the holes are marked.
+const BOLT_POS = [];
+for (const x of [-19, 19]) { BOLT_POS.push([x, CUT.th0]); BOLT_POS.push([x, CUT.th1]); }
+const markerMats = BOLT_POS.map(() => new THREE.MeshBasicMaterial({ color: 0xFF8C78, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+BOLT_POS.forEach(([x, th], i) => {
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(10, 1.8, 8, 32), markerMats[i]);
+  ring.position.set(x, (R + 4) * Math.cos(th), -(R + 4) * Math.sin(th));
+  ring.rotation.x = -th; ring.rotation.y = Math.PI / 2;
+  L.bolts.add(ring);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(2.5, 8, 8), markerMats[i]);
+  dot.position.copy(ring.position);
+  L.bolts.add(dot);
+});
+
+// ---------- cloud deck (survey ground, far below) ----------
+function fbm2(x, z) {
+  const s = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453;
+  return s - Math.floor(s);
+}
+{
+  const g = new THREE.PlaneGeometry(6000, 6000, 120, 120); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i);
+    let h = (fbm2(x * 0.004 + 3.1, z * 0.004 - 1.7) - 0.5) * 60;
+    h += (fbm2(x * 0.0016 - 5.0, z * 0.0016 + 9.0) - 0.45) * 120;
+    p.setY(i, h);
+  }
+  g.computeVertexNormals();
+  const m = new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: `varying vec3 wp; varying vec3 nrm; void main(){ vec4 w = modelMatrix*vec4(position,1.); wp=w.xyz; nrm=normal; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: SCAN_GLSL + LINE_AA + /* glsl */`
+      varying vec3 wp; varying vec3 nrm;
+      void main(){
+        vec3 n = normalize(nrm);
+        float d = scanD(wp), db = beamD(wp);
+        float dist = length(wp - camPos);
+        float fw = fwidth(dot(wp.xz, D));
+        float beam = beamF(db, max(0.35, fw * 0.9)) * BI;
+        float halo = beamF(db, max(5., fw * 3.)) * BI;
+        float glow = glowF(d, 120.);
+        float trail = glowF(d, 520.);
+        float lam = clamp(dot(n, L), 0., 1.);
+        float graze = pow(1. - clamp(n.y, 0., 1.), 0.6);
+        float cfade = 1. - smoothstep(0.35, 1.2, fwidth(wp.y / 8.0));
+        float cont = lineAA(wp.y / 8.0, 0.9) * cfade;
+        float rr = length(wp.xz - tel);
+        float ring = lineAA(rr / 200., 1.0) * (1. - smoothstep(0.08, 0.5, fwidth(rr / 200.)));
+        float grid = lineAA(wp.x / 100., 0.6) + lineAA(wp.z / 100., 0.6);
+        grid *= (1. - smoothstep(0.1, 0.6, fwidth(wp.x / 100.) + fwidth(wp.z / 100.))) * 0.35;
+        float sv = dot(wp.xz, D) / 7.;
+        float ghost = lineAA(sv, 0.8) * (1. - smoothstep(0.15, 0.7, fwidth(sv)));
+        float pg = pingF(wp, max(9., fw * 4.)), pt = pingTrail(wp);
+        vec3 col = vec3(0.004, 0.005, 0.007) * (0.4 + lam) * AMB;
+        col += ECHO * ghost * glowF(d, 60.) * 0.35;
+        col += ECHO * (0.05 + lam * 0.45 + graze * 0.35) * (beam * 1.6 + halo * 0.3 + glow * 0.38 + trail * 0.02 + pg * 0.5);
+        col += vec3(1.0) * beam * 0.55;
+        col += ECHO * cont * (beam * 0.5 + glow * 0.45 + trail * 0.10 + pg * 0.35);
+        col += ECHO * ring * (beam + glow * 0.7 + trail * 0.28 + pg * 1.2 + pt * 0.9) * 0.9;
+        col += ECHO * grid * (glow * 0.10 + trail * 0.025 + pg * 0.25);
+        float fog = 1. - exp(-dist / 2600.);
+        col = mix(col, vec3(0.010, 0.012, 0.016) * AMB, fog * 0.85);
+        gl_FragColor = vec4(col, 1.);
+      }`,
+  });
+  const deck = new THREE.Mesh(g, m);
+  deck.position.y = -700;
+  scene.add(deck);
+}
+// range rings around the plug station (line circles in the YZ plane)
+for (const r of [260, 380, 520]) {
+  const pts = [];
+  for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; pts.push(new THREE.Vector3(0, r * Math.cos(a), r * Math.sin(a))); }
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  const ring = new THREE.Line(geo, lineMat(0.5));
+  asm.add(ring);
 }
 
-// ---------- the blowout (t ≥ 15.5): plug, hole, radial ping ----------
-function drawEvent(t) {
-  const u = t - T.event;
-  const holeX = JET.cx + JET.plugLX, holeY = JET.cy - 8;
-  // the hole: dark panel with a red rim where the plug was
-  ctx.fillStyle = '#000';
-  ctx.fillRect(holeX - 26, JET.cy - JET.r * 0.72, 52, JET.r * 1.1);
-  ctx.strokeStyle = C.red; ctx.lineWidth = 2;
-  ctx.strokeRect(holeX - 26, JET.cy - JET.r * 0.72, 52, JET.r * 1.1);
-  // the plug itself, tumbling away (warm accent) with two wireframe after-images
-  const drift = eio(seg(t, T.event, T.event + 3.2));
-  const px = holeX + drift * 260, py = holeY + drift * 150 - Math.sin(drift * Math.PI) * 40;
-  const rot = drift * 0.9;
-  for (const [dx, a] of [[-70, 0.14], [-35, 0.25]]) {
-    ctx.save();
-    ctx.translate(px + dx, py + dx * 0.3); ctx.rotate(rot * 0.7);
-    ctx.strokeStyle = `rgba(242,196,141,${a})`; ctx.lineWidth = 1.5;
-    ctx.strokeRect(-26, -31, 52, 62);
-    ctx.restore();
-  }
-  ctx.save();
-  ctx.translate(px, py); ctx.rotate(rot);
-  ctx.strokeStyle = C.warm; ctx.lineWidth = 2.5;
-  ctx.strokeRect(-26, -31, 52, 62);
-  ctx.beginPath(); ctx.moveTo(-26, -13); ctx.lineTo(26, -13); ctx.moveTo(-26, 13); ctx.lineTo(26, 13); ctx.stroke();
-  ctx.restore();
-  // radial ping from the hole (native move 5): three rings, one per 0.5 s
-  for (let k = 0; k < 3; k++) {
-    const rt = u - k * 0.5;
-    if (rt < 0) continue;
-    const rr = rt * 420, a = Math.max(0, 0.7 * (1 - rt / 2.2));
-    ctx.strokeStyle = `rgba(179,219,255,${a.toFixed(3)})`; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(holeX, holeY, rr, 0, Math.PI * 2); ctx.stroke();
-  }
-  // red readout, written by the scan bar
-  const ry = 150;
-  scanWrite('LEFT MED PLUG SEPARATION', 120, ry, '400 22px "JBM", monospace', C.red, t, 15.6, 0.9);
-  scanWrite('RAPID DECOMPRESSION', 120, ry + 34, '400 22px "JBM", monospace', C.red, t, 15.9, 0.9);
-  leader(120, ry + 52, 120, ry + 120, C.red);
-  scanWrite('ROW 26 · LEFT SIDE', 120, ry + 150, '300 16px "JBM", monospace', C.t2, t, 16.4, 0.8);
-}
-
-// ---------- the empty seat (t ≥ 23): row strip 24–28 ----------
-function drawSeat(t) {
-  const x0 = 300, y0 = 300, w = 1320, h = 420;
-  ctx.strokeStyle = C.t3; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, w, h);
-  scanWrite('FUSELAGE · ROWS 24–28 · LOOKING AFT', x0 + 24, y0 + 44, '300 16px "JBM", monospace', C.t3, t, 23.1, 0.8);
-  const rows = [24, 25, 26, 27, 28];
-  const cw = 220, ch = 240, gap = 28;
-  rows.forEach((row, i) => {
-    const rx = x0 + 40 + i * (cw + gap), ry = y0 + 90;
-    const p = ss(seg(t, 23.3 + i * 0.35, 23.3 + i * 0.35 + 0.7));
-    ctx.save(); ctx.globalAlpha = p;
-    ctx.strokeStyle = C.t3; ctx.strokeRect(rx, ry, cw, ch);
-    mono(`ROW ${row}`, rx + 12, ry + 30, 16, C.t3);
-    // 3-3 seats: six across the row block
-    for (let s = 0; s < 6; s++) {
-      const sx = rx + 12 + s * 34;
-      const is26A = row === 26 && s === 0;
-      if (is26A) {
-        ctx.strokeStyle = C.echo; ctx.lineWidth = 2.5;
-        ctx.strokeRect(sx, ry + 80, 30, 44);
-        ctx.beginPath(); ctx.moveTo(sx + 7, ry + 102); ctx.lineTo(sx + 23, ry + 102); ctx.stroke();
+// ---------- stars (static; the camera only translates, never rotates) ----------
+{
+  const mk = (n, size, bright, band) => {
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      let x, y, z;
+      if (band) { // Milky Way band: a tilted strip across the sky
+        const u = (Math.random() - 0.5) * 14000, v = (Math.random() - 0.5) * 2200;
+        x = u; y = 2500 + v * 0.3 + u * 0.18; z = -6000 + v;
       } else {
-        ctx.fillStyle = 'rgba(196,206,216,0.55)';
-        ctx.fillRect(sx, ry + 80, 30, 44);
+        const a = Math.random() * Math.PI * 2, e = Math.random() * Math.PI * 0.45 + 0.08;
+        const r = 8000 + Math.random() * 4000;
+        x = r * Math.cos(e) * Math.cos(a); y = r * Math.sin(e); z = r * Math.cos(e) * Math.sin(a);
       }
+      pos.set([x, y, z], i * 3);
+      const b = bright * (0.4 + Math.random() * 0.6);
+      col.set([b * 0.85, b * 0.9, b], i * 3);
     }
-    if (row === 26) {
-      mono('26A', rx + 18, ry + 170, 20, C.echo, 'left', 400);
-      scanWrite('UNOCCUPIED', rx + 74, ry + 170, '300 16px "JBM", monospace', C.echo, t, 25.2, 0.7);
-    }
-    ctx.restore();
-  });
-  // the count, below the row boxes so the big numbers never cross a border
-  plex('177', x0 + 24, y0 + h - 20, 64, C.t1, 'left', 200);
-  mono('ABOARD', x0 + 190, y0 + h - 32, 18, C.t3);
-  plex('0', x0 + 420, y0 + h - 20, 64, C.t1, 'left', 200);
-  mono('FATALITIES', x0 + 480, y0 + h - 32, 18, C.t3);
-  leader(x0 + 380, y0 + h - 80, x0 + 380, y0 + h - 20, C.t3);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const m = new THREE.PointsMaterial({ size, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false });
+    scene.add(new THREE.Points(g, m));
+  };
+  mk(900, 2, 0.5, false);
+  mk(500, 2, 0.12, true);
 }
 
-// ---------- the question (t ≥ 30): 4 bolts / 153 flights ----------
-function drawCompare(t) {
-  const y0 = 330;
-  // left: 4
-  scanWrite('4', 300, y0 + 130, '200 170px "Plex", sans-serif', C.t1, t, 30.2, 0.9, 60);
-  scanWrite('BOLTS MISSING', 300, y0 + 190, '400 22px "JBM", monospace', C.red, t, 30.9, 0.7);
-  scanWrite('FROM DAY ONE', 300, y0 + 224, '300 16px "JBM", monospace', C.t2, t, 31.2, 0.7);
-  // divider
-  const dp = ss(seg(t, 30.6, 31.4));
-  ctx.save(); ctx.globalAlpha = dp;
-  leader(940, y0 - 40, 940, y0 + 260, C.t3);
-  ctx.restore();
-  // right: 153 (the warm accent)
-  scanWrite('153', 1010, y0 + 130, '200 170px "Plex", sans-serif', C.warm, t, 31.6, 0.9, 60);
-  scanWrite('FLIGHTS', 1010, y0 + 190, '400 22px "JBM", monospace', C.t1, t, 32.3, 0.7);
-  scanWrite('BEFORE THE WALL BLEW OUT', 1010, y0 + 224, '300 16px "JBM", monospace', C.t2, t, 32.6, 0.7);
-  mono('NTSB AIR-25-04 · THE QUESTION THE REPORT HAD TO ANSWER', 300, y0 + 300, 16, C.t3);
+// ---------- motion ----------
+// The scan sweeps along the fuselage axis in surges on the beat (0.625 s),
+// from S=-350 (already past the nose at ignition, so Frame 1 is in motion)
+// to S=+700 (tail revealed) over 0.2–17 s.
+const BEAT = 60 / 96;
+function scanS(t) {
+  const b = (t - T.ignite) / BEAT;
+  if (b <= 0) return -350;
+  if (b >= 27) return 700 + (b - 27) * BEAT * 30;
+  const k = Math.floor(b), f = b - k;
+  const p = 0.4 * b + 0.6 * (k + eo(clamp(f / 0.7)));
+  return -350 + 1050 * clamp(p / 27, 0, 1);
+}
+const tearK = t => eio(seg(t, T.tear, T.tear + 0.56));          // the plug lifts out fast
+const plugLift = t => 150 * tearK(t) + 40 * seg(t, T.tear + 0.56, 30);  // then drifts clear (stays in frame)
+const plugSlide = t => 18 * eio(seg(t, T.tear, T.tear + 0.4));  // a short slide up the skin first
+const markerK = (i, t) => eio(seg(t, T.bolts + i * 1.5, T.bolts + i * 1.5 + 0.5));  // one per beat
+const pingK = t => eio(seg(t, T.ping, T.ping + 0.4));
+
+// ---------- camera: pure translation dolly, fixed orientation ----------
+const CAM0 = new THREE.Vector3(800, 910, 1600), LOOK0 = new THREE.Vector3(0, 0, 0);
+const FWD = LOOK0.clone().sub(CAM0).normalize();
+function setCamera(t) {
+  const d = 2.0 * (t - 1.2 * (1 - Math.exp(-t / 1.2)));
+  camera.position.copy(CAM0).addScaledVector(FWD, d);
+  camera.lookAt(LOOK0.clone().addScaledVector(FWD, d));
+  camera.fov = lerp(34, 30, eio(seg(t, 0, 45)));
+  camera.updateProjectionMatrix();
 }
 
-// ---------- title / end card / source tag / subtitles ----------
-function drawTitle(t) {
-  scanWrite('THE HOLE IN ROW 26', 120, 150, '200 64px "Plex", sans-serif', C.t1, t, T.title, 1.3, 30);
-  scanWrite('ALASKA AIRLINES FLIGHT 1282 · 5 JAN 2024', 120, 190, '300 16px "JBM", monospace', C.t2, t, T.title + 0.7, 1.0);
-}
-function drawCard(t) {
-  scanWrite('THE DOOR PLUG', 120, 980, '200 54px "Plex", sans-serif', C.t1, t, T.card, 0.7, 26);
-  scanWrite('EPISODE 3 · RADAR SWEEP DOCUMENTARY', 120, 1018, '300 16px "JBM", monospace', C.t2, t, T.card + 0.35, 0.6);
-}
-function drawSourceTag(t) {
-  const p = ss(seg(t, 1.0, 1.8));
-  ctx.save(); ctx.globalAlpha = p;
-  mono('FORENSIC RECONSTRUCTION · NTSB AIR-25-04 (JUN 2025)', 120, 1052, 15, C.t3);
-  ctx.restore();
-}
-function drawSubtitles(t) {
-  if (NOSUB) return;
-  const cap = cueAt(t);
-  if (!cap) return;
-  ctx.font = '300 29px "Plex", sans-serif';
-  const maxW = 1240;
-  const words = cap.split(' '), lines = [];
-  let line = '';
-  for (const w of words) {
-    const test = line ? line + ' ' + w : w;
-    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
-    else line = test;
-  }
-  if (line) lines.push(line);
-  const lh = 38, bh = lines.length * lh + 22;
-  const bx = 120, by = 880 - bh;
-  ctx.fillStyle = C.plate;
-  ctx.fillRect(bx - 16, by - 8, Math.max(...lines.map(l => ctx.measureText(l).width)) + 32, bh + 16);
-  ctx.fillStyle = C.t1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  lines.forEach((l, i) => ctx.fillText(l, bx, by + 30 + i * lh));
-}
-
-// ---------- foley & music events ----------
+// ---------- events for the mixer (window.EV) ----------
 const EV = [];
-EV.push({ t: 0.2, type: 'ignite' });
-for (let k = 0; k < 8; k++) EV.push({ t: +(0.25 + k * 0.625).toFixed(3), type: 'ping' });
-EV.push({ t: T.title, type: 'title' });
-EV.push({ t: T.sil1Start, type: 'silence1' });
-EV.push({ t: T.event, type: 'blowout' });
-EV.push({ t: T.event + 0.05, type: 'ring' });
-EV.push({ t: T.seatIn, type: 'seat' });
-EV.push({ t: T.sil2Start, type: 'silence2' });
-EV.push({ t: T.compare, type: 'compare' });
+for (let i = 0; i < 6; i++) EV.push({ t: +(0.2 + i * 8).toFixed(3), type: 'ping' });
+EV.push({ t: T.title, type: 'title' }, { t: T.tear, type: 'tear' }, { t: T.ping, type: 'ring' });
+for (let i = 0; i < 4; i++) EV.push({ t: +(T.bolts + i * 1.5).toFixed(3), type: 'bolt', n: i });
 EV.push({ t: T.card, type: 'card' });
 EV.sort((a, b) => a.t - b.t);
-window.EV = EV;
-window.DUR = DUR;
+window.EV = EV; window.DUR = DUR;
 
-// ---------- frame renderer ----------
-window.render = t => {
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  const view = t < 23 ? 'climb' : t < 30 ? 'seat' : 'compare';
-
-  if (view === 'climb') {
-    drawClimbScene(t);
-    // scan composite: settled echoes behind the front, fresh glow at the front
-    const sx = scanX(t);
-    ctx.save();
-    ctx.globalAlpha = 0.55;
-    ctx.beginPath(); ctx.rect(0, 0, Math.max(0, sx - 260), H); ctx.clip();
-    ctx.drawImage(scene, 0, 0);
-    ctx.restore();
-    if (sx > 0) {
-      ctx.save();
-      ctx.beginPath(); ctx.rect(Math.max(0, sx - 260), 0, 260, H); ctx.clip();
-      ctx.drawImage(scene, 0, 0);
-      ctx.restore();
-      // the bright front line
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillRect(sx - 1, 0, 2, H);
-      ctx.fillStyle = 'rgba(179,219,255,0.25)';
-      ctx.fillRect(sx - 14, 0, 14, H);
-    }
-    if (t >= T.event) drawEvent(t);
-    if (t < T.event) drawTitle(t);
-    drawTelemetry(t);
-  } else if (view === 'seat') {
-    drawSeat(t);
-  } else {
-    drawCompare(t);
-  }
-
-  if (t >= T.card) drawCard(t);
-  drawSourceTag(t);
-  drawSubtitles(t);
-
-  // sink to black
-  if (t >= T.fadeOut) {
-    ctx.fillStyle = `rgba(0,0,0,${ss(seg(t, T.fadeOut, T.end)).toFixed(3)})`;
-    ctx.fillRect(0, 0, W, H);
-  }
-};
-
-// ---------- readcheck contract: window.TEXTS(t) ----------
-// Every piece of text visible at t, with its full screen box. Scan-written text is
-// reported in full from the moment its write starts (the box is in frame from then).
-// Subtitles are not reported (their hold is set by the .srt). The counting altitude
-// and the end card carry pass: true — a gauge reading, and card fine print.
-function textBox(id, text, x, y, font, pass = false) {
-  const size = parseFloat((font.match(/(\d+(?:\.\d+)?)px/) || [0, 16])[1]);
-  ctx.save();
-  ctx.font = font;
-  const w = ctx.measureText(text).width;
-  ctx.restore();
-  return { id, text, x0: Math.round(x), y0: Math.round(y - size), x1: Math.round(x + w), y1: Math.round(y + size * 0.25), pass };
+// ---------- overlay (2D canvas) ----------
+const ov = document.getElementById('ov');
+const c = ov.getContext('2d');
+const SANS = '"Plex Sans", sans-serif', MONO = '"Plex Mono", monospace';
+const INK = '#EEF2F6', INK2 = '#C4CED8', INK3 = '#96A2B0', WARM = '#F2C48D', RED = '#FF8C78', ECHO = '#B3DBFF';
+let TXT = [];
+let CUES = [];
+const v3 = new THREE.Vector3();
+const proj = v => { v3.copy(v).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H, v3.z]; };
+// text written by a scanning bar: the clip grows left → right, 1 px bright edge leads
+function scanWrite(txt, x, y, font, sp, col, a, k, edgeH) {
+  c.save();
+  c.font = font; c.fillStyle = col; c.globalAlpha = a;
+  let w = 0; for (const ch of txt) w += c.measureText(ch).width + sp; w -= sp;
+  const cw = w * k;
+  c.beginPath(); c.rect(x - 4, y - edgeH - 6, cw + 8, edgeH + 14); c.clip();
+  let cx = x;
+  for (const ch of txt) { c.fillText(ch, cx, y); cx += c.measureText(ch).width + sp; }
+  if (k > 0 && k < 1) { c.fillStyle = '#FFFFFF'; c.fillRect(x + cw - 1, y - edgeH, 1, edgeH + 6); }
+  c.restore();
+  return w;
 }
-window.TEXTS = t => {
-  const out = [];
-  const F_TITLE = '200 64px "Plex", sans-serif';
-  const F_SUB = '300 16px "JBM", monospace';
-  const F_MONO16 = '300 16px "JBM", monospace';
-  const F_MONO22 = '400 22px "JBM", monospace';
-  const view = t < 23 ? 'climb' : t < 30 ? 'seat' : 'compare';
-  if (view === 'climb') {
-    if (t >= T.title && t < T.event) {
-      out.push(textBox('title', 'THE HOLE IN ROW 26', 120, 150, F_TITLE));
-      out.push(textBox('title-sub', 'ALASKA AIRLINES FLIGHT 1282 · 5 JAN 2024', 120, 190, F_SUB));
-    }
-    if (t >= 0.9) {
-      out.push(textBox('alt', altitudeAt(t).toLocaleString('en-US'), 1560, 210, '200 92px "Plex", sans-serif', true));
-      out.push(textBox('alt-label', 'ALT · FT', 1560, 244, F_MONO16, true));
-    }
-    const manifest = [
-      ['FLT', 'AS1282', 3.0], ['REG', 'N704AL · 737-9 MAX', 3.5],
-      ['DEP', 'PDX · 17:07 PST', 4.0], ['ABOARD', '177', 4.5],
-    ];
-    manifest.forEach(([k, v, t0], i) => {
-      const ly = 210 + 92 + i * 40;
-      if (t >= t0) {
-        out.push(textBox('man-' + k, k, 1560, ly, F_MONO16));
-        out.push(textBox('man-' + k + '-v', v, 1652, ly, F_MONO16));
+function text(id, s, x, y, font, col, o = {}) {
+  c.save();
+  c.font = font; c.fillStyle = col; c.textAlign = o.align || 'left'; c.globalAlpha = o.a ?? 1;
+  c.fillText(s, x, y);
+  if (id) {
+    const m = c.measureText(s);
+    const x0 = o.align === 'right' ? x - m.width : x;
+    TXT.push({ id, text: s, x0, y0: y - m.actualBoundingBoxAscent, x1: x0 + m.width, y1: y + m.actualBoundingBoxDescent });
+  }
+  c.restore();
+}
+function plate(x, y, w, h, a = 0.85) {
+  c.save(); c.fillStyle = `rgba(8,9,11,${a})`; c.fillRect(x, y, w, h); c.restore();
+}
+function wipe(x, y, w, h, k) {
+  c.save();
+  c.beginPath(); c.rect(x, y, w * k, h); c.clip();
+}
+function plugWorld() {
+  // the plug's centre in world coords (asm rotation applied)
+  const p = new THREE.Vector3(0, (R + 2) * Math.cos(0.12), -(R + 2) * Math.sin(0.12));
+  p.addScaledVector(LIFT, plugLift(curT)).addScaledVector(SLIDE, plugSlide(curT));
+  return asm.localToWorld(p);
+}
+function cutoutWorld() {
+  // the empty bolt-hole station in world coords (where the plug used to sit)
+  const p = new THREE.Vector3(0, (R + 2) * Math.cos(0.12), -(R + 2) * Math.sin(0.12));
+  return asm.localToWorld(p);
+}
+let curT = 0;
+function drawOverlay(t) {
+  TXT = [];
+  c.clearRect(0, 0, W, H);
+  // source tag (lower-left, persistent from t=2)
+  if (t >= 2.0) {
+    const k = eo(seg(t, 2.0, 3.0));
+    c.save(); c.globalAlpha = k;
+    text('src', 'FORENSIC RECONSTRUCTION · NTSB AIR-25-04', 110, 1040, '400 15px "Plex Mono"', INK3, {});
+    c.restore();
+  }
+  // title (written by the scan bar, 4.0–5.2). Reported in TEXTS from the
+  // first frame with its full text and full box (the readcheck contract).
+  if (t >= T.title && t < 14) {
+    const k = eo(seg(t, T.title, T.title + 1.2));
+    c.save(); wipe(110, 60, 900, 130, k);
+    scanWrite('Four Missing Bolts', 110, 120, `200 56px ${SANS}`, 1.5, INK, 0.95, k, 50);
+    c.restore();
+    c.save(); c.globalAlpha = eo(seg(t, T.title + 0.4, T.title + 1.6));
+    text('title-sub', 'JANUARY 5, 2024 · PORTLAND — ONTARIO', 110, 152, `400 16px ${MONO}`, INK2, {});
+    c.restore();
+    c.font = `200 56px ${SANS}`;
+    const tw = c.measureText('Four Missing Bolts').width;
+    TXT.push({ id: 'title', text: 'Four Missing Bolts', x0: 110, y0: 70, x1: 110 + tw, y1: 130 });
+  }
+  // readings (right side, one at a time, each on a quiet plate)
+  for (const r of READS) {
+    if (t < r.t0 || t >= r.t1) continue;
+    const k = eo(seg(t, r.t0, r.t0 + 0.45)) * (1 - seg(t, r.t1 - 0.4, r.t1));
+    if (k <= 0) continue;
+    const pxs = r.lines.map(l => parseInt(l[0].match(/(\d+)px/)[1], 10) || 26);
+    const GAP = 12, PADT = 10, PADB = 16;
+    let contentH = PADT;
+    for (let j = 0; j < pxs.length; j++) contentH += Math.round(pxs[j] * 0.75) + (j < pxs.length - 1 ? GAP : 0);
+    contentH += PADB;
+    const w = 700, py = r.y - 28 - Math.round(pxs[0] * 0.75) - 16;
+    c.save(); c.globalAlpha = k;
+    plate(r.x - 24, py, w + 48, contentH + 40, 0.55);
+    let ly = py + PADT;
+    for (let j = 0; j < r.lines.length; j++) {
+      const [f, s, col] = r.lines[j];
+      ly += Math.round(pxs[j] * 0.75);
+      // the 153 counter ticks up: drawn with id=null (ticking readouts can never pass readcheck)
+      if (r.id === 'count153' && j === 0) {
+        const n = Math.round(153 * eio(seg(t, r.t0, r.t0 + 1.5)));
+        text(null, String(n), r.x + 12, ly, f, col);
+      } else {
+        text('rd-' + r.id + '-' + j, s, r.x + 12, ly, f, col);
       }
-    });
-    if (t >= 3.0) {
-      out.push(textBox('dp-label', 'CABIN ΔP', 1428, 870, '300 14px "JBM", monospace'));
-      out.push(textBox('dp-thr', 'THRESHOLD', 1748, 902, '300 12px "JBM", monospace'));
+      ly += GAP;
     }
-    if (t >= 15.6) {
-      out.push(textBox('ev1', 'LEFT MED PLUG SEPARATION', 120, 150, F_MONO22));
-      out.push(textBox('ev2', 'RAPID DECOMPRESSION', 120, 184, F_MONO22));
+    c.restore();
+  }
+  // bolt label: leader line from "4 BOLTS · MISSING" to the empty bolt holes (25.5–32)
+  if (t >= 25.5 && t < 32) {
+    const k = eo(seg(t, 25.5, 26.0)) * (1 - seg(t, 31.5, 32));
+    const [px, py] = proj(cutoutWorld());
+    const lx = px - 420, ly = py - 150;
+    c.save(); c.globalAlpha = k;
+    c.strokeStyle = RED; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(lx + 210, ly + 6); c.lineTo(px, py); c.stroke();
+    c.fillStyle = RED; c.beginPath(); c.arc(px, py, 3, 0, Math.PI * 2); c.fill();
+    text('bolts-label', '4 BOLTS · MISSING', lx, ly + 6, `500 20px ${MONO}`, RED, {});
+    c.restore();
+  }
+  // end card: the two questions, written as they are spoken, then held
+  if (t >= T.q1) {
+    const k1 = eo(seg(t, T.q1, T.q1 + 1.0));
+    c.save(); c.globalAlpha = k1;
+    plate(96, 614, 1420, 180, 0.7);
+    text('end-q1', ENDCARD.q1, 124, 690, `700 44px ${SANS}`, INK, {});
+    c.restore();
+  }
+  if (t >= 40.0) {
+    const k2 = eo(seg(t, 40.0, 41.0));
+    c.save(); c.globalAlpha = k2;
+    text('end-q2', ENDCARD.q2, 124, 752, `700 44px ${SANS}`, WARM, {});
+    c.strokeStyle = WARM; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(124, 778); c.lineTo(1400, 778); c.stroke();
+    c.restore();
+  }
+  // subtitles (English only, bottom left, dark plate, warm left edge).
+  // Not reported to TEXTS: the subtitle bar's hold is set by the .srt.
+  for (const cue of CUES) {
+    if (t < cue.t0 || t >= cue.t1) continue;
+    const a = Math.min(1, (t - cue.t0) / 0.12) * Math.min(1, (cue.t1 - t) / 0.12);
+    const y0 = 950, h = 64;
+    c.save(); c.globalAlpha = a;
+    c.font = '500 30px "Plex Sans"';
+    const wm = Math.round(c.measureText(cue.en).width) + 56;
+    c.fillStyle = 'rgba(14,15,17,0.74)'; c.fillRect(110, y0, wm, h);
+    c.fillStyle = WARM; c.fillRect(110, y0, 3, h);
+    text(null, cue.en, 130, y0 + 42, '500 30px "Plex Sans"', '#EEF2F6', {});
+    c.restore();
+  }
+}
+
+// ---------- frame ----------
+async function load() {
+  for (const f of ['200 20px "Plex Sans"', '500 20px "Plex Sans"', '700 20px "Plex Sans"', '400 20px "Plex Mono"', '500 20px "Plex Mono"']) await document.fonts.load(f);
+  const res = await fetch('cues.json');
+  CUES = await res.json();
+  window.SUBCHECK = (() => {
+    const out = { safe: 1500, cues: [], ok: true };
+    for (const q of CUES) {
+      c.font = '500 30px "Plex Sans"';
+      const we = c.measureText(q.en).width;
+      out.cues.push({ id: q.id, en: q.en, we: Math.round(we), ok: we <= 1500 });
+      if (we > 1500) out.ok = false;
     }
-    if (t >= 16.4) out.push(textBox('ev3', 'ROW 26 · LEFT SIDE', 120, 300, F_MONO16));
-  } else if (view === 'seat') {
-    out.push(textBox('seat-head', 'FUSELAGE · ROWS 24–28 · LOOKING AFT', 324, 344, F_MONO16));
-    [24, 25, 26, 27, 28].forEach((row, i) => {
-      if (t >= 23.3 + i * 0.35) {
-        const rx = 300 + 40 + i * 248;
-        out.push(textBox('row-' + row, 'ROW ' + row, rx + 12, 420, F_MONO16));
-      }
-    });
-    if (t >= 25.2) {
-      out.push(textBox('seat-26a', '26A', 854, 560, '400 20px "JBM", monospace'));
-      out.push(textBox('seat-26a-u', 'UNOCCUPIED', 910, 560, F_MONO16));
-    }
-    out.push(textBox('count-177', '177', 324, 700, '200 64px "Plex", sans-serif'));
-    out.push(textBox('count-177-l', 'ABOARD', 490, 688, '300 18px "JBM", monospace'));
-    out.push(textBox('count-0', '0', 720, 700, '200 64px "Plex", sans-serif'));
-    out.push(textBox('count-0-l', 'FATALITIES', 780, 688, '300 18px "JBM", monospace'));
-  } else {
-    if (t >= 30.2) out.push(textBox('cmp-4', '4', 300, 460, '200 170px "Plex", sans-serif'));
-    if (t >= 30.9) out.push(textBox('cmp-4-l', 'BOLTS MISSING', 300, 520, F_MONO22));
-    if (t >= 31.2) out.push(textBox('cmp-4-s', 'FROM DAY ONE', 300, 554, F_MONO16));
-    if (t >= 31.6) out.push(textBox('cmp-153', '153', 1010, 460, '200 170px "Plex", sans-serif'));
-    if (t >= 32.3) out.push(textBox('cmp-153-l', 'FLIGHTS', 1010, 520, F_MONO22));
-    if (t >= 32.6) out.push(textBox('cmp-153-s', 'BEFORE THE WALL BLEW OUT', 1010, 554, F_MONO16));
-    out.push(textBox('cmp-q', 'NTSB AIR-25-04 · THE QUESTION THE REPORT HAD TO ANSWER', 300, 630, F_MONO16));
-  }
-  if (t >= T.card) {
-    out.push(textBox('card', 'THE DOOR PLUG', 120, 980, '200 54px "Plex", sans-serif', true));
-    out.push(textBox('card-sub', 'EPISODE 3 · RADAR SWEEP DOCUMENTARY', 120, 1018, F_SUB, true));
-  }
-  if (t >= 1.0) {
-    out.push(textBox('src', 'FORENSIC RECONSTRUCTION · NTSB AIR-25-04 (JUN 2025)', 120, 1052, '300 15px "JBM", monospace'));
-  }
-  return out;
-};
-window.SUBCHECK = null;
-await document.fonts.ready;
-window.SUBCHECK = (() => {
-  const m = document.createElement('canvas').getContext('2d');
-  m.font = '300 29px "Plex", sans-serif';
-  const safe = 1240;
-  const cues = CUES.map(c => {
-    const we = Math.round(m.measureText(c.en).width);
-    return { id: c.id, we, ok: we <= safe, en: c.en };
+    return out;
+  })();
+  window.READY = true;
+}
+load();
+
+window.render = t => {
+  curT = t;
+  // scan state
+  const st = scanS(t);
+  U.S.value = st; U.SP.value = -1e6;
+  U.BI.value = seg(t, T.ignite, T.ignite + 0.18) * (1 - 0.55 * seg(t, 5.6, 7.2));
+  U.AMB.value = 0.15 + 0.05 * seg(t, 0, 10);
+  U.GLINT.value = eio(seg(t, T.tear, T.tear + 0.6)) * (1 - seg(t, 30, 34));
+  U.tel.value.set(0, 0);
+  // radial ping at the tear (rings run out across the cloud deck)
+  const pk = pingK(t);
+  U.PR_.value = 900 * pk;
+  U.PA.value = 1.2 * (1 - pk) * seg(t, T.ping, T.ping + 0.1);
+  // plug motion + ghosts
+  const s = plugSlide(t), l = plugLift(t);
+  L.plug.position.set(SLIDE.x * s + LIFT.x * l, SLIDE.y * s + LIFT.y * l, SLIDE.z * s + LIFT.z * l);
+  L.plug.rotation.x = 0.25 * eio(seg(t, T.tear, T.tear + 0.6));
+  const tk = tearK(t);
+  const g1 = L.ghost.children[0], g2 = L.ghost.children[1];
+  const l1 = plugLift(Math.max(0, t - 0.3)), l2 = plugLift(Math.max(0, t - 0.6));
+  const s1 = plugSlide(Math.max(0, t - 0.3)), s2 = plugSlide(Math.max(0, t - 0.6));
+  g1.position.set(SLIDE.x * s1 + LIFT.x * l1, SLIDE.y * s1 + LIFT.y * l1, SLIDE.z * s1 + LIFT.z * l1);
+  g2.position.set(SLIDE.x * s2 + LIFT.x * l2, SLIDE.y * s2 + LIFT.y * l2, SLIDE.z * s2 + LIFT.z * l2);
+  ghostA.uniforms.gA.value = 0.45 * tk * (1 - seg(t, T.tear + 1, T.tear + 3));
+  ghostB.uniforms.gA.value = 0.3 * tk * (1 - seg(t, T.tear + 1.5, T.tear + 3.5));
+  // bolt markers flash one per beat, then hold dim (each bolt has a ring + a dot child)
+  BOLT_POS.forEach(([x, th], i) => {
+    const k = markerK(i, t);
+    markerMats[i].opacity = 0.9 * k + 0.25 * seg(t, T.bolts + i * 1.5 + 0.5, T.bolts + i * 1.5 + 1.0);
+    const sc = 1 + 0.6 * Math.sin(Math.PI * clamp(k));
+    L.bolts.children[2 * i].scale.set(sc, sc, sc);
+    L.bolts.children[2 * i + 1].scale.set(sc, sc, sc);
   });
-  return { safe, cues, ok: cues.every(c => c.ok) };
-})();
-window.render(Number(new URLSearchParams(location.search).get('t') || 0));
-window.READY = true;
+  setCamera(t);
+  U.camPos.value.copy(camera.position);
+  grade.uniforms.fade.value = 1 - seg(t, 44.5, 45.0);
+  if (!NOGL) composer.render();
+  drawOverlay(t);
+};
+window.TEXTS = () => TXT;
+window.render(Number(Q.get('t') || 0));
