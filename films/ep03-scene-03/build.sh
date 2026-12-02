@@ -49,7 +49,8 @@ fi
 "$PY" "$HERE/mix.py"
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/$NAME.mp4" 24 1
 
-# 7. Poster frame (signature Flight 154 separated plug / 12 stop pads / 4 crimson bolt holes without subtitles)
-LEMO_ANGLE=${LEMO_ANGLE:-swiftshader} node core/render/still.mjs "$HERE" 72.5 --q 'nosub=1' --prefix poster_ --out "$HERE/out"
-ffmpeg -v error -y -i "$HERE/out/poster_72.5.jpg" -q:v 2 "$HERE/poster.jpg"
+# 7. Poster frame (signature detached plug / 12 stop pads / 4 crimson bolt holes without subtitles)
+LEMO_ANGLE=${LEMO_ANGLE:-swiftshader} node core/render/still.mjs "$HERE" 85.5 --q 'nosub=1' --prefix poster_ --out "$HERE/out"
+ffmpeg -v error -y -i "$HERE/out/poster_85.5.jpg" -q:v 2 "$HERE/poster.jpg"
+mkdir -p "$HERE/stills" && cp "$HERE/poster.jpg" "$HERE/stills/styleframe.jpg"
 echo "done: $HERE/$NAME.mp4"

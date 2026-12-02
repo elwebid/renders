@@ -151,7 +151,7 @@ export const LBL = {
   // Beat 9 & 10: 153-Cycle Creep
   creepHud: [62.20, 74.00],
   // Beat 11: Flight 154 Release
-  f154Tag:  [75.80, 80.60],
+  f154Tag:  [76.35, 80.60],
   // Beat 12: Austere Final Diagnostic Plate
   endPlate: [81.40, 89.80],
 };
@@ -215,9 +215,10 @@ export const CAM = [
   // Pause 2: Frozen macro hold during exact 0.600 s silence at Cycle 153
   [74.615,'l', [ -36,  32,  95], [ -3,  29,  31], 26,  52],
 
-  // Beat 11: Flight 154 Lip Clearance -> Fast axial pull-back & orbit tracking explosive outward blowout
-  [75.50, 'l', [ -74,  30, 114], [  4,  26,  26], 26,  20],
-  [77.60, 'o', 124,  14, 344, [ 28,   6,   0], 26,   0],
+  // Beat 11: Flight 154 Lip Clearance -> Smooth forward +Z exterior arc tracking explosive outward blowout (zero wall clipping!)
+  [75.55, 'l', [ -38,  30, 148], [  6,  22,  24], 26,  20],
+  [76.80, 'l', [  45,  42, 265], [ 24,  12,   8], 26, -20],
+  [78.60, 'l', [ 185,  72, 295], [ 26,   6,   0], 26, -100],
   [80.60, 'o',  52,  14, 392, [ 24,   4,   0], 26, -155],
 
   // Beat 12: Austere high 3/4 studio drift — detached plug & bare 12 pads + 4 glowing crimson bores

@@ -227,7 +227,7 @@ function dimension(t, o) {
 
 // 3D-anchored 153-Cycle Vernier Lip-Clearance Gauge (Beats 9-11)
 function drawCycleGauge(t, st, ctx) {
-  const t0 = LBL.creepHud[0], t1 = T.f154Blowout + 0.7;
+  const t0 = LBL.creepHud[0], t1 = T.f154Blowout + 0.50;
   const aIn = fade(t, t0, 0.35);
   const aOut = 1 - fade(t, t1 - 0.35, 0.35);
   const alpha = aIn * aOut;
@@ -531,7 +531,7 @@ export function drawOverlay(t, cam, ctx) {
     const pPlug = proj(new THREE.Vector3(st.plugX + 4, st.plugY + 18, 0));
     label(t, {
       id: 'f154Sep', t0: LBL.f154Tag[0], t1: LBL.f154Tag[1],
-      a: pPlug, lx: 1350, ly: 240, idx: '154',
+      a: pPlug, lx: 1320, ly: 215, idx: '154',
       name: 'Flight 154', spec: '63 LB EJECTED',
       accent: CRIM,
     });
