@@ -1,3 +1,24 @@
-Radar Sweep Documentary · Episode 3, Scene 1
-NTSB AIR-25-04 (JUN 2025)
-Narration: Microsoft en-US-BrianMultilingualNeural, +10%
+# Third-Party Assets & Licences — Episode 3, Scene 1 ("Four Missing Bolts")
+
+## Fonts (SIL Open Font License 1.1)
+- IBM Plex Sans (variable weight) — Google Fonts / IBM Corp., SIL OFL 1.1
+  Source: https://github.com/google/fonts/tree/main/ofl/ibmplexsans
+  Licence copy: fonts/OFL-ibmplexsans.txt
+- JetBrains Mono (variable weight) — Google Fonts / JetBrains s.r.o., SIL OFL 1.1
+  Source: https://github.com/google/fonts/tree/main/ofl/jetbrainsmono
+  Licence copy: fonts/OFL-jetbrainsmono.txt
+
+## Audio Sample Libraries (CC0 1.0 Universal Public Domain Dedication)
+- VSCO 2 Community Edition (contrabass, cellos, violins, violins_trem, timpani, harp, glockenspiel) — Versilian Studios, CC0 1.0
+  Source: https://vis.versilstudios.com/vsco-community.html
+- Versilian Community Sample Library / VCSL (vibraphone, vibraphone_bowed) — Versilian Studios, CC0 1.0
+  Source: https://github.com/sgossner/VCSL
+
+## Narration / Speech Synthesis
+- Microsoft Edge Neural TTS voice `en-US-BrianMultilingualNeural`, accessed via `edge-tts` (GPL-3.0 client; Microsoft online speech service — check Microsoft's service terms for commercial distribution).
+
+## Software Libraries
+- three.js r170 — MIT License (https://threejs.org/)
+
+## Factual Source Material
+- National Transportation Safety Board (NTSB) Aviation Investigation Report AIR-25-04 (DCA24MA063, adopted 24 June 2025) — U.S. federal government work (public domain).

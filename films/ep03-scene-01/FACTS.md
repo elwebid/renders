@@ -1,32 +1,25 @@
-# FACTS — Episode 3, Scene 1 (REDO)
+# FACTS — Episode 3, Scene 1: "Four Missing Bolts"
 
-Source: NTSB Aviation Investigation Report AIR-25-04 (DCA24MA063,
-adopted 24 June 2025), Alaska Airlines Flight 1282, Boeing 737-9 MAX
-N704AL, 5 January 2024. Every claim below is from that report unless
-marked otherwise.
+Primary source: National Transportation Safety Board (NTSB) Aviation Investigation Report **AIR-25-04** (Accident No. DCA24MA063, adopted 24 June 2025) — In-Flight Separation of Left Mid Exit Door Plug, Alaska Airlines Flight 1282, Boeing 737-9, N704AL, Portland, Oregon, January 5, 2024.
 
-## Verified claims used in the film
+## Verified Claims Appearing in the Film
 
-- Takeoff from Portland (PDX), 5 January 2024, 17:07 PST; the plug
-  separated at 14,830 ft, about six minutes after takeoff.
-- 177 people aboard (171 passengers + 6 crew); 0 fatalities.
-- Seat 26A, beside the plug, was unoccupied.
-- The 4 vertical retention bolts were missing; the plug had completed
-  153 flights (Flight 154 separated) without them.
-- The plug is a 63-pound mid-cabin door (MED) plug.
-- Fuselage diameter 3.76 m (Boeing 737). The plug geometry in the film
-  is ILLUSTRATIVE (no CAD is public) — the film's source tag says
-  "FORENSIC RECONSTRUCTION · NTSB AIR-25-04".
-- The report was adopted 24 June 2025 as AIR-25-04.
+| Claim in film / narration | Verified detail (NTSB AIR-25-04) |
+|---|---|
+| Aircraft & registration | Boeing 737-9 (MAX 9), registration N704AL, delivered brand-new from Boeing's Renton factory prior to commercial service. |
+| Missing retention bolts | Four vertical retention bolts (two upper guide-track bolts and two lower arrestor bolts) were not reinstalled after the left mid exit door (MED) plug was opened during production at the factory. |
+| Prior normal flights | N704AL completed **153 normal commercial flights** across roughly two months with the four bolts missing, without triggering a warning. Separation occurred on **Flight 154**. |
+| Date & departure | **January 5, 2024**, departing **Portland International Airport (PDX)** at dusk (~17:07 PST). |
+| Time & altitude of blowout | Approximately **6 minutes after takeoff**, climbing through **14,830 ft** pressure altitude. |
+| Component & weight | Left **mid-cabin exit door (MED) plug**, weighing approximately **63 pounds**, located directly beside **Row 26** (aft of the port wing trailing edge). |
+| Occupants & outcome | **177 people aboard** (171 passengers, 6 crew), **0 fatalities**. |
+| Seat 26A | **Seat 26A** (window seat immediately adjacent to the left mid-cabin door plug) was **unoccupied**. |
+| Investigation report | NTSB final report **AIR-25-04**. |
+| Source attribution tag | Persistent lower-left forensic tag: `FORENSIC RECONSTRUCTION · NTSB AIR-25-04`. |
 
-## NOT claimed
+## Illustrative / Schematic Notes
 
-- No seat map or cabin layout is drawn (seat 26A is named in a reading
-  card only).
-- No claim about what the plug would have done at any other altitude;
-  the film does not stage the 35,000 ft counterfactual (that belongs to
-  Scene 10).
-- The 17:07 PST time is dusk in Portland in January (sunset ~16:40) —
-  the dark dusk sky in the film matches the time of day.
-- The "4 crimson bolt-hole markers" are the brief's visual device for
-  the four missing bolts, not report imagery.
+- **Airframe & plug geometry**: Boeing 737-9 MAX nominal exterior envelope proportions (42.16 m length, 3.76 m fuselage diameter, 35.9 m wingspan, 12.3 m tail height) are used so the silhouette reads accurately as a 737-9 MAX. Internal door-plug stop pads, guide brackets, cabin rows 24–28, and bolt-hole markers are schematic forensic reconstructions (no proprietary Boeing CAD is used).
+- **Sky & terrain**: Sunset in Portland on January 5, 2024 was ~16:40 PST; by 17:13 PST civil twilight was fading into dark winter dusk over the Columbia River valley / Pacific Northwest ridge contours.
+- **Crimson bolt-hole markers (`#FF8C78`)**: Visual indicator specified in the creative brief for the four absent vertical retention bolts, not imagery from the NTSB report.
+- **Climb trace**: Only the verified altitude (`14,830 FT`) and elapsed climb time (`+6 MIN · PDX`) are labeled; intermediate trace points are illustrative climb profile curves.

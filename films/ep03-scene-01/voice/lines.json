@@ -1,25 +1,61 @@
 [
- {
-  "asr": "For, critical bolts were missing from this brand new Boeing 737 the day it left the factory, and yet it flew 153 normal flights without a single warning.",
-  "id": "v01",
-  "say": "Four, critical bolts were missing from this brand-new Boeing 737 the day it left the factory... and yet it flew 153 normal flights without a single warning.",
-  "text": "Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory... and yet it flew 153 normal flights without a single warning."
- },
- {
-  "id": "v02",
-  "say": "Then, six minutes after takeoff from Portland at 14,830 feet, a 63-pound section of the cabin wall tore straight off beside Row 26.",
-  "text": "Then, six minutes after takeoff from Portland at 14,830 feet, a 63-pound section of the cabin wall tore straight off beside Row 26."
- },
- {
-  "asr": "Every single one of the 177 people on board survived, largely because seat 26A was empty.",
-  "id": "v03",
-  "say": "Every single one of the 177 people on board survived\u2014largely because seat 26A was empty.",
-  "text": "Every single one of the 177 people on board survived\u2014largely because seat 26A was empty."
- },
- {
-  "id": "v04",
-  "say": "When the NTSB released its final report, A, I, R, 25-04, investigators solved the strangest paradox of the entire case: what held an unbolted door shut for two months... and why did it suddenly let go on Flight 154?",
-  "text": "When the NTSB released its final report, AIR-25-04, investigators solved the strangest paradox of the entire case: what held an unbolted door shut for two months... and why did it suddenly let go on Flight 154?",
-  "asr": "When the NTSB released its final report, our 25-04 investigators solved the strangest paradox of the entire case, what held an unbolted door shut for two months, and why did it suddenly let go on Flight 154?"
- }
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory...",
+    "say": "Four critical bolts were missing from this brand-new Boeing seven thirty-seven the day it left the factory...",
+    "asr": "For critical bolts were missing from this brand new Boeing 737 the day it left the factory."
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "and yet it flew 153 normal flights without a single warning.",
+    "say": "and yet it flew one hundred fifty-three normal flights without a single warning."
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "Then, six minutes after takeoff from Portland at 14,830 feet,",
+    "say": "Then, six minutes after takeoff from Portland at fourteen thousand eight hundred thirty feet,"
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "a 63-pound section of the cabin wall tore straight off beside Row 26.",
+    "say": "a sixty-three-pound section of the cabin wall tore straight off beside Row twenty-six.",
+    "asr": "A 63-pound section of the cabin wall tour straight off beside Row 26."
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "Every single one of the 177 people on board survived—largely because seat 26A was empty.",
+    "say": "Every single one of the one hundred seventy-seven people on board survived—largely because seat twenty-six A was empty.",
+    "asr": "Every single one of the 177 people on board survived, largely because seat 26A was empty."
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "When the NTSB released its final report, AIR-25-04, investigators solved the strangest paradox of the entire case:",
+    "say": "When the NTSB released its final report, A-I-R twenty-five dash zero four, investigators solved the strangest paradox of the entire case:"
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "what held an unbolted door shut for two months...",
+    "say": "what held an unbolted door shut for two months..."
+  },
+  {
+    "id": "v08",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "and why did it suddenly let go on Flight 154?",
+    "say": "and why did it suddenly let go on Flight one fifty-four?"
+  }
 ]

@@ -1,74 +1,92 @@
-// Episode 3, Scene 1 (REDO) — "Four Missing Bolts" (45.00 s)
-// dark-documentary, three.js per §10. Narration at 0.2 s (Rule 8).
-// VO starts: v01 0.2, v02 9.8, v03 20.2, v04 27.5.
-// Subtitle splits at real word starts (voice/words.json, tRel = word t0 + 0.6).
-// v04 re-timed 2026-12-02 after the comma-form AIR fix (v04 14.821 → 12.325 s):
-// investigators 4.12, what 7.46, and 9.92 (rel). The "..." pauses are inside
-// the lines: v01 factory…/and (4.58–5.32 rel), v04 case…/what (6.98–7.46 rel)
-// and months…/and (9.30–9.92 rel).
-export const BPM = 96;
-export const BEAT = 60 / BPM, BAR = 4 * BEAT;
+// Single source of truth for Episode 3, Scene 1 ("Four Missing Bolts")
+// 45.0 s · 24 fps · 100 BPM (1 beat = 0.60 s = exact ellipsis pause duration!)
 export const DUR = 45.0;
-export const T = {
-  wake: 0.0, ignite: 0.2, title: 4.0, count153: 6.2, alt: 13.0,
-  tear: 17.64, ping: 19.0, bolts: 21.0, air: 27.5,
-  q1: 35.56, q2: 38.02, card: 43.0, end: 45.0,
-};
+export const BPM = 100;
+export const BEAT = 60 / BPM; // 0.60 s
+
+// Exact voice clips locked to measured en-US-BrianMultilingualNeural (+10%) wav durations:
+//   v01: 5.241  v02: 3.962  v03: 5.149  v04: 4.401  v05: 6.576  v06: 8.714  v07: 2.679  v08: 2.823
+//   Start at 0.200 s (no silent intro); exact 0.600 s pauses at both "..." ellipses!
 export const VO = [
-  { id: 'v01', t: 0.2, subSplits: [
-    { text: 'Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory...', tRel: 0.0 },
-    { text: 'and yet it flew 153 normal flights without a single warning.', tRel: 5.92 },
-  ] },
-  { id: 'v02', t: 9.8, subSplits: [
-    { text: 'Then, six minutes after takeoff from Portland at 14,830 feet,', tRel: 0.0 },
-    { text: 'a 63-pound section of the cabin wall tore straight off beside Row 26.', tRel: 5.8 },
-  ] },
-  { id: 'v03', t: 20.2, subSplits: [
-    { text: 'Every single one of the 177 people on board survived—', tRel: 0.0 },
-    { text: 'largely because seat 26A was empty.', tRel: 4.88 },
-  ] },
-  { id: 'v04', t: 27.5, subSplits: [
-    { text: 'When the NTSB released its final report, AIR-25-04,', tRel: 0.0 },
-    { text: 'investigators solved the strangest paradox of the entire case:', tRel: 4.72 },
-    { text: 'what held an unbolted door shut for two months...', tRel: 8.06 },
-    { text: 'and why did it suddenly let go on Flight 154?', tRel: 10.52 },
-  ] },
+  { id: 'v01', t: 0.200, dur: 5.241, text: 'Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory...' },
+  { id: 'v02', t: 6.041, dur: 3.962, text: 'and yet it flew 153 normal flights without a single warning.' },
+  { id: 'v03', t: 10.383, dur: 5.149, text: 'Then, six minutes after takeoff from Portland at 14,830 feet,' },
+  { id: 'v04', t: 15.682, dur: 4.401, text: 'a 63-pound section of the cabin wall tore straight off beside Row 26.' },
+  { id: 'v05', t: 20.563, dur: 6.576, text: 'Every single one of the 177 people on board survived—largely because seat 26A was empty.' },
+  { id: 'v06', t: 27.689, dur: 8.714, text: 'When the NTSB released its final report, AIR-25-04, investigators solved the strangest paradox of the entire case:' },
+  { id: 'v07', t: 36.623, dur: 2.679, text: 'what held an unbolted door shut for two months...' },
+  { id: 'v08', t: 39.902, dur: 2.823, text: 'and why did it suddenly let go on Flight 154?' },
 ];
-// Readings drawn by the overlay (id, t0, t1, x, y, lines: [font, text, colour]).
-// Big numbers are thin Plex Sans; labels are Plex Mono, all caps, tracked.
-export const READS = [
-  { id: 'count153', t0: T.count153, t1: 12.0, x: 1180, y: 300, lines: [
-    ['200 120px "Plex Sans"', '153', '#EEF2F6'],
-    ['400 17px "Plex Mono"', 'FLIGHTS · WITHOUT FOUR ESSENTIAL BOLTS', '#C4CED8'],
-  ] },
-  { id: 'alt', t0: T.alt, t1: 17.0, x: 1180, y: 300, lines: [
-    ['200 120px "Plex Sans"', '14,830', '#EEF2F6'],
-    ['400 17px "Plex Mono"', 'FT · SIX MINUTES AFTER TAKEOFF', '#C4CED8'],
-  ] },
-  { id: 'plug', t0: T.tear, t1: 21.0, x: 1180, y: 300, lines: [
-    ['200 96px "Plex Sans"', '63 LB', '#EEF2F6'],
-    ['400 17px "Plex Mono"', 'MID-CABIN DOOR PLUG · ROW 26', '#C4CED8'],
-  ] },
-  { id: 'surv', t0: T.bolts, t1: 27.0, x: 1180, y: 300, lines: [
-    ['200 96px "Plex Sans"', '177', '#EEF2F6'],
-    ['400 17px "Plex Mono"', 'ABOARD · 0 FATALITIES', '#C4CED8'],
-    ['400 17px "Plex Mono"', 'SEAT 26A · EMPTY', '#F2C48D'],
-  ] },
-  { id: 'air', t0: T.air, t1: 36.0, x: 1180, y: 300, lines: [
-    ['200 96px "Plex Sans"', 'AIR-25-04', '#EEF2F6'],
-    ['400 17px "Plex Mono"', 'NTSB FINAL REPORT · JUN 2025', '#C4CED8'],
-  ] },
+
+// Single-line English subtitle cues (burned in + exported identically to subtitles_en.srt)
+export const SUBS = [
+  { t0: 0.12,  t1: 5.96,  text: 'Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory...' },
+  { t0: 6.00,  t1: 10.32, text: 'and yet it flew 153 normal flights without a single warning.' },
+  { t0: 10.35, t1: 15.64, text: 'Then, six minutes after takeoff from Portland at 14,830 feet,' },
+  { t0: 15.67, t1: 20.44, text: 'a 63-pound section of the cabin wall tore straight off beside Row 26.' },
+  { t0: 20.50, t1: 27.42, text: 'Every single one of the 177 people on board survived—largely because seat 26A was empty.' },
+  { t0: 27.58, t1: 33.08, text: 'When the NTSB released its final report, AIR-25-04,' },
+  { t0: 33.10, t1: 36.58, text: 'investigators solved the strangest paradox of the entire case:' },
+  { t0: 36.60, t1: 39.84, text: 'what held an unbolted door shut for two months...' },
+  { t0: 39.87, t1: 44.50, text: 'and why did it suddenly let go on Flight 154?' },
 ];
-export const ENDCARD = {
-  t0: T.card,
-  q1: 'WHAT HELD AN UNBOLTED DOOR SHUT FOR TWO MONTHS?',
-  q2: 'AND WHY DID IT SUDDENLY LET GO ON FLIGHT 154?',
-  src: 'FORENSIC RECONSTRUCTION · NTSB AIR-25-04',
+
+// Key narrative & musical cue timestamps
+export const T = {
+  // Shot 1: Cold Open (0.0 -> 5.95) — Frame 1 IN MOTION matching thumbnail
+  titleIn: 0.15,
+  rewind0: 5.38,  // 0.60 s ellipsis #1: reverse radar scan sweeps tail -> nose, closing plug back flush!
+  rewind1: 6.04,
+
+  // Shot 2: 153 Normal Flights (5.95 -> 10.25) — smooth side tracking profile
+  s2: 5.95,
+  count0: 6.20,   // odometer 001 -> 153 locked to "153 normal flights"
+  count1: 8.15,
+
+  // Shot 3: Portland Climb to 14,830 ft (10.25 -> 15.65) — live scan wipe in, low underwing chase
+  s3: 10.25,
+  altReach: 13.85, // climb trace crosses 14,830 FT threshold on "14,830 feet"
+
+  // Shot 4: The Blowout Close-Up (15.65 -> 20.45) — hard cut on impact, handheld shake
+  s4: 15.65,
+  tear0: 17.55,   // "tore straight off" (word at 17.80): plug translates up & rips radially outward!
+  tearPeak: 18.25,
+
+  // Shot 5: 3D Cabin Interior Cutaway (20.45 -> 27.50) — live scan wipe into Space #2
+  s5: 20.45,
+  seat26A: 24.90, // lateral track locks on hollow warm Seat 26A beside open breach ("seat 26A was empty" at 25.42)
+  hush1_0: 25.40, // Near-Silence #1
+  hush1_1: 27.45,
+
+  // Shot 6: Forensic Doorframe Orbit -> Paradox Pull-Back (27.50 -> 45.00) — live scan wipe back outside
+  s6: 27.50,
+  bolt1: 28.10,   // 4 crimson bolt-hole reticles lock on sequentially on the beat
+  bolt2: 28.70,
+  bolt3: 29.30,
+  bolt4: 29.90,
+  reportIn: 30.20, // "AIR-25-04" spoken at 30.43
+  pull0: 34.80,   // begin grand pull-back and up to whole climbing 737 silhouette
+  hush2_0: 39.25, // Near-Silence #2 on exact 0.60 s ellipsis #2!
+  finalPing: 39.65, // Deep radial ping blooms across the entire aircraft & terrain
+  q1In: 36.60,    // closing paradox line 1 ("what held an unbolted door shut for two months...")
+  q2In: 39.85,    // closing paradox line 2 ("and why did it suddenly let go on Flight 154?")
+  fade0: 44.35,   // subtle breath at very end (never black frames!)
 };
-export const CAM = [
-  // Keyframed in main.js (camAt): whole-body establishing shot, then a steady
-  // push-in to the plug station — [t, azimuth, horizontal radius, height, fov, lookY].
-  // 0 s: az 0.42, rad 2800, h 650, fov 36 (whole aircraft, sky around it).
-  // 17.64 s (tear): az 0.32, rad 1600, h 520, fov 30, lookY 80 (close on the plug).
-  // 45 s: az 0.28, rad 1650, h 550, fov 30 (eased back for the end card).
+
+export const SHOTS = [
+  { id: 'S1', t0: 0.00,  t1: T.s2 },
+  { id: 'S2', t0: T.s2,  t1: T.s3 },
+  { id: 'S3', t0: T.s3,  t1: T.s4 },
+  { id: 'S4', t0: T.s4,  t1: T.s5 },
+  { id: 'S5', t0: T.s5,  t1: T.s6 },
+  { id: 'S6', t0: T.s6,  t1: DUR + 1.0 },
 ];
+
+// Live two-renderer radar scan wipes (1 px bright leading edge)
+export const WIPES = [
+  { t: T.s3, d: 0.46 }, // S2 -> S3 (Cruise -> Low PDX climb chase)
+  { t: T.s5, d: 0.48 }, // S4 -> S5 (Exterior blowout -> 3D Cabin Row 26A interior)
+  { t: T.s6, d: 0.48 }, // S5 -> S6 (Interior -> Exterior forensic bolt-hole orbit)
+];
+
+export const shotAt = t => SHOTS.find(s => t >= s.t0 && t < s.t1) || SHOTS[SHOTS.length - 1];

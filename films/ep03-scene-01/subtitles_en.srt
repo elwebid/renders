@@ -1,39 +1,36 @@
 1
-00:00:00,160 --> 00:00:06,060
+00:00:00,120 --> 00:00:05,960
 Four critical bolts were missing from this brand-new Boeing 737 the day it left the factory...
 
 2
-00:00:06,100 --> 00:00:09,673
+00:00:06,000 --> 00:00:10,320
 and yet it flew 153 normal flights without a single warning.
 
 3
-00:00:09,760 --> 00:00:15,540
+00:00:10,350 --> 00:00:15,640
 Then, six minutes after takeoff from Portland at 14,830 feet,
 
 4
-00:00:15,580 --> 00:00:19,993
+00:00:15,670 --> 00:00:20,440
 a 63-pound section of the cabin wall tore straight off beside Row 26.
 
 5
-00:00:20,160 --> 00:00:25,020
-Every single one of the 177 people on board survived—
+00:00:20,500 --> 00:00:27,420
+Every single one of the 177 people on board survived—largely because seat 26A was empty.
 
 6
-00:00:25,060 --> 00:00:27,380
-largely because seat 26A was empty.
-
-7
-00:00:27,460 --> 00:00:32,160
+00:00:27,580 --> 00:00:33,080
 When the NTSB released its final report, AIR-25-04,
 
-8
-00:00:32,200 --> 00:00:35,500
+7
+00:00:33,100 --> 00:00:36,580
 investigators solved the strangest paradox of the entire case:
 
-9
-00:00:35,540 --> 00:00:37,960
+8
+00:00:36,600 --> 00:00:39,840
 what held an unbolted door shut for two months...
 
-10
-00:00:38,000 --> 00:00:40,545
+9
+00:00:39,870 --> 00:00:44,500
 and why did it suddenly let go on Flight 154?
+

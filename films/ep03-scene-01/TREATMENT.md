@@ -1,226 +1,104 @@
-# TREATMENT — Episode 3, Scene 1 (REDO): "Four Missing Bolts"
+# TREATMENT — Episode 3, Scene 1: "Four Missing Bolts"
 
-45 s, 16:9 (1920x1080), 24 fps, `styles/dark-documentary`, Brian −14 LUFS.
-This is a REDO of the delivered v1 Scene 1 (Canvas 2D, preserved at
-`~/workspace/ep03/ep03-scene-01-v1/`). The redo follows the Zero-Margin
-ruleset installed 2026-12-02: Rule 2 — the style's §10 engine is three.js
-WebGL2, never downgraded; Rule 8 — narration at 0.2 s, a visual beat every
-5–8 s, 0.6 s pauses at ellipses; Rule 6 — 3 keyframe stills inspected
-before export. The v1 script is replaced by the crisis-first script in the
-brief (narration at 0.2 s, Frame 1 in motion matching the thumbnail).
+- **Format**: 45.0 s, 1920×1080 (16:9), 24 fps (`1,080` frames), `styles/dark-documentary` (Radar Sweep Documentary — three.js WebGL2 + 2D overlay).
+- **Voice**: `en-US-BrianMultilingualNeural` (Microsoft Neural via `edge-tts`), starting at **0.20 s** (no silent intro), with exact **0.60 s pauses** at both `...` ellipses, mastered to **−14 LUFS**.
+- **Source tag**: Persistent lower-left `FORENSIC RECONSTRUCTION · NTSB AIR-25-04`.
 
-## Structure (chosen): the scan finds the plug, the plug lets go
+---
 
-Three candidates considered:
-1. **The scan finds the plug, the plug lets go (CHOSEN)** — one continuous
-   shot: the scan reveals the climbing fuselage, the plug tears out on the
-   narration, the bolt holes flash, the paradox lands on the end card.
-2. Radar scope + altitude trace (rejected: that was Scene 6's instrument
-   pair; this scene needs the aircraft itself, Frame 1 matching the
-   thumbnail).
-3. Paper trail of the factory (rejected: that is Scene 5's archive table;
-   the cold open needs motion, not documents).
+## 1. Three Candidate Structures (and Choice)
 
-Beats (film t, narration):
-- 0.0–0.2: black. The scan ignites at 0.2 with the first word. Frame 1 is
-  already in motion: the scan plane is mid-sweep across the fuselage.
-- 0.2–8: the scan reveals the climbing fuselage (nose → mid-cabin), cold
-  rim, range rings around the plug station, survey grid on the cloud deck
-  below. Title "Four Missing Bolts" written by the scan bar. Big reading
-  "14,830 FT" counts in. (v01: the four bolts were missing from the day
-  it left the factory... 153 flights without a warning.)
-- 8–14: the scan reaches the mid-cabin plug. On "tore straight off" the
-  plug lifts radially outward with wireframe motion-echoes, a struck
-  metallic ring and a radial ping. The cutout goes black. Reading:
-  "63 LB · MID-CABIN DOOR PLUG" + "ROW 26". (v02)
-- 14–22: the camera pulls back a touch; the 4 bolt-hole markers flash
-  crimson (#FF8C78), one per beat, at the empty bolt positions. Readings:
-  "177 ABOARD" / "0 FATALITIES" / "SEAT 26A · EMPTY". (v03)
-- 22–32: the 153 counter: "153" counts up beside "FLIGHTS · WITHOUT FOUR
-  ESSENTIAL BOLTS". The fuselage holds, scanned, echoes fading. (v04
-  first half: the report, the paradox.)
-- 32–45: the scan rewrites — the fuselage dims to echoes; the end card:
-  "WHAT HELD AN UNBOLTED DOOR SHUT FOR TWO MONTHS?" / "AND WHY DID IT
-  SUDDENLY LET GO ON FLIGHT 154?" Source tag lower-left: "FORENSIC
-  RECONSTRUCTION · NTSB AIR-25-04". Echoes fade to black from 44.5.
-  (v04 second half.)
+1. **Cold-Open Tear → Scan-Rewind → Multi-Angle Forensic Escalation (CHOSEN)**
+   Open *in media res* on Frame 1 matching the thumbnail (full climbing Boeing 737-9 MAX at 14,830 ft, radar scan plane already sweeping mid-fuselage, 63-lb mid-cabin door plug tearing outward with wireframe echoes, 4 crimson bolt-hole markers flashing). On the first `...` pause (~4.6 s), a **reverse scan plane rewrites time**, snapping the plug flush back into the factory-new hull as the camera cuts to a sweeping side tracking profile counting up `153` normal flights. A scan wipe drops us into a low underwing chase climb over Portland's radar-contoured terrain to `14,830 FT`, hard-cutting on impact to a tight handheld close-up of the plug ripping off beside Row 26. A second scan wipe enters a **3D cabin cutaway interior** gliding across the 3-3 rows to the hollow warm-lit Seat 26A beside the breach (`177 ABOARD · 0 FATALITIES`). A final scan wipe returns outside for a tight forensic orbit around the four empty bolt holes (`NTSB AIR-25-04`) before pulling back and up on a final radial ping to pose the Flight 154 paradox.
+   - *Why chosen*: Honors Frame 1 thumbnail retention, triggers a distinct visual beat every 5–7 seconds, deploys six genuine camera moves and two distinct 3D spaces (exterior climbing airframe + cabin interior cutaway), uses *scan rewrites time*, *scan wipes*, *motion echoes*, and *radial pings* natively, and differs in all 6 structural dimensions from the Parkes demo.
 
-Visual beats (Rule 8, every 5–8 s): scan ignite 0.2; fuselage met ~2.0;
-title ~4.0; plug tear ~10; radial ping ~13; bolt markers 16/19/22;
-153 counter ~27; end card ~36; fade to black 44.5.
+2. **Single Continuous Orbit Around the Fuselage (Rejected)**
+   Keep one unbroken camera orbiting the climbing aircraft while overlays change.
+   - *Why rejected*: Visually monotonous across 45 seconds (fails `DIRECTOR.md` §8 camera variety), cannot convey the visceral claustrophobia of empty Seat 26A inside Row 26, and hides the full aircraft silhouette during close work.
 
-## Engine
+3. **Radar Scope Plan-View → Diagram Cutaway → Document Overlay (Rejected)**
+   Start on a top-down ATC radar plot leaving PDX, cut to schematic drawings, end on the NTSB cover.
+   - *Why rejected*: Violates the Frame 1 thumbnail hook (no 3D aircraft tearing open on Frame 1), drifts into Satellite Briefing / Archive Light Table territory rather than pure Radar Sweep Documentary 3D geometry.
 
-three.js WebGL2 per §10 — NOT the v1 Canvas 2D build. Adapted from the
-demo's scan shader (shared uniforms S/SP/D/BI/RL/AMB, `scanD()` two-scan
-function, `surfMat` with rim `(1 − n·v)³`, `lineMat` additive edges,
-`ghostMat` motion echoes) and its overlay (`scanWrite` text written by a
-scan bar). Fuselage + plug geometry reuses the Scene 4 model (same units:
-1 unit = 10 mm, barrel radius 188, cutout th −0.07…0.31), re-skinned with
-the scan shader; the studio packshot lighting, PBR materials and post
-are replaced by the scan + cold rim + echoes. EffectComposer bloom per
-§10, kept cheap (PR=1, no MSAA — see Staging). One WebGL canvas (no scan
-wipes in a single-shot scene) + 2D overlay canvas for type and subtitles.
-NOGL fast path for readcheck (three.js rule from Episode 3).
+---
 
-Palette: ground black; echo #B3DBFF; scan front white; one warm accent
-#F2C48D for the plug (the target); warning red #FF8C78 only for the
-bolt-hole markers and the over-limit readouts; text #EEF2F6 / #C4CED8 /
-#96A2B0. Dusk sky (Jan 5, 17:07 PST — sunset ~16:40 in Portland): deep
-night blue-black above, cloud deck below, stars that never flicker
-(camera translates only, never rotates).
+## 2. Logline & Arc
 
-Type: title Plex Sans 200, 50–70 px, sentence case, never centred;
-readings Plex Mono 300, 14–17 px, all caps, tracked; big numbers thin
-sans 50–150 px. Every text written by a scan bar (clip grows left to
-right, 1 px bright edge). Subtitles bottom-left, English-only, 30 px
-(the Episode 3 form), dark plate, warm left edge. Source tag lower-left
-mono 15 px, as briefed.
+- **Logline**: A brand-new Boeing 737-9 MAX flies 153 flawless flights missing four vital retention bolts—until six minutes out of Portland at 14,830 feet, a 63-pound wall plug rips away beside an empty window seat, leaving investigators with an engineering paradox.
+- **Arc**:
+  - **Hook / Setup (0–12 s)**: Flash-forward blowout in motion on Frame 1 → time-rewind scan seals the plug back into the sleek airframe → 153 normal flights without a warning.
+  - **Escalation / Turn (12–31.5 s)**: Portland dusk climb to 14,830 ft → violent handheld blowout of the 63-lb mid-cabin plug → hushed 3D cabin cutaway revealing empty Seat 26A inches from the void (`177 ABOARD · 0 FATALITIES`).
+  - **Paradox / Cliffhanger (31.5–45 s)**: Forensic orbit lighting the 4 missing vertical bolt holes (`NTSB AIR-25-04`) → near-silence radial ping and grand pull-back suspending the two-part mystery: what held it shut for two months, and why Flight 154?
 
-Sound: dark-documentary palette (Scene 6's mix adapted): low strings +
-bowed vibraphone, wind, sonar ping per scan surge, struck metallic ring
-at the plug tear, quindar beeps for readings, two near-silences (before
-the plug tear, before the end card), voice ~10 dB above bed, −14 LUFS.
+---
 
-## Staging (final, after stills rounds)
+## 3. Benchmark (Grammar Only)
 
-Accepted 2026-12-02 after 6 stills rounds (r1–r6). Keyframes inspected: 0.5 (Frame 1 in motion),
-5.0 (scan + title), 13.5 (altitude reading), 18.5 (the tear), 23.0/25.5 (bolt markers),
-28.0 (leader line), 31.0 (AIR-25-04), 44.0 (end card).
+- **Reference works**: *Chernobyl* / *Nova* night-time forensic engineering title sequences and modern airborne SAR / radar-altimetry terrain sweeps.
+- **What to learn**: Treating an aircraft as an unmistakable precision sculpture carved out of darkness by cold rim light and analytic scan contours; contrasting wide calm flight geometry against intimate, terrifying structural proximity (inches from Row 26A); letting silence carry emotional weight after impact.
+- **What not to take**: No show titles, logos, HUD clutter, glowing holographic boxes, or floating PowerPoint cards.
 
-- Camera: CAM0 (800, 910, 1600), LOOK0 (0, 0, 0), fov 34 → 30, translation-only dolly.
-  Whole aircraft fits with sky around it; fuselage ~31% of frame height at key moments.
-- Scan: ignites at S = −350 (already past the nose, so Frame 1 is in motion), sweeps to +700
-  by ~17 s in beat surges (0.625 s). Nose cone reads as a proper rounded nose with panel grid.
-- Windows on the near side (th −0.55); wing at z +120; lathe profiles with rotateZ(−π/2).
-- Skin base 0.03, AMB 0.22 — the unscanned body stays dark per the style but readable as a
-  silhouette with a cold rim; §9 "too dark to read" avoided by the rim + readings.
-- The tear (17.64, on the word "tore"): plug lifts 150 + 40 drift, warm (GLINT), with two
-  wireframe motion-echo ghosts; it stays in frame through 31 s. Cutout reads dark with the
-  frame beams (gain 1.2) around it and the 12 stop pads visible.
-- Bolt markers: 4 crimson rings (r 10, tube 1.8) + centre dots at the empty bolt holes,
-  flashing one per 1.5 s from 21.0, holding dim after. Leader line "4 BOLTS · MISSING"
-  points at the cutout station (fixed: proj() of the world point — the first build
-  destructured world coords directly, pointing at the frame edge).
-- Readings: 153 (6.2–12.0, ticking count-up, id null), 14,830 FT (13.0–17.0),
-  63 LB (17.64–21.0), 177 ABOARD · 0 FATALITIES / SEAT 26A · EMPTY (21.0–27.0),
-  AIR-25-04 (27.5–36.0). End card plate widened to 1420 so Q1 fits inside it.
-- Stills cost ~1.3–1.8 s each locally (scan shader, PR=1, no MSAA) — cheap; workers=2 is safe.
+---
 
-## RE-STAGE 2026-12-02 (Firman watched the delivered v1-redo MP4: "animation flow seems
-## stuttering" + "can't comprehend what you're trying to show")
+## 4. Shot List (6 Shots, 6 Camera Moves, 2 3D Spaces)
 
-Diagnosis (contact sheet every 2 s + 10 fps bursts): the fuselage fell to near-black once
-the scan passed (skin base 0.03, AMB 0.22, trail L₂ 400) — a dark tube on black, no
-windows/wing/tail readable; and the scan advanced in per-beat surges (0.625 s ease-out
-pulses) that read as judder at 24 fps, with a 2-unit dolly too slow to cover it, and the
-picture static for 27 s after the tear. Voice note (same message): the periods-form
-"A. I. R." spaced the letters ~2.0 s apart — too long vs v1's comma form (~0.8 s).
+*(Exact second boundaries will lock to measured `en-US-BrianMultilingualNeural` clip durations after voice synthesis; target timings below.)*
 
-Fixes (r2 stills, accepted by eye before any re-render — Firman previews stills first):
-- Light: skin base 0.03 → 0.06, liner 0.008 → 0.03, beamM 0.03 → 0.06, AMB 0.15–0.20 →
-  0.35–0.45, trail L₂ 400 → 1500 with coefficient 0.07 → 0.15, rim 0.55 → 0.9. The
-  fuselage now holds a dim gridded silhouette after the scan; the scan front is still
-  the brightest element. §9 "too dark to read" is now genuinely avoided.
-- Windows: warm lit material (base 0.15, warm 1), 20×12 — a clear warm dashed window
-  band along the fuselage; the aircraft now reads as an airliner at a glance.
-- Wing enlarged 300×4×110 → 360×6×140; tail fin reads with the lifted ambient.
-- Cutout: frame beams now use cutM (warm, gain 1.4) so the rim glints warm at the tear;
-  plug lift 150 → 180, plug base 0.05.
-- Scan: ONE steady smoothstep sweep 0.2–17 s (−350 → +700), then a slow drift — no
-  per-beat jumps. Burst strips at 10 fps confirm an even glide.
-- Camera: slow orbit (az 0.46 → 0.28) + push-in (horizontal radius 1788 → 1500, height
-  910 → 680, fov 34 → 30) across the film, with an extra ×0.84 push toward the plug
-  station at the tear (15.5–18.1 s, released by 34 s, fov → ~27). The picture never
-  stops moving; the tear is big in frame; nose/tail stay inside at the closest push
-  (verified r2_18.5 / r2_31.0).
-- Voice: v04 say back to the v1 comma form "A, I, R, 25-04" — measured three distinct
-  bursts (A 2.40–2.65, I 2.75–2.90, R 3.00–3.20, ~0.10 s dips, 0.80 s span, matching
-  v1) with a full-sentence asr override for Whisper's "our 25-04" hearing; v04 12.325 s
-  (was 14.821). Timeline re-timed: v04 splits 0.0/4.72/8.06/10.52, T.q1 35.56, T.q2
-  38.02; mix.py end-card chord 37.9 → 35.56. Check chain green (export 10 cues,
-  subcheck, readcheck 16 OK, events 14, mix 46.00 s peak 0.900).
+| Shot | Target Time | Framing & Angle | Camera Move | Transition In | Why Shot This Way |
+|---|---|---|---|---|---|
+| **S1: Cold Open & Rewind** | `0.0 – 5.4 s` | 3/4 front-port wide-medium of climbing 737-9 MAX over Portland dusk contour terrain & stars | Slow tracking dolly holding aircraft at ~45% frame width; slight subtle push toward mid-cabin | Opens IN MOTION on Frame 1 (plug mid-tear, 4 crimson bolt markers flashing, scan active) | Instant thumbnail match & zero-second retention hook; reverse scan at the `...` pause rewinds the tear back into the factory-clean hull |
+| **S2: 153 Normal Flights** | `5.4 – 12.2 s` | Full port-side elevated 3/4 profile, nose left → tail right, full 42 m wingspan & engines legible | Smooth lateral tracking cruise along the flight vector, slow subtle orbit | Seamless continuation out of the time-rewind scan rewrite | Establishes the sleek, deceptive normality of 153 warning-free flights with the flight-cycle odometer ticking beside the flush plug |
+| **S3: Climb From PDX** | `12.2 – 18.8 s` | Low hero chase tucked below port wing & LEAP-1B engine looking up the climbing fuselage over receding PDX terrain contours | Low ascending push + slight banking climb roll | Live 2-renderer **scan wipe** (left → right bright 1 px edge) | Gives the 737 physical weight and verticality as the climb trace rises from Portland to the red `14,830 FT` threshold |
+| **S4: The Blowout** | `18.8 – 24.4 s` | Tight close-up on the left mid-cabin door plug at Row 26 (fills >50% of frame height), window belt & aft wing edge visible | **Handheld close-up** with sharp decompression shock jolt + rushing slipstream streaks | **Hard cut on impact** | Visceral mechanical shock as the 63-lb plug translates slightly upward off its stop pads and rips outward with 6 wireframe motion-echoes and a radial ping |
+| **S5: Inside Row 26A** | `24.4 – 31.6 s` | Interior cabin cross-section (Rows 24–28, 3-3 seats, fuselage ribs, overhead bins, gaping Row 26 breach) | **Interior hold, then smooth lateral track** across the aisle toward the empty Seat 26A beside the void | Live 2-renderer **scan wipe** into Space #2 (Cabin Interior) | Signature shot: turns a statistic ("177 survived, 26A empty") into physical dread—one hollow warm-accent wireframe seat inches from open dusk sky |
+| **S6: Four Empty Holes & Paradox** | `31.6 – 45.0 s` | Starts tight forensic 3/4 on the breached doorframe (upper guide-track + lower arrestor bolt bosses), then **pulls back and up** to the full aircraft in open night sky | **Forensic orbit** (31.6–38.5 s) → **grand pull-back and up** (38.5–45.0 s) | Live 2-renderer **scan wipe** back to Exterior Space | Isolates the 4 flashing crimson bolt-hole reticles (`NTSB AIR-25-04`), then opens out on a final radial ping during near-silence #2 for the closing paradox question |
 
-## CAMERA RE-STAGE 2026-12-02 (Firman: "go from the whole body shot then zoom in
-## or identify to the current part, and shift the camera a bit")
+---
 
-Firman asked which part of the aircraft the stills show (answered with a labelled
-737 side-view diagram + an annotated still). His direction: open on the whole body,
-then zoom in to the part, and shift the camera so viewers understand. Implemented
-as a keyframed camera path (main.js camAt, CAM_KEYS), replacing the orbit/push-in:
-- 0 s: az 0.42, rad 2800, h 650, fov 36 — WHOLE aircraft in frame, nose to tail,
-  wing, fin, engine visible, sky around it. The scan sweeps the nose on Frame 1.
-- 6 s: az 0.38, rad 2400, h 580, fov 34 — establishing shot holds through the title.
-- 17.64 s (tear): az 0.32, rad 1600, h 520, fov 30, lookY 80 — close on the plug.
-- 30 s: az 0.30, rad 1500, h 500, fov 30, lookY 100 — closest, markers + AIR-25-04.
-- 45 s: az 0.28, rad 1650, h 550, fov 30 — eased back for the end card.
-The camera is also LOWER than before (h 650→500 vs 910→680) — less top-down, more
-side-on, so the aircraft reads as an aircraft. The plug itself stays at the crown
-(Scene 4 geometry, unchanged); the establishing shot + zoom-in is what identifies
-its location (just aft of the wing) instead of moving the part. r3 stills verified:
-0.5 whole body, 6.0 title, 10.0 "153", 18.5 tear, 28.0 markers, 44.0 end card;
-readcheck re-run green after the camera change (16 OK, end-q1 35.60, end-q2 38.04).
+## 5. Beat Sheet (Visual Beat Every 5–7 Seconds)
 
-## ESTABLISHING LIGHT 2026-12-02 (Firman: "I don't see the whole aircraft body?
-## Did you send wrongly?")
+- **Beat 0 (`0.0 s`)**: Frame 1 opens in motion — 737-9 MAX climbing, scan band sweeping mid-cabin, warm `#F2C48D` door plug tearing outward with wireframe trails, 4 crimson `#FF8C78` bolt-hole markers flashing, thin title `"Four Missing Bolts"` scan-writing upper left. Narration starts at `0.20 s`.
+- **Beat 1 (`~4.6–5.2 s`, 0.6 s pause #1)**: Reverse time-rewind scan plane sweeps tail → nose, closing the plug flush into the airframe and erasing the blowout state.
+- **Beat 2 (`~5.4–12.0 s`)**: `001 → 153` flight-cycle counter ticks rapidly beside the sleek cruising 737 as periodic echo rings pulse along the hull (`153 NORMAL FLIGHTS · 0 WARNINGS`).
+- **Beat 3 (`~12.2 s`)**: Scan wipe into low underwing Portland climb chase; live altitude trace climbs from `PDX · JAN 5, 2024` toward the crimson `14,830 FT` threshold.
+- **Beat 4 (`~18.8 s`)**: Hard cut to handheld Row 26 close-up; the 63-lb plug slides up and tears violently outward leaving 6 wireframe motion-echoes, radial ping shockwave, and leader tags `63 LB · DOOR PLUG` / `ROW 26`.
+- **Beat 5 (`~24.4 s`)**: Scan wipe into 3D cabin interior cutaway; lateral track reveals `177 ABOARD · 0 FATALITIES` and isolates hollow warm-accent `SEAT 26A · UNOCCUPIED` beside the open breach. Near-silence #1 on `"empty"`.
+- **Beat 6 (`~31.6 s`)**: Scan wipe to close forensic doorframe orbit; the 4 crimson bolt-hole reticles ignite sequentially (`2 UPPER GUIDE · 2 LOWER ARRESTOR`) as `NTSB AIR-25-04` scan-writes upper right.
+- **Beat 7 (`~38.5 s`, 0.6 s pause #2)**: Near-silence #2 + final radial ping radiating from the Row 26 breach across the whole 737 as the camera pulls back and up; closing two-line paradox question scan-writes in clear open sky bottom-right (`WHAT HELD AN UNBOLTED DOOR SHUT FOR TWO MONTHS?` / `WHY DID IT SUDDENLY LET GO ON FLIGHT 154?`), echoes settling cleanly at `45.0 s`.
 
-The file was the right one (r3_0.5) — but he was right: at rad 2800 the aircraft was
-~36% of frame width and, worse, only the nose was lit at t=0.5 because the scan
-starts there and the style leaves the unscanned world black. On a phone it read as
-a small dark tube. Root cause: the style's "world is black until a scan passes"
-works for a bright Moon (the demo) but not for a dark aircraft — the establishing
-shot needs the aircraft readable before the scan reaches it. Fix (r5):
-- New uniform EST in surfMat: a cool dim ambient (warm for lit windows) that makes
-  the whole aircraft a readable silhouette from Frame 1, fading 1→0 over 4–10 s as
-  the scan takes over. The scan stays the brightest element; the rest of the film
-  is the normal style.
-- AMB 0.35–0.45 → 0.50–0.60, skin base 0.06 → 0.09, winM base 0.15 → 0.22,
-  beamM base 0.06 → 0.09.
-- Camera closer: opening rad 2800 → 2000 (aircraft ~50% of frame), 6 s rad 2400 →
-  1800; tear rad 1600 → 1500 (r5_18.5 first rendered at 1400 clipped the tail at
-  the corner — eased to 1500, tail now inside), 30 s rad 1500 → 1450.
-- Verified at phone scale too (r5_0.5 downscaled to 800 px): the aircraft reads as
-  a plane — nose, tail taper, fin, wing, window line — from Frame 1.
+---
 
-## SIDE PROFILE + PLUG ON THE SIDE 2026-12-02 (Firman, pointing at the 737
-## side-view diagram: "I was thinking more like this one")
+## 6. Cue Map (100 BPM · C Minor · Beat = 0.60 s)
 
-The opening is now a TRUE SIDE PROFILE like the diagram — the whole aircraft
-horizontal, nose left, tail right, wing + engine below, fin above — and the plug
-itself moved from the crown to the SIDE at window-line height, so it reads as a
-door leaving the side of the plane instead of a hatch on top. Geometry (main.js):
-- CUT th -0.07..0.31 (crown) → -0.94..-0.56 (side, centred THC -0.75, window line
-  -0.55); the cutout skin/liner, frame beams and BOLT_POS key off CUT, so they
-  followed automatically. PAD_POS re-keyed to CUT/THC (top/bottom pads at
-  CUT.th1+0.07 / CUT.th0-0.07, side pads at THC ± 0.12); plug mesh
-  cylSeg(R+2, -42, 42, CUT.th0-0.04, CUT.th1+0.04); plug stop fittings at
-  THC ± 0.12. SLIDE (up the skin toward the crown) = (0, -sin(THC), -cos(THC)),
-  LIFT (radially out) = (0, cos(THC), -sin(THC)); plugWorld/cutoutWorld use THC.
-- The window line is interrupted at the door (3 windows in x -42..42 skipped) —
-  the real plug has no window.
-- Engine nacelle added (cylinder r30 × 90 at (-60, -185, 100), skin + edges) —
-  a 737 side profile without one reads wrong.
-- Camera (CAM_KEYS): opens DIRECTLY ABEAM (az 0.0, rad 2000, h 80, fov 36), then
-  pushes in and orbits slightly toward the front (az 0.05 at 6 s, 0.15 at the tear,
-  0.20 at 30 s; rad 1800 → 1500 → 1450; h 120 → 300 → 350) so the close work is a
-  3/4 view of the plug station.
-- Range rings rotated from the YZ plane to the XY plane (facing the side camera):
-  from the side they collapsed to a vertical line through the frame; now they are
-  concentric circles around the plug station — a target that identifies the part.
-- r6 stills verified: 0.5 side profile (plug visible as a tan panel on the side,
-  rings circling it), 6.0 title + scan, 18.5 tear (plug a large warm panel clear
-  of the fuselage, cutout a dark rectangle in the side, window line interrupted
-  at the door), 28.0 markers + leader, 44.0 end card (cutout + 4 red markers).
-  Readcheck re-run green after the move (16 OK, end-q1 35.60, end-q2 38.04).
+Notice how **100 BPM = 0.60 s per beat**, so each mandatory **0.6 s ellipsis pause** is an exact 1-beat musical breath!
+- **0.0 – 5.2 s (Cold Open)**: Low contrabass C2 + G2 swell, radar air surge + crisp C6/G6 sonar pings, metallic tension shimmer; sharp reverse-whoosh on the 0.6 s rewind scan.
+- **5.2 – 12.2 s (153 Flights)**: Steady muted vibraphone pulse on 8th-notes (C5–G4–Eb5–G4), faint jet-climb cabin hum, soft rhythmic tick accents as the counter hits `153`.
+- **12.2 – 18.8 s (Portland Climb)**: Cellos climb C3 → Eb3 → F3 with subtle high violin tremolo (G5); turbofan climb rumble + rising wind rush; altitude threshold sonar ping at `14,830 FT`.
+- **18.8 – 24.4 s (The Blowout)**: Deep sub-bass decompression thump (42 Hz), violent metallic shear/clank + timpani strike (C2), sudden slipstream roar + fluttering debris hiss.
+- **24.4 – 31.6 s (Cabin Row 26A — Near-Silence #1)**: Slipstream drops sharply across the scan wipe to a hushed, resonant cabin wind; **near-silence** as a solitary bowed vibraphone open fifth (C4 + G4) sustains under `"seat 26A was empty"`.
+- **31.6 – 38.5 s (NTSB AIR-25-04)**: Crisp instrument clicks as each of the 4 crimson bolt-hole markers ignites (4 sequential high-register glockenspiel/sonar pips); contrabass C2 returns beneath cellos Ab2 → G2.
+- **38.5 – 45.0 s (Paradox — Near-Silence #2)**: All percussion/wind pulls back to **near-silence** on the 0.6 s `...` pause; a deep resonant radial sonar ping (C4 + G4 harmonic) blooms on `"Flight 154?"`, leaving an unresolved suspended **C–D–G** bowed-vibraphone chord fading smoothly to 45.0 s.
 
-## CAMERA SHIFT 2026-12-02 (Firman: "Maybe shift the camera for better view")
+---
 
-The pure abeam profile (az 0.0, level) was flat — a technical diagram, not a film
-shot. Shifted to a gentle 3/4 front-side view: opening az 0.0 → 0.18, h 80 → 220
-(and the later keys followed: 6 s az 0.20/h 250, tear az 0.25/h 350, 30 s az 0.28/
-h 380, 45 s az 0.26/h 400; radii unchanged). The nose cone and the top of the
-fuselage now read in 3D, the wing + engine jut toward the camera, and the plug
-still sits clearly on the visible side. r7 stills verified: 0.5 (nose 3D, engine
-a clear gridded cylinder under the wing), 6.0 (title + scan, plug on the side),
-18.5 (tear — the plug comes OUT toward the viewer, cutout a dark rectangle in
-the side), 28.0 (markers + leader, cutout reads as a hole with depth).
+## 7. Sound Design Table
+
+| Section | Ambience Bed | Main Foley (from `events.json`) | Music State |
+|---|---|---|---|
+| **S1 (0–5.4 s)** | High-altitude night wind rush + faint turbofan drone | Active scan air-surge + sonar pings, metallic tear creak, reverse-scan whoosh + metallic latch-back on pause #1 | Contrabass C2/G2 tension swell + bowed vibraphone |
+| **S2 (5.4–12.2 s)** | Smooth pressurized cruise hum + calm altitude air | Soft mechanical cycle clicks (`153`), subtle fuselage scan ping | Measured vibraphone pulse + sustained bass C2 |
+| **S3 (12.2–18.8 s)** | Climbing LEAP-1B turbofan rumble + rising wind shear | Scan-wipe air surge, altitude climb ping at `14,830 FT` | Rising cellos (C3→Eb3→F3) + quiet high violin tremolo |
+| **S4 (18.8–24.4 s)** | Sudden explosive slipstream roar + cabin decompression hiss | Deep decompression boom, heavy metallic shear/clank, radial ping shockwave, rushing air | Timpani strike + dark cello/bass hit, then ducked under shock |
+| **S5 (24.4–31.6 s)** | Hushed muffled cabin wind across the open Row 26 gap | Scan-wipe whoosh, delicate wireframe hum on Seat 26A | **Near-silence #1** → solitary bowed vibraphone fifth (C4/G4) |
+| **S6 (31.6–45.0 s)** | Cold quiet night air over high-altitude void | Scan-wipe surge, 4 sharp reticle lock clicks + crimson pings, **final deep radial ping** at 39 s | Contrabass + cellos → **Near-silence #2** at pause #2 → unresolved suspended C–D–G chord fading cleanly |
+
+---
+
+## 8. Typography & Subtitle Design
+
+- **Fonts (OFL, self-hosted in `fonts/`)**:
+  - `IBM Plex Sans` (weight 200 for titles & large instrument figures, weight 300 for English subtitles).
+  - `JetBrains Mono` (weight 300 for all-caps tracked instrument readouts, leader tags, and the lower-left source tag).
+- **Title**: `"Four Missing Bolts"` (`IBM Plex Sans 200`, 58 px, sentence case, upper-left `x=96, y=148`), written by the scan bar; sub-line `ALASKA AIRLINES 1282 · N704AL · JAN 5, 2024` (`JetBrains Mono 300`, 14 px, `+1.8 px` tracking).
+- **Instrument readouts**: Clean, borderless or subtle-plate scan-written readings anchored beside their subjects with thin leader lines (`#B3DBFF` echo, `#F2C48D` warm accent for the plug & Seat 26A, `#FF8C78` warning crimson strictly for `14,830 FT` threshold and the 4 missing bolt-hole markers).
+- **Subtitles**: Single-language English (per `DIRECTOR.md` §1), bottom-left (`x=116, y=996`), `IBM Plex Sans 300` at 30 px, joined on the left by a 1 px `#B3DBFF` vertical hairline, resting on a soft radial dark gradient (`quiet()`) — never a boxy black rectangle — with the persistent source tag `FORENSIC RECONSTRUCTION · NTSB AIR-25-04` cleanly tucked below at `x=116, y=1042` (`JetBrains Mono 300`, 13 px, `#96A2B0`). Exported identically to `subtitles_en.srt` (avoiding double subtitles when burned in, per `DIRECTOR.md` §11).
