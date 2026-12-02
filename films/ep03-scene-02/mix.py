@@ -1,13 +1,11 @@
-"""The Record: Episode 3, Scene 2 — Score, Foley, Voice & Mix (45.00 s).
-96 BPM (4/4), D minor, 18 bars = 45.00 s.
-Follows styles/visual-investigation/STYLE.md §7: low D held by contrabass and
-cellos, a filtered room tone about 30 dB under the voice, a pendulum tick every
-0.5 s in the record section, a quiet pizzicato ostinato in eighths
-(Dm – B♭ – Gm – A) under the slow sections, paper foley for the document card,
-pencil scratch while the schematic draws, a resolving D minor add9 with
-vibraphone for the closing headline, brief near-silences before the hard cuts,
-voice about 9 dB above the bed, bed ducked under the voice. Mastering to
--14 LUFS happens in mux.sh.
+"""Twenty Minutes in the Sky: Episode 3, Scene 2 (REDO) — Score, Foley, Voice & Mix (75.00 s).
+96 BPM (4/4), D minor, 30 bars = 75.00 s.
+Follows styles/dark-documentary/STYLE.md strictly: low strings and bowed
+vibraphone held long, wind; scan foley is a sonar ping per sweep surge
+(with two quieter echoes), a struck metallic ring at the blowout, a deep hit
+at the landing, a quindar beep at each paint mark; two near-silences (13.0-13.86 s,
+before the plug blows out; 67.4-68.0 s, before the end card); voice about 10 dB
+above the bed, bed ducked under the voice. Mastering to -14 LUFS happens in mux.sh.
 """
 import os, sys, json
 import numpy as np
@@ -19,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.environ.get('LIB') or os.path.abspath(os.path.join(HERE, '../..'))
 sys.path.insert(0, LIB)
 
-from core.audio.sfx import SR, add, noise, lp, hp, bp, env_exp, t_, norm, compress, limit, brown
+from core.audio.sfx import SR, add, noise, lp, hp, bp, env_exp, t_, norm, compress, limit, brown, quindar
 
 EVJ = json.load(open(os.path.join(HERE, 'events.json'), encoding='utf-8'))
 DUR = float(EVJ['dur'])
@@ -38,91 +36,89 @@ def sine(f, d, phase=0.0):
     return np.sin(2 * np.pi * f * tt + phase).astype(np.float32)
 def tone(f, d, tau, gain=1.0):
     return sine(f, d) * env_exp(d, tau) * gain
-def tick(gain=0.10):
-    # pendulum tick: 2 kHz click, 30 ms decay
-    return tone(2000.0, 0.08, 0.012, gain) + tone(1200.0, 0.08, 0.01, gain * 0.5)
-def pluck(f, gain=0.06):
-    # pizzicato: fundamental + 2nd harmonic, fast decay
-    return tone(f, 0.35, 0.09, gain) + tone(f * 2, 0.35, 0.06, gain * 0.35)
+def strings(f, d, gain=1.0):
+    # a slow string swell: two detuned sines with a slow attack
+    tt = t_(d)
+    env = np.minimum(1.0, tt / (d * 0.4)) * np.exp(-tt / (d * 0.8))
+    return (np.sin(2 * np.pi * f * tt) + np.sin(2 * np.pi * f * 1.003 * tt)) * env * gain * 0.5
+def ping(t0, gain=0.30):
+    # a sonar ping with two quieter echoes
+    out = buf()
+    add(out, tone(880.0, 1.2, 0.6, gain), t0, 1.0, 0.0)
+    add(out, tone(880.0, 1.0, 0.5, gain * 0.4), t0 + 0.35, 1.0, 0.0)
+    add(out, tone(880.0, 0.8, 0.4, gain * 0.2), t0 + 0.7, 1.0, 0.0)
+    return out
+
+SILENCES = [(13.0, 13.86), (67.4, 68.0)]   # before the plug blows out; before the end card
 def bed_gain(t):
-    """Bed level over time: full in the slow sections, near-silence before cuts."""
     g = 1.0
-    for a, bnd in [(13.5, 14.0), (20.5, 21.0), (27.0, 27.5)]:
+    for a, bnd in SILENCES:
         if a <= t < bnd:
             g = min(g, 0.06)
-    if t >= T['headline']:
-        g *= max(0.35, 1.0 - (t - T['headline']) / 1.5)
+    if t >= T['card']:
+        g *= max(0.0, 1.0 - (t - T['card']) / 3.0)
     return g
 
-# ---------------- Bed: low D drone (contrabass + cellos) + room tone ----------------
+# ---------------- Bed: low strings + bowed vibraphone + wind ----------------
 bed = buf()
-for f, g in [(73.42, 0.30), (110.0, 0.20), (146.83, 0.12)]:
-    d = 45.0
-    x = sine(f, d) * (0.5 + 0.5 * np.sin(np.pi * t_(d) / d)) * g
-    add(bed, lp(x, 300), 0.0, 1.0)
-# Room tone: brown noise, low-passed, about 30 dB under the voice
-room = brown(46.0)
-room = lp(room, 240)
-add(bed, room * 0.05, 0.0, 1.0)
-
-# ---------------- Pizzicato ostinato (Dm – B♭ – Gm – A), one chord per bar ----------------
-CHORDS = [
-    [146.83, 174.61, 220.00],   # Dm
-    [116.54, 146.83, 174.61],   # Bb
-    [98.00, 116.54, 146.83],    # Gm
-    [110.00, 138.59, 164.81],   # A
-]
-for bar in range(0, 8):  # bars 1–8 = 0–20 s (slow sections)
-    chord = CHORDS[bar % 4]
-    for eighth in range(8):
-        t0 = bar * BAR + eighth * BEAT / 2.0
-        f = chord[eighth % 3]
-        add(bed, pluck(f, 0.055), t0, 1.0)
-
-# ---------------- Pendulum ticks in the record section (every 0.5 s, 2.0–14.0) ----------------
-for i in range(24):
-    add(bed, tick(0.10), 2.0 + i * 0.5, 1.0)
-
-# ---------------- Resolving D minor add9 + vibraphone arpeggio at the headline ----------------
-for f, g in [(146.83, 0.20), (174.61, 0.16), (220.0, 0.16), (329.63, 0.12)]:
-    add(bed, tone(f, 3.0, 1.8, g), T['headline'], 1.0)
-for i, f in enumerate([587.33, 698.46, 880.0, 659.25]):
-    add(bed, tone(f, 0.8, 0.4, 0.09), T['headline'] + i * 0.5, 1.0)
-
-# Apply the bed gain envelope (near-silences + headline fade)
-env = np.array([bed_gain(i / SR) for i in range(N)], dtype=np.float32)
-env = uniform_filter1d(env, size=int(0.08 * SR))
-bed *= env[:, None]
+# Low strings: contrabass D2 + A2 held, cellos tightening at the blowout, the
+# autopilot dive, and the backyard (the ground).
+for t0, f, g in [(0.0, 73.42, 0.14), (0.0, 110.0, 0.10), (13.86, 73.42, 0.16),
+                 (28.72, 87.31, 0.14), (47.0, 82.41, 0.12)]:
+    if t0 >= T['card']:
+        break
+    add(bed, strings(f, 8.0, g) * bed_gain(t0), t0, 1.0, 0.0)
+    add(bed, strings(f * 1.5, 8.0, g * 0.6) * bed_gain(t0), t0, 1.0, 0.0)
+# Bowed vibraphone: open fifth under the title, pulses at the blowout, the peak,
+# the landing, and the backyard.
+for t0, f in [(2.0, 587.33), (2.0, 880.0), (13.86, 587.33), (22.56, 587.33), (40.0, 587.33), (47.0, 587.33)]:
+    add(bed, tone(f, 3.0, 1.2, 0.08) * bed_gain(t0), t0, 1.0, 0.0)
+# Wind: low, slow gusts (brown noise, low-passed, slowly modulated)
+wind = lp(brown(DUR + 1.0), 220) * 0.10
+tt = np.arange(N) / SR
+wind *= (0.7 + 0.3 * np.sin(2 * np.pi * tt / 9.0)).astype(np.float32)
+for a, bnd in SILENCES:
+    i0, i1 = int(a * SR), int(bnd * SR)
+    wind[i0:i1] *= 0.05
+bed += np.stack([wind, wind], axis=1)
+# End card: the brightest chord (bowed vibraphone D major) + a final low D
+for f, g in [(587.33, 0.14), (739.99, 0.12), (880.0, 0.10)]:
+    add(bed, tone(f, 2.0, 1.0, g), T['card'], 1.0, 0.0)
+add(bed, strings(73.42, 2.0, 0.14), T['card'], 1.0, 0.0)
 
 # ---------------- Foley from events.json ----------------
 foley = buf()
 for e in EV:
     typ, t0 = e['type'], float(e['t'])
-    if typ == 'paper':
-        # paper rustle: filtered noise burst
-        add(foley, bp(noise(0.3), 900, 2600) * env_exp(0.3, 0.09) * 0.30, t0, 1.0)
-    elif typ == 'highlight':
-        add(foley, tone(1046.5, 0.4, 0.2, 0.08), t0, 1.0)
-    elif typ == 'flight1282':
-        add(foley, tone(880.0, 0.6, 0.3, 0.12), t0, 1.0)
-    elif typ == 'rings':
-        # one soft mallet tick per injured dot as it turns red
-        for k in range(8):
-            add(foley, tone(1568.0, 0.3, 0.12, 0.06), t0 + k * 0.35, 1.0)
-    elif typ == 'cut':
-        # hard cut: a faint paper snap
-        add(foley, bp(noise(0.12), 1500, 3500) * env_exp(0.12, 0.03) * 0.12, t0, 1.0)
-    elif typ == 'plug':
-        # the plug slides in: low wooden knock
-        add(foley, tone(220.0, 0.3, 0.1, 0.10), t0, 1.0)
-    elif typ == 'bolts':
-        for k in range(4):
-            add(foley, tone(2093.0, 0.2, 0.08, 0.05), t0 + k * 0.8, 1.0)
-    elif typ == 'headline':
-        add(foley, tone(587.33, 1.2, 0.7, 0.10), t0, 1.0)
-# Pencil scratch while the schematic draws (27.5–34.0 s): bandpassed noise, slow AM
-scratch = bp(noise(6.5), 700, 2400) * (0.5 + 0.5 * np.sin(2 * np.pi * t_(6.5) * 3.0)) * 0.10
-add(foley, scratch, T['geometry'], 1.0)
+    pan = float(e.get('pan', 0.0))
+    if typ == 'ping':
+        foley += ping(t0, 0.22)
+    elif typ == 'title':
+        # a soft vibraphone pulse under the title
+        add(foley, tone(880.0, 1.0, 0.5, 0.12), t0, 1.0, pan)
+    elif typ == 'blow':
+        # the decompression blast: a struck metallic ring + a deep hit + a wind rush
+        add(foley, tone(1244.0, 1.5, 0.7, 0.30), t0, 1.0, pan)
+        add(foley, tone(622.0, 1.0, 0.5, 0.18), t0, 1.0, pan)
+        add(foley, tone(55.0, 0.8, 0.3, 0.35), t0, 1.0, pan)
+        add(foley, lp(brown(1.5), 800) * 0.25, t0, 1.0, pan)
+    elif typ == 'ring':
+        # the radial ping at the peak
+        foley += ping(t0, 0.30)
+        add(foley, tone(440.0, 1.6, 0.8, 0.14), t0, 1.0, pan)
+    elif typ == 'land':
+        # a deep hit + a soft chord when the wheels touch Runway 28L
+        add(foley, tone(55.0, 1.0, 0.4, 0.35), t0, 1.0, pan)
+        add(foley, tone(587.33, 2.0, 1.0, 0.10), t0, 1.0, pan)
+        add(foley, tone(880.0, 2.0, 1.0, 0.08), t0, 1.0, pan)
+    elif typ == 'wipe':
+        # the scan wipe: a filtered noise sweep across the cut
+        add(foley, lp(brown(0.6), 1200) * 0.20, t0, 1.0, pan)
+    elif typ == 'mark':
+        # a quindar-like beep as each paint mark lights
+        add(foley, quindar(t0, 0.14), t0, 1.0, pan)
+    elif typ == 'card':
+        pass
 
 # ---------------- Voice ----------------
 voice = buf()
@@ -132,11 +128,10 @@ for v in VO:
     if sr != SR:
         data = soxr.resample(data, sr, SR)
     if data.ndim == 2:
-        data = data.mean(axis=1)  # add() takes mono and pans it itself
+        data = data.mean(axis=1)
     add(voice, data, v['t'], 1.0)
 
-# Duck the bed under the voice: 300 Hz–4 kHz is the voice's band, so pull the bed
-# down ~8 dB wherever speech is present (attack 40 ms, release 250 ms).
+# Duck the bed under the voice (attack 40 ms, release 250 ms).
 vmono = np.abs(voice[:, 0])
 k = int(0.04 * SR)
 env_v = uniform_filter1d(vmono, size=2 * k + 1)
@@ -146,7 +141,6 @@ bed *= duck[:, None]
 
 # ---------------- Mix + write ----------------
 mix = bed * 0.9 + foley + voice
-# compress() and limit() are mono: apply per channel
 mix = np.stack([compress(mix[:, 0], thr=0.30, ratio=3.0),
                 compress(mix[:, 1], thr=0.30, ratio=3.0)], axis=1)
 mix = np.stack([limit(mix[:, 0], ceil=0.90), limit(mix[:, 1], ceil=0.90)], axis=1)

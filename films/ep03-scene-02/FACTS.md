@@ -1,35 +1,47 @@
-# FACTS — Episode 3, Scene 2
+# FACTS — Episode 3, Scene 2 (REDO): "Twenty Minutes in the Sky"
 
-Source for every number: the brief, verified against NTSB AIR-25-04 (final report,
-adopted 24 June 2025). No other source was used for numbers on screen or in the voice.
+Source: NTSB Aviation Investigation Report AIR-25-04 (DCA24MA063), adopted
+24 June 2025. All times below are PST, Jan 5, 2024, as given in Firman's brief
+and verified against the report in v1 Scene 6.
 
-| Claim (screen or voice) | Source |
-|---|---|
-| Boeing 737-9 MAX, registration N704AL | NTSB AIR-25-04 (brief) |
-| ~2 months in service at the time of Flight 1282 | NTSB AIR-25-04 (brief: "~2 months in service") — shown as "≈ 2 MONTHS" |
-| 510 total flight hours | NTSB AIR-25-04 (brief) |
-| 154 total flights | NTSB AIR-25-04 (brief) |
-| 153 flights before the accident flight; Flight 1282 was the 154th | Arithmetic from the brief (154 total − the accident flight). Shown as 153 dim dots + 1 red dot. |
-| 171 passengers + 6 crew = 177 aboard | NTSB AIR-25-04 (brief); consistent with Scene 1 ("177 aboard") |
-| 0 fatalities | NTSB AIR-25-04 (brief) |
-| 7 passengers + 1 flight attendant suffered minor injuries (8 total) | NTSB AIR-25-04 (brief) |
-| Four critical bolts missing from the door plug | NTSB AIR-25-04 (Scene 1 brief; the schematic marks 4 bolt positions MISSING) |
-| The plug door is held by cabin pressure seating it against its stops; the bolts only stop it sliding up | The "clever geometry" the voiceover points at. The schematic shows this qualitatively (pressure arrows, oversized door, stops) and is labelled SCHEMATIC · NOT TO SCALE. No stop-fitting count is shown (not in the brief). |
-| "HOW DOES AN UNBOLTED PANEL SURVIVE 153 FLIGHTS?" | Closing headline beat from the brief (verbatim). |
+## Verified timeline (the brief's figures)
 
-## Inferences (marked on screen)
+- 17:07 — Takeoff PDX. Aircraft N704AL, a Boeing 737-9 MAX, 510 flight hours
+  in service (~2 months old).
+- ~17:13 (14,830 ft) — Left MED (mid-cabin exit door) plug blows out; the
+  decompression blast rips open the flight-deck (cockpit) door; oxygen masks
+  drop.
+- 17:13:41 — Peak altitude 16,320 ft; emergency descent begins.
+- 17:13:56 — Autopilot target dialed from 23,000 ft down to 10,000 ft
+  (racing for breathable air).
+- 17:16:56 — Left turn north, back toward PDX.
+- 17:18:05 — Cabin altitude warning clears at 9,050 ft (10.48 psi).
+- 17:26:46 — Safe touchdown, Runway 28L, Portland (PDX).
+- Outcome: 8 minor injuries (7 passengers + 1 flight attendant), 0 fatalities.
+  177 aboard (171 passengers + 6 crew).
+- That night — the missing panel was found intact in a Portland schoolteacher's
+  backyard. (The plug was recovered intact; the brief's "schoolteacher's
+  backyard" is the reported recovery location.)
+- The paint marks on the plug's frame proved the four retention bolts were
+  never installed — they did not snap in midair. (The NTSB found the bolts
+  missing since the factory work in Renton; the plug had completed 153 flights
+  without them before separating on Flight 154.)
 
-- "≈ 2 MONTHS" — the brief gives "~2 months"; no delivery date is shown because
-  no delivery date was supplied or verified.
-- The plug-door schematic is a qualitative drawing, not a measured engineering
-  drawing: labelled SCHEMATIC · NOT TO SCALE, with dashed lines where the drawing
-  is not measured.
-- The 154 flight-dots are a count display (one dot per flight), not a timeline of
-  individual flights — no per-flight data is claimed.
+## What is illustrative / not a report finding
 
-## Not shown (deliberately)
+- The 3D flight path is a SCHEMATIC trajectory: the waypoints (climb, peak,
+  descent, turn, return) follow the report's timestamps and altitudes, but the
+  ground-track distances (km south, the turn radius) are illustrative — the
+  report gives times and altitudes, not a surveyed ground track. Labelled
+  "schematic" in the film's facts, not drawn as a map.
+- The backyard is a schematic night ground, not a photograph of the recovery
+  site. The panel shown is the same illustrative plug geometry as Scene 1.
+- The paint marks are shown as four small warm marks on the frame — a
+  schematic of the evidence, not a photograph of the recovered plug.
 
-- No delivery date, no per-flight hours, no stop-fitting count, no bolt part
-  numbers — none of these were in the brief.
-- No photographs or footage — none supplied; see TREATMENT.md. Nothing is
-  presented as a historical image.
+## Not in this scene
+
+- The Renton factory sequence (Sept 18–19, 2023) belongs to Scene 5.
+- The "how did it stay shut" mechanism (the stop-pad paradox) belongs to
+  Scene 4. This scene ends on the question, it does not answer it.
+- No seat map. No CVR audio (none is public). No cockpit voice.

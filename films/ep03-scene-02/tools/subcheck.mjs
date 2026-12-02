@@ -1,4 +1,4 @@
-// Subtitle single-line width verification (measured with real Plex 500 30px font).
+// Subtitle single-line width verification (measured with the scene font (Plex Sans 500 32px)).
 import path from 'path';
 const LIB = process.env.LIB || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));

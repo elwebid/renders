@@ -1,18 +1,1 @@
-[
-  {
-    "id": "v01",
-    "say": "By the night of Flight twelve eighty-two, registration N seven oh four A L had logged five hundred ten flight hours across one hundred fifty-four flights since leaving Boeing's factory.",
-    "text": "By the night of Flight 1282, registration N704AL had logged 510 flight hours across 154 flights since leaving Boeing's factory."
-  },
-  {
-    "id": "v02",
-    "say": "Only seven passengers and one flight attendant suffered minor injuries.",
-    "text": "Only seven passengers and one flight attendant suffered minor injuries."
-  },
-  {
-    "id": "v03",
-    "say": "To understand why a missing-bolt defect hid, silently for two months \u2014 and why it finally failed six minutes out of Portland \u2014 we have to look at the clever geometry of a plug door.",
-    "text": "To understand why a missing-bolt defect hid silently for two months\u2014and why it finally failed six minutes out of Portland\u2014we have to look at the clever geometry of a plug door.",
-    "asr": "To understand why a missing bolt defect hid, silently for two months, and why it finally failed six minutes out of Portland, we have to look at the clever geometry of a plug door."
-  }
-]
+[{"id":"v01","say":"At five oh seven p.m., Alaska Airlines Flight 1282 climbed out of Portland bound for California.","text":"At 5:07 p.m., Alaska Airlines Flight 1282 climbed out of Portland bound for California."},{"id":"v02","say":"Six minutes later, passing 14,830 feet, the decompression blast ripped open the flight-deck door and drowned the cockpit in roaring wind.","text":"Six minutes later, passing 14,830 feet, the decompression blast ripped open the flight-deck door and drowned the cockpit in roaring wind."},{"id":"v03","say":"At five thirteen and forty-one seconds, the jet peaked at 16,320 feet.","text":"At 5:13 and 41 seconds, the jet peaked at 16,320 feet."},{"asr":"15 seconds later, the pilots twisted the autopilot down from 23,000 feet to 10,000, racing for breathable air.","id":"v04","say":"Fifteen seconds later, the pilots twisted the autopilot down from 23,000 feet to 10,000, racing for breathable air.","text":"Fifteen seconds later, the pilots twisted the autopilot down from 23,000 feet to 10,000—racing for breathable air."},{"id":"v05","say":"By five twenty-six and forty-six seconds, they put N704AL safely back on Runway 28 Left with only eight minor injuries.","text":"By 5:26 and 46 seconds, they put N704AL safely back on Runway 28 Left with only eight minor injuries."},{"id":"v06","say":"That night, the missing panel was found intact in a Portland schoolteacher's backyard... and the paint marks on its frame proved something impossible.","text":"That night, the missing panel was found intact in a Portland schoolteacher's backyard... and the paint marks on its frame proved something impossible."},{"id":"v07","say":"Those four bolts didn't snap in midair. They were never installed at all.","text":"Those four bolts didn't snap in midair. They were never installed at all."},{"id":"v08","say":"So how did the door stay shut for 153 flights?","text":"So how did the door stay shut for 153 flights?"}]

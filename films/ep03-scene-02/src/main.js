@@ -1,538 +1,697 @@
-// The Record: Episode 3, Scene 2 — Alaska Airlines Flight 1282 (45.0 s, 1920x1080, 24 fps)
-// Visual Investigation grammar, Canvas 2D, deterministic render(t).
-// The service record (154 flight-dots), the people (177 dots, 8 injured, 0 dead),
-// the contrast (two silent months vs six minutes), the plug-door schematic,
-// and the closing headline. All evidence is drawn from the report figures.
-import { T, DUR, VO } from './timeline.js';
+// Episode 3, Scene 2 (REDO) — "Twenty Minutes in the Sky" (75.00 s)
+// dark-documentary, three.js WebGL2 per STYLE.md §10 (Rule 2 — never downgrade).
+// The live flight track in 3D space + the altitude profile drawing itself in the
+// overlay, then a scan wipe to the ground: the panel in a Portland backyard.
+// Units: flight path in km (x = east, z = south, negative) and altitude/200 ft (y).
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { clamp, lerp, seg, ss, eio, eo } from '/core/lib.js';
+import * as TL from './timeline.js';
 
-const Q = new URLSearchParams(location.search);
-const NOSUB = Q.get('nosub') === '1';
+const { T, DUR, VO, READS, ENDCARD } = TL;
 const W = 1920, H = 1080;
-const cv = document.getElementById('c');
-const ctx = cv.getContext('2d');
+const Q = new URLSearchParams(location.search);
+const NOGL = Q.get('nogl') === '1';   // readcheck fast path: TEXTS only, no WebGL
+const JIT = +(Q.get('jit') || 1);      // pixel ratio; default 1 (SwiftShader)
 
-// ---------- palette (STYLE.md §3) ----------
-const C = {
-  bg: '#0B0C0E', panel: '#141619', line: '#2E3238',
-  text: '#ECEAE4', dim: '#8B9097', faint: '#4A4F57', acc: '#FF4A2E',
-  paper: '#E4E0D4', ink: '#1D1D1B', paperDim: '#55524A', paperLine: '#BDB8AA',
+// ---------- renderer / post ----------
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(JIT); renderer.setSize(W, H);
+renderer.toneMapping = THREE.NoToneMapping;
+document.getElementById('stage').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+const camera = new THREE.PerspectiveCamera(34, W / H, 2.5, 30000);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * JIT, H * JIT, { type: THREE.HalfFloatType, samples: 0 }));
+composer.setPixelRatio(JIT); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.5, 0.6));
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, fade: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform sampler2D tDiffuse; uniform float fade;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+      vec2 q = vUv - .5; c *= 1. - dot(q, q) * 0.85;
+      c = c / (1. + c * 0.25);
+      c *= fade;
+      c += (h(gl_FragCoord.xy) - .5) * (1.0 / 255.);
+      gl_FragColor = vec4(max(c, 0.), 1.); }`,
+});
+composer.addPass(grade);
+
+// ---------- scan uniforms (demo grammar) ----------
+const scanDir = new THREE.Vector2(0, -1);   // the scan sweeps south, along the flight
+const U = {
+  S: { value: -700 }, SP: { value: -1e6 }, D: { value: scanDir }, BI: { value: 0 }, RL: { value: 1 }, AMB: { value: 0.22 }, CB: { value: 1 },
+  DAYA: { value: 0 }, GLINT: { value: 0 }, EST: { value: 1 },
+  L: { value: new THREE.Vector3(-0.55, 0.62, 0.56).normalize() },
+  tel: { value: new THREE.Vector2(0, 0) },
+  camPos: { value: new THREE.Vector3() },
+  PR_: { value: 0 }, PA: { value: 0 },
 };
+const SCAN_GLSL = /* glsl */`
+  uniform float S; uniform float SP; uniform vec2 D; uniform float BI; uniform float RL; uniform float AMB; uniform float DAYA; uniform float GLINT; uniform float EST;
+  uniform vec3 L; uniform vec2 tel; uniform vec3 camPos;
+  uniform float PR_; uniform float PA;
+  float scanD(vec3 wp){ float x = dot(wp.xz, D); float d = S - x; return d > 0. ? d : SP - x; }
+  float beamD(vec3 wp){ return S - dot(wp.xz, D); }
+  float beamF(float d, float w){ return exp(-(d*d)/(w*w)); }
+  float glowF(float d, float len){ return d > 0. ? exp(-d/len) : 0.; }
+  float pingF(vec3 wp, float w){ float r = length(wp.xz - tel); float x = (r - PR_) / w; return PA * exp(-x*x) ; }
+  float pingTrail(vec3 wp){ float r = length(wp.xz - tel); float x = PR_ - r; return x > 0. ? PA * exp(-x / 160.) : 0.; }
+  const vec3 ECHO = vec3(0.70, 0.86, 1.0);
+  const vec3 WARM = vec3(0.95, 0.77, 0.55);
+`;
+const LINE_AA = `float lineAA(float v, float px){ float f = abs(fract(v - .5) - .5); return 1. - smoothstep(0., px, f / max(fwidth(v), 1e-5)); }`;
+function surfMat({ base = 0.02, gain = 1, panel = false, warm = 0 } = {}) {
+  return new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: `varying vec3 wp; varying vec3 nrm; varying vec2 vUv; void main(){ vec4 w = modelMatrix*vec4(position,1.); wp=w.xyz; nrm=normalize(mat3(modelMatrix)*normal); vUv=uv; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: SCAN_GLSL + LINE_AA + /* glsl */`
+      varying vec3 wp; varying vec3 nrm; varying vec2 vUv;
+      void main(){
+        vec3 n = normalize(nrm); if (!gl_FrontFacing) n = -n;
+        vec3 V = normalize(camPos - wp);
+        float d = scanD(wp), db = beamD(wp);
+        float beam = beamF(db, 1.6) * BI, halo = beamF(db, 10.) * BI;
+        float glow = glowF(d, 70.), trail = glowF(d, 1500.);
+        float pg = pingF(wp, 8.);
+        float lam = clamp(dot(n, L), 0., 1.);
+        float rim = pow(1. - clamp(dot(n, V), 0., 1.), 3.);
+        vec3 EC = ${warm ? 'WARM' : 'ECHO'};
+        vec3 col = vec3(${base.toFixed(3)}) * (0.25 + lam) * 0.25 * AMB * (1. + DAYA);
+        col += ${warm ? 'WARM' : 'vec3(0.55, 0.65, 0.80)'} * 0.12 * EST * (0.25 + lam);
+        col += EC * (0.08 + lam * 0.85 + rim * 0.35) * (beam * 1.4 + halo * 0.4 + glow * 0.55 + trail * 0.15 + pg * 0.6) * ${gain.toFixed(2)};
+        col += vec3(1.) * beam * 0.4;
+        col += vec3(0.50, 0.70, 1.0) * rim * RL * (0.9 + DAYA * 0.25);
+        col += vec3(1.0, 0.78, 0.52) * GLINT * (0.35 + rim) * ${warm ? '1.0' : '0.0'};
+        ${panel ? `
+        float pl = max(lineAA(vUv.y * 20., 0.8), lineAA(vUv.x * 24., 0.8));
+        col += ECHO * pl * (beam * 0.8 + glow * 0.45 + trail * 0.26 + pg * 0.5) * 0.55;` : ''}
+        gl_FragColor = vec4(col, 1.);
+      }`,
+  });
+}
+const lineMat = (k = 1) => new THREE.ShaderMaterial({
+  uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `varying vec3 wp; void main(){ vec4 w = modelMatrix*vec4(position,1.); wp=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: SCAN_GLSL + `varying vec3 wp; void main(){ float d = scanD(wp), db = beamD(wp);
+    float a = beamF(db, 2.) * 1.2 * BI + glowF(d, 90.) * 0.55 + glowF(d, 600.) * 0.24 + pingF(wp, 8.) * 0.8 + RL * (0.17 + DAYA * 0.05);
+    gl_FragColor = vec4(ECHO * a * ${k.toFixed(2)}, 1.); }`,
+});
+const addEdges = (mesh, k = 1, thr = 25) => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, thr), lineMat(k)); e.position.copy(mesh.position); e.rotation.copy(mesh.rotation); e.scale.copy(mesh.scale); mesh.parent.add(e); return e; };
 
-// ---------- helpers ----------
-const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
-const lerp = (a, b, t) => a + (b - a) * t;
-const ss = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
-const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
-const eo = t => { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); };
-const eio = t => { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-function mulberry(a) {
-  return function () {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+// ---------- the flight path (schematic trajectory, AIR-25-04 times + altitudes) ----------
+// Waypoints (x = east km, y = altitude / 200 ft, z = south km, south = -z).
+// P0 17:07 takeoff PDX → P1 ~17:13 14,830 ft (plug blows out) → P2 17:13:41 peak
+// 16,320 ft → P3 17:13:56+ autopilot to 10,000 ft → P4 17:16:56 turn north →
+// P5 17:18:05 warning clears 9,050 ft → P6 17:26:46 landing 28L (back at PDX).
+const PATH_PTS = [
+  new THREE.Vector3(0, 0, 0),
+  new THREE.Vector3(0, 74.15, -30),
+  new THREE.Vector3(0, 81.6, -35),
+  new THREE.Vector3(0, 50, -50),
+  new THREE.Vector3(15, 45.25, -55),
+  new THREE.Vector3(5, 45.25, -20),
+  new THREE.Vector3(0, 0, 0),
+];
+const PATH = new THREE.CatmullRomCurve3(PATH_PTS, false, 'centripetal', 0.5);
+// Film time → flight time (seconds since 17:07), keyframed so the blip is at the
+// right place at the right word. The film lingers on the crisis (blowout, peak)
+// and hurries the return home — the compression is dramatic, not uniform.
+const FLIGHT_KEYS = [
+  [0.2, 0], [10.74, 360], [22.56, 401], [28.72, 416], [36.0, 596], [40.0, 1186],
+];
+function flightTime(t) {
+  const K = FLIGHT_KEYS;
+  if (t <= K[0][0]) return K[0][1];
+  for (let i = 0; i < K.length - 1; i++) {
+    const [t0, f0] = K[i], [t1, f1] = K[i + 1];
+    if (t <= t1) {
+      const u = clamp((t - t0) / (t1 - t0), 0, 1);
+      const k = u * u * (3 - 2 * u);
+      return lerp(f0, f1, k);
+    }
+  }
+  return K[K.length - 1][1];
+}
+// The path's parameter u for a given flight time (the waypoints are not evenly
+// spaced in time, so u is keyed to the same flight times). The u values are the
+// CatmullRom arc-length parameters of the waypoints, measured from the curve
+// (total length 230.2): P1 blowout 0.347, P2 peak 0.388, P3 autopilot 0.543,
+// P4 turn 0.619, P5 warning clears 0.781. (The first version guessed these
+// (0.28/0.34/0.42), which put the blip near the peak when the voice said
+// "autopilot" — the blip lagged the narration by a whole leg.)
+const PATH_U_KEYS = [
+  [0, 0], [360, 0.347], [401, 0.388], [416, 0.543], [596, 0.619], [665, 0.781], [1186, 1],
+];
+function pathU(ft) {
+  const K = PATH_U_KEYS;
+  if (ft <= K[0][0]) return K[0][1];
+  for (let i = 0; i < K.length - 1; i++) {
+    const [f0, u0] = K[i], [f1, u1] = K[i + 1];
+    if (ft <= f1) {
+      const u = clamp((ft - f0) / (f1 - f0), 0, 1);
+      const k = u * u * (3 - 2 * u);
+      return lerp(u0, u1, k);
+    }
+  }
+  return K[K.length - 1][1];
+}
+// The track: a TUBE (radius 1.2) so it has real thickness and catches the scan
+// light — a 1 px line is invisible in a 100-unit scene. The flown fraction is
+// the tube's uv.x (0–1 along the tube), so the reveal is closed-form in t.
+const PATH_N = 400;
+const pathGeo = new THREE.TubeGeometry(PATH, 200, 1.2, 8, false);
+const pathUniforms = { ...U, prog: { value: 0 } };
+const pathMat = new THREE.ShaderMaterial({
+  uniforms: pathUniforms,
+  vertexShader: `varying vec2 vUv; varying vec3 wp; varying vec3 nrm; void main(){ vUv = uv; vec4 w = modelMatrix*vec4(position,1.); wp=w.xyz; nrm=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: SCAN_GLSL + `varying vec2 vUv; varying vec3 wp; varying vec3 nrm; uniform float prog;
+    void main(){
+      vec3 n = normalize(nrm); if (!gl_FrontFacing) n = -n;
+      vec3 V = normalize(camPos - wp);
+      float lam = clamp(dot(n, L), 0., 1.);
+      float rim = pow(1. - clamp(dot(n, V), 0., 1.), 3.);
+      float flown = step(vUv.x, prog);
+      float head = exp(-pow((vUv.x - prog) * 25., 2.));
+      // The track is lit by its path parameter u (flown vs ahead), NOT by the
+      // scan plane: the path is a LOOP (out south, back north), so a scan plane
+      // at one z cuts BOTH legs and lit the return leg while the blip was
+      // still at the peak. Flown: steady echo glow. Head: bright white spot
+      // at the blip. Ahead: dim, so the route is still readable.
+      vec3 col = vec3(0.55, 0.65, 0.80) * 0.18 * (0.25 + lam);
+      col += vec3(0.55, 0.65, 0.80) * 0.5 * EST * (0.25 + lam);
+      col += ECHO * (0.15 + lam * 0.6) * flown * 0.5;
+      col += vec3(0.50, 0.70, 1.0) * rim * RL * (0.9 + DAYA * 0.25) * (flown * 1.0 + 0.4);
+      col += vec3(1.) * head * 0.8;
+      col += ECHO * head * 0.6;
+      gl_FragColor = vec4(col, 1.);
+    }`,
+});
+const pathLine = new THREE.Mesh(pathGeo, pathMat);
+scene.add(pathLine);
+// range rings around the blowout point (horizontal, centred on the blowout, in the XZ plane)
+for (const r of [8, 16, 26]) {
+  const ringPts = [];
+  for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; ringPts.push(new THREE.Vector3(r * Math.cos(a), 74.15, -30 + r * Math.sin(a))); }
+  const geo = new THREE.BufferGeometry().setFromPoints(ringPts);
+  const ring = new THREE.Line(geo, lineMat(0.35));
+  scene.add(ring);
+}
+// the aircraft: a warm blip (big enough to read at 100+ units) + a white core +
+// a glow halo + a wireframe ghost trail
+const blip = new THREE.Group();
+const blipDot = new THREE.Mesh(new THREE.SphereGeometry(3.0, 12, 12), new THREE.MeshBasicMaterial({ color: 0xF2C48D }));
+const blipCore = new THREE.Mesh(new THREE.SphereGeometry(1.2, 8, 8), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+const blipGlow = new THREE.Mesh(new THREE.SphereGeometry(6.0, 12, 12), new THREE.MeshBasicMaterial({ color: 0xF2C48D, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }));
+blip.add(blipDot); blip.add(blipCore); blip.add(blipGlow);
+scene.add(blip);
+const ghostTrail = new THREE.Group();
+const ghostMats = [];
+for (let i = 0; i < 5; i++) {
+  const m = new THREE.MeshBasicMaterial({ color: 0xB3DBFF, transparent: true, opacity: 0.3 - i * 0.05, blending: THREE.AdditiveBlending, depthWrite: false });
+  ghostMats.push(m);
+  const g = new THREE.Mesh(new THREE.SphereGeometry(1.1 - i * 0.12, 8, 8), m);
+  ghostTrail.add(g);
+}
+scene.add(ghostTrail);
+
+// ---------- ground grid (a dark survey grid far below the flight) ----------
+{
+  const g = new THREE.PlaneGeometry(400, 400, 1, 1); g.rotateX(-Math.PI / 2);
+  const m = new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false,
+    vertexShader: `varying vec3 wp; void main(){ vec4 w = modelMatrix*vec4(position,1.); wp=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: SCAN_GLSL + LINE_AA + /* glsl */`
+      varying vec3 wp;
+      void main(){
+        float d = scanD(wp), db = beamD(wp);
+        float beam = beamF(db, 2.) * BI;
+        float glow = glowF(d, 90.), trail = glowF(d, 600.);
+        float grid = lineAA(wp.x / 10., 0.6) + lineAA(wp.z / 10., 0.6);
+        grid *= (1. - smoothstep(0.1, 0.6, fwidth(wp.x / 10.) + fwidth(wp.z / 10.))) * 0.35;
+        vec3 col = ECHO * grid * (beam * 0.8 + glow * 0.35 + trail * 0.08 + 0.05);
+        float dist = length(wp - camPos);
+        float fog = 1. - exp(-dist / 300.);
+        col = mix(col, vec3(0.0), fog * 0.9);
+        gl_FragColor = vec4(col, 1.);
+      }`,
+  });
+  const grid = new THREE.Mesh(g, m);
+  grid.position.y = -30;
+  scene.add(grid);
+}
+// ---------- stars ----------
+{
+  const mk = (n, size, bright, band) => {
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      let x, y, z;
+      if (band) {
+        const u = (Math.random() - 0.5) * 14000, v = (Math.random() - 0.5) * 2200;
+        x = u; y = 2500 + v * 0.3 + u * 0.18; z = -6000 + v;
+      } else {
+        const a = Math.random() * Math.PI * 2, e = Math.random() * Math.PI * 0.45 + 0.08;
+        const r = 8000 + Math.random() * 4000;
+        x = r * Math.cos(e) * Math.cos(a); y = r * Math.sin(e); z = r * Math.cos(e) * Math.sin(a);
+      }
+      pos.set([x, y, z], i * 3);
+      const b = bright * (0.4 + Math.random() * 0.6);
+      col.set([b * 0.85, b * 0.9, b], i * 3);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const m = new THREE.PointsMaterial({ size, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false });
+    scene.add(new THREE.Points(g, m));
   };
-}
-function plex(s, x, y, size, col, align = 'left', weight = 700) {
-  ctx.fillStyle = col; ctx.font = `${weight} ${size}px "Plex", sans-serif`;
-  ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
-}
-function mono(s, x, y, size, col, align = 'left', weight = 400) {
-  ctx.fillStyle = col; ctx.font = `${weight} ${size}px "Mono", monospace`;
-  ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
-}
-function tw(s, font) {
-  ctx.save(); ctx.font = font; const w = ctx.measureText(s).width; ctx.restore(); return w;
-}
-function hair(x0, y0, x1, y1, col = C.line, w = 1, dash) {
-  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w;
-  if (dash) ctx.setLineDash(dash);
-  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore();
-}
-function rect(x, y, w, h, col = C.line, lw = 1, dash) {
-  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw;
-  if (dash) ctx.setLineDash(dash);
-  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1); ctx.restore();
-}
-function fill(x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); }
-function flashRect(t, at, X, Y, w, h, d = 0.14) {
-  const k = 1 - seg(t, at, at + d);
-  if (t < at || k <= 0) return;
-  ctx.save(); ctx.globalAlpha = k; fill(X, Y, w, h, '#fff'); ctx.restore();
-}
-// Source tag: 6x12 chip + mono text (STYLE.md §4)
-function tag(s, X, Y, o = {}) {
-  const a = o.a ?? 1;
-  mono(s, X + 14, Y, o.s || 16, o.c || C.text, 'left', 600);
-  ctx.save(); ctx.globalAlpha = a; fill(X, Y - 11, 6, 12, o.chip || C.text); ctx.restore();
-}
-// Ring callout: thin red circle drawn clockwise, then a leader + label (STYLE.md §8)
-function ring(cx, cy, r, k, label, side = 1) {
-  if (k <= 0) return;
-  ctx.save(); ctx.strokeStyle = C.acc; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * eo(k)); ctx.stroke(); ctx.restore();
-  if (label && k > 0.6) {
-    const a = seg(k, 0.6, 0.75);
-    const lx = cx + side * r * 0.72, ly = cy - r * 0.72, ex = lx + side * 40, ey = ly - 30;
-    ctx.save(); ctx.globalAlpha = a;
-    hair(lx, ly, ex, ey, C.acc, 1.5); hair(ex, ey, ex + side * 14, ey, C.acc, 1.5);
-    ctx.restore();
-    mono(label, ex + side * 20, ey + 7, 18, C.acc, side > 0 ? 'left' : 'right', 600);
-  }
+  mk(900, 2, 0.5, false);
+  mk(500, 2, 0.12, true);
 }
 
-// ---------- grain (STYLE.md §2: six 256² tiles, only on sources — here, the paper card) ----------
-const GRAIN = [];
-for (let g = 0; g < 6; g++) {
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const gx = c.getContext('2d');
-  const d = gx.createImageData(256, 256);
-  const r = mulberry(g * 99 + 7);
-  for (let i = 0; i < d.data.length; i += 4) {
-    const v = 128 + (r() + r() + r() - 1.5) * 120;
-    d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;
-  }
-  gx.putImageData(d, 0, 0); GRAIN.push(c);
-}
-let FR = 0;
-function paperPlate(X, Y, w, h, o = {}) {
-  ctx.save(); ctx.globalAlpha = o.a ?? 1;
-  fill(X, Y, w, h, C.paper);
-  ctx.beginPath(); ctx.rect(X, Y, w, h); ctx.clip();
-  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha *= 0.10;
-  const g = GRAIN[FR % 6];
-  for (let gy = Y; gy < Y + h; gy += 256) for (let gx = X; gx < X + w; gx += 256) ctx.drawImage(g, gx, gy);
-  ctx.restore();
-  rect(X, Y, w, h, C.paperLine, 1);
-  if (o.flash > 0) { ctx.save(); ctx.globalAlpha = o.flash * (o.a ?? 1); fill(X, Y, w, h, '#fff'); ctx.restore(); }
-}
-
-// ---------- subtitles (cues.json, written by tools/export.mjs) ----------
-// Visual Investigation: one centred English line at the bottom (STYLE.md §4).
-const CUES = await (await fetch('cues.json')).json();
-function cueAt(t) { for (const c of CUES) if (t >= c.t0 && t < c.t1) return c.en; return null; }
-function drawSubtitles(t) {
-  if (NOSUB) return;
-  const cap = cueAt(t);
-  if (!cap) return;
-  ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 10;
-  plex(cap, W / 2, 1000, 30, C.text, 'center', 500);
-  ctx.restore();
-}
-
-// ---------- section 1: the record (0–14) ----------
-// 154 flight-dots: 14 cols x 11 rows, one per flight; the 154th (Flight 1282) is red.
-const DOTS = { x: 1080, y: 310, cols: 14, rows: 11, step: 34, r: 7 };
-function dotXY(i) {
-  return [DOTS.x + (i % DOTS.cols) * DOTS.step, DOTS.y + Math.floor(i / DOTS.cols) * DOTS.step];
-}
-function litCount(t) {
-  return Math.min(154, Math.max(0, Math.floor((t - T.dotsStart) / 0.045) + 1));
-}
-function sRecord(t) {
-  flashRect(t, 0, 0, 0, W, H, 0.13);
-  plex('THE RECORD', 60, 150, 54, C.text);
-  mono('N704AL · BOEING 737-9 MAX', 60, 190, 20, C.dim, 'left', 600);
-  // paper card: report figures, re-typeset
-  const CX = 60, CY = 260, CW = 860, CH = 360;
-  if (t >= T.paperCard) {
-    tag('REPORT · NTSB AIR-25-04', CX, CY - 16);
-    paperPlate(CX, CY, CW, CH, { flash: 1 - seg(t, T.paperCard, T.paperCard + 0.12) });
-    const rows = [
-      ['AIRCRAFT', 'BOEING 737-9 MAX'],
-      ['REGISTRATION', 'N704AL'],
-      ['TOTAL TIME', '510 HOURS · 154 FLIGHTS'],
-      ['IN SERVICE', '≈ 2 MONTHS'],
-    ];
-    rows.forEach(([k, v], i) => {
-      const ry = CY + 78 + i * 72;
-      mono(k, CX + 28, ry, 18, C.paperDim, 'left', 600);
-      mono(v, CX + 280, ry, 26, C.ink, 'left', 600);
-      if (i < 3) hair(CX + 28, ry + 26, CX + CW - 28, ry + 26, C.paperLine, 1);
-    });
-    // red highlight wiped left→right over the TOTAL TIME line, as the voice says "510"
-    const hk = eo(seg(t, T.highlight, T.highlight + 0.75));
-    if (hk > 0) {
-      const hy = CY + 78 + 2 * 72 - 26, hw = tw('510 HOURS · 154 FLIGHTS', '600 26px "Mono", monospace');
-      ctx.save(); ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = 'rgba(255,74,46,0.6)';
-      ctx.fillRect(CX + 280, hy, hw * hk, 34);
-      ctx.restore();
-    }
-    mono('RE-TYPESET FROM THE FINAL REPORT', CX + 28, CY + CH - 24, 14, C.paperDim, 'left', 600);
-  }
-  // flight-dots + counting readout
-  const n = litCount(t);
-  plex(String(n), DOTS.x, 268, 110, C.text, 'left', 700);
-  mono('FLIGHTS', DOTS.x + tw(String(n), '700 110px "Plex", sans-serif') + 24, 268, 24, C.dim, 'left', 600);
-  for (let i = 0; i < n; i++) {
-    const [dx, dy] = dotXY(i);
-    ctx.fillStyle = i === 153 ? C.acc : C.text;
-    ctx.beginPath(); ctx.arc(dx, dy, DOTS.r, 0, Math.PI * 2); ctx.fill();
-  }
-  // red leader from the highlighted card line to the dot field
-  if (t >= T.highlight) {
-    const lk = seg(t, T.highlight, T.highlight + 0.45);
-    hair(CX + CW, CY + 78 + 2 * 72 - 8, lerp(CX + CW, DOTS.x - 16, lk), CY + 78 + 2 * 72 - 8, C.acc, 1.5, [3, 4]);
-  }
-  if (n === 154) {
-    const [lx, ly] = dotXY(153);
-    ring(lx, ly, 15, seg(t, T.dotsDone, T.dotsDone + 0.5));
-    const la = seg(t, T.dotsDone + 0.3, T.dotsDone + 0.8);
-    mono('FLIGHT 1282 · THE 154TH', DOTS.x, 730, 18, C.acc, 'left', 600);
-    ctx.save(); ctx.globalAlpha = la;
-    mono('ONE DOT = ONE FLIGHT', DOTS.x, 758, 16, C.dim, 'left', 600);
-    ctx.restore();
-  }
-}
-
-// ---------- section 2: the people (14–21) ----------
-// 171 passengers (19 x 9) + 6 crew; 8 dots turn to red rings (7 passengers + 1 crew).
-const PAX = { x: 120, y: 280, cols: 19, rows: 9, step: 40, r: 8 };
-const INJURED_PAX = [5, 23, 41, 67, 89, 112, 150];
-const INJURED_CREW = 3;
-function sPeople(t) {
-  flashRect(t, T.people, 0, 0, W, H, 0.13);
-  plex('THE PEOPLE', 60, 150, 54, C.text);
-  mono('ABOARD FLIGHT 1282 · 5 JAN 2024', 60, 190, 20, C.dim, 'left', 600);
-  mono('171 PASSENGERS', PAX.x, 250, 18, C.dim, 'left', 600);
-  for (let i = 0; i < 171; i++) {
-    const dx = PAX.x + (i % PAX.cols) * PAX.step;
-    const dy = PAX.y + Math.floor(i / PAX.cols) * PAX.step;
-    ctx.fillStyle = C.text;
-    ctx.beginPath(); ctx.arc(dx, dy, PAX.r, 0, Math.PI * 2); ctx.fill();
-    const k = INJURED_PAX.indexOf(i);
-    if (k >= 0) {
-      const rt = T.ringsStart + k * 0.35;
-      const rk = seg(t, rt, rt + 0.25);
-      if (rk > 0) {
-        ctx.save(); ctx.globalAlpha = rk;
-        ctx.strokeStyle = C.acc; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(dx, dy, 14, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-      }
-    }
-  }
-  mono('6 CREW', PAX.x, 700, 18, C.dim, 'left', 600);
-  for (let i = 0; i < 6; i++) {
-    const dx = PAX.x + i * PAX.step, dy = 730;
-    ctx.fillStyle = C.text;
-    ctx.beginPath(); ctx.arc(dx, dy, PAX.r, 0, Math.PI * 2); ctx.fill();
-    if (i === INJURED_CREW) {
-      const rt = T.ringsStart + 7 * 0.35;
-      const rk = seg(t, rt, rt + 0.25);
-      if (rk > 0) {
-        ctx.save(); ctx.globalAlpha = rk;
-        ctx.strokeStyle = C.acc; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(dx, dy, 14, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-      }
-    }
-  }
-  // right: the outcome in numbers (the injured count appears with the first ring)
-  const rings = Math.min(8, Math.max(0, Math.floor((t - T.ringsStart) / 0.35) + 1));
-  plex('0', 1080, 470, 200, C.text, 'left', 700);
-  mono('FATALITIES', 1080, 520, 28, C.dim, 'left', 600);
-  hair(1080, 560, 1800, 560, C.line, 1);
-  if (t >= T.ringsStart) {
-    plex(String(rings), 1080, 700, 120, C.acc, 'left', 700);
-    mono('MINOR INJURIES', 1080 + tw(String(rings), '700 120px "Plex", sans-serif') + 24, 700, 24, C.text, 'left', 600);
-    mono('7 PASSENGERS · 1 FLIGHT ATTENDANT', 1080, 750, 18, C.dim, 'left', 600);
-  }
-  mono('NTSB AIR-25-04', 1080, 860, 16, C.faint, 'left', 600);
-}
-
-// ---------- section 3: the contrast (21–27.5) ----------
-function sContrast(t) {
-  flashRect(t, T.contrast, 0, 0, W, H, 0.13);
-  mono('ONE DEFECT, TWO SCALES', 60, 170, 20, C.dim, 'left', 600);
-  if (t >= T.leftCol) {
-    flashRect(t, T.leftCol, 60, 240, 860, 420, 0.12);
-    plex('HID SILENTLY', 60, 460, 72, C.text);
-    mono('≈ 2 MONTHS', 60, 540, 48, C.text, 'left', 600);
-    mono('153 FLIGHTS', 60, 592, 28, C.dim, 'left', 600);
-  }
-  hair(960, 240, 960, 800, C.line, 1);
-  if (t >= T.rightCol) {
-    flashRect(t, T.rightCol, 1020, 240, 840, 420, 0.12);
-    plex('FAILED', 1020, 460, 72, C.acc);
-    mono('6 MINUTES', 1020, 540, 48, C.acc, 'left', 600);
-    mono('OUT OF PORTLAND', 1020, 592, 28, C.dim, 'left', 600);
-  }
-}
-
-// ---------- section 4: the plug-door schematic (27.5–38.5) ----------
-// Cross-section through the door: cabin left, outside right. The plug is a plate
-// wider than the aperture; cabin pressure seats it against the stops; 4 bolt
-// positions are marked MISSING. Labelled SCHEMATIC · NOT TO SCALE.
-const SCH = { x: 60, y: 230, w: 1180, h: 650 };
-function sGeometry(t) {
-  flashRect(t, T.geometry, 0, 0, W, H, 0.13);
-  plex('THE PLUG DOOR', 60, 150, 54, C.text);
-  tag('SCHEMATIC · NOT TO SCALE', 60, 190, { c: C.dim, chip: C.dim });
-  // slow push 1.00 → 1.03 around the panel centre (the "camera" never moves)
-  const push = 1 + 0.03 * seg(t, T.geometry, T.headline);
-  ctx.save();
-  ctx.translate(SCH.x + SCH.w / 2, SCH.y + SCH.h / 2);
-  ctx.scale(push, push);
-  ctx.translate(-(SCH.x + SCH.w / 2), -(SCH.y + SCH.h / 2));
-  fill(SCH.x, SCH.y, SCH.w, SCH.h, C.panel);
-  rect(SCH.x, SCH.y, SCH.w, SCH.h, C.line, 1);
-  const SKIN_X = 700, AP_TOP = 480, AP_BOT = 620, PLUG_W = 140, PLUG_H = 200, PLUG_Y = 450;
-  // fuselage skin: two segments with the aperture between them
-  const sk = seg(t, T.geometry, T.geometry + 0.8);
-  if (sk > 0) {
-    ctx.strokeStyle = C.text; ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(SKIN_X, 280); ctx.lineTo(SKIN_X, 280 + (AP_TOP - 280) * sk);
-    ctx.moveTo(SKIN_X, AP_BOT); ctx.lineTo(SKIN_X, AP_BOT + (820 - AP_BOT) * sk);
-    ctx.stroke();
-    mono('SKIN', SKIN_X + 16, 300, 16, C.dim, 'left', 600);
-    mono('CABIN', 400, 270, 18, C.dim, 'left', 600);
-    mono('OUTSIDE', 900, 270, 18, C.dim, 'left', 600);
-  }
-  // stop fittings: blocks in the gap between the plug's rim and the skin,
-  // at the aperture's top and bottom edges — the rim bears on them.
-  const stk = seg(t, T.geometry + 0.8, T.geometry + 1.3);
-  if (stk > 0) {
-    ctx.save(); ctx.globalAlpha = stk;
-    fill(SKIN_X - 20, AP_TOP - 20, 20, 20, C.text);
-    fill(SKIN_X - 20, AP_BOT, 20, 20, C.text);
-    mono('STOPS', SKIN_X + 30, AP_TOP - 2, 16, C.dim, 'left', 600);
-    hair(SKIN_X + 16, AP_TOP - 8, SKIN_X + 2, AP_TOP - 8, C.dim, 1);
-    ctx.restore();
-  }
-  // the plug: a plate wider than the aperture, sliding in from the cabin side
-  // to sit against the stops (its rim stops 20 px short of the skin)
-  const pk = eio(seg(t, T.plugIn, T.plugIn + 1.7));
-  if (pk > 0) {
-    const plugX = lerp(400, SKIN_X - PLUG_W - 20, pk);
-    fill(plugX, PLUG_Y, PLUG_W, PLUG_H, '#2E3238');
-    rect(plugX, PLUG_Y, PLUG_W, PLUG_H, C.text, 2);
-    mono('PLUG', plugX + PLUG_W / 2, PLUG_Y + PLUG_H / 2 + 6, 16, C.text, 'center', 600);
-  }
-  // cabin-pressure arrows pushing the plug against the skin
-  const ARROWS = [[380, 500], [380, 550], [380, 600]];
-  ARROWS.forEach(([ax, ay], i) => {
-    const ak = seg(t, T.pressure + i * 0.4, T.pressure + i * 0.4 + 0.6);
-    if (ak <= 0) return;
-    const ex = SKIN_X - PLUG_W - 20;
-    ctx.save(); ctx.strokeStyle = C.text; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(lerp(ax, ex, ak), ay); ctx.stroke();
-    if (ak > 0.9) {
-      ctx.fillStyle = C.text;
-      ctx.beginPath(); ctx.moveTo(ex, ay); ctx.lineTo(ex - 12, ay - 6); ctx.lineTo(ex - 12, ay + 6); ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
+// ---------- the backyard (second space, from the scan wipe at 45 s) ----------
+// A dark ground plane; the door-plug panel lying flat on the grass, face up;
+// four small warm paint marks on its frame that light one by one.
+const yard = new THREE.Group();
+yard.visible = false;
+scene.add(yard);
+const panelM = surfMat({ base: 0.05, gain: 0.4, warm: 1, panel: true });
+// (gain 0.4: the small panel blew out to a uniform white blob under the scan
+// front at 1.2 and still at 0.6 — it must keep its curved shading.)
+// The panel is a single-sided cylinder section laid flat, concave up — from
+// above we see its INSIDE (back) face, which a FrontSide material culls.
+// DoubleSide so the concave face renders. (This is why the panel was invisible
+// and the paint marks floated in blackness in r13/r14.)
+panelM.side = THREE.DoubleSide;
+{
+  const g = new THREE.PlaneGeometry(400, 400, 1, 1); g.rotateX(-Math.PI / 2);
+  const m = new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false,
+    vertexShader: `varying vec3 wp; void main(){ vec4 w = modelMatrix*vec4(position,1.); wp=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: SCAN_GLSL + LINE_AA + /* glsl */`
+      varying vec3 wp;
+      void main(){
+        float d = scanD(wp), db = beamD(wp);
+        float beam = beamF(db, 2.) * BI;
+        float glow = glowF(d, 90.), trail = glowF(d, 600.);
+        float grid = lineAA(wp.x / 4., 0.6) + lineAA(wp.z / 4., 0.6);
+        grid *= 0.25;
+        vec3 col = ECHO * grid * (beam * 0.6 + glow * 0.3 + trail * 0.06 + 0.04);
+        col += vec3(0.004, 0.005, 0.007) * AMB;
+        gl_FragColor = vec4(col, 1.);
+      }`,
   });
-  if (t >= T.pressure) mono('CABIN PRESSURE', 380, 470, 18, C.text, 'left', 600);
-  // 4 bolt positions: red dashed squares at the plug's corners, one per 0.8 s,
-  // each labelled MISSING above (top) or below (bottom) its square.
-  const BOLTS = [
-    { x: 528, y: 438, ly: 428 }, { x: 668, y: 438, ly: 428 },
-    { x: 528, y: 638, ly: 682 }, { x: 668, y: 638, ly: 682 },
-  ];
-  BOLTS.forEach((b, i) => {
-    const bt = T.boltsStart + i * 0.8;
-    const bk = seg(t, bt, bt + 0.3);
-    if (bk <= 0) return;
-    ctx.save(); ctx.globalAlpha = bk;
-    rect(b.x, b.y, 24, 24, C.acc, 2, [4, 3]);
-    mono('MISSING', b.x + 12, b.ly, 14, C.acc, 'center', 600);
-    ctx.restore();
-  });
-  ctx.restore();
-  // right-hand annotations, appearing with each element
-  const ANN = [
-    [T.plugIn, 320, 'THE DOOR IS LARGER', 'THAN THE HOLE'],
-    [T.pressure, 460, 'PRESSURE HOLDS', 'IT SHUT'],
-    [T.boltsStart, 600, '4 BOLTS · MISSING', null],
-  ];
-  ANN.forEach(([at, ay, l1, l2], i) => {
-    const ak = seg(t, at, at + 0.1);
-    if (ak <= 0) return;
-    ctx.save(); ctx.globalAlpha = ak;
-    hair(SCH.x + SCH.w, ay - 8, 1300, ay - 8, C.line, 1);
-    plex(l1, 1300, ay, 26, i === 2 ? C.acc : C.text, 'left', 700);
-    if (l2) plex(l2, 1300, ay + 34, 26, C.text, 'left', 700);
-    ctx.restore();
-  });
-  if (t >= T.boltsStart + 1.5) {
-    mono('THE BOLTS ONLY STOP IT SLIDING UP', 1300, 690, 18, C.dim, 'left', 600);
+  const ground = new THREE.Mesh(g, m);
+  ground.position.y = 0;
+  yard.add(ground);
+  // the recovered panel: a curved fuselage section lying flat, convex up.
+  // Built as an explicit parametric grid (radius 3.76, the fuselage radius;
+  // 1.6 long, 0.38 rad of arc) so its position is exact: centred at (0, 0.4, 0),
+  // a shallow dome 0.068 high. (The first version used a CylinderGeometry with
+  // two rotations; the rotations put the arc 2–3 units up in the air, so the
+  // panel floated at the top of the frame while the paint marks sat on the
+  // ground — the marks and the panel were in different places.)
+  const PR = 3.76, PHI = 0.19, PLEN = 0.8;
+  const NX = 21, NP = 9;
+  const pos = [], uv = [], idx = [];
+  for (let j = 0; j < NP; j++) {
+    const phi = -PHI + (2 * PHI * j) / (NP - 1);
+    for (let i = 0; i < NX; i++) {
+      const x = -PLEN + (2 * PLEN * i) / (NX - 1);
+      pos.push(x, 0.4 + PR * (Math.cos(phi) - Math.cos(PHI)), PR * Math.sin(phi));
+      uv.push(i / (NX - 1), j / (NP - 1));
+    }
   }
-}
-
-// ---------- section 5: the closing headline (38.5–45) ----------
-function sHeadline(t) {
-  flashRect(t, T.headline, 0, 0, W, H, 0.13);
-  plex('HOW DOES AN UNBOLTED', 120, 430, 84, C.text);
-  plex('PANEL SURVIVE 153 FLIGHTS?', 120, 530, 84, C.text);
-  hair(120, 580, 1000, 580, C.line, 1);
-  mono('EPISODE 3 · THE DOOR PLUG', 120, 630, 20, C.dim, 'left', 600);
-  tag('NTSB AIR-25-04', 120, 690);
-  // mini schematic, static: skin, plug, one pressure arrow, one missing bolt
-  const MX = 1350, MY = 300, MW = 450, MH = 300;
-  fill(MX, MY, MW, MH, C.panel);
-  rect(MX, MY, MW, MH, C.line, 1);
-  const sx = MX + 280;
-  ctx.strokeStyle = C.text; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(sx, MY + 30); ctx.lineTo(sx, MY + 110); ctx.moveTo(sx, MY + 190); ctx.lineTo(sx, MY + 270); ctx.stroke();
-  fill(sx - 110, MY + 90, 110, 120, '#2E3238');
-  rect(sx - 110, MY + 90, 110, 120, C.text, 2);
-  ctx.strokeStyle = C.text; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(MX + 40, MY + 150); ctx.lineTo(sx - 122, MY + 150); ctx.stroke();
-  ctx.fillStyle = C.text;
-  ctx.beginPath(); ctx.moveTo(sx - 122, MY + 150); ctx.lineTo(sx - 134, MY + 144); ctx.lineTo(sx - 134, MY + 156); ctx.closePath(); ctx.fill();
-  rect(sx - 12, MY + 78, 24, 24, C.acc, 2, [4, 3]);
-  mono('BOLT · MISSING', sx + 24, MY + 96, 14, C.acc, 'left', 600);
-  mono('PLUG DOOR · SCHEMATIC', MX, MY + MH + 34, 16, C.dim, 'left', 600);
-}
-
-// ---------- foley & music events ----------
-const EV = [];
-EV.push({ t: 0.0, type: 'cut' });
-EV.push({ t: T.paperCard, type: 'paper' });
-EV.push({ t: T.dotsStart, type: 'tickstart' });
-EV.push({ t: T.highlight, type: 'highlight' });
-EV.push({ t: T.dotsDone, type: 'flight1282' });
-EV.push({ t: T.people, type: 'cut' });
-EV.push({ t: T.ringsStart, type: 'rings' });
-EV.push({ t: T.contrast, type: 'cut' });
-EV.push({ t: T.leftCol, type: 'leftcol' });
-EV.push({ t: T.rightCol, type: 'rightcol' });
-EV.push({ t: T.geometry, type: 'cut' });
-EV.push({ t: T.plugIn, type: 'plug' });
-EV.push({ t: T.pressure, type: 'pressure' });
-EV.push({ t: T.boltsStart, type: 'bolts' });
-EV.push({ t: T.headline, type: 'headline' });
-EV.sort((a, b) => a.t - b.t);
-window.EV = EV;
-window.DUR = DUR;
-
-// ---------- frame renderer ----------
-window.render = t => {
-  FR = Math.floor(t * 24);
-  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-  if (t < T.people) sRecord(t);
-  else if (t < T.contrast) sPeople(t);
-  else if (t < T.geometry) sContrast(t);
-  else if (t < T.headline) sGeometry(t);
-  else sHeadline(t);
-  drawSubtitles(t);
-  if (t >= T.fadeOut) {
-    ctx.fillStyle = `rgba(0,0,0,${ss(seg(t, T.fadeOut, T.end)).toFixed(3)})`;
-    ctx.fillRect(0, 0, W, H);
+  for (let j = 0; j < NP - 1; j++) for (let i = 0; i < NX - 1; i++) {
+    const a = j * NX + i, b = a + 1, c2 = a + NX, d = c2 + 1;
+    idx.push(a, b, c2, b, d, c2);
   }
-};
-
-// ---------- readcheck contract: window.TEXTS(t) ----------
-// Key texts only (counters exempt via pass: true). Subtitles are checked via the .srt.
-function textBox(id, text, x, y, font, pass = false) {
-  const size = parseFloat((font.match(/(\d+(?:\.\d+)?)px/) || [0, 16])[1]);
-  ctx.save();
-  ctx.font = font;
-  const w = ctx.measureText(text).width;
-  ctx.restore();
-  return { id, text, x0: Math.round(x), y0: Math.round(y - size), x1: Math.round(x + w), y1: Math.round(y + size * 0.25), pass };
+  const plugGeo = new THREE.BufferGeometry();
+  plugGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  plugGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  plugGeo.setIndex(idx);
+  plugGeo.computeVertexNormals();
+  const panel = new THREE.Mesh(plugGeo, panelM);
+  panel.position.set(0, 0, 0);
+  yard.add(panel);
+  addEdges(panel, 0.8);
+  // a range ring around the panel (the find site)
+  const ringPts = [];
+  for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; ringPts.push(new THREE.Vector3(6 * Math.cos(a), 0.1, 6 * Math.sin(a))); }
+  const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
+  const ring = new THREE.Line(ringGeo, lineMat(0.6));
+  yard.add(ring);
 }
-const F_H = '700 54px "Plex", sans-serif';
-const F_M18 = '600 18px "Mono", monospace';
-const F_M20 = '600 20px "Mono", monospace';
-const F_M16 = '400 16px "Mono", monospace';
-window.TEXTS = t => {
-  const out = [];
-  if (t < T.people) {
-    out.push(textBox('h-record', 'THE RECORD', 60, 150, F_H));
-    out.push(textBox('h-record-sub', 'N704AL · BOEING 737-9 MAX', 60, 190, F_M20));
-    if (t >= T.card) {
-      out.push(textBox('card-tag', 'REPORT · NTSB AIR-25-04', 74, 244, '600 16px "Mono", monospace'));
-      out.push(textBox('card-1', 'BOEING 737-9 MAX', 340, 338, '600 26px "Mono", monospace'));
-      out.push(textBox('card-2', 'N704AL', 340, 410, '600 26px "Mono", monospace'));
-      out.push(textBox('card-3', '510 HOURS · 154 FLIGHTS', 340, 482, '600 26px "Mono", monospace'));
-      out.push(textBox('card-4', '≈ 2 MONTHS', 340, 554, '600 26px "Mono", monospace'));
+// the four paint marks on the panel's frame (warm, light one by one)
+const markMats = [];
+for (let i = 0; i < 4; i++) {
+  const m = new THREE.MeshBasicMaterial({ color: 0xF2C48D, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  markMats.push(m);
+  const mark = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), m);
+  mark.position.set(-0.6 + i * 0.4, 0.5, 0.7);   // on the panel's edge (surface y 0.4 there)
+  yard.add(mark);
+}
+
+// ---------- motion ----------
+// (The scan used to sweep S linearly -5→60 over 40 s; it now tracks the blip,
+// set in render() — the linear sweep ran ahead of the blip and lit the return
+// leg while the blip was still at the peak.)
+// ---------- camera ----------
+// Keyframed [t, camX, camY, camZ, lookX, lookY, lookZ, fov]. The path's shape
+// lives in the Y–Z plane (altitude vs distance south), so the camera sits on the
+// EAST side (+X) looking west — the path reads as a profile: climb, peak, dive,
+// turn, return. (The first version sat on the +Z side looking south, which
+// foreshortened the path into a thin vertical spike.) The camera is FAR BACK
+// (250 units, fov 44) so the whole 82-unit-tall path fits. Wide at the open,
+// pushing in to the blowout and the peak, pulling back for the landing.
+// The 3D view is shifted UP 120 px (setViewOffset, flight only) so the path's
+// takeoff/landing end clears the altitude chart that fills the bottom of the
+// frame — the overlay (chart, readings, subtitles) is drawn in fixed 2D
+// positions and is unaffected. The backyard (t >= 45) has no chart, so it
+// uses no offset. The backyard: low, near the ground, slow push.
+const CAM_KEYS = [
+  [0.0, 250, 60, -28, 0, 40, -28, 44],
+  [10.74, 110, 85, -10, 0, 60, -30, 34],
+  [22.56, 100, 95, -15, 0, 68, -35, 32],
+  [28.72, 105, 65, -30, 0, 40, -50, 32],
+  [36.0, 110, 60, -35, 15, 35, -55, 34],
+  [40.0, 250, 60, -28, 0, 40, -28, 44],
+  [45.0, 8, 8, 12, 0, 0.5, 0, 34],
+  [56.0, 6, 7, 9, 0, 0.5, 0, 32],
+  [68.0, 5, 6, 7, 0, -0.5, 0, 30],
+  [75.0, 5, 6.5, 8, 0, -0.5, 0, 30],
+];
+function camAt(t) {
+  const K = CAM_KEYS;
+  if (t <= K[0][0]) return K[0].slice(1);
+  for (let i = 0; i < K.length - 1; i++) {
+    const [t0, ...a] = K[i], [t1, ...b] = K[i + 1];
+    if (t <= t1) {
+      const u = clamp((t - t0) / (t1 - t0), 0, 1);
+      const k = u * u * (3 - 2 * u);
+      return a.map((v, j) => lerp(v, b[j], k));
     }
-    out.push(textBox('dots-count', String(litCount(t)), DOTS.x, 268, '700 110px "Plex", sans-serif', true));
-    out.push(textBox('dots-label', 'FLIGHTS', DOTS.x + 130, 268, '600 24px "Mono", monospace'));
-    if (litCount(t) === 154) {
-      out.push(textBox('dots-1282', 'FLIGHT 1282 · THE 154TH', DOTS.x, 730, '600 18px "Mono", monospace'));
-      out.push(textBox('dots-one', 'ONE DOT = ONE FLIGHT', DOTS.x, 758, F_M16));
-    }
-  } else if (t < T.contrast) {
-    out.push(textBox('h-people', 'THE PEOPLE', 60, 150, F_H));
-    out.push(textBox('h-people-sub', 'ABOARD FLIGHT 1282 · 5 JAN 2024', 60, 190, F_M20));
-    out.push(textBox('pax-label', '171 PASSENGERS', PAX.x, 250, F_M18));
-    out.push(textBox('crew-label', '6 CREW', PAX.x, 700, F_M18));
-    out.push(textBox('fat-0', '0', 1080, 470, '700 200px "Plex", sans-serif'));
-    out.push(textBox('fat-0-l', 'FATALITIES', 1080, 520, '600 28px "Mono", monospace'));
-    if (t >= T.ringsStart) {
-      const rings = Math.min(8, Math.max(0, Math.floor((t - T.ringsStart) / 0.35) + 1));
-      out.push(textBox('inj-8', String(rings), 1080, 700, '700 120px "Plex", sans-serif', true));
-      out.push(textBox('inj-8-l', 'MINOR INJURIES', 1160, 700, '600 24px "Mono", monospace'));
-      out.push(textBox('inj-8-s', '7 PASSENGERS · 1 FLIGHT ATTENDANT', 1080, 750, F_M18));
-    }
-  } else if (t < T.geometry) {
-    out.push(textBox('con-frame', 'ONE DEFECT, TWO SCALES', 60, 170, F_M20));
-    if (t >= T.leftCol) {
-      out.push(textBox('con-left', 'HID SILENTLY', 60, 460, '700 72px "Plex", sans-serif'));
-      out.push(textBox('con-left-2', '≈ 2 MONTHS', 60, 540, '600 48px "Mono", monospace'));
-      out.push(textBox('con-left-3', '153 FLIGHTS', 60, 592, '400 28px "Mono", monospace'));
-    }
-    if (t >= T.rightCol) {
-      out.push(textBox('con-right', 'FAILED', 1020, 460, '700 72px "Plex", sans-serif'));
-      out.push(textBox('con-right-2', '6 MINUTES', 1020, 540, '600 48px "Mono", monospace'));
-      out.push(textBox('con-right-3', 'OUT OF PORTLAND', 1020, 592, '400 28px "Mono", monospace'));
-    }
-  } else if (t < T.headline) {
-    out.push(textBox('h-geo', 'THE PLUG DOOR', 60, 150, F_H));
-    out.push(textBox('h-geo-tag', 'SCHEMATIC · NOT TO SCALE', 74, 190, '600 16px "Mono", monospace'));
-    if (t >= T.geometry + 0.8) {
-      out.push(textBox('geo-cabin', 'CABIN', 400, 270, F_M18));
-      out.push(textBox('geo-out', 'OUTSIDE', 900, 270, F_M18));
-      out.push(textBox('geo-stops', 'STOPS', 730, 478, '400 16px "Mono", monospace'));
-    }
-    if (t >= T.pressure) out.push(textBox('geo-press', 'CABIN PRESSURE', 380, 470, F_M18));
-    const BOLTS = [
-      { x: 528, y: 438, ly: 428 }, { x: 668, y: 438, ly: 428 },
-      { x: 528, y: 638, ly: 682 }, { x: 668, y: 638, ly: 682 },
-    ];
-    const bw = tw('MISSING', '600 14px "Mono", monospace');
-    BOLTS.forEach((b, i) => {
-      if (t >= T.boltsStart + i * 0.8) {
-        out.push(textBox('bolt-' + i, 'MISSING', Math.round(b.x + 12 - bw / 2), b.ly, '600 14px "Mono", monospace'));
-      }
-    });
-    if (t >= T.plugIn) {
-      out.push(textBox('ann-1', 'THE DOOR IS LARGER', 1300, 320, '700 26px "Plex", sans-serif'));
-      out.push(textBox('ann-1b', 'THAN THE HOLE', 1300, 354, '700 26px "Plex", sans-serif'));
-    }
-    if (t >= T.pressure) {
-      out.push(textBox('ann-2', 'PRESSURE HOLDS', 1300, 460, '700 26px "Plex", sans-serif'));
-      out.push(textBox('ann-2b', 'IT SHUT', 1300, 494, '700 26px "Plex", sans-serif'));
-    }
-    if (t >= T.boltsStart) out.push(textBox('ann-3', '4 BOLTS · MISSING', 1300, 600, '700 26px "Plex", sans-serif'));
-    if (t >= T.boltsStart + 1.5) out.push(textBox('ann-4', 'THE BOLTS ONLY STOP IT SLIDING UP', 1300, 690, F_M18));
+  }
+  return K[K.length - 1].slice(1);
+}
+function setCamera(t) {
+  const [cx, cy, cz, lx, ly, lz, fov] = camAt(t);
+  camera.position.set(cx, cy, cz);
+  camera.lookAt(lx, ly, lz);
+  camera.fov = fov;
+  if (t < T.wipe) {
+    // In the flight, shift the 3D view UP 120 px so the path's takeoff/landing
+    // end clears the altitude chart at the bottom of the frame. The overlay
+    // (chart, readings, subtitles) is drawn in fixed 2D positions and is
+    // unaffected. The backyard (t >= 45) has no chart, so it uses no offset.
+    camera.setViewOffset(1920, 1080, 0, 120, 1920, 1080);
   } else {
-    out.push(textBox('hl-1', 'HOW DOES AN UNBOLTED', 120, 430, '700 84px "Plex", sans-serif'));
-    out.push(textBox('hl-2', 'PANEL SURVIVE 153 FLIGHTS?', 120, 530, '700 84px "Plex", sans-serif'));
-    out.push(textBox('hl-3', 'EPISODE 3 · THE DOOR PLUG', 120, 630, F_M20));
-    out.push(textBox('hl-4', 'NTSB AIR-25-04', 134, 690, '600 16px "Mono", monospace'));
-    out.push(textBox('hl-5', 'BOLT · MISSING', 1654, 396, '600 14px "Mono", monospace'));
-    out.push(textBox('hl-6', 'PLUG DOOR · SCHEMATIC', 1350, 634, F_M16));
+    camera.clearViewOffset();
   }
-  return out;
+  camera.updateProjectionMatrix();
+}
+
+// ---------- events for the mixer (window.EV) ----------
+const EV = [];
+for (let i = 0; i < 8; i++) EV.push({ t: +(0.2 + i * 9).toFixed(3), type: 'ping' });
+EV.push({ t: T.title, type: 'title' }, { t: T.blow, type: 'blow' }, { t: T.peak, type: 'ring' });
+EV.push({ t: T.land, type: 'land' }, { t: T.wipe, type: 'wipe' }, { t: T.marks, type: 'mark' });
+EV.push({ t: T.card, type: 'card' });
+EV.sort((a, b) => a.t - b.t);
+window.EV = EV; window.DUR = DUR;
+
+// ---------- altitude profile chart (2D overlay, bottom) ----------
+// X = flight time 0–1186 s (17:07–17:26:46), Y = altitude 0–18,000 ft.
+// The trace draws itself in real time, synced to the blip.
+const CH = { x0: 110, x1: 1810, y0: 680, y1: 930 };   // chart box
+const ALT_MAX = 18000, FT_MAX = 1186;
+const chartX = ft => CH.x0 + (ft / FT_MAX) * (CH.x1 - CH.x0);
+const chartY = alt => CH.y1 - (alt / ALT_MAX) * (CH.y1 - CH.y0);
+// The profile, from the same waypoints as the 3D path (flight time, altitude ft).
+const PROFILE = [[0, 0], [360, 14830], [401, 16320], [416, 10000], [596, 9050], [665, 9050], [1186, 0]];
+function profileAlt(ft) {
+  for (let i = 0; i < PROFILE.length - 1; i++) {
+    const [f0, a0] = PROFILE[i], [f1, a1] = PROFILE[i + 1];
+    if (ft <= f1) {
+      const u = clamp((ft - f0) / (f1 - f0), 0, 1);
+      return lerp(a0, a1, u);
+    }
+  }
+  return 0;
+}
+
+// ---------- overlay (2D canvas) ----------
+const ov = document.getElementById('ov');
+const c = ov.getContext('2d');
+const SANS = '"Plex Sans", sans-serif', MONO = '"Plex Mono", monospace';
+const INK = '#EEF2F6', INK2 = '#C4CED8', INK3 = '#96A2B0', WARM = '#F2C48D', RED = '#FF8C78', ECHO = '#B3DBFF';
+let TXT = [];
+let CUES = [];
+const v3 = new THREE.Vector3();
+const proj = v => { v3.copy(v).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H, v3.z]; };
+function scanWrite(txt, x, y, font, sp, col, a, k, edgeH) {
+  c.save();
+  c.font = font; c.fillStyle = col; c.globalAlpha = a;
+  let w = 0; for (const ch of txt) w += c.measureText(ch).width + sp; w -= sp;
+  const cw = w * k;
+  c.beginPath(); c.rect(x - 4, y - edgeH - 6, cw + 8, edgeH + 14); c.clip();
+  let cx = x;
+  for (const ch of txt) { c.fillText(ch, cx, y); cx += c.measureText(ch).width + sp; }
+  if (k > 0 && k < 1) { c.fillStyle = '#FFFFFF'; c.fillRect(x + cw - 1, y - edgeH, 1, edgeH + 6); }
+  c.restore();
+  return w;
+}
+function text(id, s, x, y, font, col, o = {}) {
+  c.save();
+  c.font = font; c.fillStyle = col; c.textAlign = o.align || 'left'; c.globalAlpha = o.a ?? 1;
+  c.fillText(s, x, y);
+  if (id) {
+    const m = c.measureText(s);
+    const x0 = o.align === 'right' ? x - m.width : x;
+    TXT.push({ id, text: s, x0, y0: y - m.actualBoundingBoxAscent, x1: x0 + m.width, y1: y + m.actualBoundingBoxDescent });
+  }
+  c.restore();
+}
+function plate(x, y, w, h, a = 0.85) {
+  c.save(); c.fillStyle = `rgba(8,9,11,${a})`; c.fillRect(x, y, w, h); c.restore();
+}
+function wipe(x, y, w, h, k) {
+  c.save();
+  c.beginPath(); c.rect(x, y, w * k, h); c.clip();
+}
+let curT = 0;
+function drawChart(t) {
+  // The altitude profile, drawn only while the flight is live (0–45 s).
+  if (t >= T.wipe) return;
+  const ft = flightTime(t);
+  c.save();
+  // frame + axes
+  c.strokeStyle = 'rgba(179,219,255,0.25)'; c.lineWidth = 1;
+  c.strokeRect(CH.x0, CH.y0, CH.x1 - CH.x0, CH.y1 - CH.y0);
+  // threshold lines: 14,830 ft (red, the blowout) and 10,000 ft (warm, breathable air)
+  c.setLineDash([6, 6]);
+  c.strokeStyle = 'rgba(255,140,120,0.6)';
+  c.beginPath(); c.moveTo(CH.x0, chartY(14830)); c.lineTo(CH.x1, chartY(14830)); c.stroke();
+  c.strokeStyle = 'rgba(242,196,141,0.6)';
+  c.beginPath(); c.moveTo(CH.x0, chartY(10000)); c.lineTo(CH.x1, chartY(10000)); c.stroke();
+  c.setLineDash([]);
+  // axis labels (static once the chart appears)
+  if (t >= 2.0) {
+    const k = eo(seg(t, 2.0, 3.0));
+    c.globalAlpha = k;
+    text('ch-14830', '14,830 FT', CH.x1 - 90, chartY(14830) - 8, `400 14px ${MONO}`, RED, {});
+    text('ch-10000', '10,000 FT', CH.x1 - 90, chartY(10000) - 8, `400 14px ${MONO}`, WARM, {});
+    text('ch-1707', '17:07', CH.x0, CH.y1 + 22, `400 14px ${MONO}`, INK3, {});
+    text('ch-1726', '17:26:46', CH.x1 - 70, CH.y1 + 22, `400 14px ${MONO}`, INK3, {});
+    text('ch-alt', 'ALTITUDE · FT', CH.x0, CH.y0 - 10, `400 14px ${MONO}`, INK3, {});
+  }
+  // the trace, drawn up to the current flight time
+  c.strokeStyle = ECHO; c.lineWidth = 2;
+  c.beginPath();
+  let started = false;
+  for (let f = 0; f <= ft; f += 2) {
+    const x = chartX(f), y = chartY(profileAlt(f));
+    if (!started) { c.moveTo(x, y); started = true; } else c.lineTo(x, y);
+  }
+  c.stroke();
+  // event markers on the trace (appear at their flight times)
+  const marks = [[360, '17:13'], [401, '16,320 FT'], [416, '10,000 FT'], [596, 'TURN'], [1186, '28L']];
+  for (const [f, label] of marks) {
+    if (ft < f) continue;
+    const x = chartX(f), y = chartY(profileAlt(f));
+    c.fillStyle = f === 360 ? RED : ECHO;
+    c.beginPath(); c.arc(x, y, 4, 0, Math.PI * 2); c.fill();
+    if (f === 360) text('ch-blow', '17:13 · PLUG OUT', x - 160, y - 14, `400 14px ${MONO}`, RED, {});
+  }
+  // the current altitude, ticking (id null — a changing number can never pass readcheck)
+  const alt = Math.round(profileAlt(ft));
+  text(null, alt.toLocaleString('en-US') + ' FT', chartX(ft) + 12, chartY(alt) - 10, `500 16px ${MONO}`, INK, {});
+  c.restore();
+}
+function drawOverlay(t) {
+  TXT = [];
+  c.clearRect(0, 0, W, H);
+  // source tag (lower-left, persistent from t=2 until the end card, which
+  // carries its own source line — otherwise the tag appears twice)
+  if (t >= 2.0 && t < T.q1) {
+    const k = eo(seg(t, 2.0, 3.0));
+    c.save(); c.globalAlpha = k;
+    text('src', 'FORENSIC RECONSTRUCTION · NTSB AIR-25-04', 110, 1040, '400 15px "Plex Mono"', INK3, {});
+    c.restore();
+  }
+  // title (written by the scan bar, 2.0–3.2). Reported in TEXTS from the first
+  // frame with its full text and full box (the readcheck contract).
+  if (t >= T.title && t < 14) {
+    const k = eo(seg(t, T.title, T.title + 1.2));
+    c.save(); wipe(110, 60, 1100, 130, k);
+    scanWrite('Twenty Minutes in the Sky', 110, 120, `200 56px ${SANS}`, 1.5, INK, 0.95, k, 50);
+    c.restore();
+    c.save(); c.globalAlpha = eo(seg(t, T.title + 0.4, T.title + 1.6));
+    text('title-sub', 'JANUARY 5, 2024 · ALASKA 1282 · N704AL', 110, 152, `400 16px ${MONO}`, INK2, {});
+    c.restore();
+    c.font = `200 56px ${SANS}`;
+    const tw = c.measureText('Twenty Minutes in the Sky').width;
+    TXT.push({ id: 'title', text: 'Twenty Minutes in the Sky', x0: 110, y0: 70, x1: 110 + tw, y1: 130 });
+  }
+  // the altitude profile chart (flight only)
+  drawChart(t);
+  // readings (right side, one at a time, each on a quiet plate)
+  for (const r of READS) {
+    if (t < r.t0 || t >= r.t1) continue;
+    const k = eo(seg(t, r.t0, r.t0 + 0.45)) * (1 - seg(t, r.t1 - 0.4, r.t1));
+    if (k <= 0) continue;
+    const pxs = r.lines.map(l => parseInt(l[0].match(/(\d+)px/)[1], 10) || 26);
+    const GAP = 12, PADT = 10, PADB = 16;
+    let contentH = PADT;
+    for (let j = 0; j < pxs.length; j++) contentH += Math.round(pxs[j] * 0.75) + (j < pxs.length - 1 ? GAP : 0);
+    contentH += PADB;
+    const w = 700, py = r.y - 28 - Math.round(pxs[0] * 0.75) - 16;
+    c.save(); c.globalAlpha = k;
+    plate(r.x - 24, py, w + 48, contentH + 40, 0.55);
+    let ly = py + PADT;
+    for (let j = 0; j < r.lines.length; j++) {
+      const [f, s, col] = r.lines[j];
+      ly += Math.round(pxs[j] * 0.75);
+      text('rd-' + r.id + '-' + j, s, r.x + 12, ly, f, col);
+      ly += GAP;
+    }
+    c.restore();
+  }
+  // scan wipe at 45 s: a bright bar sweeps left → right; the world switches at its centre
+  if (t >= T.wipe && t < T.wipe + 0.5) {
+    const k = (t - T.wipe) / 0.5;
+    c.save();
+    c.fillStyle = 'rgba(255,255,255,0.9)';
+    c.fillRect(k * W - 2, 0, 4, H);
+    c.restore();
+  }
+  // end card: the question, written as it is spoken, then held
+  if (t >= T.q1) {
+    const k1 = eo(seg(t, T.q1, T.q1 + 1.0));
+    c.save(); c.globalAlpha = k1;
+    plate(96, 614, 1620, 180, 0.7);
+    text('end-q1', ENDCARD.q1, 124, 690, `700 44px ${SANS}`, INK, {});
+    c.restore();
+  }
+  if (t >= T.q1) {
+    const k2 = eo(seg(t, T.q1, T.q1 + 1.0));
+    c.save(); c.globalAlpha = k2;
+    text('end-src', ENDCARD.src, 124, 752, `400 16px ${MONO}`, INK3, {});
+    c.strokeStyle = WARM; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(124, 778); c.lineTo(1620, 778); c.stroke();
+    c.restore();
+  }
+  // subtitles (English only, bottom left, dark plate, warm left edge).
+  for (const cue of CUES) {
+    if (t < cue.t0 || t >= cue.t1) continue;
+    const a = Math.min(1, (t - cue.t0) / 0.12) * Math.min(1, (cue.t1 - t) / 0.12);
+    const y0 = 950, h = 64;
+    c.save(); c.globalAlpha = a;
+    c.font = '500 30px "Plex Sans"';
+    const wm = Math.round(c.measureText(cue.en).width) + 56;
+    c.fillStyle = 'rgba(14,15,17,0.74)'; c.fillRect(110, y0, wm, h);
+    c.fillStyle = WARM; c.fillRect(110, y0, 3, h);
+    text(null, cue.en, 130, y0 + 42, '500 30px "Plex Sans"', '#EEF2F6', {});
+    c.restore();
+  }
+}
+
+// ---------- frame ----------
+async function load() {
+  for (const f of ['200 20px "Plex Sans"', '500 20px "Plex Sans"', '700 20px "Plex Sans"', '400 20px "Plex Mono"', '500 20px "Plex Mono"']) await document.fonts.load(f);
+  const res = await fetch('cues.json');
+  CUES = await res.json();
+  window.SUBCHECK = (() => {
+    const out = { safe: 1500, cues: [], ok: true };
+    for (const q of CUES) {
+      c.font = '500 30px "Plex Sans"';
+      const we = c.measureText(q.en).width;
+      out.cues.push({ id: q.id, en: q.en, we: Math.round(we), ok: we <= 1500 });
+      if (we > 1500) out.ok = false;
+    }
+    return out;
+  })();
+  window.READY = true;
+}
+load();
+
+window.render = t => {
+  curT = t;
+  const inYard = t >= T.wipe + 0.25;
+  // world visibility: the flight until the wipe bar passes centre, the yard after
+  pathLine.visible = !inYard;
+  blip.visible = !inYard;
+  ghostTrail.visible = !inYard;
+  yard.visible = inYard;
+  // scan state: the scan tracks the blip (5 units ahead of it, south), so the
+  // track lights up just in front of the aircraft and never runs ahead of it.
+  // (The first version swept S linearly -5→60 over 40 s, but the blip lingers
+  // at the crisis and hurries back — the linear scan reached the return leg
+  // while the blip was still at the peak, lighting the descent early.)
+  U.BI.value = seg(t, T.ignite, T.ignite + 0.18);
+  U.AMB.value = 0.50 + 0.10 * seg(t, 0, 10);
+  U.EST.value = 1 - seg(t, 4, 10);
+  U.tel.value.set(0, -30);
+  // the blip along the path (flight time → path parameter)
+  const ft = flightTime(t);
+  const u = pathU(ft);
+  const p = PATH.getPointAt(clamp(u, 0, 1));
+  blip.position.copy(p);
+  if (inYard) {
+    // in the backyard the scan sweeps across the panel (z -3.76…+3.76)
+    const k = clamp((t - T.wipe) / 20, 0, 1);
+    U.S.value = -5 + 10 * (k * k * (3 - 2 * k));
+  } else {
+    U.S.value = -p.z + 5;
+  }
+  U.SP.value = -1e6;
+  // the flown fraction of the track
+  pathUniforms.prog.value = clamp(u, 0, 1);
+  // ghost trail: the blip's last 5 positions, fading
+  for (let i = 0; i < 5; i++) {
+    const uu = clamp(u - (i + 1) * 0.008, 0, 1);
+    const gp = PATH.getPointAt(uu);
+    ghostTrail.children[i].position.copy(gp);
+    ghostMats[i].opacity = (0.3 - i * 0.05) * seg(t, 0.2, 2.0) * (inYard ? 0 : 1);
+  }
+  // the blowout: a radial ping from the blowout point at T.blow
+  const pk = eio(seg(t, T.blow, T.blow + 0.4));
+  U.PR_.value = 900 * pk;
+  U.PA.value = 1.2 * (1 - pk) * seg(t, T.blow, T.blow + 0.1);
+  // the paint marks light one by one (T.marks + 0.8 s apart)
+  for (let i = 0; i < 4; i++) {
+    markMats[i].opacity = 0.9 * eio(seg(t, T.marks + i * 0.8, T.marks + i * 0.8 + 0.4)) + 0.25 * seg(t, T.marks + i * 0.8 + 0.4, T.marks + i * 0.8 + 0.8);
+  }
+  setCamera(t);
+  U.camPos.value.copy(camera.position);
+  grade.uniforms.fade.value = 1 - seg(t, 74.5, 75.0);
+  if (!NOGL) composer.render();
+  drawOverlay(t);
 };
-window.SUBCHECK = null;
-await document.fonts.ready;
-window.SUBCHECK = (() => {
-  const m = document.createElement('canvas').getContext('2d');
-  m.font = '500 30px "Plex", sans-serif';
-  const safe = 1500;
-  const cues = CUES.map(c => {
-    const we = Math.round(m.measureText(c.en).width);
-    return { id: c.id, we, ok: we <= safe, en: c.en };
-  });
-  return { safe, cues, ok: cues.every(c => c.ok) };
-})();
-window.render(Number(new URLSearchParams(location.search).get('t') || 0));
-window.READY = true;
+window.TEXTS = () => TXT;
+window.render(Number(Q.get('t') || 0));
