@@ -54,7 +54,7 @@ jobs:
       render_matrix: ${{ steps.build.outputs.render_matrix }}
       scene_matrix: ${{ steps.build.outputs.scene_matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Validate scenes and build matrix
         id: build
@@ -139,16 +139,16 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJson(needs.plan.outputs.render_matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Checkout Lemo-Opuscar library
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: lemomo-ai/lemo-opuscar
           ref: ${{ vars.LEMO_OPUSCAR_REF || 'main' }}
           path: _lib
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -160,7 +160,7 @@ jobs:
 
       - name: Cache Playwright headless browser
         id: pw-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('_lib/package-lock.json') }}
@@ -204,7 +204,7 @@ jobs:
           echo "shard ${{ matrix.shard_pad }}: frames=$frames expected=$expected"
           test "$frames" = "$expected" || { echo "FAIL: expected $expected frames, got $frames"; exit 1; }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: seg-${{ matrix.scene }}-${{ matrix.shard_pad }}
           path: |
@@ -224,7 +224,7 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           pattern: seg-${{ matrix.scene }}-*
           merge-multiple: true
