@@ -1,3 +1,19 @@
-Radar Sweep Documentary · Episode 3, Scene 1
-NTSB AIR-25-04 (JUN 2025)
-Narration: Microsoft en-US-BrianMultilingualNeural, +10%
+# CREDITS — Flight 1282: Nineteen Minutes (ep03-scene-02)
+
+## Sample Libraries (Score)
+- Samples (CC0 1.0): VS Chamber Orchestra: Community Edition (Versilian Studios, https://vis.versilstudios.com/vsco-community.html) — contrabass, cellos, violins_trem, timpani, glockenspiel.
+- Samples (CC0 1.0): Versilian Community Sample Library (Versilian Studios, https://vis.versilstudios.com/vcsl.html) — vibraphone, vibraphone_bowed, harp.
+
+## Typography (Self-Hosted)
+- IBM Plex Sans — SIL Open Font License 1.1 (IBM Corp., via Google Fonts https://github.com/google/fonts/tree/main/ofl/ibmplexsans; licence in `fonts/OFL-ibmplexsans.txt`).
+- JetBrains Mono — SIL Open Font License 1.1 (JetBrains s.r.o., via Google Fonts https://github.com/google/fonts/tree/main/ofl/jetbrainsmono; licence in `fonts/OFL-jetbrainsmono.txt`).
+
+## Voice Synthesis
+- Narration synthesized with Microsoft Azure Neural Voice `en-US-BrianMultilingualNeural` via `edge-tts` (https://github.com/rany2/edge-tts). Subject to Microsoft's online speech service terms for commercial distribution.
+
+## Factual & Technical Data
+- National Transportation Safety Board (NTSB), Aircraft Accident Report NTSB/AIR-25-04 (DCA24MA063): *In-Flight Separation of Left Mid Exit Door Plug, Alaska Airlines Flight 1282, Boeing 737-9, N704AL, Portland, Oregon, January 5, 2024* (https://www.ntsb.gov/investigations/Pages/DCA24MA063.aspx). Works of the U.S. Federal Government are in the public domain (17 U.S.C. § 105).
+- Schematic Portland / Willamette Valley contour topography, 3D models (Boeing 737-9 MAX, flight deck, Mode Control Panel, Runway 28L, suburban yard, MED door-plug inner frame), procedural sound effects, and musical score are original works created in code for this film.
+
+## Software Libraries
+- Three.js r170 (MIT License) for WebGL2 3D rendering and post-processing.

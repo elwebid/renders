@@ -1,124 +1,585 @@
 {
-  "BPM": 96,
-  "DUR": 75,
+  "dur": 75,
+  "fps": 24,
+  "bpm": 100,
+  "beat": 0.6,
   "T": {
-    "wake": 0,
-    "ignite": 0.2,
-    "title": 2,
-    "takeoff": 2,
-    "alt14830": 10.74,
-    "blow": 13.86,
-    "peak": 22.56,
-    "auto": 28.72,
-    "alt10000": 31.1,
-    "turn": 36,
-    "land": 40,
-    "wipe": 45,
-    "found": 51.16,
-    "marks": 52.42,
-    "never": 56,
-    "q1": 68,
-    "card": 72,
-    "end": 75
+    "s1": 0,
+    "title": 0.15,
+    "s2": 7.6,
+    "warnPlug": 10.2,
+    "s3": 12.4,
+    "blast": 12.48,
+    "doorHitStop": 12.82,
+    "s4": 18.6,
+    "peakHit": 22.2,
+    "s5": 25.8,
+    "dialStart": 27.9,
+    "dialEnd": 32.1,
+    "s6": 34.4,
+    "turnNorth": 35.1,
+    "warnClear": 39.2,
+    "s7": 43.2,
+    "touchdown": 48.6,
+    "noseDown": 49.7,
+    "s8": 53.6,
+    "plugReveal": 55.6,
+    "pauseStart": 59.069,
+    "pauseEnd": 59.669,
+    "s9": 59.7,
+    "paintInspect": 60.4,
+    "silence2": 66.45,
+    "boltsVanish": 67.4,
+    "pullBack": 70.1,
+    "finalPing": 70.2,
+    "fadeEcho": 73.8
   },
-  "VO": [
+  "shots": [
     {
-      "id": "v01",
-      "t": 0.2,
-      "t0": 0.2,
-      "dur": 6.327
+      "id": "S1",
+      "t0": 0,
+      "t1": 7.6,
+      "space": "radar"
     },
     {
-      "id": "v02",
-      "t": 8.5,
-      "t0": 8.5,
-      "dur": 8.662
+      "id": "S2",
+      "t0": 7.6,
+      "t1": 12.4,
+      "space": "exterior"
     },
     {
-      "id": "v03",
-      "t": 18.5,
-      "t0": 18.5,
-      "dur": 5.614
+      "id": "S3",
+      "t0": 12.4,
+      "t1": 18.6,
+      "space": "cockpit"
     },
     {
-      "id": "v04",
-      "t": 25.5,
-      "t0": 25.5,
-      "dur": 7.562
+      "id": "S4",
+      "t0": 18.6,
+      "t1": 25.8,
+      "space": "exterior"
     },
     {
-      "id": "v05",
-      "t": 34.5,
-      "t0": 34.5,
-      "dur": 7.685
+      "id": "S5",
+      "t0": 25.8,
+      "t1": 34.4,
+      "space": "mcp"
     },
     {
-      "id": "v06",
-      "t": 47,
-      "t0": 47,
-      "dur": 7.39
+      "id": "S6",
+      "t0": 34.4,
+      "t1": 43.2,
+      "space": "radar"
     },
     {
-      "id": "v07",
-      "t": 56,
-      "t0": 56,
-      "dur": 4.065
+      "id": "S7",
+      "t0": 43.2,
+      "t1": 53.6,
+      "space": "runway"
     },
     {
-      "id": "v08",
-      "t": 68,
-      "t0": 68,
-      "dur": 3.117
+      "id": "S8",
+      "t0": 53.6,
+      "t1": 59.7,
+      "space": "backyard"
+    },
+    {
+      "id": "S9",
+      "t0": 59.7,
+      "t1": 76,
+      "space": "forensic"
+    }
+  ],
+  "wipes": [
+    {
+      "t": 7.6,
+      "d": 0.48,
+      "dir": "lr"
+    },
+    {
+      "t": 18.6,
+      "d": 0.48,
+      "dir": "lr"
+    },
+    {
+      "t": 25.8,
+      "d": 0.46,
+      "dir": "lr"
+    },
+    {
+      "t": 34.4,
+      "d": 0.5,
+      "dir": "lr"
+    },
+    {
+      "t": 43.2,
+      "d": 0.5,
+      "dir": "lr"
+    },
+    {
+      "t": 53.6,
+      "d": 0.56,
+      "dir": "tb"
+    },
+    {
+      "t": 59.7,
+      "d": 0.44,
+      "dir": "lr"
     }
   ],
   "vo": [
     {
       "id": "v01",
-      "t": 0.2,
-      "t0": 0.2,
-      "dur": 6.327
+      "t": 0.3,
+      "dur": 6.985,
+      "text": "At 5:07 p.m., Alaska Airlines Flight 1282 climbed out of Portland bound for California."
     },
     {
       "id": "v02",
-      "t": 8.5,
-      "t0": 8.5,
-      "dur": 8.662
+      "t": 8,
+      "dur": 9.708,
+      "text": "Six minutes later, passing 14,830 feet, the decompression blast ripped open the flight-deck door and drowned the cockpit in roaring wind."
     },
     {
       "id": "v03",
-      "t": 18.5,
-      "t0": 18.5,
-      "dur": 5.614
+      "t": 18.6,
+      "dur": 6.295,
+      "text": "At 5:13 and 41 seconds, the jet peaked at 16,320 feet."
     },
     {
       "id": "v04",
-      "t": 25.5,
-      "t0": 25.5,
-      "dur": 7.562
+      "t": 25.8,
+      "dur": 8.508,
+      "text": "Fifteen seconds later, the pilots twisted the autopilot down from 23,000 feet to 10,000—racing for breathable air."
     },
     {
       "id": "v05",
-      "t": 34.5,
-      "t0": 34.5,
-      "dur": 7.685
+      "t": 43,
+      "dur": 9.704,
+      "text": "By 5:26 and 46 seconds, they put N704AL safely back on Runway 28 Left with only eight minor injuries."
     },
     {
       "id": "v06",
-      "t": 47,
-      "t0": 47,
-      "dur": 7.39
+      "t": 53.8,
+      "dur": 5.269,
+      "text": "That night, the missing panel was found intact in a Portland schoolteacher's backyard..."
     },
     {
       "id": "v07",
-      "t": 56,
-      "t0": 56,
-      "dur": 4.065
+      "t": 59.669,
+      "dur": 3.553,
+      "text": "and the paint marks on its frame proved something impossible."
     },
     {
       "id": "v08",
-      "t": 68,
-      "t0": 68,
-      "dur": 3.117
+      "t": 64,
+      "dur": 2.417,
+      "text": "Those four bolts didn't snap in midair."
+    },
+    {
+      "id": "v09",
+      "t": 67.4,
+      "dur": 1.89,
+      "text": "They were never installed at all."
+    },
+    {
+      "id": "v10",
+      "t": 70.1,
+      "dur": 3.584,
+      "text": "So how did the door stay shut for 153 flights?"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "s01",
+      "t0": 0.15,
+      "t1": 7.78,
+      "text": "At 5:07 p.m., Alaska Airlines Flight 1282\nclimbed out of Portland bound for California."
+    },
+    {
+      "id": "s02a",
+      "t0": 7.85,
+      "t1": 12.38,
+      "text": "Six minutes later, passing 14,830 feet,"
+    },
+    {
+      "id": "s02b",
+      "t0": 12.42,
+      "t1": 18.38,
+      "text": "the decompression blast ripped open the flight-deck door\nand drowned the cockpit in roaring wind."
+    },
+    {
+      "id": "s03",
+      "t0": 18.45,
+      "t1": 25.56,
+      "text": "At 5:13 and 41 seconds, the jet peaked at 16,320 feet."
+    },
+    {
+      "id": "s04",
+      "t0": 25.65,
+      "t1": 35.05,
+      "text": "Fifteen seconds later, the pilots twisted the autopilot down\nfrom 23,000 feet to 10,000—racing for breathable air."
+    },
+    {
+      "id": "s05",
+      "t0": 42.85,
+      "t1": 53.45,
+      "text": "By 5:26 and 46 seconds, they put N704AL safely back\non Runway 28 Left with only eight minor injuries."
+    },
+    {
+      "id": "s06",
+      "t0": 53.65,
+      "t1": 59.54,
+      "text": "That night, the missing panel was found intact\nin a Portland schoolteacher's backyard..."
+    },
+    {
+      "id": "s07",
+      "t0": 59.58,
+      "t1": 63.84,
+      "text": "and the paint marks on its frame proved something impossible."
+    },
+    {
+      "id": "s08",
+      "t0": 63.88,
+      "t1": 67.15,
+      "text": "Those four bolts didn't snap in midair."
+    },
+    {
+      "id": "s09",
+      "t0": 67.26,
+      "t1": 69.92,
+      "text": "They were never installed at all."
+    },
+    {
+      "id": "s10",
+      "t0": 69.98,
+      "t1": 74.75,
+      "text": "So how did the door stay shut for 153 flights?"
+    }
+  ],
+  "ev": [
+    {
+      "t": 0.25,
+      "type": "radar_ping",
+      "k": 0,
+      "pan": -0.45
+    },
+    {
+      "t": 0.3,
+      "dur": 6.985,
+      "type": "vo",
+      "id": "v01",
+      "text": "At 5:07 p.m., Alaska Airlines Flight 1282 climbed out of Portland bound for California."
+    },
+    {
+      "t": 1.45,
+      "type": "radar_ping",
+      "k": 1,
+      "pan": -0.27
+    },
+    {
+      "t": 2.65,
+      "type": "radar_ping",
+      "k": 2,
+      "pan": -0.09
+    },
+    {
+      "t": 3.85,
+      "type": "radar_ping",
+      "k": 3,
+      "pan": 0.09
+    },
+    {
+      "t": 5.05,
+      "type": "radar_ping",
+      "k": 4,
+      "pan": 0.27
+    },
+    {
+      "t": 6.25,
+      "type": "radar_ping",
+      "k": 5,
+      "pan": 0.45
+    },
+    {
+      "t": 7.6,
+      "type": "wipe",
+      "dir": "lr"
+    },
+    {
+      "t": 8,
+      "dur": 9.708,
+      "type": "vo",
+      "id": "v02",
+      "text": "Six minutes later, passing 14,830 feet, the decompression blast ripped open the flight-deck door and drowned the cockpit in roaring wind."
+    },
+    {
+      "t": 10.2,
+      "type": "alt_alert"
+    },
+    {
+      "t": 12.48,
+      "type": "blast"
+    },
+    {
+      "t": 12.82,
+      "type": "door_slam"
+    },
+    {
+      "t": 18.6,
+      "type": "wipe",
+      "dir": "lr"
+    },
+    {
+      "t": 18.6,
+      "dur": 6.295,
+      "type": "vo",
+      "id": "v03",
+      "text": "At 5:13 and 41 seconds, the jet peaked at 16,320 feet."
+    },
+    {
+      "t": 22.2,
+      "type": "peak_ping"
+    },
+    {
+      "t": 25.8,
+      "type": "wipe",
+      "dir": "lr"
+    },
+    {
+      "t": 25.8,
+      "dur": 8.508,
+      "type": "vo",
+      "id": "v04",
+      "text": "Fifteen seconds later, the pilots twisted the autopilot down from 23,000 feet to 10,000—racing for breathable air."
+    },
+    {
+      "t": 27.9,
+      "type": "mcp_click",
+      "k": 0
+    },
+    {
+      "t": 28.147,
+      "type": "mcp_click",
+      "k": 1
+    },
+    {
+      "t": 28.394,
+      "type": "mcp_click",
+      "k": 2
+    },
+    {
+      "t": 28.641,
+      "type": "mcp_click",
+      "k": 3
+    },
+    {
+      "t": 28.888,
+      "type": "mcp_click",
+      "k": 4
+    },
+    {
+      "t": 29.135,
+      "type": "mcp_click",
+      "k": 5
+    },
+    {
+      "t": 29.382,
+      "type": "mcp_click",
+      "k": 6
+    },
+    {
+      "t": 29.629,
+      "type": "mcp_click",
+      "k": 7
+    },
+    {
+      "t": 29.876,
+      "type": "mcp_click",
+      "k": 8
+    },
+    {
+      "t": 30.124,
+      "type": "mcp_click",
+      "k": 9
+    },
+    {
+      "t": 30.371,
+      "type": "mcp_click",
+      "k": 10
+    },
+    {
+      "t": 30.618,
+      "type": "mcp_click",
+      "k": 11
+    },
+    {
+      "t": 30.865,
+      "type": "mcp_click",
+      "k": 12
+    },
+    {
+      "t": 31.112,
+      "type": "mcp_click",
+      "k": 13
+    },
+    {
+      "t": 31.359,
+      "type": "mcp_click",
+      "k": 14
+    },
+    {
+      "t": 31.606,
+      "type": "mcp_click",
+      "k": 15
+    },
+    {
+      "t": 31.853,
+      "type": "mcp_click",
+      "k": 16
+    },
+    {
+      "t": 32.1,
+      "type": "mcp_click",
+      "k": 17
+    },
+    {
+      "t": 32.15,
+      "type": "mcp_lock"
+    },
+    {
+      "t": 34.4,
+      "type": "wipe",
+      "dir": "lr"
+    },
+    {
+      "t": 35.1,
+      "type": "turn_ping"
+    },
+    {
+      "t": 39.2,
+      "type": "warn_clear"
+    },
+    {
+      "t": 43,
+      "dur": 9.704,
+      "type": "vo",
+      "id": "v05",
+      "text": "By 5:26 and 46 seconds, they put N704AL safely back on Runway 28 Left with only eight minor injuries."
+    },
+    {
+      "t": 43.2,
+      "type": "wipe",
+      "dir": "lr"
+    },
+    {
+      "t": 48.6,
+      "type": "touchdown"
+    },
+    {
+      "t": 49.7,
+      "type": "nose_gear"
+    },
+    {
+      "t": 53.6,
+      "type": "wipe",
+      "dir": "tb"
+    },
+    {
+      "t": 53.8,
+      "dur": 5.269,
+      "type": "vo",
+      "id": "v06",
+      "text": "That night, the missing panel was found intact in a Portland schoolteacher's backyard..."
+    },
+    {
+      "t": 55.6,
+      "type": "plug_ping"
+    },
+    {
+      "t": 59.669,
+      "dur": 3.553,
+      "type": "vo",
+      "id": "v07",
+      "text": "and the paint marks on its frame proved something impossible."
+    },
+    {
+      "t": 59.7,
+      "type": "wipe",
+      "dir": "lr"
+    },
+    {
+      "t": 60.6,
+      "type": "bore_pip",
+      "k": 0,
+      "pan": -0.45
+    },
+    {
+      "t": 61.75,
+      "type": "bore_pip",
+      "k": 1,
+      "pan": -0.15
+    },
+    {
+      "t": 62.9,
+      "type": "bore_pip",
+      "k": 2,
+      "pan": 0.15
+    },
+    {
+      "t": 64,
+      "dur": 2.417,
+      "type": "vo",
+      "id": "v08",
+      "text": "Those four bolts didn't snap in midair."
+    },
+    {
+      "t": 64.05,
+      "type": "bore_pip",
+      "k": 3,
+      "pan": 0.45
+    },
+    {
+      "t": 67.4,
+      "type": "bolt_vanish",
+      "k": 0,
+      "pan": -0.4
+    },
+    {
+      "t": 67.4,
+      "dur": 1.89,
+      "type": "vo",
+      "id": "v09",
+      "text": "They were never installed at all."
+    },
+    {
+      "t": 67.62,
+      "type": "bolt_vanish",
+      "k": 1,
+      "pan": -0.13
+    },
+    {
+      "t": 67.84,
+      "type": "bolt_vanish",
+      "k": 2,
+      "pan": 0.14
+    },
+    {
+      "t": 68.06,
+      "type": "bolt_vanish",
+      "k": 3,
+      "pan": 0.41
+    },
+    {
+      "t": 70.1,
+      "dur": 3.584,
+      "type": "vo",
+      "id": "v10",
+      "text": "So how did the door stay shut for 153 flights?"
+    },
+    {
+      "t": 70.2,
+      "type": "final_ping"
     }
   ]
 }
