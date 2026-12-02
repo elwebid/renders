@@ -1,3 +1,26 @@
-Radar Sweep Documentary · Episode 3, Scene 1
-NTSB AIR-25-04 (JUN 2025)
-Narration: Microsoft en-US-BrianMultilingualNeural, +10%
+Third-party assets and public-domain sources used in films/ep03-scene-04 ("The Missing Record: Boeing Renton Assembly Line"):
+
+1. Primary Archival Exhibits (Documents, Diagrams, Timeline & Photographs)
+   - U.S. National Transportation Safety Board (NTSB), Aviation Investigation Report NTSB/AIR-25-04:
+     "In-Flight Separation of Left Mid Exit Door Plug, Alaska Airlines Flight 1282, Boeing 737-9, N704AL,
+     Portland, Oregon, January 5, 2024" (adopted June 24, 2025).
+   - Source: https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2504.pdf
+   - Docket: https://www.ntsb.gov/investigations/Pages/DCA24MA063.aspx
+   - Licence: Public Domain — U.S. Federal Government work (17 U.S.C. § 105).
+   - Exhibits used: Cover (p. i), Executive Summary (p. xi), Figure 1 (p. 7), Figure 6 (p. 17),
+     Figure 10 (p. 27), Figure 13 (p. 30), §1.11.2 (p. 41), Figure 16 (p. 42), §1.11.2.1.1 (p. 45),
+     §1.11.2.1.1–.2 (p. 46), Figure 17 (p. 49), §1.11.2.1.3 (p. 52), §2.6.3.1 (p. 110).
+
+2. Typefaces (Self-Hosted in fonts/)
+   - IBM Plex Mono (400, 500, 700) — IBM Corp., SIL Open Font License 1.1 (fonts/OFL-ibmplexmono.txt)
+   - IBM Plex Sans (400, 500, 600) — IBM Corp., SIL Open Font License 1.1 (fonts/OFL-ibmplexsans.txt)
+   - Source Serif 4 (600) — Adobe Systems Inc., SIL Open Font License 1.1 (fonts/OFL-sourceserif4.txt)
+
+3. Audio Sample Libraries (Score)
+   - VSCO 2 Community Edition (upright piano, cellos, violas, violins, contrabass, timpani) — Versilian Studios, CC0 1.0 Public Domain
+   - VCSL (vibraphone_bowed, sus_cymbal, woodblock) — Versilian Studios, CC0 1.0 Public Domain
+   - FreePats (glass harp) — FreePats Project, CC0 1.0 Public Domain
+
+4. Voice Synthesis
+   - Microsoft Edge Neural TTS (en-US-BrianMultilingualNeural) via edge-tts.
+   - Note: Commercial distribution requires compliance with Microsoft's speech service terms.

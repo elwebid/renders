@@ -1,1 +1,97 @@
-[{"id":"v01","say":"Here is the physics that kept the plug in place for two months.","text":"Here is the physics that kept the plug in place for two months."},{"asr":"Because a plug door is slightly wider than the hole, cabin air pressure during flight actually pushes the panel outward against its 12-stop pads, clamping it tighter the higher the plane climbs.","id":"v02","say":"Because a plug door is slightly wider than the hole, cabin air pressure during flight actually pushes the panel outward against its twelve stop pads, clamping it tighter the higher the plane climbs.","text":"Because a plug door is slightly wider than the hole, cabin air pressure during flight actually pushes the panel outward against its twelve stop pads—clamping it tighter the higher the plane climbs."},{"id":"v03","say":"It is physically impossible for cabin pressure alone to push the plug straight out.","text":"It is physically impossible for cabin pressure alone to push the plug straight out."},{"id":"v04","say":"There is only one way a door plug can leave the airplane: it has to slide straight upward first, lifting its stop fittings clear of the frame pads.","text":"There is only one way a door plug can leave the airplane: it has to slide straight upward first, lifting its stop fittings clear of the frame pads."},{"asr":"That is the sole job of four small retention bolts, two upper guide track bolts, and two lower arrester bolts.","id":"v05","say":"That is the sole job of four small retention bolts, two upper guide-track bolts and two lower arrestor bolts.","text":"That is the sole job of four small retention bolts—two upper guide-track bolts and two lower arrestor bolts."},{"asr":"Without those four bolts, every take-off, landing, vibration and pressurization cycle allowed the panel to ratchet upward, millimeter by millimeter, across 153 flights.","id":"v06","say":"Without those four bolts, every takeoff, landing, vibration, and pressurization cycle allowed the panel to ratchet upward, millimeter by millimeter, across one hundred fifty-three flights.","text":"Without those four bolts, every takeoff, landing, vibration, and pressurization cycle allowed the panel to ratchet upward—millimeter by millimeter—across 153 flights."},{"id":"v07","say":"On Flight one hundred fifty-four, climbing through fourteen thousand eight hundred thirty feet, the stop fittings finally cleared the pads, and thousands of pounds of cabin air pressure blew the panel clean off the airplane.","text":"On Flight 154, climbing through 14,830 feet, the stop fittings finally cleared the pads, and thousands of pounds of cabin air pressure blew the panel clean off the airplane."}]
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "The NTSB traced the mistake three and a half months backward to Boeing's Renton assembly line.",
+    "say": "The NTSB traced the mistake three and a half months backward to Boeing's Renton assembly line.",
+    "asr": "The NTSB traced the mistake three and a half months backward to Boeing's rent and assembly line."
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "On September 18, 2023, workers had to repair damaged rivets on the fuselage delivered by Spirit AeroSystems—",
+    "say": "On September eighteenth, twenty twenty-three, workers had to repair damaged rivets on the fuselage delivered by Spirit AeroSystems,",
+    "asr": "On September 18, 2023, workers had to repair damaged rivets on the fuselage delivered by Spirit Aero Systems."
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "so they unbolted and opened the left door plug.",
+    "say": "so they unbolted and opened the left door plug."
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "Under Boeing's rules, opening that plug requires a formal parts-removal record,",
+    "say": "Under Boeing's rules, opening that plug requires a formal parts-removal record,"
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "which automatically flags quality inspectors to verify the bolts go back in.",
+    "say": "which automatically flags quality inspectors to verify the bolts go back in."
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "On September 18...",
+    "say": "On September eighteenth...",
+    "asr": "On September 18th"
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "that record was never created.",
+    "say": "that record was never created."
+  },
+  {
+    "id": "v08",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "The next day, the plug was closed with zero bolts.",
+    "say": "The next day, the plug was closed with zero bolts."
+  },
+  {
+    "id": "v09",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "Because the computer system never knew it had been opened,",
+    "say": "Because the computer system never knew it had been opened,"
+  },
+  {
+    "id": "v10",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "no inspector ever checked it.",
+    "say": "no inspector ever checked it."
+  },
+  {
+    "id": "v11",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "The interior cabin wall went up, sealing four empty bolt holes out of sight.",
+    "say": "The interior cabin wall went up, sealing four empty bolt holes out of sight.",
+    "asr": "The interior cabin wall went up, ceiling for empty bolt holes out of sight."
+  },
+  {
+    "id": "v12",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "And when investigators went looking for what happened inside the cockpit during the blowout,",
+    "say": "And when investigators went looking for what happened inside the cockpit during the blowout,"
+  },
+  {
+    "id": "v13",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "they hit a second blind spot.",
+    "say": "they hit a second blind spot."
+  }
+]

@@ -1,86 +1,98 @@
 [
   {
-    "id": "v01",
-    "t0": 1.96,
-    "t1": 5.949,
-    "en": "Here is the physics that kept the plug in place for two months."
+    "id": "v01_1",
+    "t0": 0.36,
+    "t1": 3.885,
+    "en": "The NTSB traced the mistake three and a half months backward"
+  },
+  {
+    "id": "v01_2",
+    "t0": 3.925,
+    "t1": 6.558,
+    "en": "to Boeing's Renton assembly line."
   },
   {
     "id": "v02_1",
-    "t0": 8.96,
-    "t1": 11.8,
-    "en": "Because a plug door is slightly wider than the hole,"
+    "t0": 9.335,
+    "t1": 14.508,
+    "en": "On September 18, 2023, workers had to repair damaged rivets"
   },
   {
     "id": "v02_2",
-    "t0": 11.84,
-    "t1": 14.52,
-    "en": "cabin air pressure during flight actually pushes the panel outward"
-  },
-  {
-    "id": "v02_3",
-    "t0": 14.56,
-    "t1": 19.451,
-    "en": "against its twelve stop pads—clamping it tighter the higher the plane climbs."
+    "t0": 14.548,
+    "t1": 18.065,
+    "en": "on the fuselage delivered by Spirit AeroSystems—"
   },
   {
     "id": "v03",
-    "t0": 25.96,
-    "t1": 30.7,
-    "en": "It is physically impossible for cabin pressure alone to push the plug straight out."
+    "t0": 18.085,
+    "t1": 21.641,
+    "en": "so they unbolted and opened the left door plug."
   },
   {
-    "id": "v04_1",
-    "t0": 35.96,
-    "t1": 39.04,
-    "en": "There is only one way a door plug can leave the airplane:"
+    "id": "v04",
+    "t0": 24.96,
+    "t1": 30.565,
+    "en": "Under Boeing's rules, opening that plug requires a formal parts-removal record,"
   },
   {
-    "id": "v04_2",
-    "t0": 39.08,
-    "t1": 44.437,
-    "en": "it has to slide straight upward first, lifting its stop fittings clear of the frame pads."
+    "id": "v05",
+    "t0": 30.585,
+    "t1": 35.965,
+    "en": "which automatically flags quality inspectors to verify the bolts go back in."
   },
   {
-    "id": "v05_1",
-    "t0": 49.96,
-    "t1": 52.92,
-    "en": "That is the sole job of four small retention bolts—"
+    "id": "v06",
+    "t0": 39.21,
+    "t1": 41.295,
+    "en": "On September 18..."
   },
   {
-    "id": "v05_2",
-    "t0": 52.96,
-    "t1": 56.499,
-    "en": "two upper guide-track bolts and two lower arrestor bolts."
+    "id": "v07",
+    "t0": 41.315,
+    "t1": 44.057,
+    "en": "that record was never created."
   },
   {
-    "id": "v06_1",
-    "t0": 59.96,
-    "t1": 63.32,
-    "en": "Without those four bolts, every takeoff, landing, vibration,"
+    "id": "v08",
+    "t0": 47.46,
+    "t1": 51.668,
+    "en": "The next day, the plug was closed with zero bolts."
   },
   {
-    "id": "v06_2",
-    "t0": 63.36,
-    "t1": 66.8,
-    "en": "and pressurization cycle allowed the panel to ratchet upward—"
+    "id": "v09",
+    "t0": 53.71,
+    "t1": 57.39,
+    "en": "Because the computer system never knew it had been opened,"
   },
   {
-    "id": "v06_3",
-    "t0": 66.84,
-    "t1": 70.695,
-    "en": "millimeter by millimeter—across 153 flights."
+    "id": "v10",
+    "t0": 57.41,
+    "t1": 59.926,
+    "en": "no inspector ever checked it."
   },
   {
-    "id": "v07_1",
-    "t0": 71.96,
-    "t1": 78.66,
-    "en": "On Flight 154, climbing through 14,830 feet, the stop fittings finally cleared the pads,"
+    "id": "v11",
+    "t0": 64.96,
+    "t1": 70.456,
+    "en": "The interior cabin wall went up, sealing four empty bolt holes out of sight."
   },
   {
-    "id": "v07_2",
-    "t0": 78.7,
-    "t1": 83.713,
-    "en": "and thousands of pounds of cabin air pressure blew the panel clean off the airplane."
+    "id": "v12_1",
+    "t0": 72.46,
+    "t1": 74.842,
+    "en": "And when investigators went looking for"
+  },
+  {
+    "id": "v12_2",
+    "t0": 74.882,
+    "t1": 77.99,
+    "en": "what happened inside the cockpit during the blowout,"
+  },
+  {
+    "id": "v13",
+    "t0": 78.01,
+    "t1": 80.508,
+    "en": "they hit a second blind spot."
   }
 ]

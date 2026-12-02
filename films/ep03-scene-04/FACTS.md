@@ -1,38 +1,42 @@
-# FACTS — Episode 3, Scene 4
+# Verified Facts & Archival Sources — *The Missing Record: Boeing Renton Assembly Line (NTSB AIR-25-04)*
 
-Source: NTSB Aviation Investigation Report AIR-25-04 (DCA24MA063,
-adopted 24 June 2025), Alaska Airlines Flight 1282, Boeing 737-9 MAX
-N704AL, 5 January 2024. Every claim below is from that report unless
-marked otherwise.
+Every archival document, diagram, timeline, photograph, figure, and verbatim quote placed on the light table comes directly from the official U.S. National Transportation Safety Board (NTSB) Aviation Investigation Report **NTSB/AIR-25-04**, *In-Flight Separation of Left Mid Exit Door Plug, Alaska Airlines Flight 1282, Boeing 737-9, N704AL, Portland, Oregon, January 5, 2024* (adopted June 24, 2025), a public-domain work of the U.S. federal government (17 U.S.C. § 105).
 
-## Verified claims used in the film
+- **Primary Source File:** `assets/raw/AIR2504.pdf` (NTSB official report PDF, 158 pages)
+- **Official NTSB PDF URL:** https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2504.pdf
+- **Official NTSB Investigation Page:** https://www.ntsb.gov/investigations/Pages/DCA24MA063.aspx
 
-- The mid exit door (MED) plug is a panel that fills the optional
-  emergency-exit cutout in the fuselage. It is wider than the opening,
-  so cabin pressure pushes it OUTWARD against its stop fittings.
-- The plug is held against 12 stop fittings / stop pads on the frame.
-- The only way the plug can leave the airplane is to slide straight
-  UPWARD first, lifting its stop fittings clear of the frame pads.
-- 4 vertical retention bolts prevent upward movement: 2 upper
-  guide-track bolts and 2 lower arrestor bolts. All 4 were missing.
-- The airplane flew 153 flights after the plug was closed without the
-  bolts (Sept 19, 2023 → Jan 5, 2024), about two months in service.
-- Across those pressurization cycles the unbolted panel moved upward
-  incrementally ("ratcheted") until its stop fittings cleared the pads.
-- On Flight 154, climbing through 14,830 ft, the plug separated;
-  cabin pressure blew it out of the airplane. 177 aboard, 0 fatalities.
+---
 
-## Published dimensions (Boeing / report)
+## Verified Factual Claims & Verbatim Quotations
 
-- Fuselage diameter 3.76 m (Boeing 737 published data).
-- Plug weight 63 lb (28.6 kg) — verified in Scene 1 from the report.
+| # | Claim / On-Screen Fact | Source Location in AIR-25-04 | Verbatim Quoted Wording / Basis |
+|---|---|---|---|
+| 1 | Mistake traced ~3.5 months backward from January 5, 2024 accident to Boeing Commercial Airplanes' final assembly factory in **Renton, Washington** (**September 18–19, 2023**) | Cover (p. i / PDF p. 1), §1.11.2 (p. 41 / PDF p. 55), §1.11.2.1.2 (pp. 46–51 / PDF pp. 60–65) | *"Final assembly of Boeing 737 airplanes is accomplished in Boeing’s Renton, Washington, facility."* / *"The investigation determined the left MED plug was open at least as early as 1053 on September 18, 2023, and remained open until at least 1709 on September 19, 2023, to allow access for the rivet work."* (Sept 18–19, 2023 → Jan 5, 2024 = 108–109 days, ~3.5 months.) |
+| 2 | **Spirit AeroSystems** built the fuselage and installed/closed the left MED plug with 4 bolts in Wichita on July 28, 2023; fuselage shipped Aug 20 and arrived in Renton on **August 31, 2023** | §1.11.2 (p. 41 / PDF p. 55), Figure 16 (p. 42 / PDF p. 56) | *"Records showed that Spirit AeroSystems personnel in Wichita completed the final closure of the left MED plug on July 28, 2023, which, per the specified production order, included installing the two upper guide track bolts and two vertical movement arrestor bolts per the 'close and verify' step. The fuselage was shipped to Boeing on August 20, 2023, and arrived at Boeing’s 737 production facility in Renton on August 31, 2023."* |
+| 3 | **Five damaged rivets** on the forward edge frame of the left MED plug on the Spirit AeroSystems fuselage required opening the left MED plug (removing the 4 retention bolts) | §1.11.2.1.1 (p. 45 / PDF p. 59), §1.11.2.1.2 (p. 46 / PDF p. 60), Figure 6 (p. 17 / PDF p. 31) | *"the NCR and the NCO 'Damaged Rivets' (linked to IP 'OK to Install Blankets') that identified the need for Spirit AeroSystems personnel to rework the five discrepant rivets in the forward edge of the fuselage frame for the left MED plug."* / *"To allow access for the removal and replacement of the discrepant rivets, Boeing personnel needed to open the left MED plug, which inherently involved removing the four bolts (and associated castle nuts, cotter pins, and washers) that secured the plug."* |
+| 4 | Under Boeing's Business Process Instruction (**BPI "Perform Part or Assembly Removal"**), opening the MED plug required a formal **parts-removal record in CMES**, which revokes prior QA acceptance and flags quality assurance inspectors to verify restoration and final sign-off | Executive Summary (p. xi / PDF p. 11), §1.11.2.1.1 (p. 45 / PDF p. 59), §1.11.2.3.3 (p. 62 / PDF p. 76) | *"opening the MED plug met the criteria for activities that required the initiation of a removal record."* / *"Make certain that there was a record in CMES that a previously accepted installation was disturbed."* / *"Removal records ensured that any previously applied quality assurance acceptances associated with the installation were removed... and it specified any signoffs from manufacturing personnel, quality assurance inspectors, or both associated with each step, as well as the final quality assurance signoff."* |
+| 5 | On September 18, 2023, **that formal removal record was NEVER created** | Executive Summary (p. xi / PDF p. 11), §1.11.2.1.1 (p. 46 / PDF p. 60) | *"No removal record for opening the left MED plug was identified in CMES, and Boeing’s search of all other available record sources identified no evidence that one had been created."* |
+| 6 | **September 19, 2023:** Left MED plug closed with **zero bolts**; because no removal record existed in CMES, **zero quality-assurance inspection sign-off** was triggered; the **4 bolts were never located** | Executive Summary (pp. x–xi / PDF pp. 10–11), §1.10.1.1 & Figure 13 (p. 30 / PDF p. 44), Figure 17 (p. 49 / PDF p. 63), §1.11.2.1.2 (pp. 50–51 / PDF pp. 64–65) | *"However, we found that no removal record was generated. The left MED plug was subsequently closed without its securing bolts and attachment hardware, and no quality assurance inspection of the plug closure was performed."* / *"Multiple components associated with the left MED plug installation, including four bolts that would secure the left MED plug from moving upward vertically, were not located."* / Figure 13: *"The vertical movement arrestor bolt holes in the aft lower hinge guide fitting were intact and undamaged."* |
+| 7 | **Interior cabin wall installed over empty bolt holes** on **September 19, 2023** (Flow Day 10), sealing the four empty bolt locations out of sight behind Row 26 | §1.11.2.1.3 (p. 52 / PDF p. 66), Figure 1 (p. 7 / PDF p. 21) | *"IP 'Install [Left] Interior Sidewalls,' which involved installing the fuselage interior sidewall panels scheduled for flow day 6, was initiated on September 11, 2023, and short stamped on that same date because the area around the left MED plug could not be completed... IP 'Installed [Left] Interior Sidewalls' was completed on September 19, 2023, while the accident airplane was at flow day 10."* |
+| 8 | **Second blind spot inside the cockpit:** The airplane's 2-hour **Cockpit Voice Recorder (CVR)** audio from the blowout was **overwritten** before the circuit breaker was pulled | §1.8.1 (p. 23 / PDF p. 37), §2.6.3.1 (p. 110 / PDF p. 124) | *"By the time maintenance personnel responded to the airplane to pull the CVR circuit breaker for the accident airplane’s 2-hour CVR, the audio for the accident flight had been overwritten. As a result, the NTSB was unable to fully evaluate some flight deck environment events associated with the rapid depressurization."* |
 
-## Illustrative (NOT from a CAD file — footnote on screen)
+---
 
-- Plug, frame, stop-pad and bolt geometry, positions and sizes in the
-  3D model are illustrative, built to read correctly (plug larger than
-  the hole, 12 pads around the rim, 4 bolts vertical). No CAD/STEP
-  files exist for this part in the project. No dimension is shown that
-  cannot be sourced: only "Ø 3.76 m" and the counts (12 pads, 4 bolts)
-  appear as numbers. Footnote: "PLUG GEOMETRY ILLUSTRATIVE · FUSELAGE
-  Ø 3.76 m (BOEING)".
+## Archival Exhibits Placed on the Light Table (100% Public-Domain NTSB AIR-25-04)
+
+1. `p001` — `AIR-25-04` Cover (PDF p. 1, June 24, 2025)
+2. `p055` — §1.11.2 Spirit AeroSystems Fuselage Delivery & Renton Final Assembly (PDF p. 55 / p. 41)
+3. `p056` — Figure 16: Boeing 737 Renton Production Line Flow Days 1–10 (PDF p. 56 / p. 42)
+4. `p060` — §1.11.2.1.1/2 "No removal record... identified in CMES" & NCR/NCO "Damaged Rivets" (PDF p. 60 / p. 46)
+5. `p031` — Figure 6: Conceptual Diagram of MED Plug in Open Position (PDF p. 31 / p. 17)
+6. `p059` — §1.11.2.1.1 BPI "Perform Part or Assembly Removal" & Mandatory QA Sign-Off (PDF p. 59 / p. 45)
+7. `p063` — Figure 17: NTSB Chronological Timeline of Left MED Plug Position, Sept 18–19, 2023 (PDF p. 63 / p. 49)
+8. `plate_holes` — Figure 13: NTSB Lab Macro Photographs of Empty Vertical Movement Arrestor Bolt Holes (PDF p. 44 / p. 30; silver-gelatin glass negative → developed positive under loupe)
+9. `plate_plug` — Figure 10: NTSB Lab Photographs of Recovered Left MED Plug Interior & Exterior (PDF p. 41 / p. 27; contextual glass negative on the table)
+10. `p011` — Executive Summary p. xi: Closed Without Bolts & Zero Quality Assurance Inspection (PDF p. 11)
+11. `p066` — §1.11.2.1.3 IP "Install [Left] Interior Sidewalls" Completed Sept 19, 2023 (PDF p. 66 / p. 52)
+12. `plate_cabin` — Figure 1: NTSB Photograph of Row 26 Cabin Interior & Sidewall (PDF p. 21 / p. 7; silver-gelatin glass negative → developed positive & 2.5D layered cabin photograph space)
+13. `p124` — §2.6.3.1 Cockpit Voice Recorder Overwritten ("Second Blind Spot", PDF p. 124 / p. 110)
+
+*Note on third-party copyrighted material:* No Boeing-copyrighted photographs from the Preliminary Report (`Image Copyright © Boeing`) or third-party cropped images (`Figure 18`, `Source: Boeing`) are used; every photograph on the light table (`Figure 1`, `Figure 10`, `Figure 13`) and every document/diagram (`p001`, `p011`, `p031`, `p055`, `p056`, `p059`, `p060`, `p063`, `p066`, `p124`) is authored or photographed by the NTSB (U.S. federal government public domain).
