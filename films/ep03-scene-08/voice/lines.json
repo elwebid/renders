@@ -1,1 +1,52 @@
-[{"asr":"When the NTSB issued its probable cause on June 24, 2025, Chair Jennifer Homendy stressed that Flight 1282 was not the story of one forgetful mechanic. It was an institutional collapse.","id":"v01","say":"When the NTSB issued its probable cause on June 24, 2025, Chair Jennifer Homendy stressed that Flight 1282 was not the story of one forgetful mechanic—it was an institutional collapse.","text":"When the NTSB issued its probable cause on June 24, 2025, Chair Jennifer Homendy stressed that Flight 1282 was not the story of one forgetful mechanic—it was an institutional collapse."},{"asr":"The board blamed Boeing's inadequate training, guidance, and oversight, specifically its failure to fix repetitive, well-documented breakdowns in its parts removal process.","id":"v02","say":"The board blamed Boeing's inadequate training, guidance, and oversight—specifically its failure to fix repetitive, well-documented breakdowns in its parts-removal process.","text":"The board blamed Boeing's inadequate training, guidance, and oversight—specifically its failure to fix repetitive, well-documented breakdowns in its parts-removal process."},{"id":"v03","say":"And it named the Federal Aviation Administration as a contributing factor, citing ineffective surveillance and audit planning that failed to force Boeing to close those known gaps.","text":"And it named the Federal Aviation Administration as a contributing factor, citing ineffective surveillance and audit planning that failed to force Boeing to close those known gaps."},{"asr":"The fallout reshaped the industry. The FAA grounded the MAX 9 fleet, Boeing paid roughly $443 million in airline compensation, and moved to bring fuselage manufacturing back in-house through a $4.7 billion acquisition of Spirit Aero Systems.","id":"v04","say":"The fallout reshaped the industry: the FAA grounded the MAX 9 fleet, Boeing paid roughly 443 million dollars in airline compensation, and moved to bring fuselage manufacturing back in-house through a 4.7-billion-dollar acquisition of Spirit AeroSystems.","text":"The fallout reshaped the industry: the FAA grounded the MAX 9 fleet, Boeing paid roughly 443 million dollars in airline compensation, and moved to bring fuselage manufacturing back in-house through a 4.7-billion-dollar acquisition of Spirit AeroSystems."}]
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "Two strokes of pure luck prevented a tragedy on Flight 1282:",
+    "say": "Two strokes of pure luck prevented a tragedy on Flight twelve eighty-two:"
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "seat 26A was empty,",
+    "say": "seat twenty-six A was empty,"
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "and the plug cleared its pads at 14,830 feet instead of 35,000.",
+    "say": "and the plug cleared its pads at fourteen thousand eight hundred thirty feet instead of thirty-five thousand."
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "Physics bought Boeing 153 flights...",
+    "say": "Physics bought Boeing one hundred fifty-three flights...",
+    "asr": "physics bot Boeing 153 flights"
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "until millimeter creep spent the last of the margin.",
+    "say": "until millimeter creep spent the last of the margin."
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "Next, we go 3,346 meters underwater—",
+    "say": "Next, we go three thousand three hundred forty-six meters underwater—"
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "where NTSB forensics proved the OceanGate Titan hull was already splitting apart eight dives before it imploded.",
+    "say": "where N-T-S-B forensics proved the OceanGate Titan hull was already splitting apart eight dives before it imploded."
+  }
+]

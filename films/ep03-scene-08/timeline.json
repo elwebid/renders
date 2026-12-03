@@ -1,73 +1,161 @@
 {
-  "BPM": 96,
-  "DUR": 80,
-  "T": {
-    "start": 0,
-    "title": 2,
-    "boeing": 10,
-    "faa": 30,
-    "count": 46,
-    "fallout": 58,
-    "card": 74,
-    "end": 80,
-    "hlBoeing": 14,
-    "hlParts": 22,
-    "hlFAA": 30,
-    "dotsStart": 47,
-    "card1": 58,
-    "card2": 59.2,
-    "card3": 60.4
-  },
-  "VO": [
-    {
-      "id": "v01",
-      "t": 2,
-      "t0": 2,
-      "dur": 11
-    },
-    {
-      "id": "v02",
-      "t": 14,
-      "t0": 14,
-      "dur": 9.734
-    },
-    {
-      "id": "v03",
-      "t": 30,
-      "t0": 30,
-      "dur": 8.861
-    },
-    {
-      "id": "v04",
-      "t": 58,
-      "t0": 58,
-      "dur": 14.71
-    }
-  ],
+  "bpm": 100,
+  "beat": 0.6,
+  "fps": 24,
+  "dur": 34.5,
+  "sourceCredit": "Source: NTSB AIR-25-04 (DCA24MA063)",
   "vo": [
     {
       "id": "v01",
-      "t": 2,
-      "t0": 2,
-      "dur": 11
+      "t": 0.2,
+      "dur": 4.011,
+      "text": "Two strokes of pure luck prevented a tragedy on Flight 1282:"
     },
     {
       "id": "v02",
-      "t": 14,
-      "t0": 14,
-      "dur": 9.734
+      "t": 4.45,
+      "dur": 2.043,
+      "text": "seat 26A was empty,"
     },
     {
       "id": "v03",
-      "t": 30,
-      "t0": 30,
-      "dur": 8.861
+      "t": 6.75,
+      "dur": 5.018,
+      "text": "and the plug cleared its pads at 14,830 feet instead of 35,000."
     },
     {
       "id": "v04",
-      "t": 58,
-      "t0": 58,
-      "dur": 14.71
+      "t": 12.25,
+      "dur": 2.7,
+      "text": "Physics bought Boeing 153 flights..."
+    },
+    {
+      "id": "v05",
+      "t": 15.55,
+      "dur": 2.79,
+      "text": "until millimeter creep spent the last of the margin."
+    },
+    {
+      "id": "v06",
+      "t": 23,
+      "dur": 3.712,
+      "text": "Next, we go 3,346 meters underwater—"
+    },
+    {
+      "id": "v07",
+      "t": 26.86,
+      "dur": 5.904,
+      "text": "where NTSB forensics proved the OceanGate Titan hull was already splitting apart eight dives before it imploded."
+    }
+  ],
+  "subs": [
+    {
+      "t0": 0.08,
+      "t1": 4.38,
+      "text": "Two strokes of pure luck prevented a tragedy on Flight 1282:"
+    },
+    {
+      "t0": 4.42,
+      "t1": 6.72,
+      "text": "seat 26A was empty,"
+    },
+    {
+      "t0": 6.74,
+      "t1": 12.1,
+      "text": "and the plug cleared its pads at 14,830 feet instead of 35,000."
+    },
+    {
+      "t0": 12.16,
+      "t1": 15.46,
+      "text": "Physics bought Boeing 153 flights..."
+    },
+    {
+      "t0": 15.5,
+      "t1": 18.56,
+      "text": "until millimeter creep spent the last of the margin."
+    },
+    {
+      "t0": 22.9,
+      "t1": 26.8,
+      "text": "Next, we go 3,346 meters underwater—"
+    },
+    {
+      "t0": 26.82,
+      "t1": 29.78,
+      "text": "where NTSB forensics proved the OceanGate Titan hull"
+    },
+    {
+      "t0": 29.8,
+      "t1": 33.4,
+      "text": "was already splitting apart eight dives before it imploded."
+    }
+  ],
+  "t": {
+    "s1Start": 0,
+    "srcIn": 0.35,
+    "seatPing": 4.45,
+    "jCutWind": 6.4,
+    "c2": 6.75,
+    "plugClear": 7.4,
+    "alt14830": 8.45,
+    "alt35000": 10.2,
+    "c3": 12.15,
+    "creepStart": 12.35,
+    "pause1Start": 14.95,
+    "pause1Click": 15.05,
+    "pause1Ping": 15.2,
+    "pause1End": 15.55,
+    "padRelease": 17.55,
+    "pause2Start": 18.35,
+    "c4": 18.6,
+    "thesis1": 18.65,
+    "thesisPing": 18.95,
+    "thesis2": 19.2,
+    "thesisSub": 19.35,
+    "jCutDeep": 22.35,
+    "c5": 22.8,
+    "titanPing1": 23.1,
+    "titanDelamScan": 28.9,
+    "titanCrack": 30.1,
+    "titanBuckle": 31.1,
+    "titanPingEnd": 32.95,
+    "fadeOut": 34.05
+  },
+  "shots": [
+    {
+      "id": "S1",
+      "t0": 0,
+      "t1": 6.75
+    },
+    {
+      "id": "S2",
+      "t0": 6.75,
+      "t1": 12.15
+    },
+    {
+      "id": "S3",
+      "t0": 12.15,
+      "t1": 18.6
+    },
+    {
+      "id": "S4",
+      "t0": 18.6,
+      "t1": 22.8
+    },
+    {
+      "id": "S5",
+      "t0": 22.8,
+      "t1": 35.5
+    }
+  ],
+  "wipes": [
+    {
+      "t": 6.75,
+      "d": 0.42
+    },
+    {
+      "t": 12.15,
+      "d": 0.4
     }
   ]
 }
