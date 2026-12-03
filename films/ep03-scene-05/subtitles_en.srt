@@ -1,59 +1,31 @@
 1
-00:00:01,960 --> 00:00:05,391
-How do four bolts vanish on a brand-new airliner?
+00:00:00,310 --> 00:00:05,810
+When the NTSB pulled the Cockpit Voice Recorder, the emergency was gone.
 
 2
-00:00:06,960 --> 00:00:10,760
-The NTSB traced the chain back three and a half months before the accident,
+00:00:07,160 --> 00:00:11,399
+US rules only required a two-hour recording loop—
 
 3
-00:00:10,800 --> 00:00:14,794
-to Boeing’s final assembly factory in Renton, Washington.
+00:00:13,710 --> 00:00:18,777
+and because power stayed on after landing before anyone pulled the breaker,
 
 4
-00:00:16,960 --> 00:00:21,480
-On September 18, 2023, workers needed to repair damaged rivets
+00:00:19,960 --> 00:00:23,693
+the entire decompression audio was overwritten.
 
 5
-00:00:21,520 --> 00:00:25,218
-on the fuselage frame delivered by Spirit AeroSystems.
+00:00:29,760 --> 00:00:34,880
+The NTSB renewed its urgent demand that the FAA mandate 25-hour recorders
 
 6
-00:00:26,960 --> 00:00:31,000
-To reach those rivets, the left mid-exit door plug had to be opened
+00:00:34,900 --> 00:00:38,056
+across both new and existing fleets.
 
 7
-00:00:31,040 --> 00:00:33,897
-— removing the four vertical retention bolts.
+00:00:45,560 --> 00:00:48,220
+Even without cockpit audio, however,
 
 8
-00:00:35,960 --> 00:00:40,480
-Under Boeing’s rules, removing a part requires formal removal documentation
-
-9
-00:00:40,520 --> 00:00:44,011
-so quality inspectors verify its reinstallation.
-
-10
-00:00:45,960 --> 00:00:50,346
-On September 18, that removal paperwork was never created.
-
-11
-00:00:51,960 --> 00:00:57,017
-The next day, September 19, the plug was closed without the four bolts.
-
-12
-00:00:58,960 --> 00:01:02,440
-Because the computer system never knew the plug had been opened,
-
-13
-00:01:02,480 --> 00:01:04,786
-no inspection sign-off triggered.
-
-14
-00:01:06,960 --> 00:01:10,500
-The interior cabin wall went up, hiding the empty holes,
-
-15
-00:01:10,540 --> 00:01:13,911
-and N704AL rolled out the factory doors.
+00:00:48,240 --> 00:00:52,490
+the factory paper trail pointed straight to an institutional collapse.
