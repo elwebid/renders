@@ -1,14 +1,37 @@
-// Subtitle single-line width verification (measured with real Inter 400 30px font).
+// Verify single-line English subtitle widths (<= 1520 px) & hold durations (>= max(1.8, speech + 0.55 s)) + SRT format.
 import path from 'path';
-const LIB = process.env.LIB || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const DEMO = path.resolve(HERE, '..');
+const LIB = process.env.LIB || path.resolve(DEMO, '../..');
 const { openDemo, closeServer } = await import(path.join(LIB, 'core/render/page.mjs'));
-const dir = path.resolve(process.argv[2] || '.');
-const { browser, page } = await openDemo(dir, { q: 'nogl=1', gl: false });
-const r = await page.evaluate(() => window.SUBCHECK);
+
+const { browser, page } = await openDemo(DEMO, { w: 1920, h: 1080, q: 'nogl=1' });
+const rows = await page.evaluate(() => window.SUBCHECK());
 await browser.close();
 closeServer();
-console.log(`safe width ${r.safe}px (single-line English subtitles)`);
-for (const c of r.cues) {
-  console.log(`${c.ok ? 'OK  ' : 'WIDE'} ${c.id.padEnd(6)} ${String(c.we).padStart(4)}px  ${c.en}`);
+
+let bad = 0;
+for (const r of rows) {
+  if (!r.ok) bad++;
+  console.log(`${r.ok ? 'OK ' : 'BAD'} ${r.id}  ${String(r.we).padStart(4)}px  ${r.dur.toFixed(2)}s  ${r.en}`);
 }
-process.exit(r.ok ? 0 : 1);
+
+const srt = process.argv[2] || path.join(DEMO, 'subtitles_en.srt');
+if (fs.existsSync(srt)) {
+  const blocks = fs.readFileSync(srt, 'utf8').trim().split(/\r?\n\r?\n/);
+  for (const b of blocks) {
+    const L = b.split(/\r?\n/);
+    const txt = L.slice(2);
+    if (txt.length !== 1 || !txt[0].trim()) {
+      bad++;
+      console.log(`BAD srt cue ${L[0]}: ${JSON.stringify(txt)}`);
+    }
+  }
+  console.log(`srt: ${blocks.length} single-line cues checked`);
+}
+
+console.log(bad ? `subcheck: ${bad} problems` : `subcheck: OK (${rows.length} single-line English cues <= 1520 px)`);
+process.exit(bad ? 1 : 0);

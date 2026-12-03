@@ -1,34 +1,57 @@
 #!/bin/sh
-# Episode 3, Scene 5 — September 18–19, 2023 in Renton (archive-lighttable).
-# Canvas 2D film: picture renders fast locally and on GitHub (Scene 1–2 speed).
+# One-command build for Episode 3, Scene 7: "Metal That Catches the Mistake" (70.0 s, 1920x1080, 24 fps, -14 LUFS)
+#   sh build.sh              full local build (fonts -> voice -> ASR -> timeline -> SRT -> checks -> events -> video -> mix -> -14 LUFS mux -> poster)
+#   VOICE=1 sh build.sh      regenerate edge-tts voice clips before ASR verification
+#   CI_VIDEO=1 sh build.sh   reuse pre-rendered out/video.mp4 pulled from GitHub Actions sharded render
 set -e
+HERE=$(cd "$(dirname "$0")" && pwd)
+LIB=${LIB:-$(cd "$HERE/../.." && pwd)}
+export LIB
+[ -f "$LIB/core/render/video.mjs" ] || { echo "set LIB to the library folder"; exit 1; }
+PY=${PY:-"$LIB/.venv/bin/python"}
 NAME=ep03-scene-07
-LIB=${LIB:-$HOME/workspace/bayesian-ep01/lemo-opuscar}
-export PLAYWRIGHT_CHROME=${PLAYWRIGHT_CHROME:-$HOME/workspace/ep03/chrome-wrapper.sh}
-export LEMO_ANGLE=${LEMO_ANGLE:-swiftshader}
-cd "$(dirname "$0")"
-echo "== 1. voice =="
-$LIB/.venv/bin/python $LIB/core/tts/tts_zh.py --voice en-US-BrianMultilingualNeural --rate +10% voice/lines.json voice/
-echo "== 2. speech check =="
-WHISPER_MODEL=small.en $LIB/.venv/bin/python $LIB/core/tts/asr_check.py voice/lines.json voice/
-echo "== 3. export cues =="
-node tools/export.mjs .
-echo "== 4. subtitles =="
-$LIB/.venv/bin/python $LIB/core/render/srt.py out/cues_srt.json subtitles_en.srt
-echo "== 5. subtitle widths =="
-node tools/subcheck.mjs . || node $LIB/core/render/subcheck.mjs . || true
-echo "== 6. readcheck (Canvas 2D — fast, no nogl needed) =="
-node $LIB/core/render/readcheck.mjs . --step 0.1
-echo "== 7. events =="
-node $LIB/core/render/events.mjs .
-echo "== 8. mix =="
-$LIB/.venv/bin/python mix.py
-echo "== 9. video (local proof only; the real render goes through GitHub Actions) =="
-node $LIB/core/render/video.mjs . --q 'nosub=1' || echo "local video skipped (proof only)"
-echo "== 10. mux =="
-if [ -f out/video.mp4 ]; then sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav $NAME.mp4 24 0; fi
-echo "== 11. poster: extract from the delivered MP4 (a local still is not needed) =="
-echo "ffmpeg -y -ss 60 -i $NAME.mp4 -frames:v 1 out/poster_60.jpg"
-echo "== 12. final speech check =="
-$LIB/.venv/bin/python tools/final_asr.py . || $LIB/.venv/bin/python $LIB/core/tts/final_asr.py . || true
-echo DONE
+WORKERS=${WORKERS:-4}
+
+cd "$LIB"
+mkdir -p "$HERE/out" "$HERE/stills" "$HERE/voice/wav" "$HERE/fonts"
+
+# 1. Self-hosted SIL OFL 1.1 fonts (Inter + IBM Plex Mono)
+if [ ! -f "$HERE/fonts/Inter-VF.ttf" ] || [ ! -f "$HERE/fonts/IBMPlexMono-Medium.ttf" ]; then
+  B="https://raw.githubusercontent.com/google/fonts/main/ofl"
+  curl -sfL -o "$HERE/fonts/Inter-VF.ttf"             "$B/inter/Inter%5Bopsz,wght%5D.ttf"
+  curl -sfL -o "$HERE/fonts/OFL-inter.txt"            "$B/inter/OFL.txt"
+  curl -sfL -o "$HERE/fonts/IBMPlexMono-Medium.ttf"   "$B/ibmplexmono/IBMPlexMono-Medium.ttf"
+  curl -sfL -o "$HERE/fonts/IBMPlexMono-SemiBold.ttf" "$B/ibmplexmono/IBMPlexMono-SemiBold.ttf"
+  curl -sfL -o "$HERE/fonts/OFL-ibmplexmono.txt"      "$B/ibmplexmono/OFL.txt"
+fi
+
+# 2. Voice synthesis (en-US-BrianMultilingualNeural) & Whisper ASR verification
+if [ "${VOICE:-0}" = "1" ] || [ ! -f "$HERE/voice/wav/v09.wav" ]; then
+  "$PY" core/tts/tts_zh.py "$HERE/voice/lines.json" "$HERE/voice/wav"
+fi
+WHISPER_MODEL=small.en "$PY" core/tts/asr_check.py "$HERE/voice/lines.json" "$HERE/voice/wav" --lang en
+
+# 3. Export single-source-of-truth timeline.json, cues.json, subtitles_en.srt & fetch needed CC0 sample packs
+node "$HERE/tools/export_timeline.mjs"
+"$PY" "$HERE/tools/make_srt.py" "$HERE/subtitles_en.srt"
+"$PY" core/audio/sampler.py --need "$HERE/mix.py"
+
+# 4. Subtitle width check, reading-time check & sound/cue events export
+node "$HERE/tools/subcheck.mjs" "$HERE/subtitles_en.srt"
+node core/render/readcheck.mjs "$HERE" --q 'nogl=1' > "$HERE/out/readcheck.txt" && echo "readcheck ok" || { tail -20 "$HERE/out/readcheck.txt"; exit 1; }
+node core/render/events.mjs "$HERE" --q 'nogl=1'
+
+# 5. Picture render (local or pre-fetched from GitHub Actions sharded render)
+if [ "${CI_VIDEO:-0}" != "1" ] || [ ! -f "$HERE/out/video.mp4" ]; then
+  node core/render/video.mjs "$HERE" --fps 24 --workers "$WORKERS" --out "$HERE/out/video.mp4"
+fi
+
+# 6. Original score/foley/voice mix & two-pass -14 LUFS master mux (grain=0 per STYLE.md §5)
+"$PY" "$HERE/mix.py"
+sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/$NAME.mp4" 24 0
+
+# 7. Poster frame (signature cut-open 2026 redesigned bay without subtitles)
+LEMO_ANGLE=${LEMO_ANGLE:-swiftshader} node core/render/still.mjs "$HERE" 66.8 --q 'nosub=1' --prefix poster_ --out "$HERE/out"
+ffmpeg -v error -y -i "$HERE/out/poster_66.8.jpg" -q:v 2 "$HERE/poster.jpg"
+cp "$HERE/poster.jpg" "$HERE/stills/styleframe.jpg"
+echo "done: $HERE/$NAME.mp4"

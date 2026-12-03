@@ -1,31 +1,35 @@
 1
-00:00:01,960 --> 00:00:08,475
-Just like the Dali investigation, Flight 1282 exposed a frustrating black-box blind spot.
+00:00:00,500 --> 00:00:04,600
+Good engineering assumes humans will miss a bolt—
 
 2
-00:00:09,960 --> 00:00:14,780
-Because the aircraft’s Cockpit Voice Recorder was only required to store two hours of audio—
+00:00:06,200 --> 00:00:10,500
+and builds metal that catches the mistake anyway.
 
 3
-00:00:14,820 --> 00:00:18,660
-and power remained on after landing without the breaker being pulled in time—
+00:00:12,500 --> 00:00:17,200
+Alongside nineteen new safety recommendations,
 
 4
-00:00:18,700 --> 00:00:22,347
-the entire audio recording of the emergency was overwritten.
+00:00:18,500 --> 00:00:24,600
+Boeing and Spirit AeroSystems redesigned the 737-9 door plug
 
 5
-00:00:23,960 --> 00:00:30,059
-Investigators lost firsthand cockpit audio of how the crew communicated over the roaring decompression.
+00:00:25,400 --> 00:00:30,100
+to add two secondary retention devices.
 
 6
-00:00:31,960 --> 00:00:36,780
-In AIR-25-04, the NTSB sharply reiterated its years-long demand
+00:00:31,800 --> 00:00:36,800
+Even if all four primary bolts are left out,
 
 7
-00:00:36,820 --> 00:00:41,660
-that the FAA mandate 25-hour cockpit voice recorders not only on new airliners,
+00:00:42,850 --> 00:00:49,600
+those secondary locks physically block the panel from creeping upward—
 
 8
-00:00:41,700 --> 00:00:44,764
-but retrofitted across the existing commercial fleet.
+00:00:53,450 --> 00:00:57,800
+and prevent workers from closing the wall unnoticed,
+
+9
+00:00:58,600 --> 00:01:03,600
+with fleet-wide retrofits beginning in 2026.

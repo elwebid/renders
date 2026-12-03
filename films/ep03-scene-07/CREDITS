@@ -1,3 +1,20 @@
-Radar Sweep Documentary · Episode 3, Scene 1
-NTSB AIR-25-04 (JUN 2025)
-Narration: Microsoft en-US-BrianMultilingualNeural, +10%
+Episode 3, Scene 7 — "Metal That Catches the Mistake" (films/ep03-scene-07)
+70.0 s · 1920×1080 · 24 fps · Color-Coded Mechanism
+
+Fonts (SIL Open Font License 1.1; licence texts in fonts/OFL-inter.txt & fonts/OFL-ibmplexmono.txt)
+- Inter (variable) — Rasmus Andersson — https://github.com/rsms/inter (Google Fonts: ofl/inter)
+- IBM Plex Mono (Medium & SemiBold) — IBM — https://github.com/IBM/plex (Google Fonts: ofl/ibmplexmono)
+
+Music Samples (CC0 1.0 Public Domain, via library sample packs vcsl & vsco2ce)
+- marimba, harp, vibraphone, glockenspiel: Versilian Community Sample Library (VCSL) — Versilian Studios (https://github.com/sgossner/VCSL)
+- cellos (pizzicato & sustained), contrabass (pizzicato), violins (tremolo): VS Chamber Orchestra: Community Edition (VSCO 2 CE) — Versilian Studios / Sam Gossner (https://github.com/sgossner/VSCO-2-CE)
+
+Voice Narration
+- Microsoft Azure Neural Voice `en-US-BrianMultilingualNeural`, synthesized via `edge-tts` (https://github.com/rany2/edge-tts, LGPL-3.0 client tool; Microsoft online speech service terms apply to commercial use). Every line verified back with `faster-whisper` (`small.en`).
+
+Primary Engineering & Investigation Source (Public Domain, U.S. Federal Government Work, 17 U.S.C. § 105)
+- National Transportation Safety Board (NTSB), Aviation Investigation Report NTSB/AIR-25-04 (DCA24MA063, adopted June 24, 2025): https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2504.pdf
+- Verified claims and schematic model disclosures are documented in FACTS.md.
+
+3D Rendering & Procedural Code
+- Three.js (MIT) rendered deterministically via headless Chromium WebGL2; all 3D MED plug functional schematic geometry, shaders, own-colour outlines, mechanical foley, and original score composition are generated from the code in this folder.

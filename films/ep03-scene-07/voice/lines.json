@@ -1,1 +1,66 @@
-[{"id":"v01","text":"Just like the Dali investigation, Flight 1282 exposed a frustrating black-box blind spot."},{"asr":"Because the aircraft's cockpit voice recorder was only required to store two hours of audio, and power remained on after landing without the breaker being pulled in time, the entire audio recording of the emergency was overwritten.","id":"v02","text":"Because the aircraft's Cockpit Voice Recorder was only required to store two hours of audio—and power remained on after landing without the breaker being pulled in time—the entire audio recording of the emergency was overwritten."},{"asr":"Investigators lost first-hand cockpit audio of how the crew communicated over the roaring decompression.","id":"v03","text":"Investigators lost firsthand cockpit audio of how the crew communicated over the roaring decompression."},{"id":"v04","say":"In A, I, R, 25-04, the NTSB sharply reiterated its years-long demand that the FAA mandate 25-hour cockpit voice recorders not only on new airliners, but retrofitted across the existing commercial fleet.","text":"In AIR-25-04, the NTSB sharply reiterated its years-long demand that the FAA mandate 25-hour cockpit voice recorders not only on new airliners, but retrofitted across the existing commercial fleet."}]
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "Good engineering assumes humans will miss a bolt—",
+    "say": "Good engineering assumes humans will miss a bolt—"
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "and builds metal that catches the mistake anyway.",
+    "say": "and builds metal that catches the mistake anyway."
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "Alongside nineteen new safety recommendations,",
+    "say": "Alongside nineteen new safety recommendations,"
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "Boeing and Spirit AeroSystems redesigned the 737-9 door plug",
+    "say": "Boeing and Spirit AeroSystems redesigned the seven thirty-seven nine door plug",
+    "asr": "Boeing and Spirit Aero Systems redesigned the 737-9 door plug"
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "to add two secondary retention devices.",
+    "say": "to add two secondary retention devices."
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "Even if all four primary bolts are left out,",
+    "say": "Even if all four primary bolts are left out,"
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "those secondary locks physically block the panel from creeping upward—",
+    "say": "those secondary locks physically block the panel from creeping upward—"
+  },
+  {
+    "id": "v08",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-4%",
+    "text": "and prevent workers from closing the wall unnoticed,",
+    "say": "and prevent workers from closing the wall unnoticed,"
+  },
+  {
+    "id": "v09",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "with fleet-wide retrofits beginning in 2026.",
+    "say": "with fleet-wide retrofits beginning in twenty twenty-six."
+  }
+]

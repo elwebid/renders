@@ -1,0 +1,198 @@
+/* Color-Coded Mechanism — Episode 3, Scene 7: "Metal That Catches the Mistake"
+ * Three visual levels only (STYLE.md §4): primary, secondary, tertiary.
+ * Warm off-white flat paper ground (#F3F0EA), near-black ink (#25282D), single-line English subtitles bottom-left.
+ */
+.o { position: absolute; white-space: nowrap; }
+
+/* Tertiary: top-left figure line */
+.kick {
+  font: 500 13px/1 "Plex Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8C867D;
+}
+
+/* Primary headlines & big comparison figures */
+.head { position: absolute; transform-origin: 0 0; white-space: nowrap; }
+.head.t1 {
+  font: 650 62px/1.05 "Inter", sans-serif;
+  letter-spacing: -0.028em;
+  color: #25282D;
+}
+.head.t1 .subline {
+  font: 400 22px/1.3 "Inter", sans-serif;
+  letter-spacing: -0.005em;
+  color: #5E5A54;
+  margin-top: 14px;
+}
+
+.head.stat .big {
+  font: 640 124px/0.96 "Inter", sans-serif;
+  letter-spacing: -0.04em;
+  color: #25282D;
+}
+.head.stat .big .dim {
+  font-weight: 400;
+  font-size: 84px;
+  color: #8C867D;
+  margin: 0 6px;
+}
+.head.stat .big.accent { color: #E8472A; }
+.head.stat .rl {
+  font: 500 23px/1.3 "Inter", sans-serif;
+  color: #3E3B37;
+  margin-top: 14px;
+}
+.head.stat .rm {
+  font: 500 14px/1.2 "Plex Mono", monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8C867D;
+  margin-top: 10px;
+}
+
+/* 19 NTSB Recommendations tactile tick strip (Beat 3) */
+.rec-strip {
+  display: flex;
+  gap: 6px;
+  margin-top: 22px;
+  align-items: center;
+}
+.rec-group {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.rec-sep {
+  width: 1px;
+  height: 20px;
+  background: #C9C3B8;
+  margin: 0 8px;
+}
+.rec-pip {
+  width: 14px;
+  height: 22px;
+  border-radius: 2px;
+  background: #DDD8CF;
+  border: 1.2px solid rgba(37, 40, 45, 0.25);
+  transform-origin: bottom center;
+}
+.rec-pip.lit-faa { background: #79B09F; border-color: rgba(37, 40, 45, 0.45); }
+.rec-pip.lit-boe { background: #8A97D4; border-color: rgba(37, 40, 45, 0.45); }
+.rec-pip.lit-key { background: #E8472A; border-color: #25282D; }
+
+/* Part callout labels (leader -> colour dot -> name + descriptor) */
+.co { position: absolute; white-space: nowrap; line-height: 1; }
+.co .nm {
+  font: 600 30px/1 "Inter", sans-serif;
+  letter-spacing: -0.014em;
+  color: #25282D;
+}
+.co .d {
+  font: 400 18px/1.3 "Inter", sans-serif;
+  color: #5E5A54;
+  margin-top: 8px;
+}
+.dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.4px rgba(37, 40, 45, 0.5);
+}
+
+/* Slow-motion pill (explicitly states 1/20 speed per STYLE.md §1 & §9) */
+.slowtag {
+  position: absolute;
+  left: 112px;
+  top: 130px;
+  font: 600 16px/1 "Plex Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E8472A;
+  padding: 9px 14px;
+  border: 1.5px solid #E8472A;
+  border-radius: 3px;
+  background: rgba(243, 240, 234, 0.92);
+}
+
+/* System colour legend (subtle, upper-left under figure line on B11 verdict) */
+.legend {
+  position: absolute;
+  left: 112px;
+  top: 416px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.legend .lrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 17px/1.2 "Inter", sans-serif;
+  color: #4D4944;
+}
+.legend .sw {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.2px rgba(37, 40, 45, 0.35);
+}
+
+/* Single-language English subtitles (bottom-left, no plate, DIRECTOR.md §1 + STYLE.md §4) */
+.subs {
+  position: absolute;
+  left: 112px;
+  bottom: 58px;
+  white-space: nowrap;
+}
+.subs .en {
+  font: 500 32px/1.28 "Inter", sans-serif;
+  letter-spacing: -0.012em;
+  color: #25282D;
+}
+
+/* Engineering drawing title block (bottom-left after subtitles end, no LemoLab credit) */
+.tb {
+  position: absolute;
+  left: 112px;
+  bottom: 58px;
+  width: 640px;
+}
+.tb .row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 0;
+}
+.tb .rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.3px;
+  background: #25282D;
+  transform-origin: 0 0;
+  display: block;
+}
+.tb .rule.end { position: relative; }
+.tb .k {
+  width: 130px;
+  flex: none;
+  font: 500 13px/1 "Plex Mono", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8C867D;
+}
+.tb .v {
+  white-space: nowrap;
+  font: 600 21px/1.15 "Inter", sans-serif;
+  letter-spacing: -0.01em;
+  color: #25282D;
+}
+.tb .v.dim {
+  font-weight: 500;
+  color: #4D4944;
+}

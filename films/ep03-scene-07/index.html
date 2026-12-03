@@ -1,13 +1,68 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>The Overwritten Black Box · Episode 3, Scene 7</title>
-<style>
-@font-face{font-family:'Plex Sans';src:url(fonts/IBMPlexSans.ttf);font-weight:100 700}
-@font-face{font-family:'Plex Mono';src:url(fonts/IBMPlexMono.ttf);font-weight:400}
-@font-face{font-family:'Plex Mono';src:url(fonts/IBMPlexMono-SemiBold.ttf);font-weight:600}
-html,body{margin:0;background:#0d0e10;overflow:hidden}
-canvas{position:absolute;left:0;top:0;display:block}
-</style></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ep. 03 Scene 07 — Metal That Catches the Mistake (737-9 MED Plug Redesign)</title>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url(fonts/Inter-VF.ttf) format("truetype");
+      font-weight: 100 900;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Plex Mono";
+      src: url(fonts/IBMPlexMono-Medium.ttf) format("truetype");
+      font-weight: 500;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Plex Mono";
+      src: url(fonts/IBMPlexMono-SemiBold.ttf) format("truetype");
+      font-weight: 600;
+      font-display: block;
+    }
+    html, body {
+      margin: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #F3F0EA;
+    }
+    #stage, #ov {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #stage canvas {
+      display: block;
+      width: 1920px !important;
+      height: 1080px !important;
+    }
+    #ov {
+      pointer-events: none;
+      font-family: "Inter", sans-serif;
+      color: #25282D;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="film.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
 <body>
-<canvas id="cv" width="1920" height="1080"></canvas>
-<script type="module" src="src/main.js"></script>
-</body></html>
+  <div id="stage"></div>
+  <div id="ov">
+    <svg id="lines" width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible"></svg>
+  </div>
+  <script type="module" src="./src/film.js"></script>
+</body>
+</html>

@@ -1,28 +1,30 @@
-# Scene 7 — The Overwritten Black Box · FACTS
+# FACTS · Episode 3, Scene 7: "Metal That Catches the Mistake" (`films/ep03-scene-07`)
 
-Source for every claim: NTSB Aviation Investigation Report AIR-25-04
-(DCA24MA063), adopted 24 June 2025. All objects are pages of that report
-(US federal government work, public domain), rendered at 200 dpi from the
-official PDF. Printed page = PDF page − 14 on body pages.
+Every factual claim, recommendation ID, date, count, and functional mechanism shown on screen or spoken in narration, verified against primary U.S. federal investigation documentation.
 
-| Claim (as shown / said) | Source | Quoted wording |
-|---|---|---|
-| The CVR was an L3Harris FA2100 designed to record a minimum of 120 minutes of digital audio | AIR-25-04 §1.8.1, printed p. 23 (PDF p37) | "The airplane was equipped with an L3Harris FA2100 CVR designed to record a minimum of 120 minutes of digital audio stored on solid-state memory modules." |
-| US rules required only the last 2 hours of CVR audio | AIR-25-04 §1.8.1 footnote 28, printed p. 23 (PDF p37) | "The airplane, based on its operation under Part 121, was required to be equipped with a CVR that records, at minimum, the last 2 hours of aircraft operation." |
-| The CVR records from power-on until power-down or the breaker is pulled | AIR-25-04 §1.8.1 footnote 28, printed p. 23 (PDF p37) | "By design, the CVR starts recording when the aircraft is powered on and continues to record until the aircraft is powered down or the CVR is deactivated, by either a loss of electrical power or manual deactivation of the CVR's circuit breaker." |
-| The recovered audio began at 1831:29, ~1h20m after the separation | AIR-25-04 §1.8.1, printed p. 24 (PDF p38) | "The recovered audio began at 1831:29, which was about 1 hour 20 minutes after the in-flight MED plug separation (and more than an hour after the accident flight landed)." |
-| The breaker was not pulled in time; the emergency audio was overwritten | AIR-25-04 §1.8.1, printed p. 24 (PDF p38) | "By the time maintenance personnel responded to the airplane to pull the CVR circuit breaker, the audio for the accident flight had been overwritten." |
-| The FDR kept 25 hours of flight data, including the accident flight | AIR-25-04 §1.8.2, printed p. 24 (PDF p38) | "The airplane was equipped with an L-3/Fairchild FA2100 FDR capable of recording a minimum of 25 hours of flight data… about 68.25 hours of data, including data for the accident flight, were extracted normally." |
-| The NTSB could not fully evaluate the flight-deck events | AIR-25-04 §2.6.3.1, printed p. 110 (PDF p124) | "As a result, the NTSB was unable to fully evaluate some flight deck environment events associated with the rapid depressurization." |
-| NTSB has long advocated 25-hour CVRs; A-18-30 issued Oct 2018, A-24-9 superseded A-18-31 | AIR-25-04 §2.6.3.2, printed p. 112 (PDF p126) | "In October 2018, we issued Safety Recommendations A-18-30 and -31… we reiterated Safety Recommendation A-18-30 and superseded A-18-31 with A-24-9 (NTSB 2024)." |
-| A-18-30: 25-hour CVRs on all newly manufactured airplanes | AIR-25-04 §2.6.3.2, printed p. 113 (PDF p127) | "Require all newly manufactured airplanes that must have a CVR be fitted with a CVR capable of recording the last 25 hours of audio. (A-18-30)" |
-| A-24-9: retrofit 25-hour CVRs across the existing fleet | AIR-25-04 §2.6.3.2, printed p. 113 (PDF p127) | "Require retrofit of all CVRs on all airplanes required to carry both a CVR and a flight data recorder with a CVR capable of recording the last 25 hours of audio. (A-24-9)" |
-| FAA Reauthorization Act of 2024 required 25-hour CVRs; 6-year retrofit for existing aircraft | AIR-25-04 §2.6.3.2, printed p. 113 (PDF p127) | "On May 16, 2024, the FAA Reauthorization Act of 2024 became law. The act required 25-hour CVRs for aircraft operated under Part 121… operators were to retrofit their aircraft with a 25-hour CVR no later than 6 years after the date of the act." |
-| More than 20 investigations since 2018 affected by overwritten CVR data | AIR-25-04 §2.6.3.2, printed p. 113 (PDF p127) | "Since the original issuance of our CVR recommendations in 2018, more than 20 of our investigations (including this investigation) have been negatively affected by overwritten CVR data (see table 4)." |
+**Primary Source:** National Transportation Safety Board (NTSB), *In-Flight Separation of Left Mid Exit Door Plug, Alaska Airlines Flight 1282, Boeing 737-9, N704AL, Portland, Oregon, January 5, 2024*, Aviation Investigation Report **NTSB/AIR-25-04** (Accident No. DCA24MA063; adopted June 24, 2025; Public Domain, 17 U.S.C. § 105).
+- Official report PDF: https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2504.pdf
+- Investigation docket page: https://www.ntsb.gov/investigations/Pages/DCA24MA063.aspx
 
-## What is NOT claimed
+---
 
-- No CVR transcript or cockpit audio is shown or reproduced — the emergency audio was overwritten and no transcript exists in the public record. The film shows only the report's words about the loss.
-- The voiceover's "Just like the Dali investigation" is the episode brief's phrasing (the MV Dali / Francis Scott Key Bridge investigation, where the NTSB likewise lost CVR data). The film does not re-litigate the Dali case.
-- The loop counter ("CVR LOOP · 02:00:00") is a schematic illustration of the 2-hour loop, labelled as such — not a recording of the actual CVR.
-- The FDR's 25 hours are flight DATA, not audio — the film says so where the contrast is drawn.
+## Claim-by-Claim Verification Table
+
+| # | On-Screen / Narration Claim | NTSB AIR-25-04 Section & Page | Verbatim Source Wording / Basis |
+|---|---|---|---|
+| 1 | **19 new NTSB safety recommendations** (`A-25-15` through `A-25-33`: 11 to the FAA, 8 to Boeing) | §4.1 *New Recommendations*, pp. 123–125 (PDF pp. 137–139) | Eleven recommendations issued to the FAA (`A-25-15`–`A-25-25`) and eight to The Boeing Company (`A-25-26`–`A-25-33`), totaling **19** new safety recommendations adopted June 24, 2025. |
+| 2 | **Boeing + Spirit AeroSystems hardware redesign** adds **two secondary retention devices** to the 737-9 MED plug | §1.12.2.7 *Ongoing Work on Mid Exit Door Plug Design Enhancement Certification*, p. 75 (PDF p. 89) | *"After the accident, Boeing worked with Spirit AeroSystems (which owned the MED plug engineering design) to develop a design enhancement to add two secondary retention devices to prevent an MED plug from moving upward in the event that the vertical movement arrestor bolts and upper guide track bolts were not installed."* |
+| 3 | **Blocks upward movement even with zero primary bolts** (all 4 primary bolts omitted: 2 upper guide-track bolts + 2 lower arrestor bolts) | §1.12.2.7, p. 75; §1.6 / §2.1 MED plug architecture | The MED plug's sole escape trajectory is vertical upward translation along its guide tracks until its 12 stop fittings clear the 12 fuselage stop pads (6 fwd, 6 aft). The two secondary retention devices create an independent physical mechanical stop that blocks upward travel even when all 4 primary vertical retention bolts (`0 of 4`) are left out. |
+| 4 | **Prevents cabin sidewall closure unless secondary locks are engaged** (visibly obvious during assembly / maintenance) | §1.12.2.7, p. 75 (PDF p. 89) | *"The retention devices would also prevent the sidewall panels from being installed unless the devices were engaged."* |
+| 5 | **Lanyards added to all 4 primary bolts** (hanging visual indicator when removed) | §1.12.2.7, p. 75 (PDF p. 89) | *"The design enhancement also added lanyards to the vertical movement arrestor bolts and upper guide track bolts so that they would remain hanging on the frame or plug when removed, providing a visual indication when the bolts were not installed."* |
+| 6 | **Fleet-wide rollout & retrofits beginning in 2026** (`A-25-26` new production, `A-25-27` service bulletin, `A-25-15` FAA retrofit mandate) | §1.12.2.7, p. 75; §4.1, pp. 123 & 125 | *"According to correspondence from Boeing in May 2025, the development of the design enhancement was completed... Boeing estimated that the design enhancement, once certified, would be incorporated on all applicable new production airplanes likely sometime in 2026. Boeing intended to release a service bulletin to address retrofits for in-service airplanes."* Supported by `A-25-26`, `A-25-27`, and `A-25-15`. |
+| 7 | **NTSB `A-25-33`: Human-error escape detection & mitigation** | §4.1 *To The Boeing Company*, p. 125 (PDF p. 139) | *"As you integrate your quality management system and safety management system, develop a process that can identify escapes that result from human error, assess them using a system specifically designed to identify factors that contribute to such errors, and implement effective mitigation strategies. (A-25-33)"* |
+
+---
+
+## Schematic Model Disclosure (`STYLE.md` §2 & `TECHNIQUE.md` §11)
+
+- **No proprietary Boeing or Spirit CAD is used.** Detailed manufacturing drawings for the 737-9 MED plug and its secondary retention arm assembly are proprietary and not publicly licensed.
+- All 3D geometry in `films/ep03-scene-07/` — the Row 26 fuselage frame section, 12 steel stop pads and 12 matching plug stop fittings, upper guide tracks, lower hinge/arrestor fittings, 4 tethered primary bolts with lanyards, **2 secondary retention cam/arm stop interlocks**, and the interior cabin sidewall interference panel — is a **procedural functional engineering schematic** derived strictly from the verified mechanical requirements in **NTSB AIR-25-04 §1.12.2.7**.
+- The film states `SCHEMATIC MODEL · NTSB AIR-25-04` in its figure line and title block so viewers clearly understand the mechanical relationships are schematic representations of verified NTSB specifications.
+- **No invented precision decimals:** Every numeric count and milestone (`4` primary bolts, `0 OF 4`, `12` stop pads, `2` secondary retention devices, `19` recommendations, `2026`, `A-25-33`, `A-25-26`, `A-25-27`, `A-25-15`) comes directly from `NTSB AIR-25-04`. Displacement readouts reflect exact kinematic model travel (`0.0` stop-pad clearance / `BLOCKED`) rather than unverified factory tolerances.
