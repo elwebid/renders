@@ -1,0 +1,54 @@
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "The OceanGate Titan didn't start failing on Dive 88...",
+    "say": "The OceanGate Titan didn't start failing on Dive eighty-eight...",
+    "asr": "The Ocean Gate Titan didn't start failing on Dive 88."
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "it was already splitting apart eight dives earlier.",
+    "say": "it was already splitting apart eight dives earlier."
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "At 10:47 and 27 seconds on June 18, 2023, Titan sent its final message from 3,341 meters down: 'dropped two wts.'",
+    "say": "At ten forty-seven and twenty-seven seconds on June eighteenth, twenty twenty-three, Titan sent its final message from three thousand three hundred forty-one meters down: dropped two weights.",
+    "asr": "At 10.47 and 27 seconds on June 18th, 2023, Titan sent its final message from 3,341 meters down. Dropped two weights."
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "Six seconds later, at 10,978 feet, its tracking ping vanished under 4,800 pounds per square inch of ocean pressure, killing all five people aboard.",
+    "say": "Six seconds later, at ten thousand nine hundred seventy-eight feet, its tracking ping vanished under four thousand eight hundred pounds per square inch of ocean pressure, killing all five people aboard."
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "Headlines blamed the game controller.",
+    "say": "Headlines blamed the game controller."
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "But when the NTSB released its final report, MIR-25-36,",
+    "say": "But when the N-T-S-B released its final report, M-I-R twenty-five dash thirty-six,"
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "lab testing of the wreckage revealed a far more chilling physical smoking gun—hidden between the hull's five carbon-fiber layers.",
+    "say": "lab testing of the wreckage revealed a far more chilling physical smoking gun—hidden between the hull's five carbon-fiber layers.",
+    "asr": "Lab testing of the wreckage revealed a far more chilling physical smoking gun, hidden between the hull's five carbon fiber layers."
+  }
+]

@@ -1,0 +1,44 @@
+1
+00:00:00,140 --> 00:00:03,440
+The OceanGate Titan didn't start failing on Dive 88...
+
+2
+00:00:03,580 --> 00:00:06,400
+it was already splitting apart eight dives earlier.
+
+3
+00:00:06,450 --> 00:00:11,200
+At 10:47 and 27 seconds on June 18, 2023,
+
+4
+00:00:11,250 --> 00:00:16,900
+Titan sent its final message from 3,341 meters down: 'dropped two wts.'
+
+5
+00:00:17,000 --> 00:00:20,550
+Six seconds later, at 10,978 feet,
+
+6
+00:00:20,600 --> 00:00:25,350
+its tracking ping vanished under 4,800 pounds per square inch of ocean pressure,
+
+7
+00:00:25,400 --> 00:00:27,720
+killing all five people aboard.
+
+8
+00:00:27,950 --> 00:00:30,800
+Headlines blamed the game controller.
+
+9
+00:00:31,180 --> 00:00:37,000
+But when the NTSB released its final report, MIR-25-36,
+
+10
+00:00:37,140 --> 00:00:41,280
+lab testing of the wreckage revealed a far more chilling physical smoking gun—
+
+11
+00:00:41,320 --> 00:00:44,650
+hidden between the hull's five carbon-fiber layers.
+

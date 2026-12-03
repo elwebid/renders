@@ -1,0 +1,177 @@
+{
+  "DUR": 45,
+  "BPM": 100,
+  "BEAT": 0.6,
+  "T": {
+    "rewind0": 3.04,
+    "rewind1": 3.64,
+    "s2": 3.64,
+    "diveCount0": 3.7,
+    "diveCount1": 5.35,
+    "s3": 9.2,
+    "dropWts": 15.6,
+    "s4": 17,
+    "cd0": 17.2,
+    "cd1": 21.38,
+    "pingLost": 21.38,
+    "implode": 22.85,
+    "hush1_0": 24.95,
+    "hush1_1": 27.75,
+    "s5": 27.8,
+    "dismiss": 29.85,
+    "s6": 31.1,
+    "ctSweep0": 33.85,
+    "ctSweep1": 36.45,
+    "hush2_0": 36.55,
+    "delamOpen": 39.85,
+    "finalPing": 41.35,
+    "fade0": 44.35
+  },
+  "SHOTS": [
+    {
+      "id": "S1",
+      "t0": 0,
+      "t1": 3.64
+    },
+    {
+      "id": "S2",
+      "t0": 3.64,
+      "t1": 9.2
+    },
+    {
+      "id": "S3",
+      "t0": 9.2,
+      "t1": 17
+    },
+    {
+      "id": "S4",
+      "t0": 17,
+      "t1": 27.8
+    },
+    {
+      "id": "S5",
+      "t0": 27.8,
+      "t1": 31.1
+    },
+    {
+      "id": "S6",
+      "t0": 31.1,
+      "t1": 46
+    }
+  ],
+  "WIPES": [
+    {
+      "t": 9.2,
+      "d": 0.46
+    },
+    {
+      "t": 17,
+      "d": 0.46
+    },
+    {
+      "t": 31.1,
+      "d": 0.48
+    }
+  ],
+  "VO": [
+    {
+      "id": "v01",
+      "t": 0.2,
+      "dur": 2.84,
+      "text": "The OceanGate Titan didn't start failing on Dive 88..."
+    },
+    {
+      "id": "v02",
+      "t": 3.64,
+      "dur": 2.46,
+      "text": "it was already splitting apart eight dives earlier."
+    },
+    {
+      "id": "v03",
+      "t": 6.5,
+      "dur": 10.209,
+      "text": "At 10:47 and 27 seconds on June 18, 2023, Titan sent its final message from 3,341 meters down: 'dropped two wts.'"
+    },
+    {
+      "id": "v04",
+      "t": 17.06,
+      "dur": 10.198,
+      "text": "Six seconds later, at 10,978 feet, its tracking ping vanished under 4,800 pounds per square inch of ocean pressure, killing all five people aboard."
+    },
+    {
+      "id": "v05",
+      "t": 28.05,
+      "dur": 2.072,
+      "text": "Headlines blamed the game controller."
+    },
+    {
+      "id": "v06",
+      "t": 31.25,
+      "dur": 5.333,
+      "text": "But when the NTSB released its final report, MIR-25-36,"
+    },
+    {
+      "id": "v07",
+      "t": 37.2,
+      "dur": 6.58,
+      "text": "lab testing of the wreckage revealed a far more chilling physical smoking gun—hidden between the hull's five carbon-fiber layers."
+    }
+  ],
+  "SUBS": [
+    {
+      "t0": 0.14,
+      "t1": 3.44,
+      "text": "The OceanGate Titan didn't start failing on Dive 88..."
+    },
+    {
+      "t0": 3.58,
+      "t1": 6.4,
+      "text": "it was already splitting apart eight dives earlier."
+    },
+    {
+      "t0": 6.45,
+      "t1": 11.2,
+      "text": "At 10:47 and 27 seconds on June 18, 2023,"
+    },
+    {
+      "t0": 11.25,
+      "t1": 16.9,
+      "text": "Titan sent its final message from 3,341 meters down: 'dropped two wts.'"
+    },
+    {
+      "t0": 17,
+      "t1": 20.55,
+      "text": "Six seconds later, at 10,978 feet,"
+    },
+    {
+      "t0": 20.6,
+      "t1": 25.35,
+      "text": "its tracking ping vanished under 4,800 pounds per square inch of ocean pressure,"
+    },
+    {
+      "t0": 25.4,
+      "t1": 27.72,
+      "text": "killing all five people aboard."
+    },
+    {
+      "t0": 27.95,
+      "t1": 30.8,
+      "text": "Headlines blamed the game controller."
+    },
+    {
+      "t0": 31.18,
+      "t1": 37,
+      "text": "But when the NTSB released its final report, MIR-25-36,"
+    },
+    {
+      "t0": 37.14,
+      "t1": 41.28,
+      "text": "lab testing of the wreckage revealed a far more chilling physical smoking gun—"
+    },
+    {
+      "t0": 41.32,
+      "t1": 44.65,
+      "text": "hidden between the hull's five carbon-fiber layers."
+    }
+  ]
+}
