@@ -20,7 +20,7 @@ export function buildRunwaySpace() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
 
-  const u = makeScanUniforms(V3(0.08, 0.0, 1.0), V3(-0.45, 0.65, 0.60));
+  const u = makeScanUniforms(V3(0.08, 0.0, 1.0), V3(0.45, 0.65, 0.60));
   u.fadeNear.value = 8.0;
   const sky = buildNightSky(282024, 9000);
   scene.add(sky.group);
@@ -247,8 +247,8 @@ export function buildRunwaySpace() {
   function camAt(t) {
     const jk = jetKinematics(t);
     const k = ss(seg(t, T.s7, T.s8));
-    // Low hero ground camera beside Runway 28L threshold (y = 3.6..4.8 m above tarmac, never clipping below ground!)
-    const pos = V3(lerp(-44, -36, k), lerp(3.4, 5.2, k), lerp(-18, 86, k));
+    // Low hero ground camera on the port (+X) side of Runway 28L (y = 3.4..5.2 m above tarmac, never clipping below ground!)
+    const pos = V3(lerp(44, 36, k), lerp(3.4, 5.2, k), lerp(-18, 86, k));
     const look = V3(0, lerp(jk.y * 0.75, 4.2, k), jk.z * 0.88 + 4);
     const tdShake = Math.exp(-Math.max(0, t - T.touchdown) * 4.5) * (t >= T.touchdown ? 0.006 : 0);
     return { pos, look, fov: 40, shake: 0.001 + tdShake };

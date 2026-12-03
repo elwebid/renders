@@ -11,7 +11,7 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 export function buildBoeing737(u, { withGear = false, withPlugGhosts = false } = {}) {
   const root = new THREE.Group();
 
-  // Scale: 1 unit = 1 meter. Fuselage runs along +Z (nose at +21.0, tail at -21.2), +Y up, +X starboard (-X port).
+  // Scale: 1 unit = 1 meter. Fuselage runs along +Z (nose at +21.0, tail at -21.2), +Y up, +X port/left (-X starboard/right).
   const fuseMat = makeSurfMat(u, { base: 0.048, gain: 0.68, rim: 0.72, glowLen: 34, trailLen: 260, beamW: 1.2, panelU: 32, panelV: 12 });
   const wingMat = makeSurfMat(u, { base: 0.042, gain: 0.64, rim: 0.68, glowLen: 34, trailLen: 260, beamW: 1.2 });
   const darkMat = makeSurfMat(u, { base: 0.014, gain: 0.38, rim: 0.30, glowLen: 30, trailLen: 200, beamW: 1.0 });
@@ -79,7 +79,7 @@ export function buildBoeing737(u, { withGear = false, withPlugGhosts = false } =
     const winSegs = [];
     for (const side of [-1, 1]) {
       for (let z = 12.6; z >= -11.4; z -= 0.76) {
-        if (side === -1 && z > -6.5 && z < -4.9) continue; // MED plug zone on port side!
+        if (side === 1 && z > -6.5 && z < -4.9) continue; // MED plug zone on port (+X) side!
         const r = 1.90;
         const y0 = 0.24, y1 = 0.56;
         const x = side * Math.sqrt(Math.max(0.1, r * r - 0.4 * 0.4));
@@ -236,15 +236,15 @@ export function buildBoeing737(u, { withGear = false, withPlugGhosts = false } =
     }
   }
 
-  // 6. Left Mid-Cabin Exit Door (MED) Plug & Dark Breach Recess (Port side, Row 26, z = -5.7 m)
-  const breachPos = V3(-1.87, 0.18, -5.70);
+  // 6. Left Mid-Cabin Exit Door (MED) Plug & Dark Breach Recess (Port +X side, Row 26, z = -5.7 m)
+  const breachPos = V3(1.87, 0.18, -5.70);
   // Dark recessed doorway opening on port fuselage (visible when plug is separated)
   const breachBox = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.24, 0.72), darkMat);
-  breachBox.position.set(-1.74, 0.18, -5.70);
+  breachBox.position.set(1.74, 0.18, -5.70);
   root.add(breachBox);
   const breachRimMat = makeLineMat(u, { k: 1.5, col: 'WARN', base: 0.42, glowLen: 40 });
   const breachRim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.14, 1.28, 0.76), 15), breachRimMat);
-  breachRim.position.set(-1.89, 0.18, -5.70);
+  breachRim.position.set(1.89, 0.18, -5.70);
   root.add(breachRim);
 
   // Articulated MED Plug panel (warm accent when highlighted / separating)
@@ -258,14 +258,14 @@ export function buildBoeing737(u, { withGear = false, withPlugGhosts = false } =
   plugGroup.add(plugSurf);
   const plugEdges = new THREE.LineSegments(new THREE.EdgesGeometry(plugGeo, 12), makeLineMat(u, { k: 1.45, col: 'WARM', base: 0.45 }));
   plugGroup.add(plugEdges);
-  // Oval window outline on the plug
+  // Oval window outline on the outer (+X) face of the plug
   {
     const ov = [];
     for (let i = 0; i < 24; i++) {
       const a0 = (i / 24) * Math.PI * 2, a1 = ((i + 1) / 24) * Math.PI * 2;
       ov.push(
-        V3(-0.08, 0.18 + Math.sin(a0) * 0.22, Math.cos(a0) * 0.15),
-        V3(-0.08, 0.18 + Math.sin(a1) * 0.22, Math.cos(a1) * 0.15),
+        V3(0.08, 0.18 + Math.sin(a0) * 0.22, Math.cos(a0) * 0.15),
+        V3(0.08, 0.18 + Math.sin(a1) * 0.22, Math.cos(a1) * 0.15),
       );
     }
     plugGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ov), makeLineMat(u, { k: 1.2, col: 'WARM', base: 0.4 })));

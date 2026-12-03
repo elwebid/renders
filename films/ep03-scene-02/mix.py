@@ -398,8 +398,9 @@ duck = 1.0 - 0.44 * voenv
 mid_dip = np.stack([bp(bed[:, i], 300, 4000, 2) for i in range(2)], 1)
 bed_ducked = (bed - (0.48 * voenv)[:, None] * mid_dip) * duck[:, None]
 
-mix = bed_ducked + fol * (1.0 - 0.28 * voenv)[:, None] + vo
-mix = 0.88 * mix + 0.12 * S.room(mix.astype(np.float32), size=0.45, mix=1.0)
+non_vo = bed_ducked + fol * (1.0 - 0.28 * voenv)[:, None]
+non_vo = 0.88 * non_vo + 0.12 * S.room(non_vo.astype(np.float32), size=0.45, mix=1.0)
+mix = non_vo + vo
 
 # Trim cleanly to exact film duration (75.00 s) with gentle final tail fade
 out = mix[:N].copy()

@@ -366,7 +366,7 @@ export function createOverlay(canvas, pr = 1) {
         { text: 'LEFT MED PLUG · ROW 26', font: `300 14px ${MONO}`, sp: 1.8, dy: 32, col: COL.mid, delay: 0.26 },
       ], { bg: true });
 
-      leaderTag('s2-plug', t, T.s2 + 0.55, T.s3 - 0.15, meta.breachWorld, -135, -88, 'LEFT MED PLUG', 'SEPARATION AT 14,830 FT', t >= T.warnPlug ? COL.red : COL.warm);
+      leaderTag('s2-plug', t, T.s2 + 0.55, T.s3 - 0.15, meta.breachWorld, 95, -96, 'LEFT MED PLUG', 'SEPARATION AT 14,830 FT', t >= T.warnPlug ? COL.red : COL.warm);
     }
 
     // Shot 3 (12.40 - 18.60 s): Flight-Deck Decompression Blast
@@ -396,7 +396,7 @@ export function createOverlay(canvas, pr = 1) {
         { text: 'EMERGENCY DESCENT INITIATED', font: `300 14px ${MONO}`, sp: 1.8, dy: 34, col: COL.mid, delay: 0.30 },
       ], { bg: true });
 
-      leaderTag('s4-breach', t, T.s4 + 0.65, T.s5 - 0.25, meta.breachWorld, -150, -90, 'MED PLUG MISSING', 'CABIN OPEN TO SLIPSTREAM', COL.red);
+      leaderTag('s4-breach', t, T.s4 + 0.65, T.s5 - 0.25, meta.breachWorld, 95, -96, 'MED PLUG MISSING', 'CABIN OPEN TO SLIPSTREAM', COL.red);
     }
 
     // Shot 5 (25.80 - 34.40 s): Macro 3D MCP Autopilot Dial (23,000 -> 10,000 ft)

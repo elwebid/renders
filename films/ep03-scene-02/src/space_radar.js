@@ -347,7 +347,7 @@ export function buildExteriorSpace() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
 
-  const u = makeScanUniforms(V3(0.25, 0.05, 1.0), V3(-0.55, 0.65, 0.52));
+  const u = makeScanUniforms(V3(0.25, 0.05, 1.0), V3(0.55, 0.65, 0.52));
   u.fadeNear.value = 6.0;
   const sky = buildNightSky(12820105, 10000);
   scene.add(sky.group);
@@ -413,22 +413,22 @@ export function buildExteriorSpace() {
       const tear = seg(t, 11.95, T.s3);
       jet.plugGroup.visible = true;
       jet.plugGroup.position.set(
-        jet.breachPos.x - 1.45 * tear * tear,
+        jet.breachPos.x + 1.45 * tear * tear,
         jet.breachPos.y + 0.16 * tear,
         jet.breachPos.z - 0.65 * tear * tear
       );
-      jet.plugGroup.rotation.set(0, -0.35 * tear, 0.22 * tear);
+      jet.plugGroup.rotation.set(0, 0.35 * tear, -0.22 * tear);
       jet.breachRim.visible = t >= T.warnPlug;
       jet.plugGhosts.forEach((g, i) => {
         const lag = Math.max(0, tear - (i + 1) * 0.12);
         g.visible = tear > 0.05 && lag > 0;
         if (g.visible) {
           g.position.set(
-            jet.breachPos.x - 1.45 * lag * lag,
+            jet.breachPos.x + 1.45 * lag * lag,
             jet.breachPos.y + 0.16 * lag,
             jet.breachPos.z - 0.65 * lag * lag
           );
-          g.rotation.set(0, -0.35 * lag, 0.22 * lag);
+          g.rotation.set(0, 0.35 * lag, -0.22 * lag);
           g.material.uniforms.gA.value = 0.45 * Math.pow(0.75, i);
         }
       });
@@ -467,7 +467,7 @@ export function buildExteriorSpace() {
       }
 
       slip.uniforms.A.value = 0.65;
-      slip.uniforms.vdir.value.set(-0.08, 0.12 * (crest - 0.5), -1).normalize();
+      slip.uniforms.vdir.value.set(0.08, 0.12 * (crest - 0.5), -1).normalize();
       slip.uniforms.len.value = 3.8;
       slip.uniforms.off.value.set(0, t * 8, -t * 92);
     }
@@ -479,17 +479,17 @@ export function buildExteriorSpace() {
 
   function camAt(t, shotId) {
     if (shotId === 'S2') {
-      // Low port 3/4 climbing chase pushing closer to the left MED plug at Row 26
+      // Low port (+X) 3/4 climbing chase pushing closer to the left MED plug at Row 26 (nose screen-left!)
       const k = ss(seg(t, T.s2, T.s3));
-      const pos = V3(lerp(-24, -14.5, k), lerp(-4.5, 0.5, k), lerp(-14, -10.5, k));
-      const look = V3(-1.2, lerp(0.5, 0.3, k), lerp(-1.0, -4.5, k));
+      const pos = V3(lerp(24, 14.5, k), lerp(-4.5, 0.5, k), lerp(-14, -10.5, k));
+      const look = V3(1.2, lerp(0.5, 0.3, k), lerp(-1.0, -4.5, k));
       return { pos, look, fov: 38, shake: 0.0018 + 0.005 * seg(t, 11.7, T.s3) };
     }
-    // S4: Wide port-high side orbit cresting with the aircraft as it pitches nose-down
+    // S4: Wide port-high (+X) side orbit cresting with the aircraft as it pitches nose-down (nose screen-left!)
     const k = ss(seg(t, T.s4, T.s5));
     const ang = lerp(-0.42, 0.36, k);
     const r = lerp(31, 27, k);
-    const pos = V3(-Math.cos(ang) * r, lerp(5.5, 8.2, k), -4.0 + Math.sin(ang) * r);
+    const pos = V3(Math.cos(ang) * r, lerp(5.5, 8.2, k), -4.0 + Math.sin(ang) * r);
     const look = V3(0, lerp(0.8, -0.8, k), -1.5);
     return { pos, look, fov: 40, shake: 0.0028 };
   }
