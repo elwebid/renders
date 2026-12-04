@@ -12,7 +12,7 @@ export const KEYS = [
   [3.2, 'chat', 1.5, .35, .6, 36],
   [4.5, 'icq', 1.45, .05, .6, 36],
   [6.5, 'aim', 1.45, -.1, .6, 36],
-  [8.8, 'msn', 1.5, 0, .6, 36],
+  [8.8, 'msn', 1.5, 0, .6, 36, null, R],
   [10.0, 'hotmail', 1.5, .15, .55, 36],
   [11.5, 'contacts', 1.7, 0, .6, 36],
   // the whip back north to the chat window for the nudge era (badge 13.6, double buzz 14.5 / 15.3, status flip 16.5)
@@ -24,13 +24,13 @@ export const KEYS = [
   // pull up and south again: the counter ticks to 330M+ (18.6–20.8), then the Skype card
   [18.0, 'chat', 2.0, .35, .6, 36],
   [19.0, 'counter', 2.0, -.1, .55, 36],
-  [21.6, 'counter', 2.0, -.1, .55, 36, null, R],
-  [22.0, 'skype', 2.1, .1, .55, 36],
-  [23.8, 'skype', 2.1, .1, .55, 36, null, R],
-  // pull back for the sign-out (24.0–25.7), then the whip back north to the lone chat window
-  [24.2, 'skype', 2.2, 0, .5, 36],
-  [25.7, 'skype', 2.2, 0, .5, 36, null, R],
-  [26.2, 'chat', 1.9, .35, .6, 36],
+  [23.2, 'counter', 1.88, -.1, .55, 36, null, R],
+  [23.6, 'skype', 2.1, .1, .55, 36],
+  [24.4, 'skype', 2.1, .1, .55, 36, null, R],
+  // pull back for the sign-out (23.4–26.2), then the whip back north to the lone chat window
+  [24.8, 'skype', 2.2, 0, .5, 36],
+  [25.9, 'skype', 2.2, 0, .5, 36, null, R],
+  [26.4, 'chat', 1.9, .35, .6, 36],
   [29.5, 'chat', 1.9, .35, .6, 36, null, R],
   // the loop point: identical to Frame 1
   [30.0, 'chat', 1.9, .35, .6, 36],

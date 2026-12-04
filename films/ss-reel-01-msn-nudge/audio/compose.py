@@ -19,7 +19,7 @@ HEAD = [(0, 'F#5', 1), (1, 'A5', .5), (1.5, 'B5', .5), (2, 'D6', 1.5), (3.5, 'C#
 # the theme where the voice leaves room; elsewhere a two-note marimba figure on beats 1 and 3 (chord tones, soft)
 MEL = {0: HEAD,
        9: [(0, 'B5', 1), (1, 'D6', .5), (1.5, 'B5', .5), (2, 'G5', 2)],          # the counter ticks up (18 s)
-       11: [(0, 'E6', 1), (1, 'C#6', .5), (1.5, 'A5', .5), (2, 'E6', 2)],       # the Skype card (22 s)
+       11: [(0, 'E6', 1), (1, 'C#6', .5), (1.5, 'A5', .5), (2, 'E6', 2)],       # the Skype card (arrives 23.6 s)
        13: HEAD,                                                                  # the closing question (26 s)
        14: [(0, 'D6', 2.5)]}                                                     # the loop point (28 s)
 ev = []
@@ -45,7 +45,7 @@ E(0.2, 'glockenspiel', 'D6', 1.0, .4, .2)          # the click
 E(8.8, 'glockenspiel', 'A5', .8, .3, .2)           # the date stamp
 E(13.6, 'timpani', 'D2', 1.2, .55, 0); E(13.6, 'cellos_pizz', 'D3', .4, .55)   # the 2004 badge
 E(18.6, 'glockenspiel', 'B5', .8, .3, .2)          # the counter starts
-E(21.6, 'glockenspiel', 'F#6', 1.0, .38, .2); chordhit(21.6, 'D', .4)         # the Skype card
+E(23.6, 'glockenspiel', 'F#6', 1.0, .38, .2); chordhit(23.6, 'D', .4)         # the Skype card
 E(26.3, 'glockenspiel', 'A6', 1.0, .38, .2); chordhit(26.3, 'Em', .35)        # the closing question
 E(FIN, 'timpani', 'D2', 2.5, .45); E(FIN, 'sus_cymbal', 'hit', None, .25)
 for p in ['D4', 'F#4', 'A4', 'D5']: E(FIN, 'vibraphone', p, DUR - FIN - .4, .28, 0)
@@ -59,7 +59,7 @@ def kick(v):
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(d, .07) * v).astype(np.float32)
 for b in range(14):
     for k in (0, 2): add(mus, kick(.36 if k == 0 else .26), b * BAR + k * BEAT, 1, 0)
-for t in (0.2, 13.6, 21.6, FIN): add(mus, kick(.5), t, 1, 0)
+for t in (0.2, 13.6, 23.6, FIN): add(mus, kick(.5), t, 1, 0)
 mus = S.room(mus, size=.32, mix=.12)
 fade = int(.5 * SR); mus[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
 mus *= .5 / max(1e-9, np.abs(mus).max())

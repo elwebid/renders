@@ -16,7 +16,7 @@ for (const ts of times) {
   const t0 = Date.now();
   await page.evaluate(t => window.render(t), parseFloat(ts));
   const f = path.join(outDir, `${prefix}${ts}.jpg`);
-  await page.screenshot({ path: f, type: 'jpeg', quality: 92, timeout: 180000 }); console.log(f, Date.now() - t0 + 'ms');
+  await page.screenshot({ path: f, type: 'jpeg', quality: 92, timeout: 600000 }); console.log(f, Date.now() - t0 + 'ms');
   const lost = await glLost(page);
   if (lost) { fs.rmSync(f, { force: true }); console.error(`the WebGL context (${lost}) was lost by t = ${ts} s: ${GL_LOST_HELP}`); process.exit(1); }
 }

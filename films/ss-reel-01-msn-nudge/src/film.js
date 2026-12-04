@@ -20,8 +20,8 @@ export const T = {
   route: [3.0, 10.0], msnStamp: 8.8, envFly: [9.6, 10.4], envTaps: [10.5, 10.7],
   dots: [10.6, 11.0, 11.4, 11.8, 12.2],
   whipBack: [12.0, 12.6], badge: 13.6, buzz1: 14.5, buzz2: 15.3, statusFlip: 16.5,
-  counter: [18.6, 20.8], skypeIn: 21.6, signout: [24.0, 25.7], logoff: 24.3,
-  question: [26.3, 29.7], qFade: [29.7, 30.0],
+  counter: [18.6, 20.8], skypeIn: 23.6, signout: [23.4, 26.2], logoff: 24.3,
+  question: [26.4, 29.7], qFade: [29.7, 30.0],
 };
 // every glyph the page draws (font subset + loading; English only, no CJK)
 export const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,;:!?—…\'"()/$+-%·×→←✓≈ ';
@@ -143,7 +143,7 @@ function drawCounter(c, st) {
   K.cardBase(c, 460, 280, 'MONTHLY USERS', null, { headH: 64 });
   const big = st.count >= 330 ? '330M+' : String(st.count);
   K.txt(c, big, 230, 158, { size: 92, wt: 800, font: K.SANS, col: C.accent, align: 'center' });
-  K.txt(c, st.count >= 330 ? 'PEOPLE A MONTH · 2009' : 'PEOPLE A MONTH', 230, 226, { size: 22, wt: 600, col: C.mute, align: 'center' });
+  K.txt(c, 'PEOPLE A MONTH · 2009', 230, 226, { size: 22, wt: 600, col: C.mute, align: 'center' });
 }
 function drawSkype(c, st) {
   K.cardBase(c, 420, 260, 'SKYPE', null, { headH: 64 });
@@ -238,8 +238,8 @@ export function build(ctx) {
     { t0: 10.2, t1: 10.7, from: PL.hotmailPos, to: PL.contactsPos, h: .08 },
     { t0: 12.2, t1: 12.8, from: PL.contactsPos, to: PL.nudgeBtn, h: .25 },
     { t0: 18.8, t1: 19.4, from: PL.nudgeBtn, to: PL.counterPos, h: .25 },
-    { t0: 21.6, t1: 22.2, from: PL.counterPos, to: PL.skypePos, h: .2 },
-    { t0: 25.8, t1: 26.4, from: PL.skypePos, to: PL.inputPos, h: .25 },
+    { t0: 23.4, t1: 24.0, from: PL.counterPos, to: PL.skypePos, h: .2 },
+    { t0: 25.9, t1: 26.5, from: PL.skypePos, to: PL.inputPos, h: .25 },
   ];
 
   // vibration marks either side of the chat window during the shakes
@@ -249,11 +249,14 @@ export function build(ctx) {
   const uv = (n, u0, v0, u1, v1, y = TOP) => () => [at(n, u0, v0, y), at(n, u1, v0, y), at(n, u0, v1, y), at(n, u1, v1, y)];
   const pillBox = m => () => { m.updateMatrixWorld(); const hw = m.w / 2, hh = m.geometry.parameters.height / 2; return [[-hw, -hh], [hw, -hh], [-hw, hh], [hw, hh]].map(([x, y]) => V(x, y, 0).applyMatrix4(m.matrixWorld)); };
   ctx.read = [
-    ['title', 'THE NUDGE THAT SHOOK A GENERATION', T.title[0], T.title[1], pillBox(title1)],
-    ['msn-date', '22 JULY 1999', T.msnStamp, 12.0, uv('msn', 72, 116, 328, 184, PH)],
+    ['title1', 'THE NUDGE THAT', T.title[0], T.title[1], pillBox(title1)],
+    ['title2', 'SHOOK A GENERATION', T.title[0], T.title[1], pillBox(title2)],
+    ['msn-date', '22 JULY 1999', T.msnStamp, 12.0, uv('msn', 72, 116, 328, 184, PH), true],
     ['badge', '2004 — NUDGE ADDED', T.badge, 17.0, pillBox(badge)],
-    ['counter', '330M+ PEOPLE A MONTH · 2009', T.counter[1], 21.4, uv('counter', 40, 96, 420, 240, PH)],
-    ['skype', '2011 $8.5B', T.skypeIn, 23.8, uv('skype', 20, 96, 300, 220, PH)],
+    ['counter-num', '330M+', T.counter[1], 23.2, uv('counter', 60, 90, 400, 210, PH)],
+    ['counter-label', 'PEOPLE A MONTH · 2009', 18.0, 23.2, uv('counter', 80, 205, 380, 245, PH)],
+    ['skype-year', '2011', T.skypeIn, 25.9, uv('skype', 20, 85, 210, 150, PH)],
+    ['skype-price', '$8.5B', T.skypeIn, 25.9, uv('skype', 20, 160, 230, 210, PH)],
     ['signout', '2013 — SIGNED OUT', T.signout[0], T.signout[1], pillBox(signout)],
     ['question', 'What was your MSN display name?', T.question[0], T.question[1], pillBox(question)],
   ];
@@ -314,7 +317,7 @@ export function build(ctx) {
       const h = hops(t, cursorHops, PL.nudgeBtn);
       let sqPulse = 1;
       for (const tc of [T.click, T.badge + .05]) { const d = t - tc; if (d > 0 && d < .25) sqPulse = 1 - .3 * Math.sin(Math.PI * d / .25); }
-      const wait = t > 0.6 && t < 3.2 ? beatBounce(t, .6, 3.1, .008) : t > 26.4 ? beatBounce(t, 26.5, 30, .006) : { y: 0, sq: 1 };
+      const wait = t > 0.6 && t < 3.2 ? beatBounce(t, .6, 3.1, .008) : t > 26.5 ? beatBounce(t, 26.6, 30, .006) : { y: 0, sq: 1 };
       const pos = h.pos.clone(); pos.y += wait.y;
       cursor.set({ pos, vis: true, e: 1, hinge: 1, sq: squash(t, h.lands, h.takeoffs, h.air) * wait.sq * sqPulse, yaw: .3 });
       cursor.blink(false);

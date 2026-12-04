@@ -51,11 +51,11 @@ const proj = new THREE.Vector3();
 window.TEXTS = t => {
   caps.render(t); const out = caps.texts(t);
   applyAt(t, 0, 0); camera.updateMatrixWorld();
-  for (const [id, text, t0, t1, corners] of ctx.read) {
+  for (const [id, text, t0, t1, corners, pass] of ctx.read) {
     if (t < t0 || t >= t1) continue;
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = false;
     for (const p of corners()) { proj.copy(p).project(camera); if (proj.z > 1) behind = true; const x = (proj.x + 1) / 2 * 1080, y = (1 - proj.y) / 2 * 1920; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-    if (!behind) out.push({ id, text, x0, y0, x1, y1 });
+    if (!behind) out.push({ id, text, x0, y0, x1, y1, pass: !!pass });
   }
   return out;
 };
