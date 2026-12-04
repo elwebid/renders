@@ -1,0 +1,19 @@
+Credits & Third-Party Assets — ss-reel-yahoo-messenger
+
+Voiceover
+- Voice: en-US-BrianMultilingualNeural (Microsoft Edge Neural TTS via edge-tts, online service; user is responsible for ensuring compliance with Microsoft speech service terms for intended distribution).
+
+Music Sample Libraries (CC0 1.0 Public Domain)
+- Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios / Sam Gossner, https://github.com/sgossner/VSCO-2-CE), Versilian Community Sample Library (Versilian Studios / Sam Gossner, https://github.com/sgossner/VCSL).
+- Instruments used: cellos, claps, contrabass_pizz, glockenspiel, marimba, shaker, vibraphone, violas.
+
+Typefaces (SIL Open Font License 1.1)
+- Instrument Sans (OFL-1.1, Google Fonts: https://github.com/google/fonts/tree/main/ofl/instrumentsans) — fonts/InstrumentSans.ttf, fonts/OFL-InstrumentSans.txt
+- IBM Plex Mono (OFL-1.1, Google Fonts: https://github.com/google/fonts/tree/main/ofl/ibmplexmono) — fonts/IBMPlexMono-Medium.ttf, fonts/IBMPlexMono-SemiBold.ttf, fonts/OFL-IBMPlexMono.txt
+
+Rendering & Procedural Tooling
+- Three.js r170 (MIT License)
+- FFmpeg, Playwright / Chromium Headless Shell, faster-whisper (MIT), numpy / scipy / soundfile / soxr
+
+Visuals & Sound Effects
+- All 3D tabletop cards, voxel characters, props, and sound effects are procedurally generated in code (no third-party stock footage, copyrighted logos, or copyrighted audio recordings).

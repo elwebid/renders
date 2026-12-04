@@ -1,0 +1,45 @@
+[
+  {
+    "id": "s01",
+    "rate": "+24%",
+    "text": "One shortcut — Control-G — and your whole screen shouted BUZZ.",
+    "say": "One shortcut, Control-G, and your whole screen shouted BUZZ!",
+    "asr": "One shortcut, Ctrl G, and your whole screen shouted buzz."
+  },
+  {
+    "id": "s02",
+    "rate": "+26%",
+    "text": "Launched on March 9, 1998, Yahoo Messenger turned your Yahoo ID into a 2000s hangout:",
+    "say": "Launched on March 9, 1998, Yahoo Messenger turned your Yahoo ID into a 2000s hangout:"
+  },
+  {
+    "id": "s03",
+    "rate": "+25%",
+    "text": "custom statuses, loud buzzes, and crowded chat rooms.",
+    "say": "custom statuses, loud buzzes, and crowded chat rooms."
+  },
+  {
+    "id": "s04",
+    "rate": "+26%",
+    "text": "By 2001, it carried over six billion messages a month, peaking at 122 million users.",
+    "say": "By 2001, it carried over six billion messages a month, peaking at 122 million users."
+  },
+  {
+    "id": "s05",
+    "rate": "+16%",
+    "text": "Even after teens left...",
+    "say": "Even after teens left."
+  },
+  {
+    "id": "s06",
+    "rate": "+26%",
+    "text": "global oil traders still closed energy deals on it until it shut down on July 17, 2018.",
+    "say": "global oil traders still closed energy deals on it until it shut down on July 17, 2018."
+  },
+  {
+    "id": "s07",
+    "rate": "+18%",
+    "text": "Who was the first person you ever buzzed?",
+    "say": "Who was the first person you ever buzzed?"
+  }
+]

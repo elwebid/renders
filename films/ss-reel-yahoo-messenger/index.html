@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Silicon Sagas · The Buzz That Ruled the 2000s</title>
+<style>
+@font-face{font-family:IS;font-weight:400 800;src:url(fonts/InstrumentSans.ttf) format('truetype')}
+@font-face{font-family:PM;font-weight:500;src:url(fonts/IBMPlexMono-Medium.ttf) format('truetype')}
+@font-face{font-family:PM;font-weight:600;src:url(fonts/IBMPlexMono-SemiBold.ttf) format('truetype')}
+:root{--paper:#FAF7F2;--ink:#1B1528;--plum:#6001D2;--smiley:#F59E0B}
+html,body{margin:0;background:#F4EFE6;overflow:hidden;width:1080px;height:1920px;font-family:IS,sans-serif}
+canvas{display:block;position:absolute;left:0;top:0}
+#ktitle{
+  position:absolute;left:50%;top:306px;transform:translateX(-50%);
+  display:none;flex-direction:column;align-items:center;
+  max-width:860px;width:max-content;padding:14px 32px 14px 42px;
+  border-radius:18px;background:#FFFDF9;border:3px solid #6001D2;
+  box-shadow:0 14px 36px rgba(27,21,40,0.20);pointer-events:none;box-sizing:border-box;z-index:21
+}
+#ktitle::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:14px;
+  background:linear-gradient(180deg, #6001D2 0%, #6001D2 62%, #F59E0B 62%, #F59E0B 100%);
+  border-radius:14px 0 0 14px
+}
+#ktitle .kt-eyebrow{
+  font:600 18px/1.2 PM,monospace;color:#6001D2;letter-spacing:.18em;
+  text-transform:uppercase;text-align:center;margin-bottom:6px;display:none
+}
+#ktitle .kt-main{
+  font:800 40px/1.15 IS,sans-serif;color:#1B1528;text-align:center;
+  letter-spacing:.01em
+}
+#sub{
+  position:absolute;left:50%;top:1275px;transform:translateX(-50%);
+  display:none;flex-direction:column;align-items:center;gap:4px;
+  max-width:840px;padding:16px 32px;border-radius:20px;
+  background:rgba(27,21,40,0.88);box-shadow:0 10px 26px rgba(27,21,40,0.24);
+  pointer-events:none;box-sizing:border-box;z-index:20
+}
+#sub .line{
+  font:700 38px/1.25 IS,sans-serif;color:#FAF7F2;
+  text-align:center;letter-spacing:.01em;white-space:nowrap
+}
+</style>
+</head>
+<body>
+<div id="ktitle"><div class="kt-eyebrow"></div><div class="kt-main"></div></div>
+<div id="sub"></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
