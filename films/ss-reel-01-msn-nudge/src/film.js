@@ -1,1339 +1,342 @@
-// Silicon Sagas Reel 01 — The Nudge That Shook a Generation (1996-2013)
-// Native 9:16 (1080x1920) 30fps Tabletop App Flythrough in warm sunlit cream, 2000s chrome, Messenger teal (#0D6E6E), and sky-blue (#38BDF8).
+// Silicon Sagas Reel 01 — MSN Nudge (30 s, native vertical 9:16). Tabletop App Flythrough, adapted to vertical.
+// One take down a sunlit desk: the hook chat window, messenger cards (ICQ 1996, AIM 1997, MSN 22 July 1999),
+// a glowing Hotmail envelope, the contact list, the 330M counter, the Skype card, and back to the lone chat window
+// framed to match Frame 1 so the loop is clean. The voice-over clock is in vo.js; every action is cued to its words.
 import * as THREE from 'three';
-import { card, pill, rbox } from './world.js';
+import { card, dotPatch, pill, rbox } from './world.js';
 import { makeMonster } from './voxel.js';
 import * as K from './cards.js';
-import { clamp, lerp, seg, ss, eo, ei, eio, back, hash, V, arc, pop, beatBounce, squash } from './anim.js';
-import { VO, DUR as VDUR, BEATS } from './vo.js';
+import { clamp, lerp, seg, ss, eo, ei, eio, back, hash, V, arc, pop, beatBounce, squash, hops } from './anim.js';
+import { VO, DUR as VDUR, CREDIT_T } from './vo.js';
 
 export const DUR = VDUR;
-export { VO, BEATS };
+export const END = { credit: CREDIT_T };   // past the end: a user's film carries no sign-off
+export { VO };
+const C = K.COL, TOP = .005, YAX = V(0, 1, 0);
 
-const C = K.COL;
-const TOP = 0.006;
-const YAX = V(0, 1, 0);
-
-// Beat timestamps synced to Brian's Whisper-aligned speech (with explicit overrides for readcheck/visual choreography)
+// ── timeline (film seconds; cued to the words of the voice-over) ──
 export const T = {
-  click: BEATS.hookClick,          // 0.03s Frame-1 Nudge click
-  nudgeShake1: 0.03,
-  nudgeShake2: 1.32,               // secondary shudder during "entire screen shook"
-  originStart: BEATS.originStart,  // ~2.91s
-  stamp1999: 6.45,                 // stamps cleanly as camera settles onto msnCard
-  hotmailFly: BEATS.hotmailFly,    // ~8.59s
-  hotmailDock: BEATS.hotmailDock,  // ~9.34s
-  dotsStart: BEATS.dotsStart,      // ~9.80s (7 dots every 0.22s)
-  buddyPop: BEATS.buddyPop,        // ~10.60s
-  nudgeEra: 12.40,
-  badge2004: 12.90,
-  dblBuzz1: 14.45,
-  dblBuzz2: 14.90,
-  statusFlip: 15.10,               // gives "Online" ~2.3s & "Appear Offline" ~2.9s
-  scaleStart: 17.55,
-  counter0: 17.75,
-  counter1: 19.45,                 // freezes cleanly on "330M+ / MONTH (2009)" for 3.1s hold
-  skypeDrop: 21.65,
-  skypeSlam: 21.95,                // crisp slam onto desk after 0.50s ellipsis pause
-  skypeOut: 24.55,
-  signedOut: 23.30,
-  signedOutTone: BEATS.signedOutTone,
-  loopStart: BEATS.loopStart,      // ~25.67s
+  click: 0.2, shake1: [0.2, 1.1], title: [0.25, 2.95],
+  route: [3.0, 10.0], msnStamp: 8.8, envFly: [9.6, 10.4], envTaps: [10.5, 10.7],
+  dots: [10.6, 11.0, 11.4, 11.8, 12.2],
+  whipBack: [12.0, 12.6], badge: 13.6, buzz1: 14.5, buzz2: 15.3, statusFlip: 16.5,
+  counter: [18.6, 20.8], skypeIn: 21.6, signout: [24.0, 25.7], logoff: 24.3,
+  question: [26.3, 29.7], qFade: [29.7, 30.0],
 };
+// every glyph the page draws (font subset + loading; English only, no CJK)
+export const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,;:!?—…\'"()/$+-%·×→←✓≈ ';
 
-export const MAT = [3.12, 3.12];
-
+// ── the desk (vertical: the route runs top-to-bottom down the mat) ──
+export const MAT = [1.1, 4.0];   // long enough that the frame bottom stays on paper at the counter / Skype keys (z −2.0 to +2.0)
 export const CARDS = {
-  chatMain: { c: V(0.00, 0, 1.08), w: 0.38, h: 0.42, yaw: 0.02 },
-  icqCard:  { c: V(-0.78, 0, 0.16), w: 0.33, h: 0.38, yaw: 0.09 },
-  aimCard:  { c: V(-0.46, 0.0065, -0.02), w: 0.33, h: 0.38, yaw: -0.06 },
-  msnCard:  { c: V(0.16, 0, -0.14), w: 0.42, h: 0.52, yaw: -0.03 },
-  hotmail:  { c: V(0.54, 0, -0.22), w: 0.22, h: 0.24, yaw: 0.07 },
-  nudgeCard:{ c: V(0.28, 0, -0.82), w: 0.38, h: 0.48, yaw: 0.03 },
-  scaleCard:{ c: V(-0.22, 0, -0.90), w: 0.42, h: 0.50, yaw: -0.02 },
-  skypeCard:{ c: V(-0.20, 0.007, -0.74), w: 0.36, h: 0.26, yaw: 0.04 },
+  chatWin: { c: V(0, 0, -.85), w: .40, h: .48, yaw: .02 },
+  icq: { c: V(-.24, 0, -.35), w: .30, h: .22, yaw: -.08 },
+  aim: { c: V(.24, 0, -.10), w: .30, h: .22, yaw: .08 },
+  msn: { c: V(-.20, 0, .20), w: .40, h: .30, yaw: -.03 },
+  hotmail: { c: V(.26, 0, .22), w: .26, h: .18, yaw: .05 },
+  contacts: { c: V(0, 0, .52), w: .48, h: .34, yaw: .01 },
+  counter: { c: V(-.16, 0, .86), w: .46, h: .28, yaw: -.02 },
+  skype: { c: V(.20, 0, 1.08), w: .42, h: .26, yaw: .04 },
 };
+export const at = (n, u, v, y = TOP) => { const d = CARDS[n]; return V(u / 1000 - d.w / 2, y, v / 1000 - d.h / 2).applyAxisAngle(YAX, d.yaw).add(d.c); };
+const onPaper = p => V(p.x, 0, p.z);
 
-export const at = (n, u, v, y = TOP) => {
-  const d = CARDS[n];
-  return V(u / 1000 - d.w / 2, y, v / 1000 - d.h / 2)
-    .applyAxisAngle(YAX, d.yaw)
-    .add(d.c);
-};
+// ── pixel art: the cursor hero (arrow; outline #333 so it is NOT an eye — eyes are lum < .02) and the Hotmail envelope ──
+const CURSOR = [
+  'KK......', 'KWK.....', 'KWWK....', 'KWWWK...', 'KWWWWK..', 'KWWWWWK.', 'KWWWWWWK', 'KWWWWK..', 'KWWK.K..', 'KWK..K..', 'KK....K.'];
+const ENVELOPE = [
+  'AAAAAAAAAAAA', 'AYYYYYYYYYYA', 'AYWWWWWWWWYA', 'AYYWYYYYWWYA', 'AYYYWYYWYYYA', 'AYYYYYWYYYYA', 'AYYYYYYYYYYA', 'AAAAAAAAAAAA'];
+const toArt = (rows, pal) => { const cells = []; rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch !== '.') cells.push([i, j, pal[ch]]); })); return { w: rows[0].length, h: rows.length, cells }; };
 
-// ── Original pixel-art voxel sprites (no copyrighted assets) ──
-const CURSOR_ART = [
-  'K..........',
-  'KK.........',
-  'KWK........',
-  'KWWK.......',
-  'KWWWK......',
-  'KWWWWK.....',
-  'KWWWWWK....',
-  'KWWWWWWK...',
-  'KWWSWWWWK..',
-  'KWWSSKKKK..',
-  'KWKWWK.....',
-  'KK.KWWK....',
-  '...KWWK....',
-  '....KK.....',
-];
-const CURSOR_PAL = { K: '#162226', W: '#FFFDF9', S: '#38BDF8' };
-
-// Original 16x16 Teal/Sky Voxel Buddy with protruding black eyes
-const BUDDY_ART = [
-  '.....TTTTTT.....',
-  '...TTTTTTTTTT...',
-  '..TTTTTWWTTTTT..',
-  '..TTTTWWWWTTTT..',
-  '..TTTWWKKWWTTT..',
-  '..TTTWWKKWWTTT..',
-  '..TTTTTTTTTTTT..',
-  '...TTTTTTTTTT...',
-  '....SSSSSSSS....',
-  '..SSSSSSSSSSSS..',
-  '.SSSTTTTTTTTSSS.',
-  '.SSSTTTWWTTTSSS.',
-  '..SSTTTTTTTTSS..',
-  '...SSSSSSSSSS...',
-  '...SSS....SSS...',
-  '...KKK....KKK...',
-];
-const BUDDY_PAL = { T: '#0D6E6E', S: '#38BDF8', W: '#FFFDF9', K: '#0d0d0d' };
-
-// Glowing 14x10 Hotmail Envelope voxel prop
-const ENV_ART = [
-  'AAAAAAAAAAAAAA',
-  'AWWWWWWWWWWWWA',
-  'AAWWWWWWWWWWAA',
-  'AWAWWWWWWWWWAWA',
-  'AWAAWWWWWWAAWA',
-  'AWWAAWWWWAAWWA',
-  'AWWWAAAAAAWWWA',
-  'AWWWWWWWWWWWWA',
-  'ASSSSSSSSSSSSA',
-  'AAAAAAAAAAAAAA',
-];
-const ENV_PAL = { A: '#F59E0B', W: '#FFFDF9', S: '#38BDF8' };
-
-const toArt = (rows, pal) => {
-  const cells = [];
-  rows.forEach((r, j) =>
-    [...r].forEach((ch, i) => {
-      if (ch !== '.') cells.push([i, j, pal[ch]]);
-    })
-  );
-  return { w: rows[0].length, h: rows.length, cells };
-};
-
-// Crisp Canvas 2D vector icons (replaces emoji characters that lack glyphs in InstrumentSans/IBMPlexMono)
-function drawBolt(c, x, y, s, col) {
-  c.save();
-  c.fillStyle = col;
-  c.beginPath();
-  c.moveTo(x + s * 0.12, y - s * 0.52);
-  c.lineTo(x - s * 0.34, y + s * 0.06);
-  c.lineTo(x + s * 0.02, y + s * 0.06);
-  c.lineTo(x - s * 0.14, y + s * 0.54);
-  c.lineTo(x + s * 0.36, y - s * 0.06);
-  c.lineTo(x - s * 0.01, y - s * 0.06);
-  c.closePath();
-  c.fill();
-  c.restore();
+// ── the MSN chat window (400 × 480 canvas px; the top of the screen points away from the camera) ──
+function drawChat(c, st) {
+  const w = 400, h = 480;
+  c.clearRect(0, 0, w, h);
+  // window body
+  c.fillStyle = '#fbfdff'; K.rr(c, 0, 0, w, h, 14); c.fill();
+  // title bar: Messenger teal
+  c.fillStyle = C.accent; K.rr(c, 0, 0, w, 42, 14); c.fill(); c.fillRect(0, 28, w, 14);
+  K.txt(c, 'MSN Messenger', 16, 22, { size: 19, wt: 700, font: K.SANS, col: '#fff' });
+  for (let i = 0; i < 3; i++) { c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2; c.beginPath(); c.arc(348 + i * 18, 21, 5, 0, 7); c.stroke(); }
+  // status strip: avatar, name, status
+  c.fillStyle = C.accent; c.beginPath(); c.arc(30, 61, 12, 0, 7); c.fill();
+  K.txt(c, 'Y', 30, 62, { size: 16, wt: 800, font: K.SANS, col: '#fff', align: 'center' });
+  K.txt(c, 'You', 50, 56, { size: 17, wt: 700, font: K.SANS });
+  c.fillStyle = st.status === 'online' ? C.green : '#9a938a'; c.beginPath(); c.arc(54, 70, 4, 0, 7); c.fill();
+  K.txt(c, st.status === 'online' ? 'Online' : 'Appear Offline', 64, 70, { size: 13, wt: 600, col: C.mute });
+  c.fillStyle = C.line; c.fillRect(16, 80, w - 32, 2);
+  // chat thread
+  const bub = (txt, mine, y) => { c.font = `600 17px ${K.SANS}`; const tw = c.measureText(txt).width + 24; const x = mine ? w - 20 - tw : 20;
+    c.fillStyle = mine ? C.accent : '#e8ecf3'; K.rr(c, x, y, tw, 36, 14); c.fill();
+    K.txt(c, txt, x + 12, y + 19, { size: 17, wt: 600, font: K.SANS, col: mine ? '#fff' : C.ink }); };
+  bub('hey, you there?', false, 96);
+  bub('watch this', true, 142);
+  bub('what was that?!', false, 188);
+  c.fillStyle = C.mute; K.txt(c, '— You sent a Nudge —', w / 2, 252, { size: 14, wt: 600, align: 'center' });
+  // Nudge button (the cursor's target)
+  c.fillStyle = st.nudge ? '#0a5656' : C.accent; K.rr(c, 288, 330, 96, 38, 19); c.fill();
+  K.txt(c, 'NUDGE', 336, 350, { size: 18, wt: 800, font: K.SANS, col: '#fff', align: 'center' });
+  if (st.nudge) { c.strokeStyle = C.accent; c.lineWidth = 3; c.beginPath(); c.moveTo(280, 338); c.lineTo(272, 349); c.moveTo(392, 338); c.lineTo(400, 349); c.stroke(); }
+  // input bar with a blinking text cursor
+  c.fillStyle = '#eef1f6'; K.rr(c, 16, 384, 368, 44, 16); c.fill();
+  K.txt(c, 'Type a message...', 30, 407, { size: 16, wt: 500, font: K.SANS, col: '#9a938a' });
+  if (st.blink) { c.fillStyle = C.accent; c.fillRect(196, 396, 3, 20); }
+  // status bar (bottom of the window)
+  c.fillStyle = C.line; c.fillRect(16, 440, w - 32, 2);
+  c.fillStyle = st.status === 'online' ? C.green : '#9a938a'; c.beginPath(); c.arc(24, 460, 5, 0, 7); c.fill();
+  K.txt(c, st.status === 'online' ? 'Online' : 'Appear Offline', 36, 460, { size: 14, wt: 600, col: C.mute });
+  K.txt(c, '3 friends online', w - 16, 460, { size: 14, wt: 600, col: C.mute, align: 'right' });
 }
 
-function drawEnvIcon(c, x, y, w, h, col) {
-  c.save();
-  c.strokeStyle = col;
-  c.lineWidth = 2;
-  c.lineJoin = 'round';
-  c.strokeRect(x - w / 2, y - h / 2, w, h);
-  c.beginPath();
-  c.moveTo(x - w / 2, y - h / 2);
-  c.lineTo(x, y + h * 0.08);
-  c.lineTo(x + w / 2, y - h / 2);
-  c.stroke();
-  c.restore();
+// ── the messenger cards ──
+function drawIcq(c, st) {
+  K.cardBase(c, 300, 220, 'ICQ', null, { headH: 64 });
+  K.txt(c, 'ICQ', 28, 140, { size: 66, wt: 800, font: K.SANS, col: C.ink });
+  K.txt(c, '1996', 28, 190, { size: 26, wt: 600, col: C.mute });
+  for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; c.fillStyle = '#7cc24a'; c.beginPath(); c.arc(238 + Math.cos(a) * 16, 118 + Math.sin(a) * 16, 11, 0, 7); c.fill(); }
+  c.fillStyle = '#f2c14e'; c.beginPath(); c.arc(238, 118, 10, 0, 7); c.fill();
 }
-
-function drawSmileIcon(c, x, y, r, col) {
-  c.save();
-  c.strokeStyle = col;
-  c.lineWidth = 2;
-  c.beginPath();
-  c.arc(x, y, r, 0, Math.PI * 2);
-  c.stroke();
-  c.fillStyle = col;
-  c.beginPath();
-  c.arc(x - r * 0.32, y - r * 0.2, 1.4, 0, Math.PI * 2);
-  c.arc(x + r * 0.32, y - r * 0.2, 1.4, 0, Math.PI * 2);
-  c.fill();
-  c.beginPath();
-  c.arc(x, y + r * 0.05, r * 0.48, 0.15 * Math.PI, 0.85 * Math.PI);
-  c.stroke();
-  c.restore();
+function drawAim(c, st) {
+  K.cardBase(c, 300, 220, 'AIM', null, { headH: 64 });
+  K.txt(c, 'AIM', 28, 140, { size: 66, wt: 800, font: K.SANS, col: C.ink });
+  K.txt(c, '1997', 28, 190, { size: 26, wt: 600, col: C.mute });
+  c.fillStyle = '#f2c14e'; c.beginPath(); c.arc(238, 118, 26, 0, 7); c.fill();
+  K.txt(c, 'A', 238, 120, { size: 34, wt: 800, font: K.SANS, col: C.ink, align: 'center' });
 }
-
-function drawClipIcon(c, x, y, col) {
-  c.save();
-  c.strokeStyle = col;
-  c.lineWidth = 2;
-  c.lineCap = 'round';
-  c.beginPath();
-  c.moveTo(x - 4, y + 4);
-  c.lineTo(x + 3, y - 5);
-  c.arc(x + 5.5, y - 2.5, 3.5, -Math.PI * 0.75, Math.PI * 0.25);
-  c.lineTo(x - 2, y + 6.5);
-  c.arc(x - 4, y + 4, 2.8, Math.PI * 0.25, Math.PI * 1.25);
-  c.lineTo(x + 2, y - 2);
-  c.stroke();
-  c.restore();
-}
-
-function drawNoteIcon(c, x, y, col) {
-  c.save();
-  c.fillStyle = col;
-  c.strokeStyle = col;
-  c.lineWidth = 2;
-  c.beginPath();
-  c.ellipse(x - 4, y + 5, 3.6, 2.6, -0.3, 0, Math.PI * 2);
-  c.ellipse(x + 5, y + 3, 3.6, 2.6, -0.3, 0, Math.PI * 2);
-  c.fill();
-  c.beginPath();
-  c.moveTo(x - 1, y + 4);
-  c.lineTo(x - 1, y - 7);
-  c.lineTo(x + 8, y - 9);
-  c.lineTo(x + 8, y + 2);
-  c.stroke();
-  c.restore();
-}
-
-// ── Card Face Drawing Functions (Canvas 2D at 1000 px/unit, quantized redraws only) ──
-
-function drawChatMain(c, st) {
-  const w = 380, h = 420;
-  K.winChrome(c, w, h, 'MSN Messenger — Chat', {
-    bar: '#0D6E6E',
-    barTop: '#148484',
-    accentLine: '#38BDF8',
-    dotCol: '#22C55E',
-    titleSize: 16,
-  });
-
-  // Sub-header status strip
-  c.fillStyle = '#ECF6F7';
-  c.fillRect(4, 42, w - 8, 34);
-  c.fillStyle = C.line;
-  c.fillRect(4, 76, w - 8, 2);
-  c.fillStyle = '#22C55E';
-  c.beginPath();
-  c.arc(24, 59, 6, 0, Math.PI * 2);
-  c.fill();
-  K.txt(c, 'Alex_M <Online>', 38, 60, { size: 14, wt: 600, font: K.SANS, col: C.ink });
-  K.txt(c, '1999–2013', w - 20, 60, { size: 12, wt: 600, font: K.MONO, col: C.mute, align: 'right' });
-
-  // Message thread
-  c.fillStyle = '#FFFFFF';
-  K.rr(c, 16, 88, w - 32, 186, 10);
-  c.fill();
-  c.strokeStyle = C.line;
-  c.lineWidth = 2;
-  K.rr(c, 16, 88, w - 32, 186, 10);
-  c.stroke();
-
-  K.txt(c, 'Alex_M says:', 30, 112, { size: 13, wt: 600, font: K.MONO, col: C.mute });
-  c.fillStyle = '#EEF5F6';
-  K.rr(c, 30, 128, 178, 34, 10);
-  c.fill();
-  K.txt(c, 'hey u still awake??', 42, 146, { size: 16, wt: 600, font: K.SANS, col: C.ink });
-
-  if (st.nudged) {
-    c.fillStyle = '#E0F2FE';
-    K.rr(c, 30, 174, w - 60, 44, 10);
-    c.fill();
-    c.strokeStyle = '#38BDF8';
-    c.lineWidth = 2;
-    K.rr(c, 30, 174, w - 60, 44, 10);
-    c.stroke();
-    drawBolt(c, 50, 196, 15, '#0D6E6E');
-    K.txt(c, 'You just sent a Nudge!', 66, 197, { size: 17, wt: 700, font: K.SANS, col: '#0D6E6E' });
-  } else {
-    K.txt(c, 'You:', 30, 184, { size: 13, wt: 600, font: K.MONO, col: C.accent });
-    c.fillStyle = '#0D6E6E';
-    K.rr(c, 30, 200, 198, 34, 10);
-    c.fill();
-    K.txt(c, 'brb grabbin snacks', 44, 218, { size: 16, wt: 600, font: K.SANS, col: '#FFFDF9' });
-  }
-
-  // Toolbar with Nudge button on the right (where 3D cursor clicks at Frame 1)
-  c.fillStyle = '#F3F7F8';
-  K.rr(c, 16, 286, w - 32, 42, 8);
-  c.fill();
-  K.txt(c, 'A', 34, 308, { size: 17, wt: 700, font: K.SANS, col: C.mute });
-  drawSmileIcon(c, 74, 307, 8.5, C.mute);
-  drawClipIcon(c, 112, 307, C.mute);
-  drawNoteIcon(c, 150, 307, C.mute);
-
-  // Highlighted Nudge button
-  const btnX = 250, btnY = 291, btnW = 102, btnH = 32;
-  c.fillStyle = st.btnDown ? '#094E4E' : st.nudged ? '#38BDF8' : '#0D6E6E';
-  K.rr(c, btnX, btnY, btnW, btnH, 8);
-  c.fill();
-  drawBolt(c, btnX + 20, btnY + btnH / 2, 13, '#FFFDF9');
-  K.txt(c, 'NUDGE', btnX + 60, btnY + btnH / 2 + 1, {
-    size: 13,
-    wt: 700,
-    font: K.MONO,
-    col: '#FFFDF9',
-    align: 'center',
-  });
-
-  // Bottom message input box with blinking caret
-  c.fillStyle = '#FFFFFF';
-  K.rr(c, 16, 338, w - 32, 62, 10);
-  c.fill();
-  c.strokeStyle = st.typing ? '#0D6E6E' : C.line;
-  c.lineWidth = 2.5;
-  K.rr(c, 16, 338, w - 32, 62, 10);
-  c.stroke();
-
-  if (st.promptHint) {
-    K.txt(c, 'Display name:', 30, 369, { size: 16, wt: 600, font: K.SANS, col: C.mute });
-    if (st.caret) {
-      c.fillStyle = C.accent;
-      c.fillRect(148, 354, 3, 28);
-    }
-  } else {
-    K.txt(c, 'Type a message...', 30, 369, { size: 16, wt: 500, font: K.SANS, col: '#8BA0A6' });
-    if (st.caret) {
-      c.fillStyle = C.accent;
-      c.fillRect(172, 355, 3, 26);
-    }
+function drawMsn(c, st) {
+  K.cardBase(c, 400, 300, 'MSN MESSENGER', null, { headH: 64 });
+  // butterfly: two wings, teal and sky
+  c.fillStyle = C.accent; c.beginPath(); c.ellipse(168, 150, 42, 58, -.5, 0, 7); c.fill();
+  c.fillStyle = C.sky; c.beginPath(); c.ellipse(232, 150, 42, 58, .5, 0, 7); c.fill();
+  c.fillStyle = C.ink; c.fillRect(196, 96, 8, 108);
+  K.txt(c, '22 JULY 1999', 200, 258, { size: 24, wt: 700, col: C.mute, align: 'center' });
+  if (st.stamp) {   // the date stamp snaps in: a white box first, so the text reads over the butterfly wings
+    c.save(); c.translate(200, 150); c.rotate(-.12);
+    c.fillStyle = 'rgba(253,251,247,.94)'; K.rr(c, -128, -34, 256, 68, 10); c.fill();
+    c.strokeStyle = C.accent; c.lineWidth = 4;
+    K.rr(c, -128, -34, 256, 68, 10); c.stroke();
+    K.txt(c, '22 JULY 1999', 0, 2, { size: 26, wt: 800, col: C.accent, align: 'center' }); c.restore();
   }
 }
-
-function drawICQ(c) {
-  const w = 330, h = 380;
-  K.winChrome(c, w, h, 'ICQ 96 · Desktop Client', {
-    bar: '#3D4852',
-    barTop: '#2E3840',
-    accentLine: '#22C55E',
-    titleSize: 15,
-  });
-  // Geometric flower-inspired retro badge (original code art)
-  const cx = 66, cy = 112;
-  for (let i = 0; i < 6; i++) {
-    const a = (i * Math.PI) / 3;
-    c.fillStyle = i === 0 ? '#DC2626' : '#22C55E';
-    c.beginPath();
-    c.arc(cx + Math.cos(a) * 18, cy + Math.sin(a) * 18, 10, 0, Math.PI * 2);
-    c.fill();
-  }
-  c.fillStyle = '#F59E0B';
-  c.beginPath();
-  c.arc(cx, cy, 9, 0, Math.PI * 2);
-  c.fill();
-
-  K.txt(c, 'ICQ 1996', 112, 100, { size: 32, wt: 800, font: K.SANS, col: C.ink });
-  K.txt(c, 'UIN #4091822', 112, 134, { size: 15, wt: 600, font: K.MONO, col: C.mute });
-
-  c.fillStyle = C.faint;
-  K.rr(c, 24, 172, w - 48, 178, 10);
-  c.fill();
-  c.strokeStyle = C.line;
-  c.lineWidth = 2;
-  K.rr(c, 24, 172, w - 48, 178, 10);
-  c.stroke();
-
-  const rows = ['● UH-OH! Pager Active', '● Number-Based IDs', '● First Desktop Buzz'];
-  rows.forEach((r, idx) => {
-    K.txt(c, r, 40, 212 + idx * 46, { size: 17, wt: 600, font: K.SANS, col: idx === 0 ? '#0D6E6E' : C.ink });
+function drawHotmail(c, st) {
+  c.clearRect(0, 0, 260, 180);
+  if (st.glow > 0) { const g = c.createRadialGradient(130, 90, 8, 130, 90, 110); g.addColorStop(0, `rgba(245,185,66,${.5 * st.glow})`); g.addColorStop(1, 'rgba(245,185,66,0)'); c.fillStyle = g; c.fillRect(0, 0, 260, 180); }
+  c.fillStyle = '#f5b942'; K.rr(c, 50, 48, 160, 96, 8); c.fill();
+  c.strokeStyle = '#d98a1f'; c.lineWidth = 3; c.beginPath(); c.moveTo(50, 52); c.lineTo(130, 104); c.lineTo(210, 52); c.stroke();
+  K.txt(c, 'Hotmail', 130, 168, { size: 20, wt: 700, col: C.ink, align: 'center' });
+}
+const NAMES = ['Alex', 'Sam', 'Priya', 'Tom', 'Mia'];
+const AVC = ['#38BDF8', '#f2c14e', '#3fa57a', '#e8836b', '#8a5a9e'];
+function drawContacts(c, st) {
+  K.cardBase(c, 480, 340, 'CONTACTS', null, { headH: 64 });
+  K.txt(c, 'online now', 400, 34, { size: 16, wt: 600, col: C.mute, align: 'right' });
+  NAMES.forEach((n, i) => {
+    const y = 96 + i * 46;
+    c.fillStyle = AVC[i]; c.beginPath(); c.arc(52, y, 15, 0, 7); c.fill();
+    K.txt(c, n[0], 52, y + 1, { size: 17, wt: 800, font: K.SANS, col: '#fff', align: 'center' });
+    K.txt(c, n, 78, y + 1, { size: 19, wt: 600, font: K.SANS });
+    c.fillStyle = i < st.dots ? C.green : '#c9c2b8'; c.beginPath(); c.arc(440, y, 8, 0, 7); c.fill();
+    K.txt(c, i < st.dots ? 'online' : 'away', 420, y + 1, { size: 14, wt: 600, col: C.mute, align: 'right' });
   });
 }
-
-function drawAIM(c) {
-  const w = 330, h = 380;
-  K.winChrome(c, w, h, 'AIM · Buddy List', {
-    bar: '#C97B0C',
-    barTop: '#A86204',
-    accentLine: '#F59E0B',
-    titleSize: 15,
-  });
-  // Geometric running figure emblem
-  c.fillStyle = '#FEF3C7';
-  c.beginPath();
-  c.arc(62, 110, 28, 0, Math.PI * 2);
-  c.fill();
-  c.fillStyle = '#F59E0B';
-  c.beginPath();
-  c.arc(64, 96, 8, 0, Math.PI * 2);
-  c.fill();
-  K.rr(c, 52, 107, 20, 20, 6);
-  c.fill();
-
-  K.txt(c, 'AIM 1997', 106, 98, { size: 32, wt: 800, font: K.SANS, col: C.ink });
-  K.txt(c, 'SCREEN NAMES', 106, 132, { size: 14, wt: 600, font: K.MONO, col: C.mute, ls: 2 });
-
-  c.fillStyle = '#FFFFFF';
-  K.rr(c, 24, 172, w - 48, 178, 10);
-  c.fill();
-  c.strokeStyle = '#E9D8B4';
-  c.lineWidth = 2;
-  K.rr(c, 24, 172, w - 48, 178, 10);
-  c.stroke();
-
-  const rows = ['▸ Buddies (14)', '   SkaterBoi_98', '   Away Msg: Brb!'];
-  rows.forEach((r, idx) => {
-    K.txt(c, r, 40, 212 + idx * 46, { size: 17, wt: idx === 0 ? 700 : 600, font: K.SANS, col: idx === 0 ? '#B45309' : C.ink });
-  });
+function drawCounter(c, st) {
+  K.cardBase(c, 460, 280, 'MONTHLY USERS', null, { headH: 64 });
+  const big = st.count >= 330 ? '330M+' : String(st.count);
+  K.txt(c, big, 230, 158, { size: 92, wt: 800, font: K.SANS, col: C.accent, align: 'center' });
+  K.txt(c, st.count >= 330 ? 'PEOPLE A MONTH · 2009' : 'PEOPLE A MONTH', 230, 226, { size: 22, wt: 600, col: C.mute, align: 'center' });
+}
+function drawSkype(c, st) {
+  K.cardBase(c, 420, 260, 'SKYPE', null, { headH: 64 });
+  K.txt(c, '2011', 28, 140, { size: 58, wt: 800, font: K.SANS, col: C.ink });
+  K.txt(c, '$8.5B', 28, 200, { size: 44, wt: 800, font: K.SANS, col: C.accent });
+  K.txt(c, 'Microsoft buys Skype', 28, 238, { size: 19, wt: 600, col: C.mute });
+  c.fillStyle = C.sky; c.beginPath(); c.arc(352, 150, 34, 0, 7); c.fill();
+  K.txt(c, 'S', 352, 152, { size: 40, wt: 800, font: K.SANS, col: '#fff', align: 'center' });
 }
 
-function drawMSNCard(c, st) {
-  const w = 420, h = 520;
-  K.winChrome(c, w, h, 'MSN Messenger 1.0', {
-    bar: '#0D6E6E',
-    barTop: '#0A5555',
-    accentLine: '#38BDF8',
-    dotCol: '#22C55E',
-    titleSize: 16,
-  });
-
-  // Top profile + Hotmail integration strip
-  c.fillStyle = '#E8F6F7';
-  c.fillRect(4, 42, w - 8, 96);
-  c.fillStyle = C.line;
-  c.fillRect(4, 138, w - 8, 2);
-
-  // Hotmail link indicator
-  c.fillStyle = st.hotmailDocked ? '#FEF3C7' : '#FFFDF9';
-  K.rr(c, 20, 56, 178, 66, 10);
-  c.fill();
-  c.strokeStyle = st.hotmailDocked ? '#F59E0B' : '#CBD5E1';
-  c.lineWidth = 2.5;
-  K.rr(c, 20, 56, 178, 66, 10);
-  c.stroke();
-  drawEnvIcon(c, 40, 80, 16, 11, st.hotmailDocked ? '#B45309' : C.mute);
-  K.txt(c, st.hotmailDocked ? 'HOTMAIL LINKED' : 'HOTMAIL SYNC...', 54, 80, {
-    size: 13,
-    wt: 700,
-    font: K.MONO,
-    col: st.hotmailDocked ? '#B45309' : C.mute,
-  });
-  K.txt(c, st.hotmailDocked ? '1-Click Sign-In' : 'Waiting...', 32, 104, {
-    size: 14,
-    wt: 600,
-    font: K.SANS,
-    col: C.ink,
-  });
-
-  // Launch date stamp ("22 JULY 1999")
-  if (st.stamp > 0.02) {
-    c.save();
-    const sc = 0.85 + 0.15 * st.stamp;
-    c.translate(306, 90);
-    c.rotate(-0.04);
-    c.scale(sc, sc);
-    c.fillStyle = '#0D6E6E';
-    K.rr(c, -94, -26, 188, 52, 10);
-    c.fill();
-    c.strokeStyle = '#38BDF8';
-    c.lineWidth = 3;
-    K.rr(c, -94, -26, 188, 52, 10);
-    c.stroke();
-    K.txt(c, '22 JULY 1999', 0, 1, { size: 21, wt: 700, font: K.MONO, col: '#FFFDF9', align: 'center' });
-    c.restore();
-  }
-
-  // Buddy list header
-  K.txt(c, 'ONLINE CONTACTS (7)', 24, 166, { size: 14, wt: 600, font: K.MONO, col: C.accent, ls: 1.5 });
-
-  // 7 contact rows (the 3D voxel status dots sit directly on x=36, y=206+i*42)
-  const friends = [
-    ['Sarah_99', 'Online'],
-    ['Mike_Sk8', 'Listening: Blink'],
-    ['Jess_xoxo', 'Online'],
-    ['Dan_2000', 'Online'],
-    ['Chloe_b', 'Just got home!'],
-    ['Sam_G', 'Online'],
-    ['Alex_M', 'u there?'],
-  ];
-  friends.forEach(([name, msg], i) => {
-    const ry = 206 + i * 42;
-    const on = i < (st.dotsLit || 0);
-    c.fillStyle = on ? '#F2FBFB' : '#F8FAFC';
-    K.rr(c, 22, ry - 16, w - 130, 34, 8);
-    c.fill();
-    // Flat circle base under where the 3D green dot pops
-    c.fillStyle = on ? '#22C55E' : '#CBD5E1';
-    c.beginPath();
-    c.arc(40, ry, 7, 0, Math.PI * 2);
-    c.fill();
-    K.txt(c, name, 58, ry, { size: 17, wt: 700, font: K.SANS, col: on ? C.ink : C.mute });
-    K.txt(c, msg, 168, ry, { size: 13, wt: 500, font: K.SANS, col: on ? '#0D6E6E' : '#94A3B8' });
-  });
-
-  // Right buddy mascot pad
-  c.fillStyle = '#ECF6F7';
-  K.rr(c, w - 98, 190, 78, 300, 12);
-  c.fill();
-  c.strokeStyle = C.line;
-  c.lineWidth = 2;
-  K.rr(c, w - 98, 190, 78, 300, 12);
-  c.stroke();
-  K.txt(c, 'AFTER', w - 59, 214, { size: 11, wt: 600, font: K.MONO, col: C.mute, align: 'center' });
-  K.txt(c, 'SCHOOL', w - 59, 230, { size: 11, wt: 600, font: K.MONO, col: C.mute, align: 'center' });
-}
-
-function drawHotmail(c) {
-  const w = 220, h = 240;
-  K.cardBase(c, w, h, 'hotmail', 'Webmail', { tagCol: '#F59E0B', headH: 82 });
-  c.fillStyle = '#FEF3C7';
-  K.rr(c, 24, 100, w - 48, 114, 12);
-  c.fill();
-  c.strokeStyle = '#F59E0B';
-  c.lineWidth = 2.5;
-  K.rr(c, 24, 100, w - 48, 114, 12);
-  c.stroke();
-  K.txt(c, '40M+ INBOXES', w / 2, 192, { size: 14, wt: 700, font: K.MONO, col: '#B45309', align: 'center' });
-}
-
-function drawNudgeCard(c, st) {
-  const w = 380, h = 480;
-  K.winChrome(c, w, h, 'MSN Messenger 7.0', {
-    bar: st.offline ? '#3E5056' : '#0D6E6E',
-    barTop: st.offline ? '#2D3A3E' : '#095252',
-    accentLine: st.offline ? '#94A3B8' : '#38BDF8',
-    dotCol: st.offline ? '#94A3B8' : '#22C55E',
-    titleSize: 16,
-  });
-
-  // Animated green/teal status bar flipping Online -> Appear Offline
-  const barY = 56;
-  const flipP = st.flipP ?? 0;
-  const isOff = flipP > 0.5;
-  c.save();
-  c.translate(w / 2, barY + 26);
-  c.scale(1, Math.max(0.08, Math.abs(Math.cos(flipP * Math.PI))));
-  c.fillStyle = isOff ? '#334155' : '#0D6E6E';
-  K.rr(c, -168, -24, 336, 48, 12);
-  c.fill();
-  c.strokeStyle = isOff ? '#94A3B8' : '#38BDF8';
-  c.lineWidth = 3;
-  K.rr(c, -168, -24, 336, 48, 12);
-  c.stroke();
-
-  c.fillStyle = isOff ? '#DC2626' : '#22C55E';
-  c.beginPath();
-  c.arc(-138, 0, 10, 0, Math.PI * 2);
-  c.fill();
-  if (isOff) {
-    c.fillStyle = '#334155';
-    c.beginPath();
-    c.arc(-138, 0, 4.5, 0, Math.PI * 2);
-    c.fill();
-  }
-  K.txt(c, 'Status:', -116, 0, { size: 15, wt: 600, font: K.MONO, col: '#CBD5E1' });
-  K.txt(c, isOff ? 'Appear Offline' : 'Online', -38, 1, { size: 22, wt: 800, font: K.SANS, col: '#FFFDF9' });
-  c.restore();
-
-  // Thread area
-  c.fillStyle = '#FFFFFF';
-  K.rr(c, 20, 122, w - 40, 268, 12);
-  c.fill();
-  c.strokeStyle = C.line;
-  c.lineWidth = 2;
-  K.rr(c, 20, 122, w - 40, 268, 12);
-  c.stroke();
-
-  K.txt(c, 'Chloe_b:', 36, 152, { size: 14, wt: 600, font: K.MONO, col: C.mute });
-  c.fillStyle = '#EEF5F6';
-  K.rr(c, 36, 170, 212, 38, 10);
-  c.fill();
-  K.txt(c, 'did u see my msg??', 50, 190, { size: 17, wt: 600, font: K.SANS, col: C.ink });
-
-  if (st.buzz >= 1) {
-    c.fillStyle = '#E0F2FE';
-    K.rr(c, 36, 224, w - 72, 46, 10);
-    c.fill();
-    c.strokeStyle = '#38BDF8';
-    c.lineWidth = 2.5;
-    K.rr(c, 36, 224, w - 72, 46, 10);
-    c.stroke();
-    drawBolt(c, 54, 247, 15, '#0D6E6E');
-    K.txt(c, 'Chloe_b sent a Nudge!', 70, 248, { size: 17, wt: 700, font: K.SANS, col: '#0D6E6E' });
-  }
-  if (st.buzz >= 2) {
-    c.fillStyle = '#FEF3C7';
-    K.rr(c, 36, 282, w - 72, 46, 10);
-    c.fill();
-    c.strokeStyle = '#F59E0B';
-    c.lineWidth = 2.5;
-    K.rr(c, 36, 282, w - 72, 46, 10);
-    c.stroke();
-    drawBolt(c, 52, 305, 14, '#B45309');
-    drawBolt(c, 66, 305, 14, '#B45309');
-    K.txt(c, 'Chloe_b sent a Nudge!', 82, 306, { size: 17, wt: 700, font: K.SANS, col: '#B45309' });
-  }
-  if (isOff) {
-    K.txt(c, '• Status set to Appear Offline', 36, 358, { size: 15, wt: 700, font: K.SANS, col: C.mute });
-  }
-
-  // Bottom bar
-  c.fillStyle = '#F1F5F9';
-  K.rr(c, 20, 404, w - 40, 52, 10);
-  c.fill();
-  drawBolt(c, 42, 430, 14, C.accent);
-  K.txt(c, 'NUDGE COOLDOWN: 5s', 56, 431, { size: 14, wt: 600, font: K.MONO, col: C.accent });
-}
-
-function drawScaleCard(c, st) {
-  const w = 420, h = 500;
-  const dim = st.signedOut || 0;
-  K.winChrome(c, w, h, dim > 0.5 ? 'Windows Live — Goodbye' : 'MSN Messenger — Global Peak', {
-    bar: dim > 0.5 ? '#526268' : '#0D6E6E',
-    barTop: dim > 0.5 ? '#3E4C52' : '#0A5555',
-    accentLine: dim > 0.5 ? '#94A3B8' : '#38BDF8',
-    dotCol: dim > 0.5 ? '#94A3B8' : '#22C55E',
-    titleSize: 15,
-  });
-
-  // Top big counter panel
-  c.fillStyle = dim > 0.5 ? '#EFF2F4' : '#ECF7F8';
-  K.rr(c, 22, 58, w - 44, 128, 12);
-  c.fill();
-  c.strokeStyle = dim > 0.5 ? '#CBD5E1' : '#38BDF8';
-  c.lineWidth = 2.5;
-  K.rr(c, 22, 58, w - 44, 128, 12);
-  c.stroke();
-
-  if (dim > 0.5) {
-    c.fillStyle = '#64748B';
-    K.rr(c, 42, 80, w - 84, 52, 10);
-    c.fill();
-    K.txt(c, '2013 — SIGNED OUT', w / 2, 107, { size: 26, wt: 700, font: K.MONO, col: '#FFFDF9', align: 'center' });
-    K.txt(c, 'Global Messenger Service Retired', w / 2, 158, { size: 16, wt: 600, font: K.SANS, col: C.mute, align: 'center' });
-  } else {
-    const val = st.m || 12;
-    const label = val >= 330 ? '330M+ / MONTH (2009)' : `${val}M+ / MONTH`;
-    K.txt(c, 'MONTHLY ACTIVE USERS', 38, 86, { size: 14, wt: 600, font: K.MONO, col: C.mute, ls: 1.5 });
-    K.txt(c, label, 38, 134, { size: 26, wt: 700, font: K.MONO, col: '#0D6E6E' });
-  }
-
-  // Bar-chart floor labels (5 3D bars rise right above these x positions!)
-  c.fillStyle = '#FFFFFF';
-  K.rr(c, 22, 206, w - 44, 266, 12);
-  c.fill();
-  c.strokeStyle = C.line;
-  c.lineWidth = 2;
-  K.rr(c, 22, 206, w - 44, 266, 12);
-  c.stroke();
-
-  // Horizontal grid lines
-  c.strokeStyle = '#E6ECEE';
-  c.lineWidth = 1.5;
-  for (let g = 0; g < 4; g++) {
-    const gy = 248 + g * 48;
-    c.beginPath();
-    c.moveTo(40, gy);
-    c.lineTo(w - 40, gy);
-    c.stroke();
-  }
-
-  const yrs = ["'99", "'01", "'04", "'07", "'09"];
-  yrs.forEach((yr, i) => {
-    const bx = 66 + i * 70;
-    c.fillStyle = i === 4 ? '#38BDF8' : '#0D6E6E';
-    c.fillRect(bx - 16, 418, 32, 8);
-    K.txt(c, yr, bx, 446, { size: 16, wt: 600, font: K.MONO, col: i === 4 ? '#0D6E6E' : C.mute, align: 'center' });
-  });
-}
-
-function drawSkypeCard(c) {
-  const w = 360, h = 260;
-  K.winChrome(c, w, h, 'Microsoft · Acquisition', {
-    bar: '#0EA5E9',
-    barTop: '#0284C7',
-    accentLine: '#BAE6FD',
-    titleSize: 15,
-  });
-
-  // Clean geometric cloud-bubble mark (no trademark logo)
-  c.fillStyle = '#0EA5E9';
-  c.beginPath();
-  c.arc(68, 108, 28, 0, Math.PI * 2);
-  c.fill();
-  c.beginPath();
-  c.arc(46, 94, 14, 0, Math.PI * 2);
-  c.fill();
-  c.beginPath();
-  c.arc(90, 122, 14, 0, Math.PI * 2);
-  c.fill();
-  K.txt(c, 'S', 68, 110, { size: 28, wt: 800, font: K.SANS, col: '#FFFDF9', align: 'center' });
-
-  K.txt(c, 'ACQUISITION', 112, 86, { size: 14, wt: 600, font: K.MONO, col: C.mute, ls: 2 });
-  K.txt(c, '2011: SKYPE — $8.5B', 112, 122, { size: 19, wt: 700, font: K.MONO, col: C.ink });
-
-  c.fillStyle = '#F0F9FF';
-  K.rr(c, 22, 164, w - 44, 72, 10);
-  c.fill();
-  c.strokeStyle = '#BAE6FD';
-  c.lineWidth = 2;
-  K.rr(c, 22, 164, w - 44, 72, 10);
-  c.stroke();
-  K.txt(c, 'Voice & video consolidation', 40, 192, { size: 16, wt: 700, font: K.SANS, col: '#0369A1' });
-  K.txt(c, 'Messenger migration announced', 40, 216, { size: 14, wt: 500, font: K.SANS, col: C.mute });
-}
-
-// ── Build Full Scene ──
 export function build(ctx) {
-  const { world, ev } = ctx;
-  const scene = world.scene;
+  const { world, ev } = ctx, scene = world.scene;
   ctx.fx = { flash: 0 };
+  const mat = (col, r = .5, extra = {}) => new THREE.MeshStandardMaterial({ color: col, roughness: r, ...extra });
 
-  const mat = (col, r = 0.5, extra = {}) => new THREE.MeshStandardMaterial({ color: col, roughness: r, ...extra });
+  // cards
+  const cv = {}, cd = {}, state = {};
+  const mk = (n, draw, init, thick) => { const d = CARDS[n], [c, x] = K.canvas(d.w * 1000, d.h * 1000, 3.4); cv[n] = x; draw(x, init); state[n] = JSON.stringify(init); const g = card(world, c, d.w, d.h, thick); g.position.copy(d.c); g.rotation.y = d.yaw; scene.add(g); cd[n] = g; };
+  const re = (n, draw, st) => { const k = JSON.stringify(st); if (k === state[n]) return; state[n] = k; draw(cv[n], st); cd[n].userData.redraw(); };
+  const PH = .009;
+  mk('chatWin', drawChat, { status: 'online', nudge: 0, blink: 0 }, PH);
+  mk('icq', drawIcq, {}, PH); mk('aim', drawAim, {}, PH); mk('msn', drawMsn, { stamp: 0 }, PH);
+  mk('hotmail', drawHotmail, { glow: 0 }, PH); mk('contacts', drawContacts, { dots: 0 }, PH);
+  mk('counter', drawCounter, { count: 0 }, PH); mk('skype', drawSkype, {}, PH);
 
-  // 1. Cards
-  const cv = {};
-  const cd = {};
-  const state = {};
-  const mk = (n, draw, init, thick = 0.006) => {
-    const d = CARDS[n];
-    const [c, x] = K.canvas(d.w * 1000, d.h * 1000, 3.2);
-    cv[n] = x;
-    draw(x, init);
-    state[n] = JSON.stringify(init);
-    const g = card(world, c, d.w, d.h, thick);
-    g.position.copy(d.c);
-    g.rotation.y = d.yaw;
-    scene.add(g);
-    cd[n] = g;
-  };
-  const re = (n, draw, st) => {
-    const k = JSON.stringify(st);
-    if (k === state[n]) return;
-    state[n] = k;
-    draw(cv[n], st);
-    cd[n].userData.redraw();
-  };
-
-  mk('chatMain', drawChatMain, { nudged: 0, btnDown: 0, caret: 1, promptHint: 0 }, 0.006);
-  mk('icqCard', drawICQ, {}, 0.006);
-  mk('aimCard', drawAIM, {}, 0.006);
-  mk('msnCard', drawMSNCard, { stamp: 0, hotmailDocked: 0, dotsLit: 0 }, 0.006);
-  mk('hotmail', drawHotmail, {}, 0.006);
-  mk('nudgeCard', drawNudgeCard, { buzz: 0, flipP: 0, offline: 0 }, 0.006);
-  mk('scaleCard', drawScaleCard, { m: 12, signedOut: 0 }, 0.006);
-  mk('skypeCard', drawSkypeCard, {}, 0.006);
-
-  // 2. Soft Warm Afternoon Window Light & Mullion Shadows across the desk
+  // desk props (edges of the mat, out of the route's way): a pen, a sticky-note pad, a mug, earbuds
   {
-    const [c, x] = K.canvas(512, 512, 1);
-    x.filter = 'blur(22px)';
-    x.fillStyle = 'rgba(255, 241, 214, 0.95)';
-    for (const [a, b] of [[44, 44], [268, 44], [44, 268], [268, 268]]) x.fillRect(a, b, 200, 200);
-    x.filter = 'none';
-    const lm = new THREE.MeshBasicMaterial({
-      map: world.tex(c),
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.24,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      fog: false,
-    });
-    for (const [px, pz, s, r] of [[0.0, 1.05, 1.35, 0.42], [-0.1, -0.45, 1.55, 0.42]]) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s * 0.9), lm);
-      m.rotation.set(-Math.PI / 2, 0, r);
-      m.position.set(px, 0.0003, pz);
-      m.renderOrder = 1;
-      scene.add(m);
-    }
-
-    // Soft afternoon window-mullion shadow bars on the paper mat
-    const [mc, mx] = K.canvas(512, 512, 1);
-    mx.filter = 'blur(18px)';
-    mx.fillStyle = 'rgba(38, 54, 62, 0.13)';
-    mx.fillRect(236, 0, 42, 512);
-    mx.fillRect(0, 236, 512, 42);
-    mx.filter = 'none';
-    const sm = new THREE.MeshBasicMaterial({
-      map: world.tex(mc),
-      transparent: true,
-      opacity: 0.85,
-      depthWrite: false,
-      fog: false,
-    });
-    for (const [px, pz, s, r] of [[0.04, 1.08, 1.3, 0.42], [-0.08, -0.42, 1.5, 0.42]]) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), sm);
-      m.rotation.set(-Math.PI / 2, 0, r);
-      m.position.set(px, 0.00035, pz);
-      m.renderOrder = 1;
-      scene.add(m);
-    }
+    const pen = new THREE.Group(); const body = new THREE.Mesh(new THREE.CylinderGeometry(.0065, .0065, .15, 20), mat('#2a3042', .35)); body.rotation.z = Math.PI / 2; pen.add(body);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(.0065, .02, 20), mat('#c9ccd4', .3, { metalness: .6 })); tip.rotation.z = -Math.PI / 2; tip.position.x = .085; pen.add(tip);
+    pen.position.set(-.48, .0065, -1.25); pen.rotation.y = .7; pen.traverse(o => o.castShadow = true); scene.add(pen);
+    for (let i = 0; i < 4; i++) { const n = new THREE.Mesh(rbox(.11, .0016, .11, .002), mat(i === 3 ? '#f4d27a' : '#f2c14e', .85)); n.position.set(.46, .0008 + i * .0016, -1.22); n.rotation.y = .25 + i * .03; n.castShadow = n.receiveShadow = true; scene.add(n); }
+    const mug = new THREE.Group(); const cup = new THREE.Mesh(new THREE.CylinderGeometry(.052, .048, .1, 40, 1, true), mat('#f3efe7', .45, { side: THREE.DoubleSide })); cup.position.y = .05; mug.add(cup);
+    const bottom = new THREE.Mesh(new THREE.CircleGeometry(.048, 40), mat('#f3efe7', .45)); bottom.rotation.x = -Math.PI / 2; bottom.position.y = .002; mug.add(bottom);
+    const coffee = new THREE.Mesh(new THREE.CircleGeometry(.049, 40), mat('#6b4a32', .25)); coffee.rotation.x = -Math.PI / 2; coffee.position.y = .085; mug.add(coffee);
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(.026, .007, 12, 24, Math.PI), mat('#f3efe7', .45)); handle.rotation.z = -Math.PI / 2; handle.position.set(.052, .05, 0); mug.add(handle);
+    mug.position.set(.44, 0, 1.24); mug.rotation.y = 2.4; mug.traverse(o => o.castShadow = o.receiveShadow = true); scene.add(mug);
+    const bud = x => { const g = new THREE.Group(); const head = new THREE.Mesh(new THREE.SphereGeometry(.012, 20, 14), mat('#fbfbfb', .3)); head.scale.set(1, .8, 1); head.position.y = .01; g.add(head);
+      const stem = new THREE.Mesh(new THREE.CapsuleGeometry(.0045, .03, 6, 12), mat('#fbfbfb', .3)); stem.rotation.z = Math.PI / 2; stem.position.set(.022, .006, 0); g.add(stem); g.position.copy(x); g.traverse(o => o.castShadow = true); scene.add(g); return g; };
+    const b1 = bud(V(-.46, 0, 1.18)), b2 = bud(V(-.4, 0, 1.26)); b1.rotation.y = .6; b2.rotation.y = 2.2;
+    const wire = new THREE.CatmullRomCurve3([V(-.46, .004, 1.18), V(-.38, .003, 1.12), V(-.32, .003, 1.2), V(-.38, .003, 1.3), V(-.4, .004, 1.26)]);
+    const wm = new THREE.Mesh(new THREE.TubeGeometry(wire, 60, .0018, 6), mat('#fbfbfb', .35)); wm.castShadow = true; scene.add(wm);
   }
 
-  // 3. Tactile Desk Edge Props (depth layers around perimeter, clear of hero cards)
-  {
-    // Ceramic mug (warm cream + coffee)
-    const mug = new THREE.Group();
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.046, 0.096, 32, 1, true), mat('#F5EFE4', 0.45, { side: THREE.DoubleSide }));
-    cup.position.y = 0.048;
-    mug.add(cup);
-    const bot = new THREE.Mesh(new THREE.CircleGeometry(0.046, 32), mat('#F5EFE4', 0.45));
-    bot.rotation.x = -Math.PI / 2;
-    bot.position.y = 0.002;
-    mug.add(bot);
-    const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.047, 32), mat('#6E4930', 0.25));
-    coffee.rotation.x = -Math.PI / 2;
-    coffee.position.y = 0.082;
-    mug.add(coffee);
-    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.0065, 10, 20, Math.PI), mat('#F5EFE4', 0.45));
-    handle.rotation.z = -Math.PI / 2;
-    handle.position.set(0.05, 0.048, 0);
-    mug.add(handle);
-    mug.position.set(0.84, 0, -0.58);
-    mug.rotation.y = 2.3;
-    mug.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
-    scene.add(mug);
+  // soft window light on the desk (warm, additive, under the cards)
+  { const [c, x] = K.canvas(512, 512, 1); x.filter = 'blur(26px)'; x.fillStyle = 'rgba(255,236,205,1)';
+    for (const [a, b] of [[60, 60], [270, 60], [60, 270], [270, 270]]) x.fillRect(a, b, 180, 180); x.filter = 'none';
+    const lm = new THREE.MeshBasicMaterial({ map: world.tex(c), transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+    for (const [px, pz, s, r] of [[-.1, -.6, 1.0, .5], [.15, .7, .9, .5]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s * .8), lm); m.rotation.set(-Math.PI / 2, 0, r); m.position.set(px, .0003, pz); m.renderOrder = 1; scene.add(m); } }
 
-    // Sticky note pad
-    for (let i = 0; i < 4; i++) {
-      const note = new THREE.Mesh(rbox(0.11, 0.0018, 0.11, 0.002), mat(i === 3 ? '#FDE68A' : '#FCD34D', 0.85));
-      note.position.set(-0.98, 0.0009 + i * 0.0018, -0.62);
-      note.rotation.y = 0.22 + i * 0.04;
-      note.castShadow = note.receiveShadow = true;
-      scene.add(note);
-    }
+  // the route: teal dots down the desk through the stops
+  const ROUTE = [at('chatWin', 200, 470, 0), at('icq', 150, 110, 0), at('aim', 150, 110, 0), at('msn', 200, 150, 0), at('hotmail', 130, 90, 0), at('contacts', 240, 170, 0), at('counter', 230, 140, 0), at('skype', 210, 130, 0)];
+  const route = new THREE.CatmullRomCurve3(ROUTE.map(p => V(p.x, .0016, p.z)));
+  const NR = 90, rp = [...Array(NR)].map((_, k) => route.getPointAt((k + .5) / NR));
+  const under = (x, z, pad = .012) => Object.values(CARDS).some(d => { const q = V(x - d.c.x, 0, z - d.c.z).applyAxisAngle(YAX, -d.yaw); return Math.abs(q.x) < d.w / 2 + pad && Math.abs(q.z) < d.h / 2 + pad; });
+  const routeIdx = rp.map((p, k) => under(p.x, p.z) ? -1 : k).filter(k => k >= 0);
+  const dotGeo = new THREE.CylinderGeometry(.0068, .0068, .0026, 18);
+  const routeMesh = new THREE.InstancedMesh(dotGeo, new THREE.MeshStandardMaterial({ color: C.accent, roughness: .45, emissive: C.accent, emissiveIntensity: 0 }), routeIdx.length); routeMesh.castShadow = true; scene.add(routeMesh);
+  const envTrail = new THREE.InstancedMesh(new THREE.SphereGeometry(.0055, 12, 8), new THREE.MeshStandardMaterial({ color: C.amber, roughness: .4, emissive: C.amber, emissiveIntensity: .25 }), 24); scene.add(envTrail);
 
-    // Retro 3.5" floppy disk slab
-    const floppy = new THREE.Group();
-    const flBody = new THREE.Mesh(rbox(0.095, 0.004, 0.098, 0.002), mat('#1F3A40', 0.55));
-    flBody.position.y = 0.002;
-    const flMetal = new THREE.Mesh(rbox(0.052, 0.0015, 0.032, 0.001), mat('#CBD5E1', 0.3, { metalness: 0.7 }));
-    flMetal.position.set(0.008, 0.0042, -0.031);
-    const flLabel = new THREE.Mesh(rbox(0.068, 0.001, 0.046, 0.001), mat('#FFFDF9', 0.85));
-    flLabel.position.set(0, 0.0041, 0.02);
-    floppy.add(flBody, flMetal, flLabel);
-    floppy.position.set(0.56, 0, 0.78);
-    floppy.rotation.y = -0.35;
-    floppy.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
-    scene.add(floppy);
+  // impact rings: a thin teal ring spreads over the paper from the chat window (nudge) and the Skype card (sign-out)
+  const RIP = [{ t: T.click, x: CARDS.chatWin.c.x, z: CARDS.chatWin.c.z, amp: .012, speed: .7 }, { t: T.buzz1, x: CARDS.chatWin.c.x, z: CARDS.chatWin.c.z, amp: .014, speed: .8 }, { t: T.buzz2, x: CARDS.chatWin.c.x, z: CARDS.chatWin.c.z, amp: .014, speed: .8 }];
+  const rings = RIP.map(r => { const m = new THREE.Mesh(new THREE.RingGeometry(.97, 1, 96), new THREE.MeshBasicMaterial({ color: C.accent, transparent: true, depthWrite: false, fog: false })); m.rotation.x = -Math.PI / 2; m.position.set(r.x, .0006, r.z); m.renderOrder = 2; scene.add(m); return { m, r }; });
 
-    // Silver/teal click pen
-    const pen = new THREE.Group();
-    const pb = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.145, 18), mat('#0D6E6E', 0.35));
-    pb.rotation.z = Math.PI / 2;
-    const pt = new THREE.Mesh(new THREE.ConeGeometry(0.006, 0.02, 18), mat('#CBD5E1', 0.3, { metalness: 0.6 }));
-    pt.rotation.z = -Math.PI / 2;
-    pt.position.x = 0.082;
-    pen.add(pb, pt);
-    pen.position.set(-0.56, 0.006, 0.84);
-    pen.rotation.y = 0.55;
-    pen.traverse(o => { o.castShadow = true; });
-    scene.add(pen);
-  }
+  // camera-facing pills: the hook title (two lines), the 2004 badge, the 2013 sign-out, the closing question
+  const mkPill = (text, o) => { const m = pill(world, text, o); m.renderOrder = 3; m.castShadow = false; return m; };
+  const title1 = mkPill('THE NUDGE THAT', { h: .042, size: 44, font: K.SANS, wt: 800 });
+  const title2 = mkPill('SHOOK A GENERATION', { h: .042, size: 44, font: K.SANS, wt: 800 });
+  const badge = mkPill('2004 — NUDGE ADDED', { h: .036, size: 40, font: K.SANS, wt: 800 });
+  const signout = mkPill('2013 — SIGNED OUT', { h: .036, size: 40, bg: C.ink, font: K.SANS, wt: 800 });
+  const question = mkPill('What was your MSN display name?', { h: .034, size: 36, font: K.SANS, wt: 800 });
+  const titlePos = V(0, .17, -1.02), titlePos2 = V(0, .115, -1.02);
+  const badgePos = V(0, .07, -.78), signoutPos = V(.2, .08, 1.08), questionPos = V(0, .03, -.80);
 
-  // 4. Dotted Teal Route & Sky-Blue Hotmail Bridge
-  const ROUTE_PTS = [
-    at('chatMain', 190, 20, 0),
-    V(-0.38, 0, 0.55),
-    at('icqCard', 165, 360, 0),
-    at('aimCard', 240, 10, 0),
-    V(-0.18, 0, -0.22),
-    at('msnCard', 20, 260, 0),
-    at('msnCard', 380, 40, 0),
-    at('nudgeCard', 190, 460, 0),
-    at('nudgeCard', 20, 200, 0),
-    at('scaleCard', 400, 200, 0),
-    at('scaleCard', 210, 480, 0),
-    V(-0.22, 0, 0.34),
-    at('chatMain', 60, 120, 0),
-  ];
-  const route = new THREE.CatmullRomCurve3(ROUTE_PTS.map(p => V(p.x, 0.0016, p.z)));
-  const NR = 140;
-  const rp = [...Array(NR)].map((_, k) => route.getPointAt((k + 0.5) / NR));
-  const underCard = (x, z, pad = 0.014) =>
-    Object.entries(CARDS).some(([name, d]) => {
-      if (name === 'skypeCard') return false;
-      const q = V(x - d.c.x, 0, z - d.c.z).applyAxisAngle(YAX, -d.yaw);
-      return Math.abs(q.x) < d.w / 2 + pad && Math.abs(q.z) < d.h / 2 + pad;
-    });
-  const routeIdx = rp.map((p, k) => (underCard(p.x, p.z) ? -1 : k)).filter(k => k >= 0);
-  const routeMesh = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(0.006, 0.006, 0.0024, 14),
-    new THREE.MeshStandardMaterial({ color: C.accent, roughness: 0.45, emissive: C.accent, emissiveIntensity: 0 }),
-    routeIdx.length
-  );
-  routeMesh.castShadow = true;
-  scene.add(routeMesh);
+  // cast: the cursor hero and the Hotmail envelope
+  const cursor = makeMonster(toArt(CURSOR, { W: '#ffffff', K: '#333333' }), .009, 'cursor', .9);
+  const envelope = makeMonster(toArt(ENVELOPE, { A: '#d98a1f', Y: '#f5b942', W: '#fff8e7' }), .008, 'envelope', .9);
+  scene.add(cursor.root, envelope.root);
 
-  // Hotmail sky-blue dotted link bridge + flying trail spheres
-  const hmBridgePts = [...Array(12)].map((_, k) =>
-    at('hotmail', 20, 120, 0.002).lerp(at('msnCard', 380, 90, 0.002), (k + 0.5) / 12)
-  );
-  const hmBridge = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(0.0065, 0.0065, 0.0026, 14),
-    new THREE.MeshStandardMaterial({ color: C.sky, roughness: 0.35, emissive: C.sky, emissiveIntensity: 0.35 }),
-    hmBridgePts.length
-  );
-  scene.add(hmBridge);
-
-  const envTrail = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.0055, 10, 8),
-    new THREE.MeshStandardMaterial({ color: C.amber, roughness: 0.35, emissive: C.sky, emissiveIntensity: 0.25 }),
-    20
-  );
-  scene.add(envTrail);
-
-  // 5. Voxel Cast & 3D UI Elements
-  const cursor = makeMonster(toArt(CURSOR_ART, CURSOR_PAL), 0.0056, 'cursor', 0.55);
-  const buddy = makeMonster(toArt(BUDDY_ART, BUDDY_PAL), 0.0056, 'buddy', 0.78);
-  const envVox = makeMonster(toArt(ENV_ART, ENV_PAL), 0.0055, 'env', 0.9);
-  scene.add(cursor.root, buddy.root, envVox.root);
-
-  // 7 real 3D green voxel status dots on msnCard
-  const dot3d = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(0.0082, 0.0082, 0.006, 16),
-    new THREE.MeshStandardMaterial({ color: C.green, roughness: 0.35, emissive: C.green, emissiveIntensity: 0.22 }),
-    7
-  );
-  dot3d.castShadow = true;
-  scene.add(dot3d);
-
-  // 5 extruded 3D milestone bars on scaleCard (UI rises native move!)
-  const barCols = ['#0D6E6E', '#0D6E6E', '#0E8A8A', '#0EA5E9', '#38BDF8'];
-  const barHeights = [0.022, 0.044, 0.072, 0.112, 0.165];
-  const bars3d = barCols.map(col => {
-    const m = new THREE.Mesh(
-      rbox(0.032, 1.0, 0.032, 0.004),
-      new THREE.MeshStandardMaterial({ color: col, roughness: 0.4, emissive: col, emissiveIntensity: 0.08 })
-    );
-    m.castShadow = true;
-    m.receiveShadow = true;
-    scene.add(m);
-    return m;
-  });
-
-  // Sky-blue user data cubes streaming into the 2009 peak
-  const PK = 12;
-  const userCubes = new THREE.InstancedMesh(
-    rbox(0.014, 0.014, 0.014, 0.003),
-    new THREE.MeshStandardMaterial({ color: C.sky, roughness: 0.35, emissive: C.sky, emissiveIntensity: 0.25 }),
-    PK
-  );
-  userCubes.castShadow = true;
-  scene.add(userCubes);
-
-  // 6. Camera-facing Pill Badges (castShadow = false!)
-  const badge2004 = pill(world, '2004 — NUDGE ADDED', { h: 0.034, size: 42, bg: C.accent, fg: '#FFFDF9' });
-
-  // 7. 3D Vibration Motion-Line Arcs & Expanding Teal Impact Rings
-  const vibMain = [-1, 1].flatMap(sd =>
-    [0, 1].map(n => {
-      const m = new THREE.Mesh(
-        new THREE.TorusGeometry(0.038 + n * 0.022, 0.004, 8, 22, 1.25),
-        mat(n === 0 ? C.accent : C.sky, 0.35)
-      );
-      m.rotation.set(-Math.PI / 2, 0, sd > 0 ? -0.62 : Math.PI - 0.62);
-      scene.add(m);
-      return { m, sd, n };
-    })
-  );
-  const vibNudge = [-1, 1].flatMap(sd =>
-    [0, 1].map(n => {
-      const m = new THREE.Mesh(
-        new THREE.TorusGeometry(0.036 + n * 0.02, 0.0038, 8, 22, 1.25),
-        mat(n === 0 ? C.accent : C.sky, 0.35)
-      );
-      m.rotation.set(-Math.PI / 2, 0, sd > 0 ? -0.62 : Math.PI - 0.62);
-      scene.add(m);
-      return { m, sd, n };
-    })
-  );
-
-  const RIPS = [
-    { t: T.click, pos: CARDS.chatMain.c, col: C.accent },
-    { t: T.stamp1999, pos: CARDS.msnCard.c, col: C.accent },
-    { t: T.hotmailDock, pos: at('msnCard', 110, 90, 0), col: C.sky },
-    { t: T.dblBuzz1, pos: CARDS.nudgeCard.c, col: C.accent },
-    { t: T.dblBuzz2, pos: CARDS.nudgeCard.c, col: C.sky },
-    { t: T.skypeSlam, pos: CARDS.skypeCard.c, col: C.skype },
-  ];
-  const rings = RIPS.map(r => {
-    const m = new THREE.Mesh(
-      new THREE.RingGeometry(0.96, 1.0, 72),
-      new THREE.MeshBasicMaterial({ color: r.col, transparent: true, depthWrite: false, fog: false })
-    );
-    m.rotation.x = -Math.PI / 2;
-    m.position.set(r.pos.x, 0.0007, r.pos.z);
-    m.renderOrder = 2;
-    scene.add(m);
-    return { m, r };
-  });
-
-  // 8. Register all Readable On-Screen Texts for readcheck.mjs & subcheck.mjs
-  const uv = (n, u0, v0, u1, v1, y = TOP) => () => [
-    at(n, u0, v0, y),
-    at(n, u1, v0, y),
-    at(n, u0, v1, y),
-    at(n, u1, v1, y),
-  ];
-  const pillBox = m => () => {
-    m.updateMatrixWorld();
-    const hw = m.w / 2;
-    const hh = m.geometry.parameters.height / 2;
-    return [[-hw, -hh], [hw, -hh], [-hw, hh], [hw, hh]].map(([x, y]) => V(x, y, 0).applyMatrix4(m.matrixWorld));
+  // places
+  const PL = {
+    nudgeBtn: at('chatWin', 336, 349, PH + .005), inputPos: at('chatWin', 60, 406, PH + .005),
+    icqPos: at('icq', 150, 110, PH), aimPos: at('aim', 150, 110, PH), msnPos: at('msn', 340, 60, PH),
+    hotmailPos: at('hotmail', 230, 30, PH), contactsPos: at('contacts', 240, 170, PH),
+    counterPos: at('counter', 410, 50, PH), skypePos: at('skype', 360, 50, PH),
+    envFrom: at('msn', 200, 150, .06), envTo: at('contacts', 400, 60, PH + .04),
   };
+  const cursorHops = [
+    { t0: 3.2, t1: 3.7, from: PL.nudgeBtn, to: PL.icqPos, h: .08 },
+    { t0: 5.0, t1: 5.5, from: PL.icqPos, to: PL.aimPos, h: .08 },
+    { t0: 6.8, t1: 7.3, from: PL.aimPos, to: PL.msnPos, h: .08 },
+    { t0: 8.6, t1: 9.1, from: PL.msnPos, to: PL.hotmailPos, h: .08 },
+    { t0: 10.2, t1: 10.7, from: PL.hotmailPos, to: PL.contactsPos, h: .08 },
+    { t0: 12.2, t1: 12.8, from: PL.contactsPos, to: PL.nudgeBtn, h: .25 },
+    { t0: 18.8, t1: 19.4, from: PL.nudgeBtn, to: PL.counterPos, h: .25 },
+    { t0: 21.6, t1: 22.2, from: PL.counterPos, to: PL.skypePos, h: .2 },
+    { t0: 25.8, t1: 26.4, from: PL.skypePos, to: PL.inputPos, h: .25 },
+  ];
 
+  // vibration marks either side of the chat window during the shakes
+  const vib = [-1, 1].flatMap(sd => [0, 1].map(n => { const m = new THREE.Mesh(new THREE.TorusGeometry(.05 + n * .025, .0035, 8, 24, 1.2), mat(C.accent, .4)); m.rotation.set(-Math.PI / 2, 0, sd > 0 ? -.6 : Math.PI - .6); m.position.copy(at('chatWin', sd > 0 ? 420 : -20, 240, .01)); scene.add(m); return { m, sd, n }; }));
+
+  // ── text in the world meant to be read: [id, text, t0, t1, corners()] ──
+  const uv = (n, u0, v0, u1, v1, y = TOP) => () => [at(n, u0, v0, y), at(n, u1, v0, y), at(n, u0, v1, y), at(n, u1, v1, y)];
+  const pillBox = m => () => { m.updateMatrixWorld(); const hw = m.w / 2, hh = m.geometry.parameters.height / 2; return [[-hw, -hh], [hw, -hh], [-hw, hh], [hw, hh]].map(([x, y]) => V(x, y, 0).applyMatrix4(m.matrixWorld)); };
   ctx.read = [
-    ['icq-1996', 'ICQ 1996', 3.7, 6.35, uv('icqCard', 100, 78, 280, 128)],
-    ['aim-1997', 'AIM 1997', 3.8, 6.55, uv('aimCard', 95, 76, 275, 126)],
-    ['msn-1999', '22 JULY 1999', 7.05, 12.15, uv('msnCard', 208, 60, 404, 120)],
-    ['badge-2004', '2004 — NUDGE ADDED', T.badge2004 + 0.2, 17.35, pillBox(badge2004)],
-    ['status-on', 'Online', 12.85, T.statusFlip + 0.05, uv('nudgeCard', 142, 60, 260, 102)],
-    ['status-off', 'Appear Offline', T.statusFlip + 0.2, 17.70, uv('nudgeCard', 142, 60, 336, 102)],
-    ['peak-2009', '330M+ / MONTH (2009)', T.counter1 + 0.05, 22.65, uv('scaleCard', 30, 108, 390, 162)],
-    ['skype-2011', '2011: SKYPE — $8.5B', T.skypeSlam + 0.1, 24.7, uv('skypeCard', 108, 98, 344, 146, 0.013)],
-    ['signout-2013', '2013 — SIGNED OUT', T.signedOut + 0.15, 25.95, uv('scaleCard', 44, 80, 376, 134)],
+    ['title', 'THE NUDGE THAT SHOOK A GENERATION', T.title[0], T.title[1], pillBox(title1)],
+    ['msn-date', '22 JULY 1999', T.msnStamp, 12.0, uv('msn', 72, 116, 328, 184, PH)],
+    ['badge', '2004 — NUDGE ADDED', T.badge, 17.0, pillBox(badge)],
+    ['counter', '330M+ PEOPLE A MONTH · 2009', T.counter[1], 21.4, uv('counter', 40, 96, 420, 240, PH)],
+    ['skype', '2011 $8.5B', T.skypeIn, 23.8, uv('skype', 20, 96, 300, 220, PH)],
+    ['signout', '2013 — SIGNED OUT', T.signout[0], T.signout[1], pillBox(signout)],
+    ['question', 'What was your MSN display name?', T.question[0], T.question[1], pillBox(question)],
   ];
 
-  // 9. Register Sound Events (window.EV)
-  ev.push(
-    { t: T.click, type: 'cursor_click' },
-    { t: T.nudgeShake1, type: 'nudge_buzz', amp: 1.0 },
-    { t: T.nudgeShake2, type: 'nudge_buzz', amp: 0.65 },
-    { t: T.stamp1999, type: 'stamp', k: 0 },
-    { t: T.hotmailFly, type: 'hotmail_fly' },
-    { t: T.hotmailDock, type: 'hotmail_dock' },
-    ...[0, 1, 2, 3, 4, 5, 6].map(k => ({ t: T.dotsStart + k * 0.22, type: 'online_chime', k })),
-    { t: T.buddyPop, type: 'buddy_pop' },
-    { t: T.badge2004, type: 'badge_snap' },
-    { t: T.dblBuzz1, type: 'nudge_buzz', amp: 0.9 },
-    { t: T.dblBuzz2, type: 'nudge_buzz', amp: 0.85 },
-    { t: T.statusFlip, type: 'status_flip' },
-    ...[...Array(9)].map((_, k) => ({ t: T.counter0 + k * 0.19, type: 'counter_tick', k })),
-    { t: T.counter1, type: 'peak_chime' },
-    { t: T.skypeSlam, type: 'skype_slam' },
-    { t: T.signedOutTone, type: 'logoff_tone' },
-    { t: T.signedOut + 0.2, type: 'buddy_sleep' },
-    { t: 29.65, type: 'loop_settle' }
-  );
+  // ── sound events ──
+  ev.push({ t: T.click, type: 'nudge' }, { t: T.click + .02, type: 'shake' },
+    ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ t: T.route[0] + i * .85, type: 'dot', k: i })),
+    { t: T.msnStamp, type: 'stamp' }, { t: T.envFly[0], type: 'fly' }, ...T.envTaps.map(t => ({ t, type: 'tap' })),
+    ...T.dots.map((t, i) => ({ t, type: 'chime', k: i })),
+    { t: T.badge, type: 'badge', k: 0 }, { t: T.buzz1, type: 'nudge' }, { t: T.buzz1 + .02, type: 'shake' },
+    { t: T.buzz2, type: 'nudge' }, { t: T.buzz2 + .02, type: 'shake' }, { t: T.statusFlip, type: 'flip' },
+    ...[...Array(12)].map((_, i) => ({ t: T.counter[0] + i * .18, type: 'tick', k: i })),
+    { t: T.counter[1], type: 'badge', k: 1 }, { t: T.skypeIn, type: 'badge', k: 2 },
+    { t: T.logoff, type: 'logoff' }, { t: T.question[0], type: 'badge', k: 3 });
+  for (const h of cursorHops) ev.push({ t: h.t0, type: 'hop' }, { t: h.t1, type: 'land', v: .5 });
 
-  // 10. Camera Subjects
+  // subjects for the camera
   Object.assign(ctx.subj, {
-    chatMain: () => CARDS.chatMain.c.clone().add(V(0, 0.02, 0)),
-    icqAim: () => CARDS.icqCard.c.clone().lerp(CARDS.aimCard.c, 0.5).add(V(0, 0.02, 0.04)),
-    msnPair: () => CARDS.msnCard.c.clone().lerp(CARDS.hotmail.c, 0.34).add(V(0, 0.02, 0.02)),
-    msnCard: () => CARDS.msnCard.c.clone().add(V(0, 0.02, 0.045)),
-    nudgeCard: () => CARDS.nudgeCard.c.clone().add(V(0, 0.02, 0.04)),
-    scaleCard: () => CARDS.scaleCard.c.clone().add(V(0, 0.03, 0.02)),
-    skypeFocus: () => CARDS.scaleCard.c.clone().lerp(CARDS.skypeCard.c, 0.35).add(V(0, 0.03, 0)),
+    chat: () => CARDS.chatWin.c.clone().setY(.02), icq: () => CARDS.icq.c.clone().setY(.02), aim: () => CARDS.aim.c.clone().setY(.02),
+    msn: () => CARDS.msn.c.clone().setY(.02), hotmail: () => CARDS.hotmail.c.clone().setY(.02), contacts: () => CARDS.contacts.c.clone().setY(.02),
+    counter: () => CARDS.counter.c.clone().setY(.02), skype: () => CARDS.skype.c.clone().setY(.02),
+    cursor: () => cursor.root.position.clone().add(V(0, .03, 0)),
+    wide: () => V(0, 0, .1), final: () => CARDS.chatWin.c.clone().setY(.02),
   });
 
-  // ── Per-Frame Deterministic Update(t) ──
-  const m4 = new THREE.Matrix4();
-  const q = new THREE.Quaternion();
-
+  // ── per frame ──
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
   return t => {
-    // 1. chatMain (Beat 1 Nudge rattle + Beat 5 clean loop return)
-    {
-      const nudgeClick = t >= T.click && t < 0.25;
-      const nudged = t >= T.click && t < 3.4;
-      const inLoop = t >= T.loopStart && t < 29.75;
-      const caretOn = Math.floor(t * 2) % 2 === 0;
-      re('chatMain', drawChatMain, {
-        nudged: nudged ? 1 : 0,
-        btnDown: nudgeClick ? 1 : 0,
-        caret: caretOn ? 1 : 0,
-        promptHint: inLoop ? 1 : 0,
-      });
+    // chat window: status flips at 16.5; the Nudge button presses at the clicks; the input cursor blinks in the final hold
+    const nudge = (t > T.click - .05 && t < T.click + .25) || (t > T.badge && t < T.badge + .3) ? 1 : 0;
+    const blink = t >= T.question[0] ? (Math.floor(t / .53) % 2 === 0 ? 1 : 0) : 0;
+    re('chatWin', drawChat, { status: t >= T.statusFlip ? 'offline' : 'online', nudge, blink });
+    re('msn', drawMsn, { stamp: t >= T.msnStamp ? 1 : 0 });
+    re('hotmail', drawHotmail, { glow: t >= T.msnStamp ? Math.min(1, eo(seg(t, T.msnStamp, T.msnStamp + .8))) * (1 - ss(seg(t, T.envFly[0], T.envFly[0] + .4))) : 0 });
+    re('contacts', drawContacts, { dots: T.dots.filter(d => t >= d).length });
+    re('counter', drawCounter, { count: t < T.counter[0] ? 0 : t >= T.counter[1] ? 330 : Math.round(330 * eo(seg(t, T.counter[0], T.counter[1]))) });
 
-      // Violent Nudge screen rattle on Frame 1 + secondary shudder at 1.32s
-      let jx = 0, jz = 0, jyrot = 0;
-      for (const [ts, amp] of [[T.nudgeShake1, 0.016], [T.nudgeShake2, 0.008]]) {
-        const dt = t - ts;
-        if (dt > 0 && dt < 0.85) {
-          const env = Math.exp(-dt * 4.8);
-          jx += amp * Math.sin(dt * 96) * env;
-          jz += amp * 0.55 * Math.cos(dt * 82) * env;
-          jyrot += amp * 2.4 * Math.sin(dt * 90) * env;
-        }
-      }
-      cd.chatMain.position.set(CARDS.chatMain.c.x + jx, CARDS.chatMain.c.y, CARDS.chatMain.c.z + jz);
-      cd.chatMain.rotation.y = CARDS.chatMain.yaw + jyrot;
+    // route dots: drawn 3.0–10.0 as the camera passes, glowing in the final return
+    routeIdx.forEach((k, j) => {
+      const s = back(seg(t, T.route[0] + j / routeIdx.length * (T.route[1] - T.route[0]), T.route[0] + j / routeIdx.length * (T.route[1] - T.route[0]) + .15), 2);
+      m4.compose(rp[k], q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, s))); routeMesh.setMatrixAt(j, m4);
+    });
+    routeMesh.instanceMatrix.needsUpdate = true;
+    routeMesh.material.emissiveIntensity = t > 25.7 ? .45 : 0;
+
+    // pills: title (hook only), badge, sign-out fade, closing question (fades out at the loop point)
+    const show = (m, p, t0, t1, fadeOut = 0) => { const a = back(seg(t, t0, t0 + .25), 2.2) * (fadeOut ? 1 - ss(seg(t, t1 - fadeOut, t1)) : (t < t1 ? 1 : 0)); m.visible = t >= t0 && t < t1 && a > .01; m.scale.setScalar(Math.max(.001, a)); m.position.copy(p); m.face(ctx.camera); };
+    show(title1, titlePos, T.title[0], T.title[1]); show(title2, titlePos2, T.title[0], T.title[1]);
+    show(badge, badgePos, T.badge, 17.0);
+    show(signout, signoutPos, T.signout[0], T.signout[1], .5);
+    show(question, questionPos, T.question[0], T.question[1], .3);
+
+    // the chat window jolts on the nudge clicks and the double buzz
+    { let j = 0; for (const tr of [T.click, T.buzz1, T.buzz2]) { const d = t - tr; if (d > 0 && d < .35) j += .004 * Math.sin(d * 55) * (1 - d / .35); } cd.chatWin.position.x = CARDS.chatWin.c.x + j; }
+
+    // the cursor: clicks the Nudge button at Frame 1, then hops the route, and rests on the input box at the end
+    {
+      const h = hops(t, cursorHops, PL.nudgeBtn);
+      let sqPulse = 1;
+      for (const tc of [T.click, T.badge + .05]) { const d = t - tc; if (d > 0 && d < .25) sqPulse = 1 - .3 * Math.sin(Math.PI * d / .25); }
+      const wait = t > 0.6 && t < 3.2 ? beatBounce(t, .6, 3.1, .008) : t > 26.4 ? beatBounce(t, 26.5, 30, .006) : { y: 0, sq: 1 };
+      const pos = h.pos.clone(); pos.y += wait.y;
+      cursor.set({ pos, vis: true, e: 1, hinge: 1, sq: squash(t, h.lands, h.takeoffs, h.air) * wait.sq * sqPulse, yaw: .3 });
+      cursor.blink(false);
     }
-
-    // 2. 3D Voxel Cursor (clicks Nudge icon at t=0.03s, returns cleanly to exact t=0.00s hover pose at t=30.0s!)
+    // the envelope: rises from the MSN card, flies to the contacts card leaving a trail, taps twice, rests there
     {
-      const btnHover = at('chatMain', 324, 366, TOP + 0.020);
-      const btnPress = at('chatMain', 324, 366, TOP + 0.004);
-      const parkPos = at('chatMain', 352, 406, TOP + 0.022);
-
-      let pos = btnHover.clone();
-      let vis = true;
-      let sc = 1;
-
-      if (t < 0.22) {
-        const p = seg(t, 0.0, 0.04) * (1 - seg(t, 0.14, 0.22));
-        pos.lerp(btnPress, eo(p));
-      } else if (t < 2.9) {
-        const u = ss(seg(t, 0.22, 0.9));
-        pos = btnHover.clone().lerp(parkPos, u);
-        sc = 1 - ss(seg(t, 2.2, 2.8));
-      } else if (t < T.loopStart) {
-        vis = false;
-      } else {
-        const u = ss(seg(t, 27.6, 29.75));
-        pos = parkPos.clone().lerp(btnHover, u);
-        sc = ss(seg(t, 27.1, 27.8));
-      }
-      cursor.set({ pos, vis, scale: sc, hinge: 0.18, tiltX: 0, yaw: -0.12 });
-    }
-
-    // 3. msnCard & Hotmail bridge
-    {
-      const stampP = back(seg(t, T.stamp1999, T.stamp1999 + 0.26), 1.8);
-      const stampQ = Math.round(clamp(stampP, 0, 1.15) * 16) / 16;
-      let dotsLit = 0;
-      for (let k = 0; k < 7; k++) if (t >= T.dotsStart + k * 0.22) dotsLit = k + 1;
-      re('msnCard', drawMSNCard, {
-        stamp: stampQ,
-        hotmailDocked: t >= T.hotmailDock ? 1 : 0,
-        dotsLit,
-      });
-
-      // Hotmail bridge dots
-      hmBridgePts.forEach((p, k) => {
-        const on = back(seg(t, T.hotmailFly - 0.5 + k * 0.04, T.hotmailFly - 0.3 + k * 0.04), 1.8);
-        m4.compose(p, q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, on)));
-        hmBridge.setMatrixAt(k, m4);
-      });
-      hmBridge.instanceMatrix.needsUpdate = true;
-
-      // 3D Voxel Hotmail Envelope flying arc
-      const envStart = at('hotmail', 110, 140, TOP + 0.01);
-      const envEnd = at('msnCard', 110, 90, TOP + 0.015);
-      const f = seg(t, T.hotmailFly, T.hotmailDock);
-      const envP0 = pop(t, T.hotmailFly - 0.55, 0.35, 0.04);
-      let ePos = envStart.clone().lerp(envEnd, eio(f));
-      ePos.y += 0.16 * arc(f) + envP0.y;
-      const eShrink = 1 - ss(seg(t, T.hotmailDock + 0.05, T.hotmailDock + 0.35));
-      envVox.set({
-        pos: ePos,
-        vis: t >= T.hotmailFly - 0.55 && eShrink > 0.01,
-        e: envP0.e,
-        hinge: envP0.hinge,
-        sq: envP0.sq,
-        scale: eShrink,
-        tiltZ: f > 0 && f < 1 ? 0.25 * Math.sin(f * Math.PI) : 0,
-        yaw: 0.05,
-      });
-
-      for (let k = 0; k < 20; k++) {
-        const u = (k + 0.5) / 20;
-        const tp = envStart.clone().lerp(envEnd, eio(u));
-        tp.y += 0.16 * arc(u);
-        const on = t >= T.hotmailFly + u * (T.hotmailDock - T.hotmailFly) && t < T.hotmailDock + 0.9
-          ? 1 - ss(seg(t, T.hotmailDock + 0.4, T.hotmailDock + 0.9))
-          : 0;
-        m4.compose(tp, q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, on)));
-        envTrail.setMatrixAt(k, m4);
-      }
+      const f = seg(t, ...T.envFly);
+      let pos = PL.envFrom.clone().lerp(PL.envTo, eio(f)); pos.y += .22 * arc(f);
+      for (const tp of T.envTaps) { const d = t - tp; if (d > 0 && d < .2) pos.y -= .03 * Math.sin(Math.PI * d / .2); }
+      const popIn = pop(t, T.envFly[0], .4, .05);
+      envelope.set({ pos, vis: t >= T.envFly[0], e: popIn.e, hinge: popIn.hinge, sq: popIn.sq, yaw: .2 });
+      envelope.blink(false);
+      for (let k = 0; k < 24; k++) { const u = (k + .5) / 24, p = PL.envFrom.clone().lerp(PL.envTo, eio(u)); p.y += .22 * arc(u);
+        const on = t >= T.envFly[0] + u * .7 && t < T.envTaps[1] + 1.0 ? 1 - ss(seg(t, T.envTaps[1] + .6, T.envTaps[1] + 1.0)) : 0;
+        m4.compose(p, q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, on * (.6 + .4 * u)))); envTrail.setMatrixAt(k, m4); }
       envTrail.instanceMatrix.needsUpdate = true;
-
-      // 7 real 3D green voxel status dots popping up
-      for (let k = 0; k < 7; k++) {
-        const dt0 = T.dotsStart + k * 0.22;
-        const p = back(seg(t, dt0, dt0 + 0.22), 2.0);
-        const dp = at('msnCard', 40, 206 + k * 42, TOP + 0.003);
-        m4.compose(dp, q.identity(), V(1, 1 + 0.5 * p, 1).multiplyScalar(Math.max(1e-4, p)));
-        dot3d.setMatrixAt(k, m4);
-      }
-      dot3d.instanceMatrix.needsUpdate = true;
     }
-
-    // 4. nudgeCard (Beat 3: 2004 Nudge Added, double-buzz, Online -> Appear Offline)
-    {
-      const buzz = t >= T.dblBuzz2 ? 2 : t >= T.dblBuzz1 ? 1 : 0;
-      const flipP = Math.round(eio(seg(t, T.statusFlip, T.statusFlip + 0.42)) * 12) / 12;
-      re('nudgeCard', drawNudgeCard, { buzz, flipP, offline: flipP > 0.5 ? 1 : 0 });
-
-      let jx = 0, jz = 0;
-      for (const ts of [T.dblBuzz1, T.dblBuzz2]) {
-        const dt = t - ts;
-        if (dt > 0 && dt < 0.45) {
-          const env = Math.exp(-dt * 6.5);
-          jx += 0.014 * Math.sin(dt * 95) * env;
-          jz += 0.007 * Math.cos(dt * 84) * env;
-        }
-      }
-      cd.nudgeCard.position.set(CARDS.nudgeCard.c.x + jx, CARDS.nudgeCard.c.y, CARDS.nudgeCard.c.z + jz);
-
-      // Badge pill: "2004 — NUDGE ADDED"
-      const bp = back(seg(t, T.badge2004, T.badge2004 + 0.26), 2.0);
-      const bOut = 1 - ss(seg(t, 17.25, 17.55));
-      badge2004.visible = t >= T.badge2004 && bOut > 0.01;
-      badge2004.scale.setScalar(Math.max(0.001, bp * bOut));
-      badge2004.position.copy(at('nudgeCard', 190, -24, 0.025));
-      badge2004.face(ctx.camera);
-    }
-
-    // 5. scaleCard & skypeCard (Beat 4: 330M+, 3D rising bars, Skype $8.5B, Signed Out)
-    {
-      const pCount = eo(seg(t, T.counter0, T.counter1));
-      const mVal = Math.min(330, Math.round((12 + 318 * pCount) / 8) * 8);
-      const outP = ss(seg(t, T.signedOut, T.signedOut + 0.45));
-      re('scaleCard', drawScaleCard, {
-        m: pCount >= 1 ? 330 : mVal,
-        signedOut: outP > 0.5 ? 1 : 0,
-      });
-
-      // 5 extruded 3D bars rise out of scaleCard and sink smoothly before Skype card slams down
-      const fadeBars = 1 - 0.99 * ss(seg(t, T.skypeDrop - 0.15, T.skypeSlam - 0.03));
-      bars3d.forEach((m, i) => {
-        const grow = eo(seg(t, T.counter0 + i * 0.22, T.counter0 + i * 0.22 + 0.65));
-        const curH = Math.max(0.0015, barHeights[i] * grow * fadeBars);
-        const bp = at('scaleCard', 66 + i * 70, 405, TOP);
-        m.visible = grow > 0.01 && fadeBars > 0.04;
-        m.scale.set(1, curH, 1);
-        m.position.set(bp.x, TOP + curH / 2, bp.z);
-        m.rotation.y = CARDS.scaleCard.yaw;
-      });
-
-      // Sky-blue user cubes streaming along route into the 2009 peak
-      for (let k = 0; k < PK; k++) {
-        const c0 = T.counter0 + k * 0.14;
-        let cp = null;
-        let cs = 0;
-        if (t > c0 && t < c0 + 1.35) {
-          const u = seg(t, c0, c0 + 1.25);
-          const idx = Math.floor(lerp(routeIdx.length * 0.56, routeIdx.length * 0.76, u));
-          cp = rp[routeIdx[clamp(idx, 0, routeIdx.length - 1)]].clone();
-          cp.y += 0.012 + 0.024 * Math.abs(Math.sin(u * 14));
-          cs = Math.min(seg(t, c0, c0 + 0.12), 1 - seg(t, c0 + 1.1, c0 + 1.35));
-        }
-        m4.compose(cp || V(0, -1, 0), q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, cs)));
-        userCubes.setMatrixAt(k, m4);
-      }
-      userCubes.instanceMatrix.needsUpdate = true;
-
-      // Skype acquisition card drops at 21.65 -> slams at 21.95 -> glides aside at 24.45
-      const dropP = ei(seg(t, T.skypeDrop, T.skypeSlam));
-      const dAfter = t - T.skypeSlam;
-      const bounceY = dAfter > 0 && dAfter < 0.35 ? 0.012 * Math.sin((Math.PI * dAfter) / 0.35) * (1 - dAfter / 0.35) : 0;
-      const slideOut = ss(seg(t, T.skypeOut, T.skypeOut + 0.45));
-      cd.skypeCard.visible = t >= T.skypeDrop && slideOut < 0.99;
-      cd.skypeCard.position.set(
-        CARDS.skypeCard.c.x + slideOut * 0.55,
-        CARDS.skypeCard.c.y + (1 - dropP) * 0.42 + bounceY,
-        CARDS.skypeCard.c.z + slideOut * 0.18
-      );
-      const sScale = 1 - slideOut * 0.92;
-      cd.skypeCard.scale.setScalar(Math.max(0.01, sScale));
-    }
-
-    // 6. Voxel Buddy Mascot across Beats 2 -> 3 -> 4
-    {
-      let bPos = at('msnCard', 360, 380, TOP);
-      let vis = false;
-      let e = 1, hinge = 1, sq = 1, yaw = -0.15, tiltZ = 0, scale = 1;
-      let blink = (t % 2.2) < 0.12;
-
-      if (t >= T.buddyPop && t < 12.65) {
-        vis = true;
-        const P0 = pop(t, T.buddyPop, 0.4, 0.05);
-        const bb = beatBounce(t, T.buddyPop + 0.45, 12.6, 0.014);
-        bPos = at('msnCard', 360, 380, TOP).add(V(0, P0.y + bb.y, 0));
-        e = P0.e;
-        hinge = P0.hinge;
-        sq = P0.sq * bb.sq;
-        yaw = -0.18;
-      } else if (t >= 12.65 && t < 18.45) {
-        vis = true;
-        const pMove = ss(seg(t, 12.65, 13.0));
-        const p1 = at('msnCard', 360, 380, TOP);
-        const p2 = at('nudgeCard', 325, 360, TOP);
-        bPos = p1.lerp(p2, pMove);
-        bPos.y += 0.06 * arc(pMove);
-        const bb = beatBounce(t, 13.05, T.statusFlip, 0.011);
-        bPos.y += bb.y;
-        sq = bb.sq;
-        // Double-buzz squint & playful rattle
-        for (const ts of [T.dblBuzz1, T.dblBuzz2]) {
-          const dt = t - ts;
-          if (dt > 0 && dt < 0.4) {
-            tiltZ += 0.28 * Math.sin(dt * 42) * Math.exp(-dt * 5);
-            blink = true;
-          }
-        }
-        // Ducks playfully on Appear Offline
-        const duck = ss(seg(t, T.statusFlip + 0.1, T.statusFlip + 0.5));
-        sq *= 1 - 0.32 * duck;
-        yaw = -0.15 - 0.45 * duck;
-      } else if (t >= 18.45 && t < 26.8) {
-        vis = true;
-        const pMove = ss(seg(t, 18.45, 18.9));
-        const p2 = at('nudgeCard', 325, 360, TOP);
-        const p3 = at('scaleCard', 380, 245, TOP);
-        bPos = p2.lerp(p3, pMove);
-        bPos.y += 0.06 * arc(pMove);
-        // Gentle reverse pop when 2013 Signed Out triggers
-        const rev = ss(seg(t, T.signedOut + 0.15, T.signedOut + 0.8));
-        hinge = 1 - rev;
-        e = 1 - 0.85 * rev;
-        scale = 1 - ss(seg(t, 26.0, 26.7));
-        yaw = 0.12;
-      }
-
-      buddy.blink(blink);
-      buddy.set({ pos: bPos, vis, e, hinge, sq, yaw, tiltX: -0.36 * clamp(hinge), tiltZ, scale });
-    }
-
-    // 7. Route dots draw smoothly from Beat 2 onwards and dim gently in Beat 5
-    {
-      const loopFade = 1 - ss(seg(t, 26.2, 27.2));
-      routeIdx.forEach((k, j) => {
-        const appear = back(seg(t, 3.0 + (j / routeIdx.length) * 3.8, 3.2 + (j / routeIdx.length) * 3.8), 1.8);
-        const s = appear * loopFade;
-        m4.compose(rp[k], q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, s)));
-        routeMesh.setMatrixAt(j, m4);
-      });
-      routeMesh.instanceMatrix.needsUpdate = true;
-      routeMesh.material.emissiveIntensity =
-        0.35 * Math.max(0, 1 - Math.abs(t - (T.counter0 + T.counter1) / 2) / 1.4);
-    }
-
-    // 8. 3D Vibration Arcs (chatMain Beat 1 & nudgeCard Beat 3) + Expanding Impact Rings
-    vibMain.forEach(({ m, sd, n }) => {
-      const d = t - T.nudgeShake1 - n * 0.07;
-      const d2 = t - T.nudgeShake2 - n * 0.06;
-      const active = (d > 0 && d < 0.78) ? d : (d2 > 0 && d2 < 0.55) ? d2 : -1;
-      m.visible = active >= 0;
-      if (m.visible) {
-        m.scale.setScalar(0.85 + 0.65 * active);
-        m.position.copy(at('chatMain', sd > 0 ? 412 + active * 46 : -32 - active * 46, 200, 0.012));
-      }
-    });
-
-    vibNudge.forEach(({ m, sd, n }) => {
-      const d1 = t - T.dblBuzz1 - n * 0.05;
-      const d2 = t - T.dblBuzz2 - n * 0.05;
-      const active = (d1 > 0 && d1 < 0.45) ? d1 : (d2 > 0 && d2 < 0.5) ? d2 : -1;
-      m.visible = active >= 0;
-      if (m.visible) {
-        m.scale.setScalar(0.85 + 0.6 * active);
-        m.position.copy(at('nudgeCard', sd > 0 ? 412 + active * 40 : -32 - active * 40, 240, 0.012));
-      }
-    });
-
-    rings.forEach(({ m, r }) => {
-      const d = t - r.t;
-      const on = d > 0 && d < 0.95;
-      m.visible = on;
-      if (on) {
-        m.scale.setScalar(0.18 + d * 0.56);
-        m.material.opacity = 0.55 * (1 - d / 0.95);
-      }
-    });
+    // vibration marks beside the chat window during the shakes
+    vib.forEach(({ m, sd, n }) => { let on = false, d = 0;
+      for (const tr of [T.click, T.buzz1, T.buzz2]) { const dd = t - tr - n * .08; if (dd > 0 && dd < .9) { on = true; d = dd; } }
+      m.visible = on; if (on) { m.scale.setScalar(.8 + .5 * d); m.position.copy(at('chatWin', sd > 0 ? 420 + d * 40 : -20 - d * 40, 240, .01)); } });
+    // impact rings
+    rings.forEach(({ m, r }) => { const d = t - r.t, on = d > 0 && d < 1.1; m.visible = on; if (on) { const s = .2 + d * .55; m.scale.setScalar(s); m.material.opacity = .55 * (1 - d / 1.1); } });
   };
 }

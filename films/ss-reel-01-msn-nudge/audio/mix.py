@@ -1,121 +1,48 @@
-"""Master pre-mix for Silicon Sagas Reel 01 — MSN Nudge (48 kHz stereo, ~ -16 LUFS before mux.sh).
-Places Brian's 8 utterances at exact wav_t0 from vo/timeline.json, applies gentle speech compression,
-ducks music -16 dB under speech, keeps Frame-1 Nudge buzz punchy, and balances low-end energy.
-"""
-import json
-import os
-import re
-import subprocess
-import sys
-import tempfile
-import wave
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..'))
-LIB = os.environ.get('LIB') or os.path.abspath(os.path.join(ROOT, '../..'))
-sys.path.insert(0, os.path.join(LIB, 'core/audio'))
-
+"""Voice-over + music + foley → one stereo mix, 48 kHz, exactly the film's length, about −16 LUFS, true peak under −1.5 dBFS.
+The voice leads; the music ducks 16 dB under it and comes back up where nobody speaks; the foley sits under the voice. Usage: mix.py <score.wav> <sfx.wav> <out.wav> [sfx_gain_db]  (the voice comes from vo/ and vo/timeline.json)"""
+import sys, os, wave
 import numpy as np
-import soundfile as sf
-from scipy.ndimage import maximum_filter1d, uniform_filter1d
-from sfx import SR, compress, limit, lp
+sys.path.insert(0, os.path.join(os.environ.get('LIB', os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..'))), 'core/audio'))
+from sfx import SR, limit
 
-def read_wav_stereo(p):
-    raw = subprocess.run(
-        ['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
-        capture_output=True,
-        check=True,
-    ).stdout
+def read(p):   # any PCM width (the score is 24-bit): let ffmpeg decode to float
+    import subprocess
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, '<f4').astype(np.float64).reshape(-1, 2)
-
-TL = json.load(open(os.path.join(ROOT, 'vo/timeline.json'), encoding='utf-8'))
-DUR = float(TL['dur'])
-N = int(DUR * SR)
-
-m = read_wav_stereo(os.path.join(ROOT, 'music/score.wav'))
-f = read_wav_stereo(os.path.join(ROOT, 'out/sfx.wav'))
-m = m[:N] if len(m) >= N else np.vstack([m, np.zeros((N - len(m), 2))])
-f = f[:N] if len(f) >= N else np.vstack([f, np.zeros((N - len(f), 2))])
-
-# Tame hot transient peaks in foley so slams sit comfortably in the mix
-for c in range(2):
-    f[:, c] = limit(f[:, c], 0.55)
-
-# Voice track placed at exact wav_t0; speech activity mask covers actual audible speech windows
-vo_mono = np.zeros(N, dtype=np.float64)
-act = np.zeros(N, dtype=np.float64)
-for item in TL['audio']:
-    x, sr = sf.read(os.path.join(ROOT, 'vo', f"{item['id']}.wav"))
-    if x.ndim > 1:
-        x = x.mean(axis=1)
+m, f = read(sys.argv[1]), read(sys.argv[2]); g = 10 ** (float(sys.argv[4] if len(sys.argv) > 4 else -3) / 20)
+N = int(float(os.environ.get('DUR', 59.95)) * SR); mix = np.zeros((N, 2))
+f = f[:N] * g
+for c in range(2): f[:, c] = limit(f[:, c], .35)   # tame the slams so they sit in the music, not on top of it
+# the voice track, placed on the film clock
+import json, soundfile as sf
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TL = json.load(open(os.path.join(ROOT, 'vo/timeline.json')))['lines']; vo = np.zeros((N, 2)); act = np.zeros(N)
+for l in TL:
+    x, sr = sf.read(os.path.join(ROOT, os.environ.get('VO_DIR', 'vo'), l['id'] + '.wav'));   # VO_DIR=vo_en for the English mix: same start times as the Chinese lines
+    if x.ndim > 1: x = x.mean(1)
     x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
-    s = int(item['wav_t0'] * SR)
-    n = min(len(x), N - s)
-    if s < 0:
-        x = x[-s:]
-        s = 0
-        n = min(len(x), N)
-    vo_mono[s:s + n] += x[:n]
-    a0 = max(0, int(item['speech_t0'] * SR))
-    a1 = min(N, int(item['speech_t1'] * SR))
-    act[a0:a1] = 1.0
+    s = int(l['t0'] * SR); n = min(len(x), N - s); vo[s:s + n] += x[:n, None]; act[s:s + n] = 1
+# ducking envelope: −16 dB while the voice speaks (attack 0.15 s before, release 0.4 s after), 0 dB in the gaps
+duck = np.ones(N); k = np.where(act > 0)[0]
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+a = maximum_filter1d(act, size=int(.5 * SR)); a = uniform_filter1d(a, size=int(.3 * SR)); duck = 1 - a * (1 - 10 ** (-16 / 20))
+m = m[:N] if len(m) >= N else np.vstack([m, np.zeros((N - len(m), 2))])
+vo *= 10 ** (-20.5 / 20) / max(1e-9, np.sqrt(np.mean(vo[act > 0] ** 2)))   # voice RMS ≈ −20.5 dBFS while speaking
+mix += m * duck[:, None] * 1.75 + f * (1 - .45 * a)[:, None] + vo
 
-# Smooth compression on TTS before mixing (TECHNIQUE.md §4)
-vo_comp = compress(vo_mono, thr=0.18, ratio=2.8, att=0.006, rel=0.09)
-rms_vo = float(np.sqrt(np.mean(vo_comp[act > 0] ** 2))) if (act > 0).any() else 1e-6
-vo_comp *= (10 ** (-19.8 / 20.0)) / max(1e-9, rms_vo)
-vo = np.column_stack([vo_comp, vo_comp])
-
-# Ducking envelope: -16 dB under speech (0.15s lookahead, 0.35s smooth release)
-a = maximum_filter1d(act, size=int(0.45 * SR))
-a = uniform_filter1d(a, size=int(0.28 * SR))
-duck_mus = 1.0 - a * (1.0 - 10 ** (-16.0 / 20.0))
-duck_sfx = 1.0 - 0.35 * a
-
-# Mild low-end check on music (20-120 Hz vs full band)
-m_low = np.column_stack([lp(m[:, 0], 120), lp(m[:, 1], 120)])
-low_ratio = 10 * np.log10(max(1e-12, float(np.mean(m_low ** 2))) / max(1e-12, float(np.mean(m ** 2))))
-if low_ratio > -3.0:
-    sub_trim = 1.0 - 0.35
-    m = (m - m_low) + m_low * sub_trim
-
-sfx_gain = 10 ** (-2.5 / 20.0)
-mix = m * duck_mus[:, None] * 1.45 + f * sfx_gain * duck_sfx[:, None] + vo
-
-# Micro fade on ends so loop transition has zero click
-fi = int(0.015 * SR)
-fo = int(0.050 * SR)
-mix[:fi] *= np.linspace(0, 1, fi)[:, None]
-mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
-
-for c in range(2):
-    mix[:, c] = limit(mix[:, c], 0.80)
-
+fade = int(.08 * SR); mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+for c in range(2): mix[:, c] = limit(mix[:, c], .8)
+# bring the mix to about −16 LUFS (mux.sh lifts it to −14) and keep the peaks under −3 dBFS
 def lufs(x):
+    import subprocess, tempfile, re
     with tempfile.NamedTemporaryFile(suffix='.wav') as tf:
-        with wave.open(tf.name, 'wb') as w:
-            w.setnchannels(2)
-            w.setsampwidth(2)
-            w.setframerate(SR)
-            w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
-        err = subprocess.run(
-            ['ffmpeg', '-nostats', '-i', tf.name, '-af', 'ebur128', '-f', 'null', '-'],
-            capture_output=True,
-            text=True,
-        ).stderr
+        with wave.open(tf.name, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
+        err = subprocess.run(['ffmpeg', '-nostats', '-i', tf.name, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', err)[-1])
-
 for _ in range(2):
-    cur_lufs = lufs(mix)
-    mix *= 10 ** ((-16.0 - cur_lufs) / 20.0)
-    for c in range(2):
-        mix[:, c] = limit(limit(mix[:, c], 0.72, 0.004), 0.74, 0.0015)
-
-final_lufs = lufs(mix)
-out_path = os.path.join(ROOT, 'out/mix.wav')
-with wave.open(out_path, 'wb') as w:
-    w.setnchannels(2)
-    w.setsampwidth(2)
-    w.setframerate(SR)
-    w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
-print(f'mix loudness {final_lufs:.2f} LUFS  peak {np.abs(mix).max():.3f}  mus_low_db {low_ratio:.2f}')
+    mix *= 10 ** ((-16.0 - lufs(mix)) / 20)
+    for c in range(2): mix[:, c] = limit(limit(mix[:, c], .7, .004), .72, .0015)
+print('mix loudness', lufs(mix), 'LUFS')
+with wave.open(sys.argv[3], 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
+print('wrote', sys.argv[3], 'peak', round(np.abs(mix).max(), 3))

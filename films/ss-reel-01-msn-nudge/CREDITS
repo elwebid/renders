@@ -1,19 +1,17 @@
-Credits & Third-Party Assets — ss-reel-01-msn-nudge
+Silicon Sagas Reel 01 — MSN Nudge (30 s, vertical 9:16)
 
-Voiceover
-- Voice: en-US-BrianMultilingualNeural (Microsoft Edge Neural TTS via edge-tts, online service; user is responsible for ensuring compliance with Microsoft speech service terms for intended distribution).
+Code: written for this film. src/post.js depth-of-field shaders are adapted from the Lemo-Opuscar library (core/three/post.js, MIT, LemoLab).
+The page contract, renderer, reading-time check, TTS and speech-check wrappers, sampler and procedural foley helpers come from the library's core/ (MIT).
+three.js (MIT), loaded from the library's node_modules.
 
-Music Sample Libraries (CC0 1.0 Public Domain)
-- Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios / Sam Gossner, https://github.com/sgossner/VSCO-2-CE), Versilian Community Sample Library (Versilian Studios / Sam Gossner, https://github.com/sgossner/VCSL).
-- Instruments used: cellos, claps, contrabass_pizz, glockenspiel, marimba, shaker, vibraphone, violas.
+Fonts (SIL Open Font License 1.1; licence texts in fonts/; downloaded from github.com/google/fonts):
+  Instrument Sans (fonts/InstrumentSans.ttf), IBM Plex Mono Medium and SemiBold.
 
-Typefaces (SIL Open Font License 1.1)
-- Instrument Sans (OFL-1.1, Google Fonts: https://github.com/google/fonts/tree/main/ofl/instrumentsans) — fonts/InstrumentSans.ttf, fonts/OFL-InstrumentSans.txt
-- IBM Plex Mono (OFL-1.1, Google Fonts: https://github.com/google/fonts/tree/main/ofl/ibmplexmono) — fonts/IBMPlexMono-Medium.ttf, fonts/IBMPlexMono-SemiBold.ttf, fonts/OFL-IBMPlexMono.txt
+Voice-over: Microsoft neural text-to-speech via edge-tts, en-US-BrianMultilingualNeural; an online service, check Microsoft's terms before commercial use.
 
-Rendering & Procedural Tooling
-- Three.js r170 (MIT License)
-- FFmpeg, Playwright / Chromium Headless Shell, faster-whisper (MIT), numpy / scipy / soundfile / soxr
+Music samples (CC0 1.0, no attribution required; acknowledged): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios).
+  Instruments: marimba, vibraphone, glockenspiel, contrabass, contrabass pizz, cellos, cellos pizz, violas, violins pizz, horn, timpani, suspended cymbal, claps, shaker. Fetched with tools/fetch.sh.
+Kick drum and all foley (including the Nudge buzz and the log-off tone): synthesised in code (audio/compose.py, audio/foley.py, core/audio/sfx.py).
 
-Visuals & Sound Effects
-- All 3D tabletop cards, voxel characters, props, and sound effects are procedurally generated in code (no third-party stock footage, copyrighted logos, or copyrighted audio recordings).
+Pixel art (the cursor, the Hotmail envelope), chat window, messenger cards, desk props, wood and paper textures: drawn in code. No photographs, no generated images.
+Facts and their sources: FACTS.md. Fictional: the chat thread, the contact names, the desk.

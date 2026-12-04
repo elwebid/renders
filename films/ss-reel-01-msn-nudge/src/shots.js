@@ -1,44 +1,38 @@
-// Continuous one-take vertical 9:16 camera path & Nudge shakes.
-// Exact loop closed: KEYS[0] === KEYS[last] at t = 0.0 and t = 30.0.
-import { T, DUR } from './film.js';
-
+// The one take for Silicon Sagas Reel 01 — MSN Nudge: [t, target (subject name), dist, az, el, fov, offset?, {ease}?] and impact shakes [t, amp, decay].
+// Film seconds. az 0 = camera on the +z side looking toward −z (screens and cards read upright); el in radians.
+// The glide runs top-to-bottom down the desk; a fast key spacing carries the two returns as whips.
+// The final key is identical to Frame 1, so the loop cuts cleanly.
+import { VO, CREDIT_T, DUR } from './vo.js';
 const R = { ease: 1 };
-
 export const KEYS = [
-  // Beat 1: Frame-1 immediate Nudge on lone chatMain
-  [0.0, 'chatMain', 1.22, 0.03, 1.08, 48],
-  [2.55, 'chatMain', 1.20, 0.05, 1.06, 48, null, R],
-
-  // Beat 2a: Smooth macro glide past stacked 1990s cards (ICQ 1996, AIM 1997)
-  [3.65, 'icqAim', 1.30, -0.06, 1.02, 48],
-  [6.15, 'icqAim', 1.28, -0.03, 1.05, 48, null, R],
-
-  // Beat 2b: Glide onto MSN Messenger (22 JULY 1999) + glowing Hotmail bridge, then push onto 7 green dots
-  [7.35, 'msnPair', 1.56, 0.02, 1.04, 48],
-  [9.45, 'msnCard', 1.26, -0.02, 1.08, 48],
-  [12.15, 'msnCard', 1.24, 0.00, 1.08, 48, null, R],
-
-  // Beat 3: Banking whip cut-in onto Nudge Era thread ("2004 — NUDGE ADDED", double-buzz, Online -> Appear Offline)
-  [12.85, 'nudgeCard', 1.14, 0.04, 1.05, 48],
-  [17.35, 'nudgeCard', 1.12, 0.02, 1.06, 48, null, R],
-
-  // Beat 4a: Camera pulls upward as 3D bars rise & counter ticks to "330M+ / MONTH (2009)"
-  [18.35, 'scaleCard', 1.32, -0.04, 1.08, 48],
-  [21.15, 'scaleCard', 1.28, -0.02, 1.12, 48, null, R],
-
-  // Beat 4b: Skype $8.5B slam & 2013 Signed Out soft status fade
-  [22.10, 'skypeFocus', 1.12, 0.03, 1.08, 48],
-  [24.20, 'scaleCard', 1.18, 0.00, 1.08, 48],
-  [25.65, 'scaleCard', 1.24, 0.02, 1.06, 48, null, R],
-
-  // Beat 5: Sweeping sunlit glide back to lone chatMain, returning strictly to t=0 pose at DUR=30.0
-  [26.95, 'chatMain', 1.24, 0.04, 1.06, 48],
-  [DUR, 'chatMain', 1.22, 0.03, 1.08, 48],
+  // S1 the hook: tight on the chat window; the cursor clicks the Nudge button at 0.2 s and the window shakes
+  [0.0, 'chat', 1.9, .35, .6, 36],
+  [3.0, 'chat', 1.9, .35, .6, 36, null, R],
+  // the glide south: push in, then ICQ, AIM, the MSN card (the stamp lands at 8.8), Hotmail, the contact list
+  [3.2, 'chat', 1.5, .35, .6, 36],
+  [4.5, 'icq', 1.45, .05, .6, 36],
+  [6.5, 'aim', 1.45, -.1, .6, 36],
+  [8.8, 'msn', 1.5, 0, .6, 36],
+  [10.0, 'hotmail', 1.5, .15, .55, 36],
+  [11.5, 'contacts', 1.7, 0, .6, 36],
+  // the whip back north to the chat window for the nudge era (badge 13.6, double buzz 14.5 / 15.3, status flip 16.5)
+  [12.0, 'contacts', 1.7, 0, .6, 36],
+  [12.6, 'chat', 1.9, .35, .6, 36, null, R],
+  [14.5, 'chat', 1.9, .35, .6, 36],
+  [15.5, 'chat', 1.9, .35, .6, 36],
+  [17.8, 'chat', 1.9, .35, .6, 36, null, R],
+  // pull up and south again: the counter ticks to 330M+ (18.6–20.8), then the Skype card
+  [18.0, 'chat', 2.0, .35, .6, 36],
+  [19.0, 'counter', 2.0, -.1, .55, 36],
+  [21.6, 'counter', 2.0, -.1, .55, 36, null, R],
+  [22.0, 'skype', 2.1, .1, .55, 36],
+  [23.8, 'skype', 2.1, .1, .55, 36, null, R],
+  // pull back for the sign-out (24.0–25.7), then the whip back north to the lone chat window
+  [24.2, 'skype', 2.2, 0, .5, 36],
+  [25.7, 'skype', 2.2, 0, .5, 36, null, R],
+  [26.2, 'chat', 1.9, .35, .6, 36],
+  [29.5, 'chat', 1.9, .35, .6, 36, null, R],
+  // the loop point: identical to Frame 1
+  [30.0, 'chat', 1.9, .35, .6, 36],
 ];
-
-export const SHAKES = [
-  [T.nudgeShake1, 0.014, 5.0, 96],
-  [T.nudgeShake2, 0.007, 6.0, 84],
-  [T.dblBuzz1, 0.013, 6.5, 95],
-  [T.dblBuzz2, 0.012, 6.5, 92],
-];
+export const SHAKES = [[0.2, .004, 10], [14.5, .003, 10], [15.3, .003, 10]];
