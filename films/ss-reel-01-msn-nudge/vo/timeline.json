@@ -1,0 +1,180 @@
+{
+  "dur": 30.0,
+  "audio": [
+    {
+      "id": "s01",
+      "wav_t0": 0.17,
+      "speech_t0": 0.2,
+      "speech_t1": 0.75,
+      "dur": 0.68,
+      "lead_sil": 0.03,
+      "act_dur": 0.55
+    },
+    {
+      "id": "s02",
+      "wav_t0": 1.2,
+      "speech_t0": 1.23,
+      "speech_t1": 2.872,
+      "dur": 1.772,
+      "lead_sil": 0.03,
+      "act_dur": 1.642
+    },
+    {
+      "id": "s03",
+      "wav_t0": 3.002,
+      "speech_t0": 3.032,
+      "speech_t1": 9.834,
+      "dur": 6.932,
+      "lead_sil": 0.03,
+      "act_dur": 6.802
+    },
+    {
+      "id": "s04",
+      "wav_t0": 9.924,
+      "speech_t0": 9.954,
+      "speech_t1": 12.542,
+      "dur": 2.718,
+      "lead_sil": 0.03,
+      "act_dur": 2.588
+    },
+    {
+      "id": "s05",
+      "wav_t0": 12.732,
+      "speech_t0": 12.762,
+      "speech_t1": 17.195,
+      "dur": 4.564,
+      "lead_sil": 0.03,
+      "act_dur": 4.434
+    },
+    {
+      "id": "s06",
+      "wav_t0": 17.545,
+      "speech_t0": 17.575,
+      "speech_t1": 20.884,
+      "dur": 3.439,
+      "lead_sil": 0.03,
+      "act_dur": 3.309
+    },
+    {
+      "id": "s07",
+      "wav_t0": 21.354,
+      "speech_t0": 21.384,
+      "speech_t1": 25.96,
+      "dur": 4.706,
+      "lead_sil": 0.03,
+      "act_dur": 4.576
+    },
+    {
+      "id": "s08",
+      "wav_t0": 26.19,
+      "speech_t0": 26.22,
+      "speech_t1": 28.709,
+      "dur": 2.618,
+      "lead_sil": 0.03,
+      "act_dur": 2.488
+    }
+  ],
+  "cues": [
+    {
+      "id": "c01",
+      "t0": 0.2,
+      "t1": 0.75,
+      "text": "One click..."
+    },
+    {
+      "id": "c02",
+      "t0": 1.23,
+      "t1": 2.872,
+      "text": "and your friend's entire screen shook."
+    },
+    {
+      "id": "c03",
+      "t0": 3.032,
+      "t1": 6.622,
+      "text": "On July 22, 1999, Microsoft launched MSN Messenger \u2014"
+    },
+    {
+      "id": "c04",
+      "t0": 6.662,
+      "t1": 9.834,
+      "text": "late behind ICQ and AIM, but backed by Hotmail."
+    },
+    {
+      "id": "c05",
+      "t0": 9.954,
+      "t1": 12.542,
+      "text": "After school, it became the place where a generation lived."
+    },
+    {
+      "id": "c06",
+      "t0": 12.762,
+      "t1": 15.372,
+      "text": "In 2004, Microsoft added the Nudge:"
+    },
+    {
+      "id": "c07",
+      "t0": 15.412,
+      "t1": 17.195,
+      "text": "a loud buzz that rattled your whole chat window."
+    },
+    {
+      "id": "c08",
+      "t0": 17.575,
+      "t1": 20.884,
+      "text": "By 2009, over 330 million people logged in every month..."
+    },
+    {
+      "id": "c09",
+      "t0": 21.384,
+      "t1": 23.654,
+      "text": "until Microsoft bought Skype for 8.5 billion dollars"
+    },
+    {
+      "id": "c10",
+      "t0": 23.694,
+      "t1": 25.96,
+      "text": "and signed Messenger out in 2013."
+    },
+    {
+      "id": "c11",
+      "t0": 26.22,
+      "t1": 28.709,
+      "text": "Be honest \u2014 what was your MSN display name?"
+    }
+  ],
+  "beats": {
+    "hookClick": 0.03,
+    "hookTitleEnd": 3.62,
+    "hookEnd": 3.032,
+    "originStart": 2.912,
+    "msnFocus": 4.582,
+    "stamp1999": 3.482,
+    "hotmailFly": 8.592,
+    "hotmailDock": 9.342,
+    "dotsStart": 9.804,
+    "buddyPop": 10.604,
+    "nudgeEraStart": 12.542,
+    "badge2004": 13.012,
+    "dblBuzz1": 15.512,
+    "dblBuzz2": 16.132,
+    "statusFlip": 16.745,
+    "scaleStart": 17.325,
+    "counterStart": 17.565,
+    "counterEnd": 20.734,
+    "ellipsis1": [
+      0.75,
+      1.23
+    ],
+    "ellipsis2": [
+      20.884,
+      21.384
+    ],
+    "skypeDrop": 21.924,
+    "skypeSlam": 22.194,
+    "signedOut": 23.794,
+    "signedOutTone": 24.884,
+    "loopStart": 25.67,
+    "loopTitleStart": 25.87,
+    "voEnd": 28.709
+  }
+}
