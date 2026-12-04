@@ -33,19 +33,25 @@ function applyAt(t, jx, jy) {
 }
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 let TC = 0;
-post.accum.N = +(Q.get('n') || 20);
+// Adaptive accumulation: 4x MSAA in the composer anti-aliases holds and glides
+// in 1 pass; only fast camera whips (>260 px/s) get a 2nd sub-frame for blur.
+// The demo default of 20 sub-frames made every moving frame take ~230 s to
+// render (measured locally: 233 s at 8.8 s, 252 s at 19.5 s, vs ~13-15 s at
+// n=1), so all 9 CI shards covering t>=3 s timed out on the render step.
+// ?n= still overrides (local stills / QA).
+const fixedN = Q.has('n') ? +Q.get('n') : null;
 // the shutter adapts to the camera's speed: a streak never exceeds ~8 px, so even a whip keeps its subject legible
-let SH = SHUTTER;
+let SH = SHUTTER, PX = 0;
 const probe = new THREE.Vector3(), q0 = new THREE.Quaternion(), p0 = new THREE.Vector3();
 function shutterAt(t) {
   const h = .02; applyAt(t - h, 0, 0); q0.copy(camera.quaternion); p0.copy(camera.position); const d0 = rig.target(t - h).distanceTo(p0);
   applyAt(t + h, 0, 0); const ang = q0.angleTo(camera.quaternion) + camera.position.distanceTo(p0) / Math.max(.05, d0);
-  const pxPerSec = ang / (2 * h) * 1920 / (camera.fov * Math.PI / 180);
+  const pxPerSec = ang / (2 * h) * 1920 / (camera.fov * Math.PI / 180); PX = pxPerSec;
   return Math.max(.02, Math.min(SHUTTER, 8 * FPS / Math.max(1, pxPerSec)));
 }
 post.accum.setSub = (i, n) => applyAt(TC + ((i + .5) / n - .5) * SH / FPS, halton(i + 1, 2) - .5, halton(i + 1, 3) - .5);
 
-window.render = t => { TC = t; SH = shutterAt(t); caps.render(t); post.composer.render(); };
+window.render = t => { TC = t; SH = shutterAt(t); post.accum.N = fixedN || (PX > 260 ? 2 : 1); caps.render(t); post.composer.render(); };
 // what the viewer is meant to read: the captions (DOM) plus the in-world text listed in ctx.read, projected to screen boxes
 const proj = new THREE.Vector3();
 window.TEXTS = t => {

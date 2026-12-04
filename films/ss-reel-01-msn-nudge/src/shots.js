@@ -7,32 +7,32 @@ const R = { ease: 1 };
 export const KEYS = [
   // S1 the hook: tight on the chat window; the cursor clicks the Nudge button at 0.2 s and the window shakes
   [0.0, 'chat', 1.9, .35, .6, 36],
-  [3.0, 'chat', 1.9, .35, .6, 36, null, R],
-  // the glide south: push in, then ICQ, AIM, the MSN card (the stamp lands at 8.8), Hotmail, the contact list
-  [3.2, 'chat', 1.5, .35, .6, 36],
-  [4.5, 'icq', 1.45, .05, .6, 36],
-  [6.5, 'aim', 1.45, -.1, .6, 36],
-  [8.8, 'msn', 1.5, 0, .6, 36, null, R],
-  [10.0, 'hotmail', 1.5, .15, .55, 36],
-  [11.5, 'contacts', 1.7, 0, .6, 36],
-  // the whip back north to the chat window for the nudge era (badge 13.6, double buzz 14.5 / 15.3, status flip 16.5)
-  [12.0, 'contacts', 1.7, 0, .6, 36],
-  [12.6, 'chat', 1.9, .35, .6, 36, null, R],
-  [14.5, 'chat', 1.9, .35, .6, 36],
-  [15.5, 'chat', 1.9, .35, .6, 36],
-  [17.8, 'chat', 1.9, .35, .6, 36, null, R],
-  // pull up and south again: the counter ticks to 330M+ (18.6–20.8), then the Skype card
-  [18.0, 'chat', 2.0, .35, .6, 36],
-  [19.0, 'counter', 2.0, -.1, .55, 36],
-  [23.2, 'counter', 1.88, -.1, .55, 36, null, R],
-  [23.6, 'skype', 2.1, .1, .55, 36],
-  [24.4, 'skype', 2.1, .1, .55, 36, null, R],
-  // pull back for the sign-out (23.4–26.2), then the whip back north to the lone chat window
-  [24.8, 'skype', 2.2, 0, .5, 36],
-  [25.9, 'skype', 2.2, 0, .5, 36, null, R],
-  [26.4, 'chat', 1.9, .35, .6, 36],
-  [29.5, 'chat', 1.9, .35, .6, 36, null, R],
+  [3.4, 'chat', 1.9, .35, .6, 36, null, R],
+  // the glide south: push in, then ICQ, AIM, the MSN card (the stamp lands at 9.8), Hotmail, the contact list
+  [3.6, 'chat', 1.5, .35, .6, 36],
+  [5.1, 'icq', 1.45, .05, .6, 36],
+  [7.3, 'aim', 1.45, -.1, .6, 36],
+  [9.8, 'msn', 1.5, 0, .6, 36, null, R],
+  [11.2, 'hotmail', 1.5, .15, .55, 36],
+  [12.8, 'contacts', 1.7, 0, .6, 36],
+  // the whip back north to the chat window for the nudge era (badge 15.2, double buzz 16.1 / 16.9, status flip 18.1)
+  [13.4, 'contacts', 1.7, 0, .6, 36],
+  [14.0, 'chat', 1.9, .35, .6, 36, null, R],
+  [16.1, 'chat', 1.9, .35, .6, 36],
+  [17.0, 'chat', 1.9, .35, .6, 36],
+  [20.0, 'chat', 1.9, .35, .6, 36, null, R],
+  // pull up and south again: the counter ticks to 330M+ (20.7–22.9), then the Skype card
+  [20.3, 'chat', 2.0, .35, .6, 36],
+  [21.1, 'counter', 2.0, -.1, .55, 36],
+  [25.3, 'counter', 1.88, -.1, .55, 36, null, R],
+  [25.7, 'skype', 2.1, .1, .55, 36],
+  [26.5, 'skype', 2.1, .1, .55, 36, null, R],
+  // pull back for the sign-out (25.5–28.3), then the whip back north to the lone chat window
+  [26.9, 'skype', 2.2, 0, .5, 36],
+  [28.0, 'skype', 2.2, 0, .5, 36, null, R],
+  [28.5, 'chat', 1.9, .35, .6, 36],
+  [32.9, 'chat', 1.9, .35, .6, 36, null, R],
   // the loop point: identical to Frame 1
-  [30.0, 'chat', 1.9, .35, .6, 36],
+  [33.433, 'chat', 1.9, .35, .6, 36],
 ];
-export const SHAKES = [[0.2, .004, 10], [14.5, .003, 10], [15.3, .003, 10]];
+export const SHAKES = [[0.2, .004, 10], [16.1, .003, 10], [16.9, .003, 10]];

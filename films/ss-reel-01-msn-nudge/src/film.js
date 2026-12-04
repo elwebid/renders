@@ -1,4 +1,4 @@
-// Silicon Sagas Reel 01 — MSN Nudge (30 s, native vertical 9:16). Tabletop App Flythrough, adapted to vertical.
+// Silicon Sagas Reel 01 — MSN Nudge (33.4 s, native vertical 9:16). Tabletop App Flythrough, adapted to vertical.
 // One take down a sunlit desk: the hook chat window, messenger cards (ICQ 1996, AIM 1997, MSN 22 July 1999),
 // a glowing Hotmail envelope, the contact list, the 330M counter, the Skype card, and back to the lone chat window
 // framed to match Frame 1 so the loop is clean. The voice-over clock is in vo.js; every action is cued to its words.
@@ -14,14 +14,14 @@ export const END = { credit: CREDIT_T };   // past the end: a user's film carrie
 export { VO };
 const C = K.COL, TOP = .005, YAX = V(0, 1, 0);
 
-// ── timeline (film seconds; cued to the words of the voice-over) ──
+// ── timeline (film seconds; cued to the words of the voice-over, +15% voice, DUR 33.433) ──
 export const T = {
-  click: 0.2, shake1: [0.2, 1.1], title: [0.25, 2.95],
-  route: [3.0, 10.0], msnStamp: 8.8, envFly: [9.6, 10.4], envTaps: [10.5, 10.7],
-  dots: [10.6, 11.0, 11.4, 11.8, 12.2],
-  whipBack: [12.0, 12.6], badge: 13.6, buzz1: 14.5, buzz2: 15.3, statusFlip: 16.5,
-  counter: [18.6, 20.8], skypeIn: 23.6, signout: [23.4, 26.2], logoff: 24.3,
-  question: [26.4, 29.7], qFade: [29.7, 30.0],
+  click: 0.2, shake1: [0.2, 1.1], title: [0.25, 3.0],
+  route: [3.4, 11.3], msnStamp: 9.8, envFly: [10.7, 11.6], envTaps: [11.7, 11.9],
+  dots: [11.8, 12.3, 12.7, 13.2, 13.6],
+  whipBack: [13.4, 14.0], badge: 15.2, buzz1: 16.1, buzz2: 16.9, statusFlip: 18.1,
+  counter: [20.7, 22.9], skypeIn: 25.7, signout: [25.5, 28.3], logoff: 26.4,
+  question: [29.5, 33.1], qFade: [33.13, 33.433],
 };
 // every glyph the page draws (font subset + loading; English only, no CJK)
 export const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,;:!?—…\'"()/$+-%·×→←✓≈ ';
@@ -231,15 +231,15 @@ export function build(ctx) {
     envFrom: at('msn', 200, 150, .06), envTo: at('contacts', 400, 60, PH + .04),
   };
   const cursorHops = [
-    { t0: 3.2, t1: 3.7, from: PL.nudgeBtn, to: PL.icqPos, h: .08 },
-    { t0: 5.0, t1: 5.5, from: PL.icqPos, to: PL.aimPos, h: .08 },
-    { t0: 6.8, t1: 7.3, from: PL.aimPos, to: PL.msnPos, h: .08 },
-    { t0: 8.6, t1: 9.1, from: PL.msnPos, to: PL.hotmailPos, h: .08 },
-    { t0: 10.2, t1: 10.7, from: PL.hotmailPos, to: PL.contactsPos, h: .08 },
-    { t0: 12.2, t1: 12.8, from: PL.contactsPos, to: PL.nudgeBtn, h: .25 },
-    { t0: 18.8, t1: 19.4, from: PL.nudgeBtn, to: PL.counterPos, h: .25 },
-    { t0: 23.4, t1: 24.0, from: PL.counterPos, to: PL.skypePos, h: .2 },
-    { t0: 25.9, t1: 26.5, from: PL.skypePos, to: PL.inputPos, h: .25 },
+    { t0: 3.7, t1: 4.2, from: PL.nudgeBtn, to: PL.icqPos, h: .08 },
+    { t0: 5.9, t1: 6.4, from: PL.icqPos, to: PL.aimPos, h: .08 },
+    { t0: 8.4, t1: 8.9, from: PL.aimPos, to: PL.msnPos, h: .08 },
+    { t0: 9.8, t1: 10.3, from: PL.msnPos, to: PL.hotmailPos, h: .08 },
+    { t0: 11.4, t1: 11.9, from: PL.hotmailPos, to: PL.contactsPos, h: .08 },
+    { t0: 13.6, t1: 14.2, from: PL.contactsPos, to: PL.nudgeBtn, h: .25 },
+    { t0: 20.5, t1: 21.1, from: PL.nudgeBtn, to: PL.counterPos, h: .25 },
+    { t0: 25.5, t1: 26.1, from: PL.counterPos, to: PL.skypePos, h: .2 },
+    { t0: 27.9, t1: 28.5, from: PL.skypePos, to: PL.inputPos, h: .25 },
   ];
 
   // vibration marks either side of the chat window during the shakes
@@ -251,12 +251,12 @@ export function build(ctx) {
   ctx.read = [
     ['title1', 'THE NUDGE THAT', T.title[0], T.title[1], pillBox(title1)],
     ['title2', 'SHOOK A GENERATION', T.title[0], T.title[1], pillBox(title2)],
-    ['msn-date', '22 JULY 1999', T.msnStamp, 12.0, uv('msn', 72, 116, 328, 184, PH), true],
-    ['badge', '2004 — NUDGE ADDED', T.badge, 17.0, pillBox(badge)],
-    ['counter-num', '330M+', T.counter[1], 23.2, uv('counter', 60, 90, 400, 210, PH)],
-    ['counter-label', 'PEOPLE A MONTH · 2009', 18.0, 23.2, uv('counter', 80, 205, 380, 245, PH)],
-    ['skype-year', '2011', T.skypeIn, 25.9, uv('skype', 20, 85, 210, 150, PH)],
-    ['skype-price', '$8.5B', T.skypeIn, 25.9, uv('skype', 20, 160, 230, 210, PH)],
+    ['msn-date', '22 JULY 1999', T.msnStamp, 13.4, uv('msn', 72, 116, 328, 184, PH), true],
+    ['badge', '2004 — NUDGE ADDED', T.badge, 19.0, pillBox(badge)],
+    ['counter-num', '330M+', T.counter[1], 25.3, uv('counter', 60, 90, 400, 210, PH)],
+    ['counter-label', 'PEOPLE A MONTH · 2009', 20.3, 25.3, uv('counter', 80, 205, 380, 245, PH)],
+    ['skype-year', '2011', T.skypeIn, 28.0, uv('skype', 20, 85, 210, 150, PH)],
+    ['skype-price', '$8.5B', T.skypeIn, 28.0, uv('skype', 20, 160, 230, 210, PH)],
     ['signout', '2013 — SIGNED OUT', T.signout[0], T.signout[1], pillBox(signout)],
     ['question', 'What was your MSN display name?', T.question[0], T.question[1], pillBox(question)],
   ];
@@ -285,7 +285,7 @@ export function build(ctx) {
   // ── per frame ──
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
   return t => {
-    // chat window: status flips at 16.5; the Nudge button presses at the clicks; the input cursor blinks in the final hold
+    // chat window: status flips at 18.1; the Nudge button presses at the clicks; the input cursor blinks in the final hold
     const nudge = (t > T.click - .05 && t < T.click + .25) || (t > T.badge && t < T.badge + .3) ? 1 : 0;
     const blink = t >= T.question[0] ? (Math.floor(t / .53) % 2 === 0 ? 1 : 0) : 0;
     re('chatWin', drawChat, { status: t >= T.statusFlip ? 'offline' : 'online', nudge, blink });
@@ -300,12 +300,12 @@ export function build(ctx) {
       m4.compose(rp[k], q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, s))); routeMesh.setMatrixAt(j, m4);
     });
     routeMesh.instanceMatrix.needsUpdate = true;
-    routeMesh.material.emissiveIntensity = t > 25.7 ? .45 : 0;
+    routeMesh.material.emissiveIntensity = t > 27.8 ? .45 : 0;
 
     // pills: title (hook only), badge, sign-out fade, closing question (fades out at the loop point)
     const show = (m, p, t0, t1, fadeOut = 0) => { const a = back(seg(t, t0, t0 + .25), 2.2) * (fadeOut ? 1 - ss(seg(t, t1 - fadeOut, t1)) : (t < t1 ? 1 : 0)); m.visible = t >= t0 && t < t1 && a > .01; m.scale.setScalar(Math.max(.001, a)); m.position.copy(p); m.face(ctx.camera); };
     show(title1, titlePos, T.title[0], T.title[1]); show(title2, titlePos2, T.title[0], T.title[1]);
-    show(badge, badgePos, T.badge, 17.0);
+    show(badge, badgePos, T.badge, 19.0);
     show(signout, signoutPos, T.signout[0], T.signout[1], .5);
     show(question, questionPos, T.question[0], T.question[1], .3);
 
@@ -317,7 +317,7 @@ export function build(ctx) {
       const h = hops(t, cursorHops, PL.nudgeBtn);
       let sqPulse = 1;
       for (const tc of [T.click, T.badge + .05]) { const d = t - tc; if (d > 0 && d < .25) sqPulse = 1 - .3 * Math.sin(Math.PI * d / .25); }
-      const wait = t > 0.6 && t < 3.2 ? beatBounce(t, .6, 3.1, .008) : t > 26.5 ? beatBounce(t, 26.6, 30, .006) : { y: 0, sq: 1 };
+      const wait = t > 0.6 && t < 3.7 ? beatBounce(t, .6, 3.6, .008) : t > 28.5 ? beatBounce(t, 28.6, VDUR, .006) : { y: 0, sq: 1 };
       const pos = h.pos.clone(); pos.y += wait.y;
       cursor.set({ pos, vis: true, e: 1, hinge: 1, sq: squash(t, h.lands, h.takeoffs, h.air) * wait.sq * sqPulse, yaw: .3 });
       cursor.blink(false);
