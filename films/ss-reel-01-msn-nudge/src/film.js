@@ -224,22 +224,36 @@ export function build(ctx) {
 
   // places
   const PL = {
-    nudgeBtn: at('chatWin', 336, 349, PH + .005), inputPos: at('chatWin', 60, 406, PH + .005),
+    // waypoints are TIP targets: the cursor's hotspot is the arrow tip (top-left cell),
+    // so the tip lands on the button / card / input box and the label stays readable.
+    // nudgeBtn tip sits on the button's bottom-left (canvas 302,366): the sprite hangs
+    // DOWN from its tip on screen, so a tip whose screen y sits below the label band
+    // leaves "NUDGE" fully clear — a tip at label height puts the arrow's edge column
+    // over the "N" no matter how far left it goes (the button's left edge and the "N"
+    // are only ~18 canvas px apart). (r6/r7/r8: tips at 296/304/290, label height —
+    // the "N"'s left stroke stayed behind the column.)
+    nudgeBtn: at('chatWin', 302, 366, PH + .005), inputPos: at('chatWin', 220, 406, PH + .005),
     icqPos: at('icq', 150, 110, PH), aimPos: at('aim', 150, 110, PH), msnPos: at('msn', 340, 60, PH),
     hotmailPos: at('hotmail', 230, 30, PH), contactsPos: at('contacts', 240, 170, PH),
     counterPos: at('counter', 410, 50, PH), skypePos: at('skype', 360, 50, PH),
     envFrom: at('msn', 200, 150, .06), envTo: at('contacts', 400, 60, PH + .04),
   };
+  // Continuous presence: flat low glides (h .015–.02, ~1.1 s each) instead of high
+  // teleport hops, so the eye can follow the cursor between stops. The last hop is
+  // the loop return: during the closing hold (32.1–33.0) the cursor glides back from
+  // the input box to the NUDGE button, so frame 1002 matches frame 1. It ends at
+  // 33.0 (not 33.4) so the landing squash has settled before the cut.
   const cursorHops = [
-    { t0: 3.7, t1: 4.2, from: PL.nudgeBtn, to: PL.icqPos, h: .08 },
-    { t0: 5.9, t1: 6.4, from: PL.icqPos, to: PL.aimPos, h: .08 },
-    { t0: 8.4, t1: 8.9, from: PL.aimPos, to: PL.msnPos, h: .08 },
-    { t0: 9.8, t1: 10.3, from: PL.msnPos, to: PL.hotmailPos, h: .08 },
-    { t0: 11.4, t1: 11.9, from: PL.hotmailPos, to: PL.contactsPos, h: .08 },
-    { t0: 13.6, t1: 14.2, from: PL.contactsPos, to: PL.nudgeBtn, h: .25 },
-    { t0: 20.5, t1: 21.1, from: PL.nudgeBtn, to: PL.counterPos, h: .25 },
-    { t0: 25.5, t1: 26.1, from: PL.counterPos, to: PL.skypePos, h: .2 },
-    { t0: 27.9, t1: 28.5, from: PL.skypePos, to: PL.inputPos, h: .25 },
+    { t0: 3.7, t1: 4.9, from: PL.nudgeBtn, to: PL.icqPos, h: .015 },
+    { t0: 5.9, t1: 7.0, from: PL.icqPos, to: PL.aimPos, h: .015 },
+    { t0: 8.4, t1: 9.5, from: PL.aimPos, to: PL.msnPos, h: .015 },
+    { t0: 9.8, t1: 10.9, from: PL.msnPos, to: PL.hotmailPos, h: .015 },
+    { t0: 11.4, t1: 12.5, from: PL.hotmailPos, to: PL.contactsPos, h: .015 },
+    { t0: 13.6, t1: 14.8, from: PL.contactsPos, to: PL.nudgeBtn, h: .02 },
+    { t0: 20.5, t1: 21.7, from: PL.nudgeBtn, to: PL.counterPos, h: .02 },
+    { t0: 25.5, t1: 26.7, from: PL.counterPos, to: PL.skypePos, h: .02 },
+    { t0: 27.9, t1: 29.1, from: PL.skypePos, to: PL.inputPos, h: .02 },
+    { t0: 32.1, t1: 33.0, from: PL.inputPos, to: PL.nudgeBtn, h: .02 },
   ];
 
   // vibration marks either side of the chat window during the shakes
@@ -294,13 +308,15 @@ export function build(ctx) {
     re('contacts', drawContacts, { dots: T.dots.filter(d => t >= d).length });
     re('counter', drawCounter, { count: t < T.counter[0] ? 0 : t >= T.counter[1] ? 330 : Math.round(330 * eo(seg(t, T.counter[0], T.counter[1]))) });
 
-    // route dots: drawn 3.0–10.0 as the camera passes, glowing in the final return
+    // route dots: drawn 3.0–10.0 as the camera passes, glowing in the final return,
+    // then faded out during the closing hold (32.1–33.4) so the loop point matches frame 1
+    const dotsFade = 1 - ss(seg(t, 32.1, 33.4));
     routeIdx.forEach((k, j) => {
       const s = back(seg(t, T.route[0] + j / routeIdx.length * (T.route[1] - T.route[0]), T.route[0] + j / routeIdx.length * (T.route[1] - T.route[0]) + .15), 2);
-      m4.compose(rp[k], q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, s))); routeMesh.setMatrixAt(j, m4);
+      m4.compose(rp[k], q.identity(), V(1, 1, 1).multiplyScalar(Math.max(1e-4, s * dotsFade))); routeMesh.setMatrixAt(j, m4);
     });
     routeMesh.instanceMatrix.needsUpdate = true;
-    routeMesh.material.emissiveIntensity = t > 27.8 ? .45 : 0;
+    routeMesh.material.emissiveIntensity = t > 27.8 ? .45 * dotsFade : 0;
 
     // pills: title (hook only), badge, sign-out fade, closing question (fades out at the loop point)
     const show = (m, p, t0, t1, fadeOut = 0) => { const a = back(seg(t, t0, t0 + .25), 2.2) * (fadeOut ? 1 - ss(seg(t, t1 - fadeOut, t1)) : (t < t1 ? 1 : 0)); m.visible = t >= t0 && t < t1 && a > .01; m.scale.setScalar(Math.max(.001, a)); m.position.copy(p); m.face(ctx.camera); };
@@ -312,14 +328,31 @@ export function build(ctx) {
     // the chat window jolts on the nudge clicks and the double buzz
     { let j = 0; for (const tr of [T.click, T.buzz1, T.buzz2]) { const d = t - tr; if (d > 0 && d < .35) j += .004 * Math.sin(d * 55) * (1 - d / .35); } cd.chatWin.position.x = CARDS.chatWin.c.x + j; }
 
-    // the cursor: clicks the Nudge button at Frame 1, then hops the route, and rests on the input box at the end
+    // the cursor: clicks the Nudge button at Frame 1, then glides the route, and rests
+    // in the input box at the end before gliding back to the button for the loop.
+    // h.pos is the TIP target, not the root: the arrow's hotspot is its top-left cell
+    // (CURSOR art row 0, col 0). The model root is the sprite's FEET (the mesh is
+    // centred in spinG, which sits H_/2 above the root), so the tip floats .099 above
+    // the root at local ground offset (-.0315, +.0191) after the .3 yaw — and a point
+    // that high reads shifted away from the camera by tipH/tan(el). The root is
+    // shifted toward the camera by that amount (minus the tip's ground offset) so the
+    // projected tip lands exactly on the waypoint. The orientation stays up-left
+    // (the standard pointer); only the placement moves.
     {
       const h = hops(t, cursorHops, PL.nudgeBtn);
       let sqPulse = 1;
       for (const tc of [T.click, T.badge + .05]) { const d = t - tc; if (d > 0 && d < .25) sqPulse = 1 - .3 * Math.sin(Math.PI * d / .25); }
-      const wait = t > 0.6 && t < 3.7 ? beatBounce(t, .6, 3.6, .008) : t > 28.5 ? beatBounce(t, 28.6, VDUR, .006) : { y: 0, sq: 1 };
+      // the end bounce stops at 32.1, so the cursor is at rest (sq 1, y 0) through the
+      // return hop and at the loop point, matching frame 1
+      const wait = t > 0.6 && t < 3.7 ? beatBounce(t, .6, 3.6, .008) : t > 28.5 && t < 32.1 ? beatBounce(t, 28.6, 32.1, .006) : { y: 0, sq: 1 };
+      const sq = squash(t, h.lands, h.takeoffs, h.air) * wait.sq * sqPulse;
+      const sxz = 1 / Math.sqrt(Math.max(.2, sq));
       const pos = h.pos.clone(); pos.y += wait.y;
-      cursor.set({ pos, vis: true, e: 1, hinge: 1, sq: squash(t, h.lands, h.takeoffs, h.air) * wait.sq * sqPulse, yaw: .3 });
+      const tipH = pos.y + .099 * sq - .005;
+      const cam = ctx.camera.position, dx = cam.x - pos.x, dz = cam.z - pos.z, dh = Math.hypot(dx, dz) || 1;
+      const el = Math.atan2(cam.y - pos.y, dh), sh = tipH / Math.max(.2, Math.tan(el));
+      pos.x += dx / dh * sh + .0315 * sxz; pos.z += dz / dh * sh - .0191 * sxz;
+      cursor.set({ pos, vis: true, e: 1, hinge: 1, sq, yaw: .3 });
       cursor.blink(false);
     }
     // the envelope: rises from the MSN card, flies to the contacts card leaving a trail, taps twice, rests there
