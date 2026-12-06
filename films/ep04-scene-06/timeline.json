@@ -1,0 +1,117 @@
+{
+  "end": 75.0,
+  "fps": 24,
+  "bpm": 88.0,
+  "beat": 0.681818,
+  "bar": 2.727273,
+  "vo": [
+    {
+      "id": "v01",
+      "t0": 7.4,
+      "dur": 8.888,
+      "t1": 16.288
+    },
+    {
+      "id": "v02",
+      "t0": 21.2,
+      "dur": 7.468,
+      "t1": 28.668
+    },
+    {
+      "id": "v03",
+      "t0": 42.0,
+      "dur": 8.366,
+      "t1": 50.366
+    },
+    {
+      "id": "v04a",
+      "t0": 51.1,
+      "dur": 5.531,
+      "t1": 56.631
+    },
+    {
+      "id": "v04b",
+      "t0": 58.25,
+      "dur": 4.39,
+      "t1": 62.64
+    },
+    {
+      "id": "v05",
+      "t0": 63.6,
+      "dur": 6.699,
+      "t1": 70.299
+    }
+  ],
+  "subs": [
+    {
+      "id": "s01a",
+      "vo_id": "v01",
+      "t0": 7.4,
+      "t1": 11.4,
+      "en": "After Dive 82, investigators found the pressure vessel"
+    },
+    {
+      "id": "s01b",
+      "vo_id": "v01",
+      "t0": 11.44,
+      "t1": 16.95,
+      "en": "sustained additional damage of unknown origin, eroding what strength remained."
+    },
+    {
+      "id": "s02a",
+      "vo_id": "v02",
+      "t0": 21.2,
+      "t1": 25.85,
+      "en": "By Dive 88, the cylinder was no longer acting like a single five-inch wall\u2014"
+    },
+    {
+      "id": "s02b",
+      "vo_id": "v02",
+      "t0": 25.9,
+      "t1": 29.35,
+      "en": "it was acting like separated, thinner shells."
+    },
+    {
+      "id": "s03a",
+      "vo_id": "v03",
+      "t0": 42.0,
+      "t1": 47.36,
+      "en": "At 3,346 meters, 4,800 pounds per square inch"
+    },
+    {
+      "id": "s03b",
+      "vo_id": "v03",
+      "t0": 47.4,
+      "t1": 51.02,
+      "en": "squeezed every square inch of that weakened composite."
+    },
+    {
+      "id": "s04a",
+      "vo_id": "v04a",
+      "t0": 51.1,
+      "t1": 57.3,
+      "en": "When a delaminated cylinder hits its buckling threshold under that load, it doesn't leak..."
+    },
+    {
+      "id": "s04b",
+      "vo_id": "v04b",
+      "t0": 58.25,
+      "t1": 63.3,
+      "en": "it suffers an instantaneous local buckling collapse in milliseconds."
+    },
+    {
+      "id": "s05a",
+      "vo_id": "v05",
+      "t0": 63.6,
+      "t1": 66.9,
+      "en": "So how was an unclassed, untested submersible"
+    },
+    {
+      "id": "s05b",
+      "vo_id": "v05",
+      "t0": 66.95,
+      "t1": 70.95,
+      "en": "legally allowed to carry paying passengers to the Titanic?"
+    }
+  ]
+}

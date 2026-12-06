@@ -1,0 +1,23 @@
+# Third-Party Assets & Licences — ep04-scene-06
+
+Every third-party asset used to build this film, with its source and licence:
+
+## Fonts
+- **IBM Plex Sans** (`IBMPlexSans-VF.ttf`) — Mike Abbink & Bold Monday for IBM, via Google Fonts (`github.com/google/fonts`), SIL Open Font License 1.1 (`fonts/OFL-IBMPlexSans.txt`).
+- **IBM Plex Mono** (`IBMPlexMono-Regular.ttf`, `IBMPlexMono-Medium.ttf`) — Mike Abbink & Bold Monday for IBM, via Google Fonts (`github.com/google/fonts`), SIL Open Font License 1.1 (`fonts/OFL-IBMPlexMono.txt`).
+
+## Sample Libraries (Score)
+- **Karoryfer Samples / sfzinstruments** — Karoryfer Lecolds, CC0 1.0 Universal (`jazz_bass`).
+- **VS Chamber Orchestra: Community Edition (VSCO 2 CE)** — Versilian Studios, CC0 1.0 Universal (`harp`, `contrabass_pizz`).
+- **Versilian Community Sample Library (VCSL)** — Versilian Studios, CC0 1.0 Universal (`vibraphone_hard`, `vibraphone_bowed`, `vibraphone`, `glockenspiel`).
+
+## Narration & Speech Verification
+- **Microsoft Edge Neural TTS** (`edge-tts`, voice `en-US-BrianMultilingualNeural`) — Microsoft online speech synthesis service; verify Microsoft's terms before commercial distribution.
+- **faster-whisper** (`small.en` model) — SYSTRAN / OpenAI Whisper, MIT License (automated narration intelligibility verification).
+
+## 3D Rendering & Audio Mastering Software
+- **Three.js** — MIT License (loaded from library `node_modules/three`).
+- **FFmpeg** — LGPL / GPL (video encoding and EBU R128 −14 LUFS mastering).
+
+## Factual Source
+- **National Transportation Safety Board (NTSB)**, Marine Investigation Report **MIR-25-36** (*Implosion of Submersible Titan*, North Atlantic Ocean, June 18, 2023).
