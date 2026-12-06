@@ -246,8 +246,8 @@ if (!NOGL) {
 
   key = new THREE.DirectionalLight('#fff2e4', 1.45);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  Object.assign(key.shadow.camera, { left: -240, right: 240, top: 240, bottom: -240, near: 40, far: 1400 });
+  key.shadow.mapSize.set(1536, 1536);
+  Object.assign(key.shadow.camera, { left: -360, right: 360, top: 280, bottom: -280, near: 40, far: 1400 });
   key.shadow.bias = -0.0005;
   key.shadow.normalBias = 0.18;
   key.shadow.radius = 2.5;
@@ -263,8 +263,8 @@ if (!NOGL) {
   scene.add(new THREE.HemisphereLight('#cfd9e8', '#1c1915', 0.28));
 
   const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(3800, 3800),
-    new THREE.ShadowMaterial({ color: '#000000', opacity: 0.38 }),
+    new THREE.PlaneGeometry(1200, 1200, 20, 20),
+    new THREE.ShadowMaterial({ color: '#000000', opacity: 0.38, depthWrite: false }),
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -110;
