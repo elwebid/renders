@@ -1,0 +1,48 @@
+1
+00:00:00,650 --> 00:00:04,480
+OceanGate promised passengers its Real-Time Monitoring System—
+
+2
+00:00:04,520 --> 00:00:08,050
+strain gauges and acoustic sensors listening for snapping fibers—
+
+3
+00:00:08,090 --> 00:00:12,200
+would give early warning long before failure.
+
+4
+00:00:15,350 --> 00:00:17,850
+Look at the actual data.
+
+5
+00:00:20,550 --> 00:00:26,200
+Before Dive 80, the hull's strain response was smooth and predictable.
+
+6
+00:00:32,350 --> 00:00:34,950
+After that loud bang on Dive 80...
+
+7
+00:00:35,000 --> 00:00:37,900
+the baseline shifted permanently.
+
+8
+00:00:47,350 --> 00:00:51,240
+Strain gauges began showing abnormal, non-linear spikes
+
+9
+00:00:51,280 --> 00:00:55,600
+even at shallow depths across multiple spots on the hull.
+
+10
+00:01:02,150 --> 00:01:06,250
+The machine was screaming that its layers had separated.
+
+11
+00:01:09,950 --> 00:01:15,340
+Yet the NTSB concluded OceanGate's analysis of its own data was fundamentally flawed—
+
+12
+00:01:15,380 --> 00:01:19,800
+and instead of retiring the hull, they kept diving.
+

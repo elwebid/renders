@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "OceanGate promised passengers its Real-Time Monitoring System—strain gauges and acoustic sensors listening for snapping fibers—would give early warning long before failure.",
+    "say": "OceanGate promised passengers its Real-Time Monitoring System—strain gauges and acoustic sensors listening for snapping fibers—would give early warning long before failure.",
+    "asr": "OceanGate promised passengers its Real-Time Monitoring System, strain gauges and acoustic sensors listening for snapping fibers, would give early warning long before failure."
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Look at the actual data.",
+    "say": "Look at the actual data."
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Before Dive 80, the hull's strain response was smooth and predictable.",
+    "say": "Before Dive eighty, the hull's strain response was smooth and predictable.",
+    "asr": "Before Dive 80, the hull strain response was smooth and predictable."
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "After that loud bang on Dive 80...",
+    "say": "After that loud bang on Dive eighty."
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "the baseline shifted permanently.",
+    "say": "the baseline shifted permanently."
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Strain gauges began showing abnormal, non-linear spikes even at shallow depths across multiple spots on the hull.",
+    "say": "Strain gauges began showing abnormal, non-linear spikes even at shallow depths across multiple spots on the hull.",
+    "asr": "Strain gauges began showing abnormal, nonlinear spikes even at shallow depths across multiple spots on the hull."
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "The machine was screaming that its layers had separated.",
+    "say": "The machine was screaming that its layers had separated."
+  },
+  {
+    "id": "v08",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Yet the NTSB concluded OceanGate's analysis of its own data was fundamentally flawed—and instead of retiring the hull, they kept diving.",
+    "say": "Yet the N-T-S-B concluded OceanGate's analysis of its own data was fundamentally flawed—and instead of retiring the hull, they kept diving.",
+    "asr": "Yet the NTSB concluded OceanGate's analysis of its own data was fundamentally flawed, and instead of retiring the hull, they kept diving."
+  }
+]

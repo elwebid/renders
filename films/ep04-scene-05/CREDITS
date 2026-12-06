@@ -1,0 +1,15 @@
+# CREDITS — Episode 4, Scene 5 ("The Machine Was Screaming")
+
+## Factual Source
+- National Transportation Safety Board (NTSB), *Marine Investigation Report MIR-25-36* (Implosion of the Submersible Titan).
+
+## Fonts (SIL Open Font License 1.1)
+- JetBrains Mono — JetBrains s.r.o. (https://github.com/google/fonts/tree/main/ofl/jetbrainsmono), SIL OFL 1.1
+- STIX Two Text — STI Pub Companies (https://github.com/google/fonts/tree/main/ofl/stixtwotext), SIL OFL 1.1
+
+## Voice Engine
+- Microsoft Neural TTS (`en-US-BrianMultilingualNeural`) via `edge-tts` (https://github.com/rany2/edge-tts), rate `-5%`.
+
+## Audio Samples (CC0 1.0 Public Domain)
+- Versilian Community Sample Library (VCSL) — Versilian Studios (`vibraphone_bowed`, `glockenspiel`, `tubular_bells`), CC0 1.0.
+- VS Chamber Orchestra: Community Edition (VSCO 2 CE) — Versilian Studios / Sam Gossner (`contrabass`), CC0 1.0.
