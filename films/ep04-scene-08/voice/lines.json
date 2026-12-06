@@ -1,0 +1,52 @@
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "Titan wasn't an ocean mystery.",
+    "say": "Titan wasn't an ocean mystery."
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "Its hull warned the operators with a loud bang on Dive 80",
+    "say": "Its hull warned the operators with a loud bang on Dive eighty"
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "and permanent shifts in its own strain gauges—",
+    "say": "and permanent shifts in its own strain gauges—"
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "and flawed analysis kept it diving until the safety margin hit zero.",
+    "say": "and flawed analysis kept it diving until the safety margin hit zero."
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "Next, we put all four closed reports side by side—",
+    "say": "Next, we put all four closed reports side by side—"
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "Bayesian, Dali, Flight 1282, and Titan—",
+    "say": "Bayesian, Dali, Flight twelve eighty-two, and Titan—",
+    "asr": "Asian Dolly, Flight 1282, and Titan."
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+14%",
+    "text": "to expose the exact three engineering flaws repeating across every single one.",
+    "say": "to expose the exact three engineering flaws repeating across every single one."
+  }
+]

@@ -1,0 +1,160 @@
+{
+  "DUR": 34.5,
+  "BPM": 100,
+  "BEAT": 0.6,
+  "T": {
+    "s1Start": 0,
+    "srcIn": 0.85,
+    "bang": 4,
+    "c2": 5.65,
+    "shift": 6.3,
+    "hush1_0": 8.3,
+    "hush1_1": 8.9,
+    "jCut1": 9.12,
+    "c3": 9.45,
+    "diveCount0": 9.75,
+    "diveCount1": 12.25,
+    "zero": 12.7,
+    "hush2_0": 13.35,
+    "hush2_1": 15.15,
+    "c4": 15.15,
+    "thesis1": 15.2,
+    "thesisPing": 15.55,
+    "thesis2": 15.75,
+    "thesisSub": 16.05,
+    "jCut2": 19.3,
+    "c5": 19.65,
+    "bay1": 22.9,
+    "bay2": 23.3,
+    "bay3": 24.12,
+    "bay4": 25.28,
+    "flaw1": 27.4,
+    "flaw2": 27.82,
+    "flaw3": 28.22,
+    "finalPing": 30.7
+  },
+  "SHOTS": [
+    {
+      "id": "S1",
+      "t0": 0,
+      "t1": 5.65
+    },
+    {
+      "id": "S2",
+      "t0": 5.65,
+      "t1": 9.45
+    },
+    {
+      "id": "S3",
+      "t0": 9.45,
+      "t1": 15.15
+    },
+    {
+      "id": "S4",
+      "t0": 15.15,
+      "t1": 19.65
+    },
+    {
+      "id": "S5",
+      "t0": 19.65,
+      "t1": 35.5
+    }
+  ],
+  "WIPES": [
+    {
+      "t": 5.65,
+      "d": 0.4
+    },
+    {
+      "t": 9.45,
+      "d": 0.4
+    }
+  ],
+  "VO": [
+    {
+      "id": "v01",
+      "t": 0.2,
+      "dur": 1.799,
+      "text": "Titan wasn't an ocean mystery."
+    },
+    {
+      "id": "v02",
+      "t": 2.25,
+      "dur": 2.961,
+      "text": "Its hull warned the operators with a loud bang on Dive 80"
+    },
+    {
+      "id": "v03",
+      "t": 5.8,
+      "dur": 2.47,
+      "text": "and permanent shifts in its own strain gauges—"
+    },
+    {
+      "id": "v04",
+      "t": 9.45,
+      "dur": 3.747,
+      "text": "and flawed analysis kept it diving until the safety margin hit zero."
+    },
+    {
+      "id": "v05",
+      "t": 19.9,
+      "dur": 2.729,
+      "text": "Next, we put all four closed reports side by side—"
+    },
+    {
+      "id": "v06",
+      "t": 22.9,
+      "dur": 2.895,
+      "text": "Bayesian, Dali, Flight 1282, and Titan—"
+    },
+    {
+      "id": "v07",
+      "t": 26.3,
+      "dur": 4.25,
+      "text": "to expose the exact three engineering flaws repeating across every single one."
+    }
+  ],
+  "SUBS": [
+    {
+      "t0": 0.08,
+      "t1": 2.15,
+      "text": "Titan wasn't an ocean mystery."
+    },
+    {
+      "t0": 2.2,
+      "t1": 5.55,
+      "text": "Its hull warned the operators with a loud bang on Dive 80"
+    },
+    {
+      "t0": 5.72,
+      "t1": 8.85,
+      "text": "and permanent shifts in its own strain gauges—"
+    },
+    {
+      "t0": 9.35,
+      "t1": 13.85,
+      "text": "and flawed analysis kept it diving until the safety margin hit zero."
+    },
+    {
+      "t0": 19.75,
+      "t1": 22.8,
+      "text": "Next, we put all four closed reports side by side—"
+    },
+    {
+      "t0": 22.84,
+      "t1": 26.15,
+      "text": "Bayesian, Dali, Flight 1282, and Titan—"
+    },
+    {
+      "t0": 26.2,
+      "t1": 28.6,
+      "text": "to expose the exact three engineering flaws"
+    },
+    {
+      "t0": 28.62,
+      "t1": 31.6,
+      "text": "repeating across every single one."
+    }
+  ],
+  "SOURCE_CREDIT": "Sources: NTSB MIR-25-36 · USCG MBI CG1788361"
+}

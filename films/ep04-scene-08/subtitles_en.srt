@@ -1,0 +1,32 @@
+1
+00:00:00,080 --> 00:00:02,150
+Titan wasn't an ocean mystery.
+
+2
+00:00:02,200 --> 00:00:05,550
+Its hull warned the operators with a loud bang on Dive 80
+
+3
+00:00:05,720 --> 00:00:08,850
+and permanent shifts in its own strain gauges—
+
+4
+00:00:09,350 --> 00:00:13,850
+and flawed analysis kept it diving until the safety margin hit zero.
+
+5
+00:00:19,750 --> 00:00:22,800
+Next, we put all four closed reports side by side—
+
+6
+00:00:22,840 --> 00:00:26,150
+Bayesian, Dali, Flight 1282, and Titan—
+
+7
+00:00:26,200 --> 00:00:28,600
+to expose the exact three engineering flaws
+
+8
+00:00:28,620 --> 00:00:31,600
+repeating across every single one.
+

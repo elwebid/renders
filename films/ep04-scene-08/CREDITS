@@ -1,0 +1,28 @@
+# Third-Party Assets & Licences — Episode 4, Scene 8 ("The Warning on Dive 80")
+
+## Fonts (SIL Open Font License 1.1)
+- IBM Plex Sans (variable weight) — Google Fonts / IBM Corp., SIL OFL 1.1
+  Source: https://github.com/google/fonts/tree/main/ofl/ibmplexsans
+  Licence copy: fonts/OFL-ibmplexsans.txt
+- JetBrains Mono (variable weight) — Google Fonts / JetBrains s.r.o., SIL OFL 1.1
+  Source: https://github.com/google/fonts/tree/main/ofl/jetbrainsmono
+  Licence copy: fonts/OFL-jetbrainsmono.txt
+
+## Audio Sample Libraries (CC0 1.0 Universal Public Domain Dedication)
+- VSCO 2 Community Edition (contrabass, cellos, violins, violins_trem, timpani, harp, glockenspiel) — Versilian Studios, CC0 1.0
+  Source: https://vis.versilstudios.com/vsco-community.html
+- Versilian Community Sample Library / VCSL (vibraphone, vibraphone_bowed) — Versilian Studios, CC0 1.0
+  Source: https://github.com/sgossner/VCSL
+
+## Narration / Speech Synthesis
+- Microsoft Edge Neural TTS voice `en-US-BrianMultilingualNeural`, accessed via `edge-tts` (GPL-3.0 client; Microsoft online speech service — check Microsoft's service terms for commercial distribution).
+
+## Software Libraries
+- three.js r170 — MIT License (https://threejs.org/)
+
+## Factual Source Material
+- National Transportation Safety Board (NTSB) Marine Investigation Report MIR-25-36 (Implosion of Submersible Titan, North Atlantic Ocean, June 18, 2023; issued October 2, 2025) — U.S. federal government work (public domain, 17 U.S.C. § 105).
+- U.S. Coast Guard Marine Board of Investigation (USCG MBI) Report CG1788361 (Submersible Titan Casualty Investigation) — U.S. federal government work (public domain, 17 U.S.C. § 105).
+- UK Marine Accident Investigation Branch (MAIB) Report No. 22/2026 (Bayesian, published November 19, 2026) — Crown copyright (factual metadata cited).
+- National Transportation Safety Board (NTSB) Marine Investigation Report MIR-25-40 (MV Dali / Francis Scott Key Bridge, adopted November 18, 2025) — U.S. federal government work (public domain, 17 U.S.C. § 105).
+- National Transportation Safety Board (NTSB) Aviation Investigation Report AIR-25-04 / DCA24MA063 (Alaska Airlines Flight 1282, adopted June 24, 2025) — U.S. federal government work (public domain, 17 U.S.C. § 105).
