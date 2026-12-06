@@ -1,0 +1,32 @@
+CREDITS — Episode 4, Scene 3: "Five Layers, Five Cycles" (ep04-scene-03)
+
+3D Geometry, Procedural Textures & Studio Lighting
+- Machined titanium comparison sphere, OceanGate Titan 5-layer cylindrical hull & titanium domes,
+  composite airliner fuselage barrel, sequential autoclave rig, sliced 5-layer manufacturing cutoff,
+  procedural PBR weave/lathe maps, and studio loft PMREM reflections: original procedural Three.js
+  code written for this film (schematic model grounded in NTSB MIR-25-36; no proprietary CAD or logos).
+
+Voice Narration
+- Microsoft Neural TTS (en-US-BrianMultilingualNeural) via edge-tts (online speech service;
+  users are responsible for checking Microsoft's terms before commercial distribution).
+- Speech verification: faster-whisper small.en (MIT) / OpenAI Whisper weights (MIT).
+
+Audio Samples (CC0 1.0)
+- FreePats project (freepats.zenvoid.org) — CC0
+- VS Chamber Orchestra: Community Edition (Versilian Studios) — CC0
+- Versilian Community Sample Library (Versilian Studios) — CC0
+  (Instruments: marimba, bowed vibraphone, glockenspiel, glass, electric bass, claves, hi-hat;
+   synth kick, procedural foley, and room tone synthesized in code.)
+
+Fonts (SIL Open Font License 1.1)
+- Inter (The Inter Project Authors / Google Fonts) — OFL 1.1 (fonts/OFL-inter.txt)
+- JetBrains Mono (JetBrains / Google Fonts) — OFL 1.1 (fonts/OFL-jetbrainsmono.txt)
+
+Software
+- three.js r170 (MIT) and Lemo-Opuscar core/ tools (core/three/post.js, core/lib.js,
+  core/render/*, core/audio/*, core/tts/*).
+
+Factual Source
+- National Transportation Safety Board (NTSB), Marine Investigation Report MIR-25-36
+  (Implosion of Submersible Titan, North Atlantic Ocean, June 18, 2023;
+   U.S. federal government work — public domain).

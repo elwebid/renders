@@ -1,0 +1,648 @@
+{
+  "dur": 85,
+  "fps": 24,
+  "bpm": 96,
+  "beat": 0.625,
+  "T": {
+    "start": 0,
+    "sphOpen": 2.2,
+    "sphClose": 5,
+    "sphVectorsOn": 5.8,
+    "sphExit": 11.4,
+    "titanIn": 11.6,
+    "cabinCutOpen": 13.4,
+    "cabinCutClose": 18.4,
+    "exp1Start": 20,
+    "exp1Close": 27.3,
+    "airIn": 27.6,
+    "airTensionOn": 30.4,
+    "airExit": 35.2,
+    "sil1A": 35.625,
+    "sil1B": 37.5,
+    "compSlam": 37.5,
+    "compEnd": 44.1,
+    "teleOpen": 44.375,
+    "teleClose": 51.6,
+    "autoIn": 51.5,
+    "cycles": [
+      {
+        "n": 1,
+        "layup": 51.8,
+        "heatA": 52.15,
+        "heatB": 53.3,
+        "coolB": 54.15
+      },
+      {
+        "n": 2,
+        "layup": 54.35,
+        "heatA": 54.85,
+        "heatB": 55.9,
+        "coolB": 56.65
+      },
+      {
+        "n": 3,
+        "layup": 56.85,
+        "heatA": 57.35,
+        "heatB": 58.35,
+        "coolB": 59.05
+      },
+      {
+        "n": 4,
+        "layup": 59.25,
+        "heatA": 59.75,
+        "heatB": 60.75,
+        "coolB": 61.45
+      },
+      {
+        "n": 5,
+        "layup": 61.65,
+        "heatA": 62.15,
+        "heatB": 63.3,
+        "coolB": 64.1
+      }
+    ],
+    "l1CutOpen": 64.25,
+    "autoOut": 64.25,
+    "sil2A": 71.875,
+    "sil2B": 73.125,
+    "sawSlice": 73.125,
+    "cutoffTurn": 75.2,
+    "seamPeel": 79.375,
+    "endPlate": 80.3,
+    "end": 85
+  },
+  "vo": [
+    {
+      "id": "v01",
+      "t": 0.625,
+      "dur": 7.782,
+      "text": "Conventional deep-sea submersibles use machined titanium spheres because metal handles compression evenly from every direction."
+    },
+    {
+      "id": "v02",
+      "t": 12.5,
+      "dur": 4.55,
+      "text": "To carry five people inside an 8.1-foot cylindrical cabin,"
+    },
+    {
+      "id": "v03",
+      "t": 18.75,
+      "dur": 4.62,
+      "text": "OceanGate bonded a five-inch carbon-fiber tube to titanium end domes."
+    },
+    {
+      "id": "v04",
+      "t": 28.75,
+      "dur": 5.254,
+      "text": "Carbon fiber is extraordinary in tension—pulling outward on an airliner."
+    },
+    {
+      "id": "v05",
+      "t": 37.5,
+      "dur": 4.585,
+      "text": "Deep underwater, 4,800 psi squeezes inward."
+    },
+    {
+      "id": "v06",
+      "t": 44.375,
+      "dur": 3.764,
+      "text": "Worse, Titan's cylinder wasn't cured in one pass—"
+    },
+    {
+      "id": "v07",
+      "t": 49.375,
+      "dur": 4.62,
+      "text": "it was built in five co-bonded layers cured sequentially in an autoclave."
+    },
+    {
+      "id": "v08",
+      "t": 58.75,
+      "dur": 4.695,
+      "text": "That forced innermost Layer 1 through five separate heating and cooling cycles,"
+    },
+    {
+      "id": "v09",
+      "t": 65.625,
+      "dur": 3.145,
+      "text": "locking in thermal stress OceanGate never tested."
+    },
+    {
+      "id": "v10",
+      "t": 73.125,
+      "dur": 4.72,
+      "text": "And when investigators sliced into the original manufacturing cutoffs,"
+    },
+    {
+      "id": "v11",
+      "t": 79.375,
+      "dur": 2.804,
+      "text": "they found what was hiding between those seams."
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "v01",
+      "t0": 0.545,
+      "t1": 9.027,
+      "text": "Conventional deep-sea submersibles use machined titanium spheres\nbecause metal handles compression evenly from every direction."
+    },
+    {
+      "id": "v02",
+      "t0": 12.42,
+      "t1": 17.67,
+      "text": "To carry five people inside an 8.1-foot cylindrical cabin,"
+    },
+    {
+      "id": "v03",
+      "t0": 18.67,
+      "t1": 23.99,
+      "text": "OceanGate bonded a five-inch\ncarbon-fiber tube to titanium end domes."
+    },
+    {
+      "id": "v04",
+      "t0": 28.67,
+      "t1": 34.624,
+      "text": "Carbon fiber is extraordinary in\ntension—pulling outward on an airliner."
+    },
+    {
+      "id": "v05",
+      "t0": 37.42,
+      "t1": 42.705,
+      "text": "Deep underwater, 4,800 psi squeezes inward."
+    },
+    {
+      "id": "v06",
+      "t0": 44.295,
+      "t1": 48.759,
+      "text": "Worse, Titan's cylinder wasn't cured in one pass—"
+    },
+    {
+      "id": "v07",
+      "t0": 49.295,
+      "t1": 54.615,
+      "text": "it was built in five co-bonded layers\ncured sequentially in an autoclave."
+    },
+    {
+      "id": "v08",
+      "t0": 58.67,
+      "t1": 64.065,
+      "text": "That forced innermost Layer 1 through\nfive separate heating and cooling cycles,"
+    },
+    {
+      "id": "v09",
+      "t0": 65.545,
+      "t1": 69.39,
+      "text": "locking in thermal stress OceanGate never tested."
+    },
+    {
+      "id": "v10",
+      "t0": 73.045,
+      "t1": 78.465,
+      "text": "And when investigators sliced into\nthe original manufacturing cutoffs,"
+    },
+    {
+      "id": "v11",
+      "t0": 79.295,
+      "t1": 82.799,
+      "text": "they found what was hiding between those seams."
+    }
+  ],
+  "lbl": {
+    "sphWall": [
+      1.85,
+      5.95
+    ],
+    "sphIso": [
+      6.25,
+      11.25
+    ],
+    "cabinCrew": [
+      13.8,
+      18.4
+    ],
+    "dimLen": [
+      14.2,
+      18.4
+    ],
+    "expLayers": {
+      "t0": 21.5,
+      "step": 0.22,
+      "t1": 27.15
+    },
+    "dimWall1": [
+      22.3,
+      27.15
+    ],
+    "airTens": [
+      30.5,
+      35.3
+    ],
+    "compLoad": [
+      37.9,
+      43.9
+    ],
+    "teleLayers": {
+      "t0": 45.4,
+      "step": 0.2,
+      "t1": 51.3
+    },
+    "autoHud": [
+      52.1,
+      64.2
+    ],
+    "l1Stress": [
+      64.7,
+      71.25
+    ],
+    "dimWall2": [
+      66.2,
+      71.25
+    ],
+    "cutoffSpec": [
+      75.3,
+      79.55
+    ],
+    "seamVoid": [
+      80,
+      84.95
+    ],
+    "endPlate": [
+      80.05,
+      84.95
+    ]
+  },
+  "ev": [
+    {
+      "t": 0.15,
+      "type": "sweep"
+    },
+    {
+      "t": 1.85,
+      "type": "label",
+      "id": "sphWall"
+    },
+    {
+      "t": 2.2,
+      "type": "hemiOpen"
+    },
+    {
+      "t": 5,
+      "type": "hemiClamp"
+    },
+    {
+      "t": 5.8,
+      "type": "isoLock"
+    },
+    {
+      "t": 6.25,
+      "type": "label",
+      "id": "sphIso"
+    },
+    {
+      "t": 11.4,
+      "type": "swooshUp"
+    },
+    {
+      "t": 13.4,
+      "type": "cutOpen"
+    },
+    {
+      "t": 13.8,
+      "type": "label",
+      "id": "cabinCrew"
+    },
+    {
+      "t": 14.2,
+      "type": "dim",
+      "id": "dimLen"
+    },
+    {
+      "t": 18.4,
+      "type": "cutClose"
+    },
+    {
+      "t": 20,
+      "type": "expPart",
+      "n": 0,
+      "pan": -0.5
+    },
+    {
+      "t": 20.18,
+      "type": "expPart",
+      "n": 1,
+      "pan": -0.25
+    },
+    {
+      "t": 20.36,
+      "type": "expPart",
+      "n": 2,
+      "pan": 0
+    },
+    {
+      "t": 20.54,
+      "type": "expPart",
+      "n": 3,
+      "pan": 0.25
+    },
+    {
+      "t": 20.72,
+      "type": "expPart",
+      "n": 4,
+      "pan": 0.5
+    },
+    {
+      "t": 21.5,
+      "type": "label",
+      "id": "exp0"
+    },
+    {
+      "t": 21.72,
+      "type": "label",
+      "id": "exp1"
+    },
+    {
+      "t": 21.94,
+      "type": "label",
+      "id": "exp2"
+    },
+    {
+      "t": 22.3,
+      "type": "dim",
+      "id": "dimWall1"
+    },
+    {
+      "t": 27.6,
+      "type": "swooshUp"
+    },
+    {
+      "t": 30.4,
+      "type": "tensionOn"
+    },
+    {
+      "t": 30.5,
+      "type": "label",
+      "id": "airTens"
+    },
+    {
+      "t": 35.975,
+      "type": "suck"
+    },
+    {
+      "t": 37.5,
+      "type": "compSlam"
+    },
+    {
+      "t": 37.9,
+      "type": "label",
+      "id": "compLoad"
+    },
+    {
+      "t": 38.3,
+      "type": "fatigueCreak",
+      "pan": -0.25
+    },
+    {
+      "t": 39.22,
+      "type": "fatigueCreak",
+      "pan": 0.25
+    },
+    {
+      "t": 40.14,
+      "type": "fatigueCreak",
+      "pan": -0.25
+    },
+    {
+      "t": 41.06,
+      "type": "fatigueCreak",
+      "pan": 0.25
+    },
+    {
+      "t": 41.98,
+      "type": "fatigueCreak",
+      "pan": -0.25
+    },
+    {
+      "t": 42.9,
+      "type": "fatigueCreak",
+      "pan": 0.25
+    },
+    {
+      "t": 44.375,
+      "type": "teleLayer",
+      "n": 0,
+      "pan": -0.4
+    },
+    {
+      "t": 44.535,
+      "type": "teleLayer",
+      "n": 1,
+      "pan": -0.2
+    },
+    {
+      "t": 44.695,
+      "type": "teleLayer",
+      "n": 2,
+      "pan": 0
+    },
+    {
+      "t": 44.855,
+      "type": "teleLayer",
+      "n": 3,
+      "pan": 0.20000000000000007
+    },
+    {
+      "t": 45.015,
+      "type": "teleLayer",
+      "n": 4,
+      "pan": 0.4
+    },
+    {
+      "t": 45.4,
+      "type": "label",
+      "id": "tele0"
+    },
+    {
+      "t": 45.6,
+      "type": "label",
+      "id": "tele1"
+    },
+    {
+      "t": 45.8,
+      "type": "label",
+      "id": "tele2"
+    },
+    {
+      "t": 46,
+      "type": "label",
+      "id": "tele3"
+    },
+    {
+      "t": 46.2,
+      "type": "label",
+      "id": "tele4"
+    },
+    {
+      "t": 51.8,
+      "type": "sleeveSlide",
+      "n": 1
+    },
+    {
+      "t": 52.15,
+      "type": "heatCycle",
+      "n": 1,
+      "dur": 1.15
+    },
+    {
+      "t": 53.3,
+      "type": "coolVent",
+      "n": 1,
+      "dur": 0.85
+    },
+    {
+      "t": 54.35,
+      "type": "sleeveSlide",
+      "n": 2
+    },
+    {
+      "t": 54.85,
+      "type": "heatCycle",
+      "n": 2,
+      "dur": 1.05
+    },
+    {
+      "t": 55.9,
+      "type": "coolVent",
+      "n": 2,
+      "dur": 0.75
+    },
+    {
+      "t": 56.85,
+      "type": "sleeveSlide",
+      "n": 3
+    },
+    {
+      "t": 57.35,
+      "type": "heatCycle",
+      "n": 3,
+      "dur": 1
+    },
+    {
+      "t": 58.35,
+      "type": "coolVent",
+      "n": 3,
+      "dur": 0.7
+    },
+    {
+      "t": 59.25,
+      "type": "sleeveSlide",
+      "n": 4
+    },
+    {
+      "t": 59.75,
+      "type": "heatCycle",
+      "n": 4,
+      "dur": 1
+    },
+    {
+      "t": 60.75,
+      "type": "coolVent",
+      "n": 4,
+      "dur": 0.7
+    },
+    {
+      "t": 61.65,
+      "type": "sleeveSlide",
+      "n": 5
+    },
+    {
+      "t": 62.15,
+      "type": "heatCycle",
+      "n": 5,
+      "dur": 1.15
+    },
+    {
+      "t": 63.3,
+      "type": "coolVent",
+      "n": 5,
+      "dur": 0.8
+    },
+    {
+      "t": 64.25,
+      "type": "cutOpen"
+    },
+    {
+      "t": 64.25,
+      "type": "swooshDown"
+    },
+    {
+      "t": 64.7,
+      "type": "label",
+      "id": "l1Stress"
+    },
+    {
+      "t": 66.2,
+      "type": "dim",
+      "id": "dimWall2"
+    },
+    {
+      "t": 72.025,
+      "type": "sawAlign"
+    },
+    {
+      "t": 73.125,
+      "type": "sawSlice"
+    },
+    {
+      "t": 75.2,
+      "type": "cutoffTurn"
+    },
+    {
+      "t": 75.3,
+      "type": "label",
+      "id": "cutoffSpec"
+    },
+    {
+      "t": 79.375,
+      "type": "seamPeel"
+    },
+    {
+      "t": 79.375,
+      "type": "peelTick",
+      "n": 0,
+      "pan": -0.2
+    },
+    {
+      "t": 79.495,
+      "type": "peelTick",
+      "n": 1,
+      "pan": -0.08000000000000002
+    },
+    {
+      "t": 79.615,
+      "type": "peelTick",
+      "n": 2,
+      "pan": 0.03999999999999998
+    },
+    {
+      "t": 79.735,
+      "type": "peelTick",
+      "n": 3,
+      "pan": 0.15999999999999998
+    },
+    {
+      "t": 79.855,
+      "type": "peelTick",
+      "n": 4,
+      "pan": 0.27999999999999997
+    },
+    {
+      "t": 80,
+      "type": "label",
+      "id": "seamVoid"
+    },
+    {
+      "t": 80.3,
+      "type": "endPlate"
+    }
+  ]
+}

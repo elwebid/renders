@@ -1,0 +1,50 @@
+1
+00:00:00,545 --> 00:00:09,027
+Conventional deep-sea submersibles use machined titanium spheres
+because metal handles compression evenly from every direction.
+
+2
+00:00:12,420 --> 00:00:17,670
+To carry five people inside an 8.1-foot cylindrical cabin,
+
+3
+00:00:18,670 --> 00:00:23,990
+OceanGate bonded a five-inch
+carbon-fiber tube to titanium end domes.
+
+4
+00:00:28,670 --> 00:00:34,624
+Carbon fiber is extraordinary in
+tension—pulling outward on an airliner.
+
+5
+00:00:37,420 --> 00:00:42,705
+Deep underwater, 4,800 psi squeezes inward.
+
+6
+00:00:44,295 --> 00:00:48,759
+Worse, Titan's cylinder wasn't cured in one pass—
+
+7
+00:00:49,295 --> 00:00:54,615
+it was built in five co-bonded layers
+cured sequentially in an autoclave.
+
+8
+00:00:58,670 --> 00:01:04,065
+That forced innermost Layer 1 through
+five separate heating and cooling cycles,
+
+9
+00:01:05,545 --> 00:01:09,390
+locking in thermal stress OceanGate never tested.
+
+10
+00:01:13,045 --> 00:01:18,465
+And when investigators sliced into
+the original manufacturing cutoffs,
+
+11
+00:01:19,295 --> 00:01:22,799
+they found what was hiding between those seams.
+

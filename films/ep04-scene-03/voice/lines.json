@@ -1,0 +1,82 @@
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Conventional deep-sea submersibles use machined titanium spheres because metal handles compression evenly from every direction.",
+    "say": "Conventional deep-sea submersibles use machined titanium spheres because metal handles compression evenly from every direction.",
+    "asr": "Conventional deep-sea submersibles use machine titanium spheres because metal handles compression evenly from every direction."
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "To carry five people inside an 8.1-foot cylindrical cabin,",
+    "say": "To carry five people inside an eight point one foot cylindrical cabin,"
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "OceanGate bonded a five-inch carbon-fiber tube to titanium end domes.",
+    "say": "OceanGate bonded a five-inch carbon-fiber tube to titanium end domes."
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Carbon fiber is extraordinary in tension—pulling outward on an airliner.",
+    "say": "Carbon fiber is extraordinary in tension — pulling outward on an airliner.",
+    "asr": "Carbon fiber is extraordinary intention, pulling outward on an airliner."
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Deep underwater, 4,800 psi squeezes inward.",
+    "say": "Deep underwater, four thousand eight hundred PSI squeezes inward."
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Worse, Titan's cylinder wasn't cured in one pass—",
+    "say": "Worse, Titan's cylinder wasn't cured in one pass —"
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "it was built in five co-bonded layers cured sequentially in an autoclave.",
+    "say": "it was built in five co-bonded layers cured sequentially in an autoclave."
+  },
+  {
+    "id": "v08",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "That forced innermost Layer 1 through five separate heating and cooling cycles,",
+    "say": "That forced innermost Layer one through five separate heating and cooling cycles,"
+  },
+  {
+    "id": "v09",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "locking in thermal stress OceanGate never tested.",
+    "say": "locking in thermal stress OceanGate never tested.",
+    "asr": "locking in thermal stress Ocean Gate never tested."
+  },
+  {
+    "id": "v10",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "And when investigators sliced into the original manufacturing cutoffs,",
+    "say": "And when investigators sliced into the original manufacturing cutoffs,"
+  },
+  {
+    "id": "v11",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "they found what was hiding between those seams.",
+    "say": "they found what was hiding between those seams."
+  }
+]
