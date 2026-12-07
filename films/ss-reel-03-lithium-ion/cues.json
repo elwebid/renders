@@ -1,0 +1,56 @@
+[
+ {
+  "id": "v01",
+  "t0": 0.15,
+  "t1": 2.61,
+  "en": "This battery took twenty years to invent."
+ },
+ {
+  "id": "v02",
+  "t0": 2.61,
+  "t1": 6.389,
+  "en": "Early seventies, Whittingham built the first rechargeable lithium battery."
+ },
+ {
+  "id": "v03",
+  "t0": 6.389,
+  "t1": 9.826,
+  "en": "Lithium metal could short-circuit. Exxon never sold it."
+ },
+ {
+  "id": "v04",
+  "t0": 9.826,
+  "t1": 13.596,
+  "en": "In 1980, Goodenough swapped in a cathode. 4 V."
+ },
+ {
+  "id": "v05",
+  "t0": 13.596,
+  "t1": 17.868,
+  "en": "In 1985, Yoshino swapped in carbon. Only ions shuttle."
+ },
+ {
+  "id": "v06",
+  "t0": 17.868,
+  "t1": 21.061,
+  "en": "Sony sold the first in 1991, in a Handycam."
+ },
+ {
+  "id": "v07",
+  "t0": 21.061,
+  "t1": 23.578,
+  "en": "Three shared the 2019 Nobel Prize."
+ },
+ {
+  "id": "v08",
+  "t0": 23.578,
+  "t1": 26.07,
+  "en": "It powers phones, laptops, earbuds."
+ },
+ {
+  "id": "v09",
+  "t0": 26.07,
+  "t1": 30,
+  "en": "What was the first gadget you owned that never needed a battery swap?"
+ }
+]
