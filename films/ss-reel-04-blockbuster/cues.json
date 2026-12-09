@@ -1,0 +1,44 @@
+[
+ {
+  "id": "v01",
+  "t0": 0.15,
+  "t1": 5.865,
+  "en": "In 2000, Netflix's founders say they offered to sell Netflix to Blockbuster for $50 million."
+ },
+ {
+  "id": "v02",
+  "t0": 5.865,
+  "t1": 7.515,
+  "en": "Blockbuster said no."
+ },
+ {
+  "id": "v03",
+  "t0": 7.515,
+  "t1": 14.311,
+  "en": "Blockbuster was the giant of home video, heading for 9,000 stores, with late fees bringing in about $800 million a year."
+ },
+ {
+  "id": "v04",
+  "t0": 14.311,
+  "t1": 17.507,
+  "en": "Ten years later, Blockbuster filed for bankruptcy."
+ },
+ {
+  "id": "v05",
+  "t0": 17.507,
+  "t1": 22.784,
+  "en": "What was left sold for about $320 million, less than a single year of late fees."
+ },
+ {
+  "id": "v06",
+  "t0": 22.784,
+  "t1": 26.134,
+  "en": "Today one store is still open in Bend, Oregon."
+ },
+ {
+  "id": "v07",
+  "t0": 26.134,
+  "t1": 30,
+  "en": "What was your Friday night ritual, and what did you rent first?"
+ }
+]
