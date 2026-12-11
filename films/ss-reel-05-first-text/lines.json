@@ -1,0 +1,74 @@
+[
+ {
+  "asr": "The first text message was a Christmas card.",
+  "id": "v1",
+  "say": "The first text message was a Christmas card.",
+  "speed": 1.15,
+  "text": "The first text message was a Christmas card.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "t": 0.2
+ },
+ {
+  "asr": "On the 3rd of December, 1992, engineer Neil Papworth sat at a computer in Newbury and typed in two words, Merry Christmas.",
+  "id": "v2",
+  "say": "On the third of December, nineteen ninety-two, engineer Neil Papworth sat at a computer in Newbree and typed in two words: Merry Christmas.",
+  "speed": 1.15,
+  "text": "On the third of December, 1992, engineer Neil Papworth sat at a computer in Newbury and typed in two words: Merry Christmas.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "t": 2.533
+ },
+ {
+  "asr": "It reached Richard Jarvis at the Christmas party.",
+  "id": "v3",
+  "say": "It reached Richard Jarvis at the Christmas party.",
+  "speed": 1.15,
+  "text": "It reached Richard Jarvis at the Christmas party.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "t": 10.287
+ },
+ {
+  "asr": "He read it on an Orbital 901, a phone of more than two kilos that could not reply.",
+  "id": "v4",
+  "say": "He read it on an Orbitel nine oh one, a phone of more than two kilos that could not reply.",
+  "speed": 1.15,
+  "text": "He read it on an Orbitel 901, a phone of more than two kilos that could not reply.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "t": 12.847
+ },
+ {
+  "asr": "Vodafone built texting as a better pager.",
+  "id": "v5",
+  "say": "Vodafone built texting as a better pager.",
+  "speed": 1.15,
+  "text": "Vodafone built texting as a better pager.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "t": 17.747
+ },
+ {
+  "asr": "Nobody guessed it would become how the world talks.",
+  "id": "v6",
+  "say": "Nobody guessed it would become how the world talks.",
+  "speed": 1.15,
+  "text": "Nobody guessed it would become how the world talks.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "t": 20.277
+ },
+ {
+  "asr": "A year later, Nokia added texting, with a beep for every message.",
+  "id": "v7",
+  "say": "A year later, Nokia added texting, with a beep for every message.",
+  "speed": 1.15,
+  "text": "A year later, Nokia added texting, with a beep for every message.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "t": 22.795
+ },
+ {
+  "asr": "What was the first text you ever sent, and who was it to?",
+  "id": "v8",
+  "say": "What was the first text you ever sent, and who was it to?",
+  "speed": 1.15,
+  "text": "What was the first text you ever sent, and who was it to?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "t": 26.276
+ }
+]
