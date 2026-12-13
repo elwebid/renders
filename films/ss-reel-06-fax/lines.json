@@ -1,0 +1,74 @@
+[
+ {
+  "id": "v1",
+  "text": "The fax machine is older than the telephone.",
+  "say": "The fax machine is older than the telephone.",
+  "asr": "The fax machine is older than the telephone.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 0.2
+ },
+ {
+  "id": "v2",
+  "text": "In 1843, Alexander Bain patented a machine that copied a page line by line by wire.",
+  "say": "In eighteen forty-three, Alexander Bain patented a machine that copied a page line by line by wire.",
+  "asr": "In 1843, Alexander Bain patented a machine that copied a page line by line by wire.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 2.72
+ },
+ {
+  "id": "v3",
+  "text": "In 1865, Caselli's pantelegraph carried signatures between Paris and Lyon for bankers.",
+  "say": "In eighteen sixty-five, Caselli's pan-telegraph carried signatures between Paris and Lyon for bankers.",
+  "asr": "In 1865, Caselli's Pantellograph carried signatures between Paris and Lyon for bankers.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 7.96
+ },
+ {
+  "id": "v4",
+  "text": "By the 1980s, fax machines sat in offices everywhere.",
+  "say": "By the nineteen eighties, fax machines sat in offices everywhere.",
+  "asr": "By the 1980s, fax machines sat in offices everywhere.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 13.45
+ },
+ {
+  "id": "v5",
+  "text": "Email was supposed to finish them off. It never quite did.",
+  "say": "Email was supposed to finish them off. It never quite did.",
+  "asr": "Email was supposed to finish them off. It never quite did.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 17.14
+ },
+ {
+  "id": "v6",
+  "text": "In Japan, nearly four in ten workers still fax, and seven in ten public schools.",
+  "say": "In Japan, nearly four in ten workers still fax, and seven in ten public schools.",
+  "asr": "In Japan, nearly four in ten workers still fax, and seven in ten public schools.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 20.47
+ },
+ {
+  "id": "v7",
+  "text": "A stamped page is proof.",
+  "say": "A stamped page is proof.",
+  "asr": "A stamped page is proof.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 25.08
+ },
+ {
+  "id": "v8",
+  "text": "When did you last send a fax, and what was on it?",
+  "say": "When did you last send a fax, and what was on it?",
+  "asr": "When did you last send a fax, and what was on it?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 26.57
+ }
+]
