@@ -1,0 +1,343 @@
+name: Render Blender
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: "Comma-separated scene paths under blender/ (e.g. brick_wall/thickness_1_brick,brick_wall/thickness_2_bricks)"
+        required: true
+      shards:
+        description: "Shards per scene ('auto' splits up to 20 free concurrent jobs, or integer 1..20)"
+        required: true
+        default: "auto"
+      width:
+        description: "Render width (px)"
+        required: true
+        default: "1280"
+      height:
+        description: "Render height (px)"
+        required: true
+        default: "2160"
+      samples:
+        description: "Cycles samples per pixel"
+        required: true
+        default: "8"
+      fps:
+        description: "Frames per second"
+        required: true
+        default: "60"
+      crf:
+        description: "x264 CRF (14 is visually lossless intermediate)"
+        required: true
+        default: "14"
+      release_tag:
+        description: "GitHub Release tag for stitched MP4 outputs"
+        required: true
+        default: "blender-renders-latest"
+
+concurrency:
+  group: render-blender-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  plan:
+    name: plan blender shard matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      render_matrix: ${{ steps.build.outputs.render_matrix }}
+      scene_matrix: ${{ steps.build.outputs.scene_matrix }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Validate scenes and build matrix
+        id: build
+        env:
+          INPUT_SCENES: ${{ inputs.scenes }}
+          INPUT_SHARDS: ${{ inputs.shards }}
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const scenes = (process.env.INPUT_SCENES || '')
+            .split(',')
+            .map(s => s.trim().replace(/^\/+|\/+$/g, ''))
+            .filter(Boolean);
+
+          if (!scenes.length) {
+            console.error('No scenes specified.');
+            process.exit(1);
+          }
+
+          for (const scene of scenes) {
+            if (!/^[a-zA-Z0-9._\/-]+$/.test(scene) || scene.includes('..')) {
+              console.error(`Invalid scene path: "${scene}"`);
+              process.exit(1);
+            }
+            const blendPath = path.join('blender', scene, 'scene.blend');
+            if (!fs.existsSync(blendPath)) {
+              console.error(`Missing ${blendPath}`);
+              process.exit(1);
+            }
+          }
+
+          const rawShards = (process.env.INPUT_SHARDS || 'auto').trim().toLowerCase();
+          let perScene;
+          if (rawShards === 'auto') {
+            perScene = Math.max(1, Math.min(20, Math.floor(20 / scenes.length)));
+          } else {
+            perScene = Number(rawShards);
+            if (!Number.isInteger(perScene) || perScene < 1 || perScene > 20) {
+              console.error(`Invalid shards "${rawShards}": use 'auto' or an integer 1..20`);
+              process.exit(1);
+            }
+          }
+
+          const renderInclude = [];
+          const sceneInclude = [];
+          for (const scene of scenes) {
+            const slug = scene.replace(/\//g, '__');
+            sceneInclude.push({ scene, slug, total_shards: perScene });
+            for (let i = 1; i <= perScene; i++) {
+              renderInclude.push({
+                scene,
+                slug,
+                shard: i,
+                shard_pad: String(i).padStart(2, '0'),
+                total_shards: perScene,
+              });
+            }
+          }
+
+          console.log(`Planned ${scenes.length} scene(s) x ${perScene} shard(s) = ${renderInclude.length} render job(s)`);
+          const out = process.env.GITHUB_OUTPUT;
+          fs.appendFileSync(out, `render_matrix=${JSON.stringify({ include: renderInclude })}\n`);
+          fs.appendFileSync(out, `scene_matrix=${JSON.stringify({ include: sceneInclude })}\n`);
+          EOF
+
+      - name: Ensure target GitHub Release exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG" --notes "Automated sharded Blender renders." || \
+            gh release view "$TAG" >/dev/null 2>&1
+          fi
+
+  render:
+    name: ${{ matrix.slug }} shard ${{ matrix.shard_pad }}/${{ matrix.total_shards }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.render_matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache Blender 5.3.1
+        id: blender-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/blender
+          key: blender-5.3.1-linux-x64
+
+      - name: Install Blender 5.3.1 if cache miss
+        run: |
+          if [ ! -x "$HOME/.cache/blender/blender-5.3.1-linux-x64/blender" ]; then
+            mkdir -p "$HOME/.cache/blender"
+            curl -fSL --retry 3 -o /tmp/blender.tar.xz \
+              "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
+            tar -xf /tmp/blender.tar.xz -C "$HOME/.cache/blender"
+            rm -f /tmp/blender.tar.xz
+          fi
+          "$HOME/.cache/blender/blender-5.3.1-linux-x64/blender" --version
+
+      - name: Install Blender headless deps and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0
+
+      - name: Render frame shard
+        env:
+          SCENE_PATH: blender/${{ matrix.scene }}/scene.blend
+          SHARD: ${{ matrix.shard }}
+          SHARD_PAD: ${{ matrix.shard_pad }}
+          TOTAL_SHARDS: ${{ matrix.total_shards }}
+          WIDTH: ${{ inputs.width }}
+          HEIGHT: ${{ inputs.height }}
+          SAMPLES: ${{ inputs.samples }}
+          FPS: ${{ inputs.fps }}
+        run: |
+          mkdir -p frames
+          "$HOME/.cache/blender/blender-5.3.1-linux-x64/blender" \
+            -b "$SCENE_PATH" --python-exit-code 1 --python-expr '
+          import json, os, time, bpy
+
+          sc = bpy.context.scene
+          shard = int(os.environ["SHARD"])
+          total_shards = int(os.environ["TOTAL_SHARDS"])
+          width = int(os.environ["WIDTH"])
+          height = int(os.environ["HEIGHT"])
+          samples = int(os.environ["SAMPLES"])
+          fps = int(os.environ["FPS"])
+          shard_pad = os.environ["SHARD_PAD"]
+
+          orig_start = sc.frame_start
+          total = sc.frame_end - orig_start + 1
+          base, rem = divmod(total, total_shards)
+          offset = (shard - 1) * base + min(shard - 1, rem)
+          count = base + (1 if shard <= rem else 0)
+          f_start = orig_start + offset
+          f_end = f_start + count - 1
+
+          meta = {
+              "totalFrames": total,
+              "expectedFrames": count,
+              "fps": fps,
+              "fStart": f_start,
+              "fEnd": f_end,
+          }
+          with open(f"seg-{shard_pad}.json", "w") as fh:
+              json.dump(meta, fh)
+
+          if count <= 0:
+              print("Empty shard, skipping render")
+              raise SystemExit(0)
+
+          sc.render.engine = "CYCLES"
+          sc.render.use_persistent_data = True
+          sc.render.resolution_x = width
+          sc.render.resolution_y = height
+          sc.render.resolution_percentage = 100
+          sc.cycles.samples = samples
+          sc.cycles.use_denoising = True
+          sc.cycles.use_adaptive_sampling = True
+          sc.cycles.adaptive_threshold = 0.06
+          sc.cycles.max_bounces = 4
+          sc.cycles.diffuse_bounces = 1
+          sc.cycles.glossy_bounces = 2
+          sc.cycles.transmission_bounces = 6
+          sc.cycles.caustics_reflective = False
+          sc.cycles.caustics_refractive = False
+          sc.frame_start = f_start
+          sc.frame_end = f_end
+          sc.frame_step = 1
+          sc.render.image_settings.file_format = "PNG"
+          sc.render.image_settings.color_depth = "8"
+          sc.render.filepath = os.path.abspath("frames") + "/"
+
+          t0 = time.time()
+          bpy.ops.render.render(animation=True)
+          print(f"Rendered {count} frames ({f_start}..{f_end}) in {time.time()-t0:.1f}s")
+          '
+
+      - name: Encode and verify shard MP4
+        env:
+          SHARD_PAD: ${{ matrix.shard_pad }}
+          FPS: ${{ inputs.fps }}
+          CRF: ${{ inputs.crf }}
+        run: |
+          expected=$(node -e "const m=require('./seg-${SHARD_PAD}.json'); console.log(m.expectedFrames);")
+          f_start=$(node -e "const m=require('./seg-${SHARD_PAD}.json'); console.log(m.fStart);")
+          if [ "$expected" -eq 0 ]; then
+            echo "Empty shard; skipping ffmpeg"
+            exit 0
+          fi
+          ffmpeg -y -loglevel error -framerate "$FPS" -start_number "$f_start" \
+            -i "frames/%04d.png" -c:v libx264 -crf "$CRF" -preset medium \
+            -pix_fmt yuv420p -g "$FPS" -movflags +faststart "seg-${SHARD_PAD}.mp4"
+          frames=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames \
+            -of default=noprint_wrappers=1 "seg-${SHARD_PAD}.mp4" | cut -d= -f2)
+          echo "shard ${SHARD_PAD}: frames=$frames expected=$expected"
+          test "$frames" = "$expected" || { echo "FAIL: expected $expected frames, got $frames"; exit 1; }
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: seg-${{ matrix.slug }}-${{ matrix.shard_pad }}
+          path: |
+            seg-${{ matrix.shard_pad }}.json
+            seg-${{ matrix.shard_pad }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: stitch ${{ matrix.slug }}
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.scene_matrix) }}
+    steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: seg-${{ matrix.slug }}-*
+          merge-multiple: true
+          path: segments
+
+      - name: Concatenate segments losslessly
+        run: |
+          : > concat.txt
+          for i in $(seq 1 "${{ matrix.total_shards }}"); do
+            pad=$(printf '%02d' "$i")
+            if [ -f "segments/seg-$pad.mp4" ]; then
+              echo "file 'segments/seg-$pad.mp4'" >> concat.txt
+            fi
+          done
+          test -s concat.txt || { echo "FAIL: no segment MP4 files found"; exit 1; }
+          cat concat.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i concat.txt -c copy "${{ matrix.slug }}-video.mp4"
+
+      - name: Verify stitched video
+        run: |
+          total=$(node -e "const m=require('./segments/seg-01.json'); console.log(m.totalFrames);")
+          fps=$(node -e "const m=require('./segments/seg-01.json'); console.log(m.fps);")
+          frames=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames \
+            -of default=noprint_wrappers=1 "${{ matrix.slug }}-video.mp4" | cut -d= -f2)
+          duration=$(ffprobe -v error -show_entries format=duration \
+            -of default=noprint_wrappers=1 "${{ matrix.slug }}-video.mp4" | cut -d= -f2)
+          echo "stitched ${{ matrix.slug }}: frames=$frames expected=$total duration=${duration}s fps=$fps"
+          test "$frames" = "$total" || { echo "FAIL: expected $total frames, got $frames"; exit 1; }
+          python3 -c "import sys; d=float('$duration'); exp=$total/float('$fps'); sys.exit(0 if abs(d-exp) < 0.15 else 1)" \
+            || { echo "FAIL: expected duration ~$total/$fps, got ${duration}s"; exit 1; }
+          ls -lh "${{ matrix.slug }}-video.mp4"
+
+      - name: Upload stitched MP4 to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          for attempt in 1 2 3; do
+            if gh release upload "$TAG" "${{ matrix.slug }}-video.mp4" -R "$REPO" --clobber; then
+              exit 0
+            fi
+            echo "upload attempt $attempt failed, retrying..."
+            sleep $((attempt * 3))
+          done
+          exit 1
+
+      - name: Clean up intermediate shard artifacts
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+          SLUG: ${{ matrix.slug }}
+          REPO: ${{ github.repository }}
+        run: |
+          ids=$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.name | startswith(\"seg-${SLUG}-\")) | .id")
+          for id in $ids; do
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id" || true
+          done
