@@ -1,0 +1,69 @@
+[
+ {
+  "id": "v1",
+  "say": "Winamp, it really whips the llama's ass.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "Winamp, it really whips the llama's ass.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "It came from Justin Frankel and Dmitry Boldyrev in nineteen ninety-seven.",
+  "speed": 1.15,
+  "t": 2.36,
+  "text": "It came from Justin Frankel and Dmitry Boldyrev in 1997.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "It came from Justin Frankel and Dimitri Bouldarev in 1997."
+ },
+ {
+  "id": "v3",
+  "say": "Their small player turned a computer into a stereo.",
+  "speed": 1.15,
+  "t": 6.3,
+  "text": "Their small player turned a computer into a stereo.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "say": "By two thousand, nearly three thousand skins made every desktop look different.",
+  "speed": 1.15,
+  "t": 9.19,
+  "text": "By 2000, nearly 3,000 skins made every desktop look different.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "say": "AOL bought the company in nineteen ninety-nine.",
+  "speed": 1.15,
+  "t": 13.14,
+  "text": "AOL bought the company in 1999.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "O.L. bought the company in 1999."
+ },
+ {
+  "id": "v6",
+  "say": "By two thousand and one, Winamp had sixty million users.",
+  "speed": 1.15,
+  "t": 15.66,
+  "text": "By 2001, Winamp had 60 million users.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "say": "AOL announced a two thousand and thirteen shutdown, but Radionomy bought it in two thousand and fourteen.",
+  "speed": 1.15,
+  "t": 18.77,
+  "text": "AOL announced a 2013 shutdown, but Radionomy bought it in 2014.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "AOL announced a 2013 shutdown, but Radionomy bought it in 2014."
+ },
+ {
+  "id": "v8",
+  "say": "What skin did you run, and what song played first?",
+  "speed": 1.15,
+  "t": 23.96,
+  "text": "What skin did you run, and what song played first?",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
