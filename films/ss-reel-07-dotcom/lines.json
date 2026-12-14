@@ -1,0 +1,74 @@
+[
+ {
+  "asr": "The NASDAQ peaked at 5,048 on the 10th of March 2000.",
+  "id": "v1",
+  "say": "The Nasdaq peaked at five thousand forty-eight on the tenth of March two thousand.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "The Nasdaq peaked at 5,048 on 10 March 2000.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Netscape listed at $28 in 1995, with no profit.",
+  "id": "v2",
+  "say": "Netscape listed at twenty-eight dollars in nineteen ninety-five, with no profit.",
+  "speed": 1.15,
+  "t": 4.05,
+  "text": "Netscape listed at $28 in 1995, with no profit.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Pets.com raised $82.5 million in February 2000.",
+  "id": "v3",
+  "say": "Pets dot com raised eighty-two point five million dollars in February two thousand.",
+  "speed": 1.15,
+  "t": 7.98,
+  "text": "Pets.com raised $82.5 million in February 2000.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Nine months later it shut, down from $11 to $0.19.",
+  "id": "v4",
+  "say": "Nine months later it shut, down from eleven dollars to nineteen cents.",
+  "speed": 1.15,
+  "t": 12.16,
+  "text": "Nine months later it shut, down from $11 to 19 cents.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "By October 2002 it was down 78% from its peak.",
+  "id": "v5",
+  "say": "By October two thousand and two it was down seventy-eight percent from its peak.",
+  "speed": 1.15,
+  "t": 16.19,
+  "text": "By October 2002 it was down 78% from its peak.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "About $5 trillion had vanished.",
+  "id": "v6",
+  "say": "About five trillion dollars had vanished.",
+  "speed": 1.15,
+  "t": 20.02,
+  "text": "About $5 trillion had vanished.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Amazon and eBay came through the fall.",
+  "id": "v7",
+  "say": "Amazon and eBay came through the fall.",
+  "speed": 1.15,
+  "t": 22.32,
+  "text": "Amazon and eBay came through the fall.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Which.com did you use and when did you last think of it?",
+  "id": "v8",
+  "say": "Which dot-com did you use, and when did you last think of it?",
+  "speed": 1.15,
+  "t": 24.47,
+  "text": "Which dot-com did you use, and when did you last think of it?",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
