@@ -307,10 +307,11 @@ function drawCard(g, t, idx) {
   // HUD: mono-style meta + index + progress ticks (inside safe zone)
   font(g, 700, 30); g.fillStyle = INK;
   g.fillText('W I N A M P', 64, 344);
-  const idxLabel = `${String(Math.min(idx, 7) + 1).padStart(2, '0')} / 08`;
+  const shown = idx === 8 ? 0 : idx; // loop return shows the cover index again
+  const idxLabel = `${String(shown + 1).padStart(2, '0')} / 08`;
   g.fillText(idxLabel, W - 64 - tw(g, idxLabel), 344);
   for (let i = 0; i < 8; i++) {
-    const cur = i === Math.min(idx, 7);
+    const cur = i === shown;
     g.fillStyle = cur ? P.t[1] : 'rgba(17,21,33,.28)';
     g.fillRect(64 + i * 62, 360, 46, cur ? 12 : 7);
   }
