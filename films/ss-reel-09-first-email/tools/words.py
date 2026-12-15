@@ -1,0 +1,19 @@
+"""whisper word timings -> subtitle word reveal times (relative to cue start).
+Manual index maps: whisper splits 5,048 / Pets.com / $82.5 / 78% and hears
+19 cents as $0.19, dot-com as .com, 10 as 10th."""
+import json, os
+D = os.path.dirname(os.path.abspath(__file__)) + '/..'
+lines = json.load(open(f'{D}/lines.json')); words = json.load(open(f'{D}/voices/words.json'))
+MAP = {}
+out = {}
+for L in lines:
+    sub = L['text'].split(); ws = words[L['id']]
+    idx = MAP.get(L['id'], list(range(len(sub))))
+    assert len(idx) == len(sub), (L['id'], len(idx), len(sub))
+    res = []
+    for k, j in enumerate(idx):
+        t0 = max(0.0, ws[j][1])
+        res.append(round(t0, 3))
+    out[L['id']] = res
+json.dump(out, open(f'{D}/voices/words_rel.json', 'w'), indent=0)
+print(json.dumps(out, indent=0))

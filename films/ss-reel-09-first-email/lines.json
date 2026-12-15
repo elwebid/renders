@@ -1,0 +1,72 @@
+[
+ {
+  "id": "v1",
+  "say": "The first email travelled between two computers side by side.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "The first email travelled between two computers side by side.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "The first email traveled between two computers side-by-side."
+ },
+ {
+  "id": "v2",
+  "say": "Before that, mail only reached people on the same machine.",
+  "speed": 1.15,
+  "t": 3.55,
+  "text": "Before that, mail only reached people on the same machine.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Before that, male only reached people on the same machine."
+ },
+ {
+  "id": "v3",
+  "say": "In nineteen seventy-one, Ray Tomlinson at B B N linked mail to the ARPANET.",
+  "speed": 1.15,
+  "t": 6.75,
+  "text": "In 1971, Ray Tomlinson at BBN linked mail to the ARPANET.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "In 1971, Ray Tomlinson at BBN linked mail to the ARBANET."
+ },
+ {
+  "id": "v4",
+  "say": "His test left one P D P ten, crossed the network, and reached its neighbour.",
+  "speed": 1.15,
+  "t": 11.15,
+  "text": "His test left one PDP-10, crossed the network, and reached its neighbour.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "His test left 1PD-P10, crossed the network, and reached its neighbor."
+ },
+ {
+  "id": "v5",
+  "say": "He put an at sign between the user and the host machine.",
+  "speed": 1.15,
+  "t": 16.05,
+  "text": "He put an at sign between the user and the host machine.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "He put an et sign between the user and the host machine."
+ },
+ {
+  "id": "v6",
+  "say": "He forgot the message. It was probably just test letters.",
+  "speed": 1.15,
+  "t": 19.1,
+  "text": "He forgot the message. It was probably just test letters.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "say": "That at sign still sits in every email address today.",
+  "speed": 1.15,
+  "t": 22.45,
+  "text": "That at sign still sits in every email address today.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "that a sign still sits in every email address today."
+ },
+ {
+  "id": "v8",
+  "say": "What was your first email address?",
+  "speed": 1.15,
+  "t": 25.6,
+  "text": "What was your first email address?",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
