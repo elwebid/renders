@@ -1,0 +1,66 @@
+[
+ {
+  "id": "v1",
+  "say": "People once said I love you in numbers. One, four, three.",
+  "speed": 1.28,
+  "t": 0.2,
+  "text": "People once said I love you in numbers: 143.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "A pager only showed digits, so users invented a code.",
+  "speed": 1.28,
+  "t": 3.3,
+  "text": "A pager only showed digits, so users invented a code.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "say": "Al Gross patented the first telephone pager in nineteen forty-nine, for doctors.",
+  "speed": 1.28,
+  "t": 6.2,
+  "text": "Al Gross patented the first telephone pager in 1949, for doctors.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "say": "Motorola's Pageboy made beepers mass-market.",
+  "speed": 1.28,
+  "t": 10.4,
+  "text": "Motorola's Pageboy made beepers mass-market.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "say": "By the nineteen nineties pagers were everywhere, and one four three was famous.",
+  "speed": 1.28,
+  "t": 12.75,
+  "text": "By the 1990s pagers were everywhere, and 143 was famous.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "say": "One, four, three counted the letters. Flip this over, and it reads hello.",
+  "speed": 1.28,
+  "t": 16.3,
+  "text": "143 counted the letters. Flip 07734 over and it reads hello.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "say": "Texting took over, but hospitals kept theirs: about a hundred thirty thousand in the N H S in twenty nineteen.",
+  "speed": 1.28,
+  "t": 20.25,
+  "text": "Texting took over, but hospitals kept theirs: about 130,000 in the NHS in 2019.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "say": "What code did you send to someone's pager?",
+  "speed": 1.28,
+  "t": 25.65,
+  "text": "What code did you send to someone's pager?",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
