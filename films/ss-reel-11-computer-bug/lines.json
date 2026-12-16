@@ -1,0 +1,74 @@
+[
+ {
+  "id": "v1",
+  "say": "The first computer bug was a real moth.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "The first computer bug was a real moth.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "On the ninth of September nineteen forty-seven Harvard's Mark Two relay computer malfunctioned during a test.",
+  "speed": 1.15,
+  "t": 2.17,
+  "text": "On 9 September 1947, Harvard's Mark II relay computer malfunctioned during a test.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "say": "Operators traced the fault to Relay seventy, Panel F.",
+  "speed": 1.15,
+  "t": 7.24,
+  "text": "Operators traced the fault to Relay 70, Panel F.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "say": "A moth was trapped between the contacts, so the relay could not close.",
+  "speed": 1.15,
+  "t": 10.07,
+  "text": "A moth was trapped between the contacts, so the relay could not close.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "say": "They removed it and taped it into the logbook.",
+  "speed": 1.15,
+  "t": 13.48,
+  "text": "They removed it and taped it into the logbook.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "say": "Beside it they wrote First actual case of bug being found.",
+  "speed": 1.15,
+  "t": 15.65,
+  "text": "Beside it, they wrote: First actual case of bug being found.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "say": "Grace Hopper worked with the team and she later made the story famous.",
+  "speed": 1.15,
+  "t": 18.64,
+  "text": "Grace Hopper worked with the team, and she later made the story famous.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "say": "But engineers already called faults bugs and Edison used the word in eighteen seventy-eight.",
+  "speed": 1.15,
+  "t": 21.97,
+  "text": "But engineers already called faults bugs. Edison used the word in 1878.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v9",
+  "say": "What was the strangest bug you ever had to track down?",
+  "speed": 1.15,
+  "t": 26.2,
+  "text": "What was the strangest bug you ever had to track down?",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
