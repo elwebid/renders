@@ -1,0 +1,74 @@
+[
+ {
+  "id": "v1",
+  "say": "Meant to replace walking. Almost nobody bought one.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "Meant to replace walking. Almost nobody bought one.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "Lean forward to go, back to stop. Dean Kamen's Segway.",
+  "speed": 1.15,
+  "t": 3.16,
+  "text": "Lean forward to go, back to stop. Dean Kamen's Segway.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "say": "It grew from his iBOT self-balancing wheelchair.",
+  "speed": 1.15,
+  "t": 6.55,
+  "text": "It grew from his iBOT self-balancing wheelchair.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "say": "For months it hid as Ginger, and I T.",
+  "speed": 1.15,
+  "t": 9.16,
+  "text": "For months, it hid as Ginger, and IT.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "say": "December third, two thousand one. Bryant Park, New York.",
+  "speed": 1.15,
+  "t": 11.37,
+  "text": "3 December 2001. Bryant Park, New York.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "say": "Price, about five thousand dollars, for trips people could walk.",
+  "speed": 1.15,
+  "t": 15.55,
+  "text": "Price: about $5,000, for trips people could walk.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "say": "Hope, a hundred thousand sales. By two thousand three, six thousand.",
+  "speed": 1.15,
+  "t": 18.59,
+  "text": "Hope: 100,000 sales. By 2003, 6,000.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "say": "Production ended in twenty twenty. E-scooters kept the balance idea.",
+  "speed": 1.15,
+  "t": 22.25,
+  "text": "Production ended in 2020. E-scooters kept the balance idea.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v9",
+  "say": "Where did you first see one in the wild?",
+  "speed": 1.15,
+  "t": 26.38,
+  "text": "Where did you first see one in the wild?",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
