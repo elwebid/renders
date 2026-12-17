@@ -1,0 +1,24 @@
+1
+00:00:00,200 --> 00:00:03,900
+The web began as a memo its boss called vague, but exciting.
+
+2
+00:00:03,900 --> 00:00:09,250
+In March 1989, Tim Berners-Lee at CERN proposed linking documents across computers.
+
+3
+00:00:09,250 --> 00:00:13,750
+By the end of 1990, his NeXT machine ran the first web server and browser.
+
+4
+00:00:13,750 --> 00:00:18,200
+On 6 August 1991, he announced it to the world online.
+
+5
+00:00:18,200 --> 00:00:24,100
+Then, on 30 April 1993, CERN gave the web away royalty free, so anyone could build on it.
+
+6
+00:00:24,100 --> 00:00:26,550
+That gift is why you are watching this.
+

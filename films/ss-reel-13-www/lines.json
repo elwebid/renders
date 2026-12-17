@@ -1,0 +1,50 @@
+[
+ {
+  "id": "v1",
+  "say": "The web began as a memo its boss called vague, but exciting.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "The web began as a memo its boss called vague, but exciting.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "In March 1989, Tim Berners-Lee at CERN proposed linking documents across computers.",
+  "speed": 1.15,
+  "t": 3.9,
+  "text": "In March 1989, Tim Berners-Lee at CERN proposed linking documents across computers.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "say": "By the end of 1990, his NeXT machine ran the first web server and browser.",
+  "speed": 1.15,
+  "t": 9.25,
+  "text": "By the end of 1990, his NeXT machine ran the first web server and browser.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "say": "On the sixth of August 1991, he announced it to the world online.",
+  "speed": 1.15,
+  "t": 13.75,
+  "text": "On 6 August 1991, he announced it to the world online.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "say": "Then, on the thirtieth of April 1993, CERN gave the web away royalty free, so anyone could build on it.",
+  "speed": 1.15,
+  "t": 18.2,
+  "text": "Then, on 30 April 1993, CERN gave the web away royalty free, so anyone could build on it.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "say": "That gift is why you are watching this.",
+  "speed": 1.15,
+  "t": 24.1,
+  "text": "That gift is why you are watching this.",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
