@@ -1,0 +1,50 @@
+[
+ {
+  "id": "v1",
+  "say": "This square was built for car parts, not restaurant menus.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "This square was built for car parts, not restaurant menus.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "In 1994, Masahiro Hara and his team at Denso needed a label that held more than a barcode, kanji included.",
+  "speed": 1.15,
+  "t": 3.9,
+  "text": "In 1994, Masahiro Hara and his team at Denso needed a label that held more than a barcode, kanji included.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "say": "Three corner squares tell a scanner where the code is, and which way up it sits.",
+  "speed": 1.15,
+  "t": 11.0,
+  "text": "Three corner squares tell a scanner where the code is, and which way up it sits.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "say": "Built-in error correction lets a dirty or damaged code still read.",
+  "speed": 1.15,
+  "t": 15.5,
+  "text": "Built-in error correction lets a dirty or damaged code still read.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "say": "Denso kept its patent, but said it would not enforce it, so anyone could use the code free.",
+  "speed": 1.15,
+  "t": 19.3,
+  "text": "Denso kept its patent, but said it would not enforce it, so anyone could use the code free.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "say": "Then phones learned to scan, and menus and payments followed.",
+  "speed": 1.15,
+  "t": 24.1,
+  "text": "Then phones learned to scan, and menus and payments followed.",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]

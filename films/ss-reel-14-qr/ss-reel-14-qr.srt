@@ -1,0 +1,24 @@
+1
+00:00:00,200 --> 00:00:03,900
+This square was built for car parts, not restaurant menus.
+
+2
+00:00:03,900 --> 00:00:11,000
+In 1994, Masahiro Hara and his team at Denso needed a label that held more than a barcode, kanji included.
+
+3
+00:00:11,000 --> 00:00:15,500
+Three corner squares tell a scanner where the code is, and which way up it sits.
+
+4
+00:00:15,500 --> 00:00:19,300
+Built-in error correction lets a dirty or damaged code still read.
+
+5
+00:00:19,300 --> 00:00:24,100
+Denso kept its patent, but said it would not enforce it, so anyone could use the code free.
+
+6
+00:00:24,100 --> 00:00:27,200
+Then phones learned to scan, and menus and payments followed.
+
