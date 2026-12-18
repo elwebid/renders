@@ -1,0 +1,62 @@
+[
+ {
+  "id": "v1",
+  "say": "This player could not record. It had no speaker either.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "This player could not record. It had no speaker either.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "Ibuka wanted music on long flights, without a heavy recorder.",
+  "speed": 1.15,
+  "t": 3.42,
+  "text": "Ibuka wanted music on long flights, without a heavy recorder.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "say": "Engineers stripped a Pressman recorder to stereo playback only.",
+  "speed": 1.15,
+  "t": 7.22,
+  "text": "Engineers stripped a Pressman recorder to stereo playback only.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "say": "It went on sale in Japan on the first of July, nineteen seventy-nine, for thirty-three thousand yen.",
+  "speed": 1.15,
+  "t": 10.7,
+  "text": "It went on sale in Japan on 1 July 1979, for 33,000 yen.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "It went on sale in Japan on the 1st of July, 1979, for 33,000 yen."
+ },
+ {
+  "id": "v5",
+  "say": "About three thousand sold in month one. Then the first run sold out.",
+  "speed": 1.15,
+  "t": 16.71,
+  "text": "About 3,000 sold in month one. Then the first run sold out.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "About 3000 sold in month one. Then the first run sold out."
+ },
+ {
+  "id": "v6",
+  "say": "By nineteen eighty-nine, over a hundred million Walkmans had sold.",
+  "speed": 1.15,
+  "t": 20.75,
+  "text": "By 1989, over 100 million Walkmans had sold.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "By 1989, over 100 million Walkmans had sold."
+ },
+ {
+  "id": "v7",
+  "say": "Cassette Walkmans ended in Japan in twenty ten, after about two hundred million sold.",
+  "speed": 1.15,
+  "t": 24.03,
+  "text": "Cassette Walkmans ended in Japan in 2010, after about 200 million sold.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Cassette Walkmans ended in Japan in 2010, after about 200 million sold."
+ }
+]
