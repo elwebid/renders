@@ -1,0 +1,28 @@
+1
+00:00:00,200 --> 00:00:03,250
+This computer started as a block of wood in a shirt pocket.
+
+2
+00:00:03,400 --> 00:00:07,150
+Jeff Hawkins carried it, tapping pretend notes with a chopstick.
+
+3
+00:00:07,300 --> 00:00:12,200
+The real Pilot arrived in March 1996, for $299.
+
+4
+00:00:12,350 --> 00:00:15,850
+It did not learn your handwriting. You learned Graffiti instead.
+
+5
+00:00:16,000 --> 00:00:19,250
+One simplified stroke per letter, written in a box.
+
+6
+00:00:19,400 --> 00:00:23,900
+128 kilobytes inside, one HotSync button for your PC.
+
+7
+00:00:24,050 --> 00:00:28,000
+About a million sold in eighteen months. The wooden block had worked.
+

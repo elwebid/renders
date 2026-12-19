@@ -1,0 +1,53 @@
+[
+ {
+  "id": "v1",
+  "text": "This computer started as a block of wood in a shirt pocket.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 0.2
+ },
+ {
+  "id": "v2",
+  "text": "Jeff Hawkins carried it, tapping pretend notes with a chopstick.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 3.4
+ },
+ {
+  "id": "v3",
+  "text": "The real Pilot arrived in March 1996, for $299.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 7.3,
+  "say": "The real Pilot arrived in March nineteen ninety-six, for two hundred ninety-nine dollars."
+ },
+ {
+  "id": "v4",
+  "text": "It did not learn your handwriting. You learned Graffiti instead.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 12.35
+ },
+ {
+  "id": "v5",
+  "text": "One simplified stroke per letter, written in a box.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 16.0
+ },
+ {
+  "id": "v6",
+  "text": "128 kilobytes inside, one HotSync button for your PC.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 19.4,
+  "say": "A hundred and twenty-eight kilobytes inside, one HotSync button for your P C."
+ },
+ {
+  "id": "v7",
+  "text": "About a million sold in eighteen months. The wooden block had worked.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 24.05
+ }
+]
