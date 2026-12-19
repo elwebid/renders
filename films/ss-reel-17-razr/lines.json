@@ -1,0 +1,62 @@
+[
+ {
+  "asr": "Closed, it was just 13.9 millimeters thick.",
+  "id": "v1",
+  "say": "Closed, it was just thirteen point nine millimetres thick.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "Closed, it was just 13.9 millimetres thick.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Motorola unveiled the Razer V3 in July 2004.",
+  "id": "v2",
+  "say": "Motorola unveiled the Razr V3 in July two thousand and four.",
+  "speed": 1.15,
+  "t": 3.45,
+  "text": "Motorola unveiled the Razr V3 in July 2004.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "say": "Inside, it was almost the same phone as the V600. The design was the difference.",
+  "speed": 1.15,
+  "t": 7.25,
+  "text": "Inside, it was almost the same phone as the V600. The design was the difference.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Aluminium body, a glass outer screen, and a keypad from one metal wafer.",
+  "id": "v4",
+  "say": "Aluminium body, a glass outer screen, and a keypad from one metal wafer.",
+  "speed": 1.15,
+  "t": 12.45,
+  "text": "Aluminium body, a glass outer screen, and a keypad from one metal wafer.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "say": "By July two thousand and six, fifty million had shipped.",
+  "speed": 1.15,
+  "t": 17.15,
+  "text": "By July 2006, 50 million had shipped.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "say": "America's most popular phone for three straight years.",
+  "speed": 1.15,
+  "t": 20.65,
+  "text": "America's most popular phone for three straight years.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Over 130 million sold, before the name returned as a foldable.",
+  "id": "v7",
+  "say": "Over a hundred and thirty million sold, before the name returned as a foldable.",
+  "speed": 1.15,
+  "t": 23.65,
+  "text": "Over 130 million sold, before the name returned as a foldable.",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
