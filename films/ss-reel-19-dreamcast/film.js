@@ -59,7 +59,7 @@ function slip(str, x, y, size, p, tilt = -0.035, blockInk = T.red) {
 }
 // orange swirl on the lid, turning slowly (period 5 s, loop-safe)
 function swirl(x, y, r, t) {
-  const pts = [], a0 = t * Math.PI * 2 / 5;
+  const pts = [], a0 = t * Math.PI * 2 / 15;
   for (let i = 0; i <= 60; i++) {
     const u = i / 60, a = a0 + u * Math.PI * 3.4, rr = r * (0.12 + 0.88 * u);
     pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.82]);
@@ -97,7 +97,7 @@ function dreamcast(x, y, w, t, o = {}) {
 // pulsing signal arcs from a point (period 1.5 s, loop-safe)
 function rings(x, y, t, ink, maxR = 190) {
   for (let k = 0; k < 3; k++) {
-    const u = ((t / 1.5 + k / 3) % 1), r = 34 + u * maxR;
+    const u = ((t / 2.5 + k / 3) % 1), r = 34 + u * maxR;
     const pts = [];
     for (let i = 0; i <= 24; i++) { const a = -Math.PI * .78 + i / 24 * Math.PI * .62; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
     pop.fill(pop.ribbon(pts, 15 * (1 - u) + 5, { taper: .3, tmin: .3 }), ink);
@@ -109,8 +109,8 @@ function hookFrame(t, mode, p) {
   ground(T.yellow, { r: .26 });
   pop.fill(disc(540, 1015, 365), T.red);
   pop.fill(disc(540, 1015, 295), T.yellow);
-  dreamcast(540, 1025 + bob(t) * 7, 680, t, { tilt: -.02 + bob(t) * .006 });
-  rings(872, 838 + bob(t) * 5, t, T.blue, 150);
+  dreamcast(540, 1025 + bob(t) * 3, 680, t, { tilt: -.02 + bob(t) * .003 });
+  rings(872, 838 + bob(t) * 3, t, T.blue, 110);
   if (mode === 'hook') {
     headline('THE DREAMCAST', 540, 438, 120, T.red, T.blue, p);
     headline('WENT ONLINE', 540, 572, 146, T.blue, T.red, p);
@@ -278,7 +278,7 @@ function cardCoda(t, lt) {
   slip('SEGA QUIT CONSOLES · 2001', 540, 1218, 42, seg(lt, .8, 1.25), -.03, T.blue);
 }
 function cardEnd(t, lt) {
-  const p = seg(lt, 1.25, 2.10);   // morph back into the hook frame by t=30
+  const p = seg(lt, 0.95, 1.75);   // morph back into the hook frame by t=30
   hookFrame(t, 'end', p);
 }
 const DRAW = [cardHook, cardLaunch, cardModem, cardVmu, cardSales, cardPs2, cardQuestion, cardCoda, cardEnd];
