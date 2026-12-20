@@ -1,0 +1,63 @@
+[
+ {
+  "id": "v1",
+  "text": "The Tamagotchi could die while you were in class.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 0.2
+ },
+ {
+  "id": "v2",
+  "text": "Bandai released it in Japan in November 1996.",
+  "say": "Bandai released it in Japan in November nineteen ninety-six.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 3.05,
+  "asr": "Bandai released it in Japan in November 1996."
+ },
+ {
+  "id": "v3",
+  "text": "An egg on a keychain, with a tiny screen and three buttons.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 6.85
+ },
+ {
+  "id": "v4",
+  "text": "You fed it, cleaned up after it, and even gave it medicine.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 10.35
+ },
+ {
+  "id": "v5",
+  "text": "It beeped for attention at all hours. There was no pause button.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 13.85
+ },
+ {
+  "id": "v6",
+  "text": "Some schools banned them, so parents got stuck with daytime care.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 17.8
+ },
+ {
+  "id": "v7",
+  "text": "Team Tamagotchi or team Giga Pets?",
+  "say": "Team Tamagotchi or team Giga Pets?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 21.15
+ },
+ {
+  "id": "v8",
+  "text": "10 million in under a year. Over 82 million by 2017.",
+  "say": "Ten million in under a year. Over eighty-two million by twenty seventeen.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 23.7,
+  "asr": "10 million in under a year. Over 82 million by 2017."
+ }
+]
