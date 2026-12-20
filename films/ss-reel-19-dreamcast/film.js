@@ -104,13 +104,13 @@ function rings(x, y, t, ink, maxR = 190) {
   }
   pop.fill(disc(x, y, 17), T.red); pop.outline(disc(x, y, 17), 6, { closed: true });
 }
-function hookFrame(t, mode, p) {
+function hookFrame(t, mode, p, te = t) {
   // mode 'hook': big claim; 'end': series promise; p drives the loop morph
   ground(T.yellow, { r: .26 });
   pop.fill(disc(540, 1015, 365), T.red);
   pop.fill(disc(540, 1015, 295), T.yellow);
-  dreamcast(540, 1025 + bob(t) * 3, 680, t, { tilt: -.02 + bob(t) * .003 });
-  rings(872, 838 + bob(t) * 3, t, T.blue, 110);
+  dreamcast(540, 1025 + bob(te) * 3, 680, te, { tilt: -.02 + bob(te) * .003 });
+  rings(872, 838 + bob(te) * 3, te, T.blue, 110);
   if (mode === 'hook') {
     headline('THE DREAMCAST', 540, 438, 120, T.red, T.blue, p);
     headline('WENT ONLINE', 540, 572, 146, T.blue, T.red, p);
@@ -279,7 +279,8 @@ function cardCoda(t, lt) {
 }
 function cardEnd(t, lt) {
   const p = seg(lt, 0.95, 1.75);   // morph back into the hook frame by t=30
-  hookFrame(t, 'end', p);
+  const te = lerp(t, 30, E(p));    // phase-lock bob/swirl/rings to frame 0
+  hookFrame(t, 'end', p, te);
 }
 const DRAW = [cardHook, cardLaunch, cardModem, cardVmu, cardSales, cardPs2, cardQuestion, cardCoda, cardEnd];
 function cardAtTime(t) { let i = 0; CARDS.forEach((c, j) => { if (t >= c) i = j; }); return i; }
