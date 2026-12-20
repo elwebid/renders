@@ -1,0 +1,69 @@
+[
+ {
+  "id": "v1",
+  "say": "The Dreamcast went online before your console did.",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "The Dreamcast went online before your console did.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "North America got it on the ninth of September, nineteen ninety-nine, for one hundred ninety-nine dollars.",
+  "speed": 1.15,
+  "t": 3.07,
+  "text": "North America got it on 9 September 1999, for 199 dollars.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "North America got it on the 9th of September, 1999, for 199 dollars."
+ },
+ {
+  "id": "v3",
+  "say": "Its built-in modem played games online. No console had done that.",
+  "speed": 1.15,
+  "t": 8.56,
+  "text": "Its built-in modem played games online. No console had done that.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "say": "Its memory card had its own screen and buttons.",
+  "speed": 1.15,
+  "t": 12.39,
+  "text": "Its memory card had its own screen and buttons.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "say": "Over two hundred twenty-five thousand sold in twenty-four hours.",
+  "speed": 1.15,
+  "t": 15.01,
+  "text": "Over 225,000 sold in 24 hours.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Over 225,000 sold in 24 hours."
+ },
+ {
+  "id": "v6",
+  "say": "Then PlayStation 2 arrived with DVD playback, and buyers waited.",
+  "speed": 1.15,
+  "t": 18.4,
+  "text": "Then PlayStation 2 arrived with DVD playback, and buyers waited.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "say": "Team Dreamcast, or team PlayStation 2?",
+  "speed": 1.15,
+  "t": 22.39,
+  "text": "Team Dreamcast or team PlayStation 2?",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "say": "Sega quit consoles in two thousand one. The online idea stayed.",
+  "speed": 1.15,
+  "t": 24.75,
+  "text": "Sega quit consoles in 2001. The online idea stayed.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Sega quit consoles in 2001. The online idea stayed."
+ }
+]
