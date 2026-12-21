@@ -1,0 +1,37 @@
+{
+  "id": "superyacht_cutout",
+  "w": 1349,
+  "h": 1669,
+  "anchors": {
+    "bow": [
+      0.01038,
+      0.94308
+    ],
+    "stern": [
+      0.98814,
+      0.98742
+    ],
+    "waterline_l": [
+      0.09044,
+      0.99221
+    ],
+    "waterline_r": [
+      0.98814,
+      0.99221
+    ],
+    "mast_base": [
+      0.40771,
+      0.93229
+    ],
+    "mast_top": [
+      0.43662,
+      0.02277
+    ]
+  },
+  "credit": {
+    "title": "Mirabella V at Rinia",
+    "author": "ArnoWinter",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mirabella_V_at_Rinia.jpg"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "keybridge",
+  "w": 3400,
+  "h": 305,
+  "anchors": {
+    "L": [
+      0.4228,
+      0.96
+    ],
+    "R": [
+      0.7013,
+      0.96
+    ]
+  },
+  "source": "keybridge_2019_ccby2.jpg",
+  "credit": "Rafael Salda\u00f1a, CC BY 2.0"
+}

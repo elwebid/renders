@@ -1,0 +1,35 @@
+1
+00:00:00,200 --> 00:00:06,420
+A luxury superyacht, a 984-foot cargo ship, a brand-new Boeing 737,
+
+2
+00:00:06,440 --> 00:00:09,895
+and a deep-sea submersible should have nothing in common...
+
+3
+00:00:09,915 --> 00:00:13,650
+yet when you lay their four newly closed safety reports side by side,
+
+4
+00:00:13,665 --> 00:00:16,600
+they all failed for the exact same three reasons.
+
+5
+00:00:17,050 --> 00:00:23,620
+Between June 2025 and November 2026, four landmark investigations closed:
+
+6
+00:00:23,900 --> 00:00:27,025
+Flight 1282, OceanGate Titan,
+
+7
+00:00:27,040 --> 00:00:30,650
+Baltimore's Key Bridge, and the superyacht Bayesian.
+
+8
+00:00:33,400 --> 00:00:35,650
+And the first repeating flaw starts
+
+9
+00:00:35,665 --> 00:00:39,400
+before any of these machines even left the shipyard or factory.

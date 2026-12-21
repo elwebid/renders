@@ -1,0 +1,35 @@
+# Credits & Third-Party Asset Licences — `ep05-scene-01`
+
+## Documentary Fact Sources
+- **UK Marine Accident Investigation Branch (MAIB)**, Report No. **22/2026** (*Bayesian*, issued November 2026).
+- **National Transportation Safety Board (NTSB)**, Marine Investigation Report **MIR-25-40** (*MV Dali / Francis Scott Key Bridge*, Docket `DCA24MM031`, issued November 2025).
+- **National Transportation Safety Board (NTSB)**, Aviation Investigation Report **AIR-25-04** (*Alaska Airlines Flight 1282*, Docket `DCA24MA063`, issued June 2025).
+- **National Transportation Safety Board (NTSB)**, Marine Investigation Report **MIR-25-36** (*Submersible Titan*, Docket `DCA23FM036`, issued October 2025).
+
+## Photographs (Public Domain & CC BY — reused from verified episode kits)
+- **`asa1282_cabin`** & **`asa1282_plug`**: *Alaska Airlines Flight 1282 NTSB 05.jpg* and *Alaska 1282 door plug NTSB 02.jpg*, National Transportation Safety Board (NTSB, Docket `DCA24MA063`), via Wikimedia Commons (`https://commons.wikimedia.org/wiki/Category:Alaska_Airlines_Flight_1282`). **Public Domain** (U.S. federal government work, 17 U.S.C. § 105).
+- **`wire1_print`**: Terminal Block 381 / Wire 1 ferrule photograph, NTSB Marine Investigation Report **MIR-25-40** (Docket `DCA24MM031`, `https://www.ntsb.gov/investigations/Pages/DCA24MM031.aspx`). **Public Domain** (U.S. federal government work, 17 U.S.C. § 105).
+- **`wreck_print`**: *Wreckage from Key Bridge Collapse (240326-A-SE916-9511).jpg*, U.S. Army Corps of Engineers (USACE), via Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Wreckage_from_Key_Bridge_Collapse_(240326-A-SE916-9511).jpg`). **Public Domain**.
+- **`keybridge`**: *Francis scott key bridge (2019).jpg*, by **Rafael Saldaña**, via Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Francis_scott_key_bridge_(2019).jpg`). Licensed under **CC BY 2.0** (`https://creativecommons.org/licenses/by/2.0/`).
+- **`hull_cutout`**: *Titan carbon fiber hull sits in storage (9057367)*, U.S. Coast Guard USCGHQ by Chief Warrant Officer Melissa Le (`https://commons.wikimedia.org/wiki/File:Titan_carbon_fiber_hull_sits_in_storage_(9057367).jpg`). **Public Domain**.
+- **`cf_debris`**: *Titan submersible carbon fiber debris (9057369)*, U.S. Coast Guard USCGHQ by Chief Warrant Officer Melissa Le (`https://commons.wikimedia.org/wiki/File:Titan_submersible_carbon_fiber_debris_(9057369).jpg`). **Public Domain**.
+- **`aft_endcap`**: *U.S. Coast Guard marine safety engineers conduct a survey of the aft titanium endcap from Titan - 231001-G-G0000-1001*, U.S. Coast Guard Chief Warrant Officer Melissa Le (`https://commons.wikimedia.org/wiki/File:U.S._Coast_Guard_marine_safety_engineers_conduct_a_survey_of_the_aft_titanium_endcap_from_Titan_-_231001-G-G0000-1001.jpg`). **Public Domain**.
+- **`superyacht_cutout`**: *Mirabella V at Rinia*, by **ArnoWinter**, via Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Mirabella_V_at_Rinia.jpg`). Licensed under **CC BY 3.0** (`https://creativecommons.org/licenses/by/3.0`). Vessel name removed and rigging redrawn at measured photo coordinates.
+- **`print_downburst`**: *Wea02273 — Wet microburst*, NOAA Legacy Photo ERL/WPL via NOAA Photo Library / Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:Wea02273_-_Flickr_-_NOAA_Photo_Library.jpg`). **Public Domain** (U.S. federal government work).
+
+## Procedural Graphics
+- **2×2 Cyan Wireframe Blueprint Plate**: Procedurally drawn orthographic schematic vector silhouettes rendered deterministically in `kit/board.js`.
+
+## Audio Sample Libraries
+- **Versilian Studios Chamber Orchestra 2: Community Edition (VSCO 2 CE)** by Versilian Studios / Sam Gossner (`https://github.com/sgossner/VSCO-2-CE`): `contrabass`, `horn`, `horn_stac`, `trombone`, `trombone_stac`, `tuba`, `tuba_stac`, `timpani`, `marimba`, `glockenspiel`, `tubular_bells`, `gran_cassa`. **CC0 1.0 Universal**.
+- **Versilian Community Sample Library (VCSL)** by Versilian Studios (`https://github.com/sgossner/VCSL`): `vibraphone_hard`, `claves`, `shaker`, `hihat`, `toms`, `sus_cymbal`. **CC0 1.0 Universal**.
+- **FreePats** (`https://freepats.zenvoid.org/`): `electric_bass` (**CC0 1.0 Universal**), and **`drum_kit` ("MuldjordKit" by Lars Muldjord)**, licensed under **CC BY 4.0** (`https://creativecommons.org/licenses/by/4.0/`).
+- Procedural whiteboard, felt-tip marker, magnet snap, steel ruler ring, felt eraser, rubber stamp, crimson fault-lock pulse, distant ship horn, and briefing-room ambience synthesized via `core/audio/sfx.py`.
+
+## Narration Voice Engine
+- **Microsoft Edge Neural TTS (`edge-tts`)**, voice `en-US-BrianMultilingualNeural`, verified with `faster-whisper` (`small.en`, MIT). Review Microsoft's terms of service before commercial redistribution.
+
+## Typefaces (SIL Open Font License 1.1, self-hosted in `kit/fonts/`)
+- **LXGW Marker Gothic** (Regular 400, subset) — SIL OFL 1.1 (`kit/fonts/OFL-LXGWMarkerGothic.txt`).
+- **Archivo** (Variable 100–900) — Omnibus-Type, SIL OFL 1.1 (`kit/fonts/OFL-Archivo.txt`).
+- **IBM Plex Mono** (Medium 500, SemiBold 600) — IBM Corp., SIL OFL 1.1 (`kit/fonts/OFL-IBMPlexMono.txt`).

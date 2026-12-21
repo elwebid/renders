@@ -1,0 +1,38 @@
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "A luxury superyacht, a 984-foot cargo ship, a brand-new Boeing 737, and a deep-sea submersible should have nothing in common...",
+    "say": "A luxury superyacht, a nine hundred eighty-four foot cargo ship, a brand-new Boeing seven thirty-seven, and a deep-sea submersible should have nothing in common."
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "yet when you lay their four newly closed safety reports side by side, they all failed for the exact same three reasons.",
+    "say": "Yet when you lay their four newly closed safety reports side by side, they all failed for the exact same three reasons."
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "Between June 2025 and November 2026, four landmark investigations closed:",
+    "say": "Between June twenty twenty-five and November twenty twenty-six, four landmark investigations closed:"
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "Flight 1282, OceanGate Titan, Baltimore's Key Bridge, and the superyacht Bayesian.",
+    "say": "Flight twelve eighty-two, OceanGate Titan, Baltimore's Key Bridge, and the superyacht Bayesian.",
+    "asr": "Flight 1282, Ocean Gate Titan, Baltimore's Key Bridge, and the Superyacht Bayesian."
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+10%",
+    "text": "And the first repeating flaw starts before any of these machines even left the shipyard or factory.",
+    "say": "And the first repeating flaw starts before any of these machines even left the shipyard or factory."
+  }
+]

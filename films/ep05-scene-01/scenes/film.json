@@ -1,0 +1,2477 @@
+{
+ "dur": 45.0,
+ "reveal": 37.5,
+ "shade": [
+  {
+   "t0": 11.0,
+   "t1": 15.0,
+   "x0": 2350,
+   "x1": 4200,
+   "w": 450,
+   "amt": 0.055,
+   "ang": -16
+  },
+  {
+   "t0": 39.7,
+   "t1": 44.6,
+   "x0": -1600,
+   "x1": 7500,
+   "w": 1250,
+   "amt": 0.14,
+   "ang": -16
+  }
+ ],
+ "board": {
+  "w": 6400,
+  "h": 3600,
+  "seed": 53,
+  "texScale": 0.42,
+  "ghosts": 115
+ },
+ "hand": 1.0,
+ "sheen": 0.075,
+ "light": {
+  "x": -1800,
+  "y": -2400,
+  "r": 17000,
+  "min": 0.8
+ },
+ "tray": [
+  {
+   "kind": "marker",
+   "color": "graphite",
+   "x": 1320,
+   "rot": -2.0
+  },
+  {
+   "kind": "marker",
+   "color": "blue",
+   "x": 1740,
+   "rot": 1.6
+  },
+  {
+   "kind": "marker",
+   "color": "red",
+   "x": 2120,
+   "rot": -1.1
+  },
+  {
+   "kind": "eraser",
+   "x": 4380,
+   "rot": 0.5
+  },
+  {
+   "kind": "marker",
+   "color": "graphite",
+   "x": 5160,
+   "rot": 2.4
+  }
+ ],
+ "cam": {
+  "x": 1180,
+  "y": 740,
+  "z": 0.945,
+  "roll": -0.6,
+  "moves": [
+   {
+    "t": 0.0,
+    "d": 1.35,
+    "a": 1.5,
+    "b": 2.8,
+    "dl": -0.04325,
+    "dr": 0.6
+   },
+   {
+    "t": 1.5,
+    "d": 5.8,
+    "a": 2.0,
+    "b": 2.0,
+    "dl": -0.014469
+   },
+   {
+    "t": 7.8,
+    "d": 2.35,
+    "a": 2.0,
+    "b": 2.6,
+    "dx": 2000,
+    "dy": 95,
+    "dl": -0.09905
+   },
+   {
+    "t": 10.15,
+    "d": 6.0,
+    "a": 2.0,
+    "b": 2.0,
+    "dl": 0.014889
+   },
+   {
+    "t": 16.65,
+    "d": 1.55,
+    "a": 1.8,
+    "b": 2.6,
+    "dx": -1400,
+    "dy": 1405,
+    "dl": -0.295845
+   },
+   {
+    "t": 18.2,
+    "d": 1.65,
+    "a": 2.0,
+    "b": 2.6,
+    "dx": -110,
+    "dy": 355,
+    "dl": -0.088562
+   },
+   {
+    "t": 19.85,
+    "d": 6.55,
+    "a": 2.0,
+    "b": 2.0,
+    "dl": 0.011929
+   },
+   {
+    "t": 26.4,
+    "d": 1.55,
+    "a": 1.8,
+    "b": 2.6,
+    "dx": 3040,
+    "dy": 0,
+    "dl": -0.00995
+   },
+   {
+    "t": 27.95,
+    "d": 3.9,
+    "a": 2.0,
+    "b": 2.0,
+    "dl": 0.00995
+   },
+   {
+    "t": 31.875,
+    "d": 0.9,
+    "a": 1.8,
+    "b": 2.6,
+    "dx": -1530,
+    "dl": 0.390606
+   },
+   {
+    "t": 32.295,
+    "d": 0.98,
+    "a": 2.0,
+    "b": 2.4,
+    "dy": -1760
+   },
+   {
+    "t": 34.3,
+    "d": 3.2,
+    "a": 2.0,
+    "b": 2.0,
+    "dl": 0.02367
+   },
+   {
+    "t": 37.5,
+    "d": 2.75,
+    "a": 1.5,
+    "b": 3.0,
+    "dx": 20.0,
+    "dy": 1010.0,
+    "dr": 0.0
+   },
+   {
+    "t": 37.5,
+    "d": 2.95,
+    "a": 1.4,
+    "b": 3.2,
+    "dl": -1.118099
+   },
+   {
+    "t": 40.7,
+    "d": 4.3,
+    "a": 1.6,
+    "b": 1.4,
+    "dl": 0.02124
+   }
+  ],
+  "shakes": [
+   {
+    "t": 0.2344,
+    "amp": 4.8,
+    "f": 10.5,
+    "k": 7.5,
+    "dir": [
+     0,
+     1
+    ],
+    "roll": 0.015
+   },
+   {
+    "t": 9.375,
+    "amp": 4.2,
+    "f": 9.5,
+    "k": 7.2,
+    "dir": [
+     0,
+     1
+    ],
+    "roll": 0.012
+   },
+   {
+    "t": 14.5312,
+    "amp": 6.0,
+    "f": 9.0,
+    "k": 6.8,
+    "dir": [
+     0,
+     1
+    ],
+    "roll": 0.018
+   },
+   {
+    "t": 21.0938,
+    "amp": 4.5,
+    "f": 9.5,
+    "k": 7.5,
+    "dir": [
+     0,
+     1
+    ],
+    "roll": 0
+   },
+   {
+    "t": 22.9688,
+    "amp": 4.5,
+    "f": 9.5,
+    "k": 7.5,
+    "dir": [
+     0,
+     1
+    ],
+    "roll": 0
+   },
+   {
+    "t": 29.0625,
+    "amp": 4.5,
+    "f": 9.5,
+    "k": 7.5,
+    "dir": [
+     0,
+     1
+    ],
+    "roll": 0
+   },
+   {
+    "t": 30.0,
+    "amp": 4.5,
+    "f": 9.5,
+    "k": 7.5,
+    "dir": [
+     0,
+     1
+    ],
+    "roll": 0
+   },
+   {
+    "t": 33.2812,
+    "amp": 6.5,
+    "f": 8.8,
+    "k": 6.5,
+    "dir": [
+     0,
+     1
+    ],
+    "roll": 0.02
+   }
+  ]
+ },
+ "mb": [
+  {
+   "t0": 0.0,
+   "t1": 0.6,
+   "n": 6
+  },
+  {
+   "t0": 7.8,
+   "t1": 9.9,
+   "n": 6
+  },
+  {
+   "t0": 10.0125,
+   "t1": 10.3725,
+   "n": 6
+  },
+  {
+   "t0": 18.39,
+   "t1": 19.268800000000002,
+   "n": 6
+  },
+  {
+   "t0": 20.265,
+   "t1": 21.6125,
+   "n": 6
+  },
+  {
+   "t0": 27.2962,
+   "t1": 29.1125,
+   "n": 6
+  },
+  {
+   "t0": 37.5,
+   "t1": 40.5,
+   "n": 6
+  }
+ ],
+ "elements": [
+  {
+   "type": "blueprint",
+   "id": "bp_plate",
+   "xy": [
+    1180,
+    740
+   ],
+   "w": 2060,
+   "h": 1158,
+   "z": 9,
+   "rot": 0,
+   "snapT": 0.2344,
+   "lockT": 9.375,
+   "pulses": [
+    {
+     "q": 0,
+     "t": 0.64
+    },
+    {
+     "q": 1,
+     "t": 3.04
+    },
+    {
+     "q": 2,
+     "t": 4.86
+    },
+    {
+     "q": 3,
+     "t": 7.28
+    }
+   ]
+  },
+  {
+   "type": "magnet",
+   "id": "bp_m0",
+   "xy": [
+    182.0,
+    193.0
+   ],
+   "r": 22,
+   "color": "graphite",
+   "z": 18
+  },
+  {
+   "type": "magnet",
+   "id": "bp_m1",
+   "xy": [
+    2178.0,
+    193.0
+   ],
+   "r": 22,
+   "color": "red",
+   "z": 18
+  },
+  {
+   "type": "magnet",
+   "id": "bp_m2",
+   "xy": [
+    182.0,
+    1287.0
+   ],
+   "r": 22,
+   "color": "graphite",
+   "z": 18
+  },
+  {
+   "type": "magnet",
+   "id": "bp_m3",
+   "xy": [
+    2178.0,
+    1287.0
+   ],
+   "r": 22,
+   "color": "graphite",
+   "z": 18
+  },
+  {
+   "type": "ruler",
+   "id": "ruler_datum",
+   "from": [
+    200,
+    1495
+   ],
+   "to": [
+    4240,
+    1495
+   ],
+   "xy": [
+    0,
+    0
+   ],
+   "w": 80,
+   "z": 9,
+   "inset": 80,
+   "arrive": {
+    "t": 10.0465,
+    "kind": "drop",
+    "d": 0.28,
+    "lift": 320,
+    "spin": 0.8,
+    "land": 0.95
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "w_isolated",
+   "text": "ISOLATED ACCIDENTS",
+   "xy": [
+    2470,
+    355
+   ],
+   "size": 74,
+   "color": "graphite",
+   "t": 9.35,
+   "d": 0.68,
+   "erase": {
+    "t": 12.1875,
+    "d": 0.72,
+    "ghost": 0.08
+   }
+  },
+  {
+   "type": "tag",
+   "id": "tag_nothing",
+   "text": "NOTHING IN COMMON",
+   "xy": [
+    2535,
+    515
+   ],
+   "size": 56,
+   "rot": -0.8,
+   "magnetColor": "graphite",
+   "arrive": {
+    "t": 10.6641,
+    "kind": "swing",
+    "d": 0.65,
+    "amp": 9
+   },
+   "strike": {
+    "t": 12.6562,
+    "d": 0.28,
+    "color": "red"
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "line",
+   "id": "synth_rail",
+   "points": [
+    [
+     2520,
+     815
+    ],
+    [
+     4120,
+     815
+    ]
+   ],
+   "lw": 11,
+   "color": "graphite",
+   "t": 12.8906,
+   "d": 0.55,
+   "ea": 1.5,
+   "eb": 2.4
+  },
+  {
+   "type": "magnet",
+   "id": "flaw_m0",
+   "xy": [
+    2780,
+    815
+   ],
+   "r": 30,
+   "color": "red",
+   "z": 18,
+   "arrive": {
+    "t": 13.075,
+    "kind": "snap",
+    "d": 0.26,
+    "lift": 80
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "flaw_n0",
+   "text": "01",
+   "xy": [
+    2780,
+    712
+   ],
+   "size": 68,
+   "color": "red",
+   "align": "center",
+   "t": 13.165,
+   "d": 0.28
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "flaw_l0",
+   "text": "REASON 01",
+   "xy": [
+    2780,
+    948
+   ],
+   "size": 54,
+   "color": "graphite",
+   "align": "center",
+   "t": 13.285,
+   "d": 0.45
+  },
+  {
+   "type": "magnet",
+   "id": "flaw_m1",
+   "xy": [
+    3320,
+    815
+   ],
+   "r": 30,
+   "color": "graphite",
+   "z": 18,
+   "arrive": {
+    "t": 13.5438,
+    "kind": "snap",
+    "d": 0.26,
+    "lift": 80
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "flaw_n1",
+   "text": "02",
+   "xy": [
+    3320,
+    712
+   ],
+   "size": 68,
+   "color": "blue",
+   "align": "center",
+   "t": 13.6338,
+   "d": 0.28
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "flaw_l1",
+   "text": "REASON 02",
+   "xy": [
+    3320,
+    948
+   ],
+   "size": 54,
+   "color": "graphite",
+   "align": "center",
+   "t": 13.7538,
+   "d": 0.45
+  },
+  {
+   "type": "magnet",
+   "id": "flaw_m2",
+   "xy": [
+    3860,
+    815
+   ],
+   "r": 30,
+   "color": "graphite",
+   "z": 18,
+   "arrive": {
+    "t": 14.0125,
+    "kind": "snap",
+    "d": 0.26,
+    "lift": 80
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "flaw_n2",
+   "text": "03",
+   "xy": [
+    3860,
+    712
+   ],
+   "size": 68,
+   "color": "blue",
+   "align": "center",
+   "t": 14.1025,
+   "d": 0.28
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "flaw_l2",
+   "text": "REASON 03",
+   "xy": [
+    3860,
+    948
+   ],
+   "size": 54,
+   "color": "graphite",
+   "align": "center",
+   "t": 14.2225,
+   "d": 0.45
+  },
+  {
+   "type": "stamp",
+   "id": "stamp_3flaws",
+   "text": "3 SHARED\nFLAWS",
+   "xy": [
+    3865,
+    425
+   ],
+   "size": 64,
+   "rot": -4.5,
+   "t": 14.5312,
+   "seed": 29
+  },
+  {
+   "type": "ink",
+   "kind": "ring",
+   "id": "ring_01",
+   "c": [
+    2780,
+    815
+   ],
+   "r": [
+    68,
+    56
+   ],
+   "lw": 10,
+   "color": "red",
+   "t": 33.75,
+   "d": 0.65
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "w_f01_a",
+   "text": "SHIPYARD & FACTORY",
+   "xy": [
+    2510,
+    1085
+   ],
+   "size": 66,
+   "color": "blue",
+   "t": 34.6875,
+   "d": 0.78
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "w_f01_b",
+   "text": "BEFORE DELIVERY",
+   "xy": [
+    2510,
+    1175
+   ],
+   "size": 54,
+   "color": "graphite",
+   "t": 35.5078,
+   "d": 0.62
+  },
+  {
+   "type": "stamp",
+   "id": "stamp_f01",
+   "text": "FLAW 01\nPRE-DELIVERY",
+   "xy": [
+    3845,
+    1110
+   ],
+   "size": 56,
+   "rot": -4.0,
+   "t": 33.2812,
+   "seed": 61
+  },
+  {
+   "type": "ink",
+   "kind": "dim",
+   "id": "timeline_dim",
+   "from": [
+    220,
+    1630
+   ],
+   "to": [
+    6180,
+    1630
+   ],
+   "lw": 11,
+   "color": "blue",
+   "t": 16.875,
+   "d": 1.4062,
+   "ea": 1.4,
+   "eb": 2.5
+  },
+  {
+   "type": "ink",
+   "kind": "line",
+   "id": "bay_div0",
+   "points": [
+    [
+     1670,
+     1630
+    ],
+    [
+     1670,
+     3260
+    ]
+   ],
+   "lw": 7,
+   "color": "blue",
+   "alpha": 0.68,
+   "dash": [
+    24,
+    18
+   ],
+   "t": 17.125,
+   "d": 0.75
+  },
+  {
+   "type": "ink",
+   "kind": "line",
+   "id": "bay_div1",
+   "points": [
+    [
+     3190,
+     1630
+    ],
+    [
+     3190,
+     3260
+    ]
+   ],
+   "lw": 7,
+   "color": "blue",
+   "alpha": 0.68,
+   "dash": [
+    24,
+    18
+   ],
+   "t": 17.345,
+   "d": 0.75
+  },
+  {
+   "type": "ink",
+   "kind": "line",
+   "id": "bay_div2",
+   "points": [
+    [
+     4710,
+     1630
+    ],
+    [
+     4710,
+     3260
+    ]
+   ],
+   "lw": 7,
+   "color": "blue",
+   "alpha": 0.68,
+   "dash": [
+    24,
+    18
+   ],
+   "t": 17.565,
+   "d": 0.75
+  },
+  {
+   "type": "tag",
+   "id": "tag_b1",
+   "text": "NTSB AIR-25-04",
+   "xy": [
+    265,
+    1805
+   ],
+   "size": 54,
+   "rot": -0.7,
+   "magnetColor": "graphite",
+   "arrive": {
+    "t": 17.8125,
+    "kind": "swing",
+    "d": 0.68,
+    "amp": 9
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b1_date",
+   "text": "JUN 2025",
+   "xy": [
+    1185,
+    1825
+   ],
+   "size": 62,
+   "color": "blue",
+   "t": 18.2812,
+   "d": 0.52
+  },
+  {
+   "type": "print",
+   "id": "asa1282_cabin",
+   "src": "asa1282_cabin",
+   "xy": [
+    565,
+    2235
+   ],
+   "w": 640,
+   "z": 9,
+   "rot": -1.2,
+   "arrive": {
+    "t": 18.4548,
+    "kind": "drop",
+    "d": 0.36,
+    "lift": 230,
+    "spin": 1.2,
+    "land": 0.82
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b1c_m0",
+   "xy": [
+    321.8,
+    2044.0
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 18.9344,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b1c_m1",
+   "xy": [
+    808.2,
+    2044.0
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 19.0516,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "print",
+   "id": "asa1282_plug",
+   "src": "asa1282_plug",
+   "xy": [
+    1255,
+    2270
+   ],
+   "w": 600,
+   "z": 9,
+   "rot": 1.1,
+   "arrive": {
+    "t": 18.9236,
+    "kind": "drop",
+    "d": 0.36,
+    "lift": 230,
+    "spin": -1.1,
+    "land": 0.82
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b1p_m0",
+   "xy": [
+    1027.0,
+    2078.9
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 19.4032,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b1p_m1",
+   "xy": [
+    1483.0,
+    2078.9
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 19.5204,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b1_t1",
+   "text": "FLIGHT 1282 · 737-9",
+   "xy": [
+    235,
+    2730
+   ],
+   "size": 60,
+   "color": "graphite",
+   "t": 19.6875,
+   "d": 0.65
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b1_t2",
+   "text": "4 MISSING BOLTS",
+   "xy": [
+    235,
+    2845
+   ],
+   "size": 56,
+   "color": "blue",
+   "t": 20.2734,
+   "d": 0.58
+  },
+  {
+   "type": "stamp",
+   "id": "stamp_b1",
+   "text": "CLOSED",
+   "xy": [
+    1325,
+    2990
+   ],
+   "size": 62,
+   "rot": -5.0,
+   "t": 21.0938,
+   "seed": 11
+  },
+  {
+   "type": "tag",
+   "id": "tag_b2",
+   "text": "NTSB MIR-25-36",
+   "xy": [
+    1785,
+    1805
+   ],
+   "size": 54,
+   "rot": 0.6,
+   "magnetColor": "graphite",
+   "arrive": {
+    "t": 19.6875,
+    "kind": "swing",
+    "d": 0.68,
+    "amp": 9
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b2_date",
+   "text": "OCT 2025",
+   "xy": [
+    2710,
+    1825
+   ],
+   "size": 62,
+   "color": "blue",
+   "t": 20.1562,
+   "d": 0.52
+  },
+  {
+   "type": "print",
+   "id": "hull_cutout",
+   "src": "hull_cutout",
+   "xy": [
+    2035,
+    2260
+   ],
+   "w": 470,
+   "z": 9,
+   "rot": -0.8,
+   "arrive": {
+    "t": 20.3298,
+    "kind": "drop",
+    "d": 0.36,
+    "lift": 230,
+    "spin": 1.0,
+    "land": 0.82
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b2h_m0",
+   "xy": [
+    2052,
+    2022
+   ],
+   "r": 18,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 20.8094,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b2h_m1",
+   "xy": [
+    2048,
+    2498
+   ],
+   "r": 18,
+   "color": "red",
+   "z": 19,
+   "arrive": {
+    "t": 20.9266,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "print",
+   "id": "cf_debris",
+   "src": "cf_debris",
+   "xy": [
+    2745,
+    2235
+   ],
+   "w": 670,
+   "z": 9,
+   "rot": 1.2,
+   "arrive": {
+    "t": 21.2673,
+    "kind": "drop",
+    "d": 0.36,
+    "lift": 230,
+    "spin": -1.2,
+    "land": 0.82
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b2c_m0",
+   "xy": [
+    2490.4,
+    2069.0
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 21.7469,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b2c_m1",
+   "xy": [
+    2999.6,
+    2069.0
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 21.8641,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b2_t1",
+   "text": "OCEANGATE TITAN",
+   "xy": [
+    1765,
+    2730
+   ],
+   "size": 60,
+   "color": "graphite",
+   "t": 21.9141,
+   "d": 0.62
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b2_t2",
+   "text": "COMPOSITE HULL",
+   "xy": [
+    1765,
+    2845
+   ],
+   "size": 56,
+   "color": "blue",
+   "t": 22.3828,
+   "d": 0.58
+  },
+  {
+   "type": "stamp",
+   "id": "stamp_b2",
+   "text": "CLOSED",
+   "xy": [
+    2845,
+    2990
+   ],
+   "size": 62,
+   "rot": -4.5,
+   "t": 22.9688,
+   "seed": 23
+  },
+  {
+   "type": "tag",
+   "id": "tag_b3",
+   "text": "NTSB MIR-25-40",
+   "xy": [
+    3305,
+    1805
+   ],
+   "size": 54,
+   "rot": -0.6,
+   "magnetColor": "graphite",
+   "arrive": {
+    "t": 26.7188,
+    "kind": "swing",
+    "d": 0.68,
+    "amp": 9
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b3_date",
+   "text": "NOV 2025",
+   "xy": [
+    4230,
+    1825
+   ],
+   "size": 62,
+   "color": "blue",
+   "t": 27.1875,
+   "d": 0.5
+  },
+  {
+   "type": "print",
+   "id": "wreck_print",
+   "src": "wreck_print",
+   "xy": [
+    3640,
+    2175
+   ],
+   "w": 650,
+   "z": 9,
+   "rot": -1.0,
+   "arrive": {
+    "t": 27.361,
+    "kind": "drop",
+    "d": 0.36,
+    "lift": 230,
+    "spin": 1.1,
+    "land": 0.82
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b3w_m0",
+   "xy": [
+    3393.0,
+    1979.0
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 27.8406,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b3w_m1",
+   "xy": [
+    3887.0,
+    1979.0
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 27.9578,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "print",
+   "id": "keybridge",
+   "src": "keybridge",
+   "xy": [
+    3950,
+    2565
+   ],
+   "w": 1320,
+   "z": 9,
+   "rot": 0.0,
+   "arrive": {
+    "t": 27.8298,
+    "kind": "drop",
+    "d": 0.36,
+    "lift": 220,
+    "spin": 0.5,
+    "land": 0.82
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b3k_m0",
+   "xy": [
+    3420,
+    2582
+   ],
+   "r": 14,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 28.3094,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b3k_m1",
+   "xy": [
+    4480,
+    2582
+   ],
+   "r": 14,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 28.4266,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b3_t1",
+   "text": "DALI · KEY BRIDGE",
+   "xy": [
+    3285,
+    2785
+   ],
+   "size": 60,
+   "color": "graphite",
+   "t": 28.3594,
+   "d": 0.6
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b3_t2",
+   "text": "984-FT CARGO SHIP",
+   "xy": [
+    3285,
+    2895
+   ],
+   "size": 56,
+   "color": "blue",
+   "t": 28.8281,
+   "d": 0.58
+  },
+  {
+   "type": "stamp",
+   "id": "stamp_b3",
+   "text": "CLOSED",
+   "xy": [
+    4365,
+    3005
+   ],
+   "size": 62,
+   "rot": -5.0,
+   "t": 29.0625,
+   "seed": 31
+  },
+  {
+   "type": "tag",
+   "id": "tag_b4",
+   "text": "UK MAIB 22/2026",
+   "xy": [
+    4825,
+    1805
+   ],
+   "size": 52,
+   "rot": 0.6,
+   "magnetColor": "graphite",
+   "arrive": {
+    "t": 27.6562,
+    "kind": "swing",
+    "d": 0.68,
+    "amp": 9
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b4_date",
+   "text": "NOV 2026",
+   "xy": [
+    5760,
+    1825
+   ],
+   "size": 62,
+   "color": "blue",
+   "t": 28.125,
+   "d": 0.5
+  },
+  {
+   "type": "print",
+   "id": "superyacht_cutout",
+   "src": "superyacht_cutout",
+   "xy": [
+    5095,
+    2245
+   ],
+   "w": 430,
+   "z": 9,
+   "rot": -0.5,
+   "arrive": {
+    "t": 28.2986,
+    "kind": "drop",
+    "d": 0.36,
+    "lift": 230,
+    "spin": 0.9,
+    "land": 0.82
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b4s_m0",
+   "xy": [
+    4995,
+    2498
+   ],
+   "r": 16,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 28.7782,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b4s_m1",
+   "xy": [
+    5215,
+    2498
+   ],
+   "r": 16,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 28.8954,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "print",
+   "id": "print_downburst",
+   "src": "print_downburst",
+   "xy": [
+    5780,
+    2215
+   ],
+   "w": 660,
+   "z": 9,
+   "rot": 1.1,
+   "arrive": {
+    "t": 28.7673,
+    "kind": "drop",
+    "d": 0.36,
+    "lift": 230,
+    "spin": -1.1,
+    "land": 0.82
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b4d_m0",
+   "xy": [
+    5529.2,
+    2034.1
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 29.2469,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "magnet",
+   "id": "b4d_m1",
+   "xy": [
+    6030.8,
+    2034.1
+   ],
+   "r": 19,
+   "color": "graphite",
+   "z": 19,
+   "arrive": {
+    "t": 29.3641,
+    "kind": "snap",
+    "d": 0.25,
+    "lift": 65
+   }
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b4_t1",
+   "text": "BAYESIAN · 56 M",
+   "xy": [
+    4810,
+    2730
+   ],
+   "size": 60,
+   "color": "graphite",
+   "t": 29.2969,
+   "d": 0.58
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "b4_t2",
+   "text": "SAILING SUPERYACHT",
+   "xy": [
+    4810,
+    2845
+   ],
+   "size": 56,
+   "color": "blue",
+   "t": 29.6484,
+   "d": 0.55
+  },
+  {
+   "type": "stamp",
+   "id": "stamp_b4",
+   "text": "CLOSED",
+   "xy": [
+    5885,
+    3005
+   ],
+   "size": 62,
+   "rot": -4.0,
+   "t": 30.0,
+   "seed": 43
+  },
+  {
+   "type": "print",
+   "id": "wire1_print",
+   "src": "wire1_print",
+   "xy": [
+    4875,
+    315
+   ],
+   "w": 520,
+   "z": 6,
+   "rot": -1.6,
+   "shadow": 0.85
+  },
+  {
+   "type": "magnet",
+   "id": "w1_m0",
+   "xy": [
+    4677.4,
+    143.7
+   ],
+   "r": 17,
+   "color": "graphite",
+   "z": 14
+  },
+  {
+   "type": "magnet",
+   "id": "w1_m1",
+   "xy": [
+    5072.6,
+    143.7
+   ],
+   "r": 17,
+   "color": "graphite",
+   "z": 14
+  },
+  {
+   "type": "print",
+   "id": "aft_endcap",
+   "src": "aft_endcap",
+   "xy": [
+    5695,
+    315
+   ],
+   "w": 500,
+   "z": 6,
+   "rot": 1.5,
+   "shadow": 0.85
+  },
+  {
+   "type": "magnet",
+   "id": "ae_m0",
+   "xy": [
+    5505.0,
+    133.8
+   ],
+   "r": 17,
+   "color": "graphite",
+   "z": 14
+  },
+  {
+   "type": "magnet",
+   "id": "ae_m1",
+   "xy": [
+    5885.0,
+    133.8
+   ],
+   "r": 17,
+   "color": "graphite",
+   "z": 14
+  },
+  {
+   "type": "ink",
+   "kind": "line",
+   "id": "leader_rev",
+   "points": [
+    [
+     4120,
+     815
+    ],
+    [
+     4430,
+     815
+    ],
+    [
+     4430,
+     835
+    ],
+    [
+     4560,
+     835
+    ]
+   ],
+   "lw": 12,
+   "color": "red",
+   "arrow": true,
+   "t": 38.2031,
+   "d": 0.4688,
+   "ea": 1.5,
+   "eb": 2.4
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "w_v4",
+   "text": "4",
+   "xy": [
+    4600,
+    800
+   ],
+   "size": 198,
+   "color": "red",
+   "t": 38.4375,
+   "d": 0.28
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "w_vrep",
+   "text": "REPORTS",
+   "xy": [
+    4765,
+    790
+   ],
+   "size": 144,
+   "color": "graphite",
+   "t": 38.6719,
+   "d": 0.72
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "w_v3",
+   "text": "3",
+   "xy": [
+    4600,
+    975
+   ],
+   "size": 172,
+   "color": "red",
+   "t": 39.1406,
+   "d": 0.28
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "w_vflaw",
+   "text": "SHARED FLAWS",
+   "xy": [
+    4750,
+    965
+   ],
+   "size": 116,
+   "color": "graphite",
+   "t": 39.375,
+   "d": 0.82
+  },
+  {
+   "type": "ink",
+   "kind": "write",
+   "id": "w_vsub",
+   "text": "FLAW 01: SHIPYARD & FACTORY",
+   "xy": [
+    4600,
+    1082
+   ],
+   "size": 62,
+   "color": "blue",
+   "t": 39.825,
+   "d": 0.82
+  },
+  {
+   "type": "card",
+   "id": "title_card",
+   "xy": [
+    5395,
+    1320
+   ],
+   "w": 1770,
+   "h": 295,
+   "rot": -0.4,
+   "z": 8,
+   "magnetR": 20,
+   "magnets": [
+    [
+     -825,
+     -118,
+     "red"
+    ],
+    [
+     825,
+     -118,
+     "graphite"
+    ]
+   ],
+   "lines": [
+    {
+     "text": "FOUR CLOSED REPORTS",
+     "font": "sc",
+     "weight": 900,
+     "size": 76,
+     "x": 56,
+     "y": -18,
+     "color": "graphite",
+     "track": 2
+    },
+    {
+     "rule": true,
+     "x": 56,
+     "y": 12,
+     "w": 240,
+     "h": 8,
+     "color": "red"
+    },
+    {
+     "text": "JUNE 2025 – NOVEMBER 2026",
+     "font": "mono",
+     "weight": 600,
+     "size": 42,
+     "x": 56,
+     "y": 76,
+     "color": "graphite",
+     "pass_": true
+    },
+    {
+     "text": "AIR-25-04 · MIR-25-36 · MIR-25-40 · MAIB 22/2026",
+     "font": "mono",
+     "weight": 500,
+     "size": 35,
+     "x": 56,
+     "y": 124,
+     "color": "grey",
+     "pass_": true
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "id": "credits_card",
+   "xy": [
+    1180,
+    3425
+   ],
+   "w": 1860,
+   "h": 190,
+   "rot": 0.3,
+   "z": 7,
+   "magnetR": 15,
+   "magnets": [
+    [
+     -892,
+     -62,
+     "blue"
+    ],
+    [
+     892,
+     -62,
+     "graphite"
+    ]
+   ],
+   "arrive": {
+    "t": 39.35,
+    "kind": "fade",
+    "d": 0.45
+   },
+   "lines": [
+    {
+     "text": "CREDITS · PUBLIC DOMAIN, CC BY & OFL",
+     "font": "mono",
+     "weight": 600,
+     "size": 30,
+     "x": 82,
+     "y": -44,
+     "color": "blue",
+     "pass_": true
+    },
+    {
+     "font": "mono",
+     "weight": 500,
+     "size": 28,
+     "color": "graphite",
+     "pass_": true,
+     "text": "Photos: NTSB · USACE · USCG · NOAA (PD) · R. Saldaña (CC BY 2.0) · ArnoWinter (CC BY 3.0)",
+     "x": 82,
+     "y": 6
+    },
+    {
+     "font": "mono",
+     "weight": 500,
+     "size": 28,
+     "color": "grey",
+     "pass_": true,
+     "text": "Audio: VSCO 2 CE · VCSL · FreePats · MuldjordKit (CC BY 4.0) · Sources: MAIB & NTSB",
+     "x": 82,
+     "y": 52
+    }
+   ]
+  }
+ ],
+ "ev": [
+  {
+   "t": 0.0,
+   "type": "fault_zip",
+   "d": 0.2344,
+   "v": 1.0
+  },
+  {
+   "t": 0.2,
+   "type": "vo",
+   "id": "v01"
+  },
+  {
+   "t": 0.2344,
+   "type": "hook",
+   "v": 1.0
+  },
+  {
+   "t": 0.2344,
+   "type": "fault_lock",
+   "v": 1.0
+  },
+  {
+   "t": 0.64,
+   "type": "bp_pulse",
+   "q": 0,
+   "v": 0.8
+  },
+  {
+   "t": 3.04,
+   "type": "bp_pulse",
+   "q": 1,
+   "v": 0.8
+  },
+  {
+   "t": 4.86,
+   "type": "bp_pulse",
+   "q": 2,
+   "v": 0.8
+  },
+  {
+   "t": 7.28,
+   "type": "bp_pulse",
+   "q": 3,
+   "v": 0.8
+  },
+  {
+   "t": 7.85,
+   "type": "whoosh",
+   "v": 0.5
+  },
+  {
+   "t": 9.35,
+   "type": "ink",
+   "d": 0.68,
+   "kind": "write",
+   "v": 0.75
+  },
+  {
+   "t": 9.375,
+   "type": "bp_converge",
+   "v": 1.0
+  },
+  {
+   "t": 9.915,
+   "type": "vo",
+   "id": "v02"
+  },
+  {
+   "t": 10.3125,
+   "type": "ruler",
+   "v": 1.0
+  },
+  {
+   "t": 10.6641,
+   "type": "tag",
+   "v": 0.75
+  },
+  {
+   "t": 12.1875,
+   "type": "erase",
+   "d": 0.72,
+   "v": 0.95
+  },
+  {
+   "t": 12.6562,
+   "type": "strike",
+   "v": 1.0
+  },
+  {
+   "t": 12.8906,
+   "type": "ink",
+   "d": 0.55,
+   "kind": "line",
+   "v": 0.75
+  },
+  {
+   "t": 13.125,
+   "type": "pier",
+   "n": 0
+  },
+  {
+   "t": 13.205,
+   "type": "ink",
+   "d": 0.45,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 13.5938,
+   "type": "pier",
+   "n": 1
+  },
+  {
+   "t": 13.6738,
+   "type": "ink",
+   "d": 0.45,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 14.0625,
+   "type": "pier",
+   "n": 2
+  },
+  {
+   "t": 14.1425,
+   "type": "ink",
+   "d": 0.45,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 14.5312,
+   "type": "stamp",
+   "v": 1.0
+  },
+  {
+   "t": 16.65,
+   "type": "whoosh",
+   "v": 0.48
+  },
+  {
+   "t": 16.875,
+   "type": "dimzip",
+   "d": 1.4062,
+   "v": 1.0
+  },
+  {
+   "t": 17.05,
+   "type": "vo",
+   "id": "v03"
+  },
+  {
+   "t": 17.125,
+   "type": "tick",
+   "v": 0.48
+  },
+  {
+   "t": 17.3594,
+   "type": "tick",
+   "v": 0.44999999999999996
+  },
+  {
+   "t": 17.5938,
+   "type": "tick",
+   "v": 0.42
+  },
+  {
+   "t": 17.8125,
+   "type": "tag",
+   "v": 0.8
+  },
+  {
+   "t": 17.8282,
+   "type": "tick",
+   "v": 0.39
+  },
+  {
+   "t": 18.0626,
+   "type": "tick",
+   "v": 0.36
+  },
+  {
+   "t": 18.2812,
+   "type": "arrow",
+   "v": 1.0
+  },
+  {
+   "t": 18.2812,
+   "type": "ink",
+   "d": 0.52,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 18.297,
+   "type": "tick",
+   "v": 0.32999999999999996
+  },
+  {
+   "t": 18.75,
+   "type": "land",
+   "size": "mid",
+   "v": 0.88
+  },
+  {
+   "t": 18.9844,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 19.1016,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 19.2188,
+   "type": "land",
+   "size": "mid",
+   "v": 0.88
+  },
+  {
+   "t": 19.4532,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 19.5704,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 19.6875,
+   "type": "ink",
+   "d": 0.65,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 19.6875,
+   "type": "tag",
+   "v": 0.8
+  },
+  {
+   "t": 20.1562,
+   "type": "ink",
+   "d": 0.52,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 20.625,
+   "type": "land",
+   "size": "mid",
+   "v": 0.88
+  },
+  {
+   "t": 20.8594,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 20.9766,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 21.0938,
+   "type": "stamp",
+   "v": 0.92
+  },
+  {
+   "t": 21.5625,
+   "type": "land",
+   "size": "mid",
+   "v": 0.88
+  },
+  {
+   "t": 21.7969,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 21.9141,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 21.9141,
+   "type": "ink",
+   "d": 0.62,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 22.9688,
+   "type": "stamp",
+   "v": 0.92
+  },
+  {
+   "t": 23.9,
+   "type": "vo",
+   "id": "v04"
+  },
+  {
+   "t": 26.25,
+   "type": "ship_horn",
+   "d": 2.8,
+   "v": 0.72
+  },
+  {
+   "t": 26.4,
+   "type": "whoosh",
+   "v": 0.48
+  },
+  {
+   "t": 26.7188,
+   "type": "tag",
+   "v": 0.8
+  },
+  {
+   "t": 27.1875,
+   "type": "ink",
+   "d": 0.5,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 27.6562,
+   "type": "land",
+   "size": "mid",
+   "v": 0.88
+  },
+  {
+   "t": 27.6562,
+   "type": "tag",
+   "v": 0.8
+  },
+  {
+   "t": 27.8906,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 28.0078,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 28.125,
+   "type": "land",
+   "size": "mid",
+   "v": 0.86
+  },
+  {
+   "t": 28.125,
+   "type": "ink",
+   "d": 0.5,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 28.3594,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 28.3594,
+   "type": "ink",
+   "d": 0.6,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 28.4766,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 28.5938,
+   "type": "land",
+   "size": "mid",
+   "v": 0.88
+  },
+  {
+   "t": 28.8282,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 28.9454,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 29.0625,
+   "type": "stamp",
+   "v": 0.92
+  },
+  {
+   "t": 29.0625,
+   "type": "land",
+   "size": "mid",
+   "v": 0.88
+  },
+  {
+   "t": 29.2969,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 29.2969,
+   "type": "ink",
+   "d": 0.58,
+   "kind": "write",
+   "v": 0.72
+  },
+  {
+   "t": 29.4141,
+   "type": "pin",
+   "v": 0.58
+  },
+  {
+   "t": 30.0,
+   "type": "stamp",
+   "v": 0.92
+  },
+  {
+   "t": 31.875,
+   "type": "whoosh",
+   "v": 0.52
+  },
+  {
+   "t": 33.2812,
+   "type": "stamp",
+   "v": 1.0
+  },
+  {
+   "t": 33.4,
+   "type": "vo",
+   "id": "v05"
+  },
+  {
+   "t": 33.75,
+   "type": "ink",
+   "d": 0.65,
+   "kind": "line",
+   "v": 0.88
+  },
+  {
+   "t": 34.6875,
+   "type": "ink",
+   "d": 0.78,
+   "kind": "write",
+   "v": 0.82
+  },
+  {
+   "t": 35.5078,
+   "type": "ink",
+   "d": 0.62,
+   "kind": "write",
+   "v": 0.75
+  },
+  {
+   "t": 37.5,
+   "type": "reveal",
+   "v": 1.0
+  },
+  {
+   "t": 37.54,
+   "type": "whoosh",
+   "v": 0.68
+  },
+  {
+   "t": 38.2031,
+   "type": "ink",
+   "d": 0.4688,
+   "kind": "line",
+   "v": 0.8
+  },
+  {
+   "t": 38.4375,
+   "type": "ink",
+   "d": 0.28,
+   "kind": "write",
+   "v": 1.0
+  },
+  {
+   "t": 38.6719,
+   "type": "arrow",
+   "v": 0.92
+  },
+  {
+   "t": 39.1406,
+   "type": "ink",
+   "d": 0.28,
+   "kind": "write",
+   "v": 1.0
+  }
+ ],
+ "subs": [
+  {
+   "t0": 0.2,
+   "t1": 6.42,
+   "en": "A luxury superyacht, a 984-foot cargo ship, a brand-new Boeing 737,",
+   "speech": 5.52
+  },
+  {
+   "t0": 6.44,
+   "t1": 9.895,
+   "en": "and a deep-sea submersible should have nothing in common...",
+   "speech": 2.4
+  },
+  {
+   "t0": 9.915,
+   "t1": 13.65,
+   "en": "yet when you lay their four newly closed safety reports side by side,",
+   "speech": 3.12
+  },
+  {
+   "t0": 13.665,
+   "t1": 16.6,
+   "en": "they all failed for the exact same three reasons.",
+   "speech": 2.12
+  },
+  {
+   "t0": 17.05,
+   "t1": 23.62,
+   "en": "Between June 2025 and November 2026, four landmark investigations closed:",
+   "speech": 5.64
+  },
+  {
+   "t0": 23.9,
+   "t1": 27.025,
+   "en": "Flight 1282, OceanGate Titan,",
+   "speech": 2.52
+  },
+  {
+   "t0": 27.04,
+   "t1": 30.65,
+   "en": "Baltimore's Key Bridge, and the superyacht Bayesian.",
+   "speech": 2.7
+  },
+  {
+   "t0": 33.4,
+   "t1": 35.65,
+   "en": "And the first repeating flaw starts",
+   "speech": 1.64
+  },
+  {
+   "t0": 35.665,
+   "t1": 39.4,
+   "en": "before any of these machines even left the shipyard or factory.",
+   "speech": 3.08
+  }
+ ],
+ "cues": {
+  "bpm": 128,
+  "beat": 0.46875,
+  "hook": 0.2344,
+  "lock": 9.375,
+  "ruler": 10.3125,
+  "erase": 12.1875,
+  "strike_n": 12.6562,
+  "rail": 12.8906,
+  "mags": [
+   13.125,
+   13.5938,
+   14.0625
+  ],
+  "stamp_3f": 14.5312,
+  "sil1": [
+   15.9375,
+   16.875
+  ],
+  "tl_zip": 16.875,
+  "pair1": {
+   "b1_l1": 18.75,
+   "b1_l2": 19.2188,
+   "b2_l1": 20.625,
+   "b2_l2": 21.5625,
+   "b1_st": 21.0938,
+   "b2_st": 22.9688
+  },
+  "j_horn": 26.25,
+  "pair2": {
+   "b3_l1": 27.6562,
+   "b3_l2": 28.125,
+   "b4_l1": 28.5938,
+   "b4_l2": 29.0625,
+   "b3_st": 29.0625,
+   "b4_st": 30.0
+  },
+  "sil2": [
+   31.875,
+   33.2812
+  ],
+  "stamp_f01": 33.2812,
+  "ring_01": 33.75,
+  "reveal": 37.5,
+  "leader": 38.2031,
+  "verdict": [
+   38.4375,
+   38.6719,
+   39.1406,
+   39.375
+  ],
+  "vo": {
+   "v01": 0.2,
+   "v02": 9.915,
+   "v03": 17.05,
+   "v04": 23.9,
+   "v05": 33.4
+  }
+ },
+ "judge": {
+  "synth_flaws": {
+   "box": [
+    2420,
+    220,
+    4240,
+    1255
+   ],
+   "x": 3180,
+   "y": 835,
+   "z": 0.82,
+   "t0": 10.3,
+   "t1": 16.5
+  },
+  "pair1_air_titan": {
+   "box": [
+    180,
+    1680,
+    3160,
+    3210
+   ],
+   "x": 1670,
+   "y": 2595,
+   "z": 0.565,
+   "t0": 19.9,
+   "t1": 26.35
+  },
+  "pair2_dali_bayes": {
+   "box": [
+    3220,
+    1680,
+    6200,
+    3210
+   ],
+   "x": 4710,
+   "y": 2595,
+   "z": 0.565,
+   "t0": 28.0,
+   "t1": 31.85
+  }
+ },
+ "right_zone": [
+  4360,
+  0,
+  6400,
+  1540
+ ]
+}
