@@ -1,0 +1,235 @@
+{
+  "end": 90.0,
+  "fps": 24,
+  "bpm": 90.0,
+  "beat": 0.666667,
+  "bar": 2.666667,
+  "pause_ellipsis": 0.6,
+  "beats": {
+    "b1": [
+      0.0,
+      6.0
+    ],
+    "b2": [
+      6.0,
+      12.0
+    ],
+    "b3": [
+      12.0,
+      19.0
+    ],
+    "b4": [
+      19.0,
+      23.8
+    ],
+    "b5": [
+      23.8,
+      32.2
+    ],
+    "b6": [
+      32.2,
+      39.0
+    ],
+    "b7": [
+      39.0,
+      45.5
+    ],
+    "b8": [
+      45.5,
+      52.5
+    ],
+    "b9": [
+      52.5,
+      59.5
+    ],
+    "b10": [
+      59.5,
+      65.0
+    ],
+    "b11": [
+      65.0,
+      73.5
+    ],
+    "b12": [
+      73.5,
+      78.086
+    ],
+    "b13": [
+      78.086,
+      83.8
+    ],
+    "b14": [
+      83.8,
+      90.0
+    ]
+  },
+  "vo": [
+    {
+      "id": "v01",
+      "t0": 0.4,
+      "dur": 7.399,
+      "t1": 7.799
+    },
+    {
+      "id": "v02",
+      "t0": 9.4,
+      "dur": 1.146,
+      "t1": 10.546
+    },
+    {
+      "id": "v03",
+      "t0": 12.2,
+      "dur": 3.01,
+      "t1": 15.21
+    },
+    {
+      "id": "v04",
+      "t0": 19.4,
+      "dur": 11.46,
+      "t1": 30.86
+    },
+    {
+      "id": "v05",
+      "t0": 33.4,
+      "dur": 1.971,
+      "t1": 35.371
+    },
+    {
+      "id": "v06",
+      "t0": 39.2,
+      "dur": 6.044,
+      "t1": 45.244
+    },
+    {
+      "id": "v07",
+      "t0": 53.1,
+      "dur": 5.134,
+      "t1": 58.234
+    },
+    {
+      "id": "v08",
+      "t0": 59.8,
+      "dur": 10.433,
+      "t1": 70.233
+    },
+    {
+      "id": "v09a",
+      "t0": 74.6,
+      "dur": 2.886,
+      "t1": 77.486
+    },
+    {
+      "id": "v09b",
+      "t0": 78.086,
+      "dur": 3.249,
+      "t1": 81.335
+    }
+  ],
+  "subs": [
+    {
+      "id": "s01a",
+      "vo_id": "v01",
+      "t0": 0.4,
+      "t1": 4.95,
+      "en": "Flaw number one: certifying how a machine behaves on paper"
+    },
+    {
+      "id": "s01b",
+      "vo_id": "v01",
+      "t0": 5.0,
+      "t1": 8.45,
+      "en": "while ignoring how it actually operates in reality."
+    },
+    {
+      "id": "s02",
+      "vo_id": "v02",
+      "t0": 9.4,
+      "t1": 11.4,
+      "en": "Look at Bayesian."
+    },
+    {
+      "id": "s03",
+      "vo_id": "v03",
+      "t0": 12.2,
+      "t1": 15.95,
+      "en": "Her stability booklet modeled her under sail\u2014"
+    },
+    {
+      "id": "s04a",
+      "vo_id": "v04",
+      "t0": 19.4,
+      "t1": 23.05,
+      "en": "never sitting at anchor with her sails furled and centerboard raised,"
+    },
+    {
+      "id": "s04b",
+      "vo_id": "v04",
+      "t0": 23.1,
+      "t1": 27.6,
+      "en": "where her 237-foot bare mast dropped her stability cliff"
+    },
+    {
+      "id": "s04c",
+      "vo_id": "v04",
+      "t0": 27.65,
+      "t1": 31.55,
+      "en": "to 73 degrees in a 63-knot beam gust."
+    },
+    {
+      "id": "s05",
+      "vo_id": "v05",
+      "t0": 33.4,
+      "t1": 36.1,
+      "en": "Titan had the same blind spot:"
+    },
+    {
+      "id": "s06a",
+      "vo_id": "v06",
+      "t0": 39.2,
+      "t1": 43.3,
+      "en": "zero full-scale cycle testing across five autoclave cures,"
+    },
+    {
+      "id": "s06b",
+      "vo_id": "v06",
+      "t0": 43.35,
+      "t1": 45.95,
+      "en": "winter storage, and rough towing."
+    },
+    {
+      "id": "s07",
+      "vo_id": "v07",
+      "t0": 53.1,
+      "t1": 58.95,
+      "en": "And Baltimore's Key Bridge passed inspections against 1970s assumptions\u2014"
+    },
+    {
+      "id": "s08a",
+      "vo_id": "v08",
+      "t0": 59.8,
+      "t1": 64.65,
+      "en": "not a 984-foot mega-ship drifting 200 feet off-channel,"
+    },
+    {
+      "id": "s08b",
+      "vo_id": "v08",
+      "t0": 64.7,
+      "t1": 70.95,
+      "en": "forcing the NTSB to flag 68 other pre-1996 US bridges."
+    },
+    {
+      "id": "s09a",
+      "vo_id": "v09a",
+      "t0": 74.6,
+      "t1": 78.086,
+      "en": "Testing the wrong scenario is dangerous enough..."
+    },
+    {
+      "id": "s09b",
+      "vo_id": "v09b",
+      "t0": 78.086,
+      "t1": 82.185,
+      "en": "but Flaw number two hides inside the hardware itself."
+    }
+  ]
+}

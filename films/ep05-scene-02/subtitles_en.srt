@@ -1,0 +1,60 @@
+1
+00:00:00,400 --> 00:00:04,950
+Flaw number one: certifying how a machine behaves on paper
+
+2
+00:00:05,000 --> 00:00:08,450
+while ignoring how it actually operates in reality.
+
+3
+00:00:09,400 --> 00:00:11,400
+Look at Bayesian.
+
+4
+00:00:12,200 --> 00:00:15,950
+Her stability booklet modeled her under sail—
+
+5
+00:00:19,400 --> 00:00:23,050
+never sitting at anchor with her sails furled and centerboard raised,
+
+6
+00:00:23,100 --> 00:00:27,600
+where her 237-foot bare mast dropped her stability cliff
+
+7
+00:00:27,650 --> 00:00:31,550
+to 73 degrees in a 63-knot beam gust.
+
+8
+00:00:33,400 --> 00:00:36,100
+Titan had the same blind spot:
+
+9
+00:00:39,200 --> 00:00:43,300
+zero full-scale cycle testing across five autoclave cures,
+
+10
+00:00:43,350 --> 00:00:45,950
+winter storage, and rough towing.
+
+11
+00:00:53,100 --> 00:00:58,950
+And Baltimore's Key Bridge passed inspections against 1970s assumptions—
+
+12
+00:00:59,800 --> 00:01:04,650
+not a 984-foot mega-ship drifting 200 feet off-channel,
+
+13
+00:01:04,700 --> 00:01:10,950
+forcing the NTSB to flag 68 other pre-1996 US bridges.
+
+14
+00:01:14,600 --> 00:01:18,086
+Testing the wrong scenario is dangerous enough...
+
+15
+00:01:18,086 --> 00:01:22,185
+but Flaw number two hides inside the hardware itself.
+
