@@ -1,0 +1,56 @@
+1
+00:00:00,650 --> 00:00:03,950
+Flaw number three is the most alarming:
+
+2
+00:00:04,350 --> 00:00:07,980
+when a system tries to warn operators—or record what went wrong—
+
+3
+00:00:08,020 --> 00:00:10,250
+the feedback loop breaks.
+
+4
+00:00:13,750 --> 00:00:17,650
+Titan's strain gauges captured permanent post-Dive 80 shifts,
+
+5
+00:00:17,750 --> 00:00:20,650
+yet flawed analysis missed them.
+
+6
+00:00:26,150 --> 00:00:31,100
+On the Dali, Manual breaker mode burned 48 critical seconds
+
+7
+00:00:35,350 --> 00:00:40,300
+while road workers on the bridge had no rapid evacuation alarm.
+
+8
+00:00:42,550 --> 00:00:47,000
+On Bayesian, forecasts carried no downburst alert
+
+9
+00:00:48,550 --> 00:00:51,800
+and zero liferafts auto-inflated.
+
+10
+00:00:56,150 --> 00:00:59,950
+Even afterward, Flight 1282's cockpit audio
+
+11
+00:01:00,000 --> 00:01:03,250
+was wiped by a 2-hour recorder loop,
+
+12
+00:01:08,150 --> 00:01:12,550
+and the Dali's VDR mashed bridge microphones into one monoaural track
+
+13
+00:01:12,600 --> 00:01:15,750
+while never recording the engine-room phone.
+
+14
+00:01:21,350 --> 00:01:25,200
+So how do engineers actually break this cycle?
+

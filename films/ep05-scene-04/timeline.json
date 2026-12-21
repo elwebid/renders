@@ -1,0 +1,234 @@
+{
+  "DUR": 90,
+  "FPS": 24,
+  "BPM": 90,
+  "BEAT": 0.6666666666666666,
+  "T": {
+    "ignite": 0,
+    "titleWrite0": 0.55,
+    "titleWrite1": 2.85,
+    "formula1": 1.4,
+    "loopBreak": 8.95,
+    "morph0": 11.4,
+    "morph1": 12.75,
+    "titanSweep0": 13,
+    "titanSweep1": 17.4,
+    "dive80": 15.8,
+    "stop1": 17.5,
+    "diveZoom0": 17.65,
+    "diveZoom1": 19.75,
+    "flawedFit": 18.2,
+    "cursors1": 19.2,
+    "daliCut": 25,
+    "breakerRun0": 25.6,
+    "breakerDrop": 26.3,
+    "breakerAuto": 27.1,
+    "breakerMan": 30.8,
+    "daliStop": 31.35,
+    "bridgePan0": 34.6,
+    "bridgePan1": 36.2,
+    "alarmGap": 36.2,
+    "bayesCut": 41.5,
+    "windRun0": 42.1,
+    "windBurst": 44.2,
+    "windPeak": 46.8,
+    "polarShift0": 47.4,
+    "polarShift1": 49,
+    "heelCliff": 49.4,
+    "sil1A": 54.2,
+    "sil1B": 55.6,
+    "cvrCut": 55.6,
+    "cvrWipe": 59.8,
+    "cvrPull0": 62,
+    "cvrPull1": 64.5,
+    "vdrCut": 67,
+    "monoSum": 69.2,
+    "phoneTilt0": 72.3,
+    "phoneTilt1": 74,
+    "phoneCut": 74,
+    "sil2A": 79.4,
+    "sil2B": 80.8,
+    "matrixCut": 79.6,
+    "matrixLock": 82.4,
+    "title2Write0": 81.6,
+    "title2Write1": 84
+  },
+  "SHOTS": [
+    {
+      "id": "V1",
+      "t0": 0,
+      "t1": 11.4,
+      "name": "Closed-loop feedback bus snaps open (H(s) -> 0)"
+    },
+    {
+      "id": "V2",
+      "t0": 11.4,
+      "t1": 25,
+      "name": "Titan post-Dive 80 shift & 5.2x knob zoom"
+    },
+    {
+      "id": "V3",
+      "t0": 25,
+      "t1": 41.5,
+      "name": "Dali 48 s Manual breaker penalty & missing bridge alarm"
+    },
+    {
+      "id": "V4",
+      "t0": 41.5,
+      "t1": 55.6,
+      "name": "Bayesian missing downburst alert & 0 auto-inflated liferafts"
+    },
+    {
+      "id": "V5",
+      "t0": 55.6,
+      "t1": 67,
+      "name": "Flight 1282 2-hr CVR overwrite vs 25-hr NTSB demand"
+    },
+    {
+      "id": "V6",
+      "t0": 67,
+      "t1": 79.6,
+      "name": "Dali monoaural VDR collapse & unrecorded engine-room phone"
+    },
+    {
+      "id": "V7",
+      "t0": 79.6,
+      "t1": 90,
+      "name": "4-Case Broken Feedback Matrix & closing question"
+    }
+  ],
+  "VO": [
+    {
+      "id": "v01",
+      "t": 0.7,
+      "dur": 2.58,
+      "text": "Flaw number three is the most alarming:"
+    },
+    {
+      "id": "v02",
+      "t": 4.4,
+      "dur": 4.976,
+      "text": "when a system tries to warn operators—or record what went wrong—the feedback loop breaks."
+    },
+    {
+      "id": "v03",
+      "t": 13.8,
+      "dur": 6.093,
+      "text": "Titan's strain gauges captured permanent post-Dive 80 shifts, yet flawed analysis missed them."
+    },
+    {
+      "id": "v05",
+      "t": 26.2,
+      "dur": 4.145,
+      "text": "On the Dali, Manual breaker mode burned forty-eight critical seconds"
+    },
+    {
+      "id": "v06",
+      "t": 35.4,
+      "dur": 4.119,
+      "text": "while road workers on the bridge had no rapid evacuation alarm."
+    },
+    {
+      "id": "v07",
+      "t": 42.6,
+      "dur": 3.678,
+      "text": "On Bayesian, forecasts carried no downburst alert"
+    },
+    {
+      "id": "v08",
+      "t": 48.6,
+      "dur": 2.437,
+      "text": "and zero liferafts auto-inflated."
+    },
+    {
+      "id": "v09",
+      "t": 56.2,
+      "dur": 6.211,
+      "text": "Even afterward, Flight 1282's cockpit audio was wiped by a two-hour recorder loop,"
+    },
+    {
+      "id": "v10",
+      "t": 68.2,
+      "dur": 6.775,
+      "text": "and the Dali's VDR mashed bridge microphones into one monoaural track while never recording the engine-room phone."
+    },
+    {
+      "id": "v11",
+      "t": 81.4,
+      "dur": 2.915,
+      "text": "So how do engineers actually break this cycle?"
+    }
+  ],
+  "SUBS": [
+    {
+      "t0": 0.65,
+      "t1": 3.95,
+      "text": "Flaw number three is the most alarming:"
+    },
+    {
+      "t0": 4.35,
+      "t1": 7.98,
+      "text": "when a system tries to warn operators—or record what went wrong—"
+    },
+    {
+      "t0": 8.02,
+      "t1": 10.25,
+      "text": "the feedback loop breaks."
+    },
+    {
+      "t0": 13.75,
+      "t1": 17.65,
+      "text": "Titan's strain gauges captured permanent post-Dive 80 shifts,"
+    },
+    {
+      "t0": 17.75,
+      "t1": 20.65,
+      "text": "yet flawed analysis missed them."
+    },
+    {
+      "t0": 26.15,
+      "t1": 31.1,
+      "text": "On the Dali, Manual breaker mode burned 48 critical seconds"
+    },
+    {
+      "t0": 35.35,
+      "t1": 40.3,
+      "text": "while road workers on the bridge had no rapid evacuation alarm."
+    },
+    {
+      "t0": 42.55,
+      "t1": 47,
+      "text": "On Bayesian, forecasts carried no downburst alert"
+    },
+    {
+      "t0": 48.55,
+      "t1": 51.8,
+      "text": "and zero liferafts auto-inflated."
+    },
+    {
+      "t0": 56.15,
+      "t1": 59.95,
+      "text": "Even afterward, Flight 1282's cockpit audio"
+    },
+    {
+      "t0": 60,
+      "t1": 63.25,
+      "text": "was wiped by a 2-hour recorder loop,"
+    },
+    {
+      "t0": 68.15,
+      "t1": 72.55,
+      "text": "and the Dali's VDR mashed bridge microphones into one monoaural track"
+    },
+    {
+      "t0": 72.6,
+      "t1": 75.75,
+      "text": "while never recording the engine-room phone."
+    },
+    {
+      "t0": 81.35,
+      "t1": 85.2,
+      "text": "So how do engineers actually break this cycle?"
+    }
+  ]
+}
