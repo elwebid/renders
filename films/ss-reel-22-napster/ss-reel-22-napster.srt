@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:03,250
+Napster let you take a song from a stranger's computer.
+
+2
+00:00:03,250 --> 00:00:07,050
+In June 1999, Shawn Fanning built it in his college dorm room.
+
+3
+00:00:07,050 --> 00:00:11,650
+You searched for a song, then downloaded the MP3 straight from someone else's computer, free.
+
+4
+00:00:11,650 --> 00:00:13,950
+The record shop was suddenly not part of it.
+
+5
+00:00:13,950 --> 00:00:17,950
+By February 2001, 26.4 million people were using it.
+
+6
+00:00:17,950 --> 00:00:21,150
+The record labels sued. Metallica sued too.
+
+7
+00:00:21,150 --> 00:00:22,950
+Napster or LimeWire?
+
+8
+00:00:22,950 --> 00:00:27,900
+A court shut Napster down that July, but streaming kept its promise: any song, right now.
+

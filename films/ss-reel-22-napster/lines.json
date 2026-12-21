@@ -1,0 +1,66 @@
+[
+ {
+  "id": "v1",
+  "text": "Napster let you take a song from a stranger's computer.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 0.2
+ },
+ {
+  "id": "v2",
+  "text": "In June 1999, Shawn Fanning built it in his college dorm room.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 3.25,
+  "say": "In June 1999 Shawn Fanning built it in his college dorm room.",
+  "asr": "In June 1999, Sean Fanning built it in his college dorm room."
+ },
+ {
+  "id": "v3",
+  "text": "You searched for a song, then downloaded the MP3 straight from someone else's computer, free.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 7.05,
+  "say": "You searched for a song then downloaded the MP3 straight from someone else's computer free.",
+  "asr": "You searched for a song, then downloaded the MP3 straight from someone else's computer, free."
+ },
+ {
+  "id": "v4",
+  "text": "The record shop was suddenly not part of it.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 11.65
+ },
+ {
+  "id": "v5",
+  "text": "By February 2001, 26.4 million people were using it.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 13.95,
+  "say": "By February 2001 26.4 million people were using it.",
+  "asr": "By February 2001, 26.4 million people were using it."
+ },
+ {
+  "id": "v6",
+  "text": "The record labels sued. Metallica sued too.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 17.95,
+  "say": "The record labels sued Metallica sued too."
+ },
+ {
+  "id": "v7",
+  "text": "Napster or LimeWire?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 21.15
+ },
+ {
+  "id": "v8",
+  "text": "A court shut Napster down that July, but streaming kept its promise: any song, right now.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 22.95,
+  "say": "A court shut Napster down that July but streaming kept its promise any song right now."
+ }
+]
