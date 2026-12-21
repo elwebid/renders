@@ -1,0 +1,57 @@
+1
+00:00:00,520 --> 00:00:06,086
+Flaw number two shatters the myth that
+mega-disasters start with mega-failures.
+
+2
+00:00:06,520 --> 00:00:15,693
+On the MV Dali, a white silicone wire label sat millimeters
+too close to the tip of Wire 1 in Terminal Block 381
+
+3
+00:00:15,720 --> 00:00:18,929
+until engine vibration shook it free.
+
+4
+00:00:24,520 --> 00:00:30,940
+On Flight 1282, four bolts vanished
+during an undocumented Renton repair—
+
+5
+00:00:31,120 --> 00:00:37,793
+letting the door plug creep upward millimeter
+by millimeter across 153 normal flights
+
+6
+00:00:39,720 --> 00:00:43,340
+before blowing out on Flight 154.
+
+7
+00:00:46,720 --> 00:00:51,486
+And on Titan, tiny inter-layer voids split open on Dive 80,
+
+8
+00:00:53,320 --> 00:00:57,377
+grinding adhesive dust across seven more dives
+
+9
+00:00:59,320 --> 00:01:04,016
+before buckling at 3,346 meters.
+
+10
+00:01:05,920 --> 00:01:12,222
+When a micro-defect goes unlogged,
+normal operation doesn't prove a machine is safe...
+
+11
+00:01:12,227 --> 00:01:14,949
+it just spends the remaining margin.
+
+12
+00:01:17,520 --> 00:01:21,103
+Even then, all four disasters could have been caught—
+
+13
+00:01:22,520 --> 00:01:26,580
+if Flaw number three hadn't broken the warning systems.
+

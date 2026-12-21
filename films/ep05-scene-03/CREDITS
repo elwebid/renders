@@ -1,0 +1,21 @@
+CREDITS — Episode 5, Scene 3 ("Flaw #2: The Unlogged Micro-Defect")
+
+Investigation Facts & Technical Reference Sources (Public Domain, U.S. Federal Government Works, 17 U.S.C. § 105):
+- NTSB Marine Investigation Report MIR-25-40 (MV Dali / Francis Scott Key Bridge casualty, March 26, 2024)
+- NTSB Aviation Investigation Report AIR-25-04 / DCA24MA063 (Alaska Airlines Flight 1282, Boeing 737-9 N704AL, January 5, 2024)
+- NTSB Marine Investigation Report MIR-25-36 & Materials Laboratory Factual Report 24-011 / DCA23FM036 (Submersible Titan hull failure, June 18, 2023)
+- Published external envelope dimensions: WAGO 280-681 datasheet, EN 60715 (DIN-35), DIN 46228-4 (bootlace ferrules)
+
+Audio Samples (CC0):
+- Samples (CC0): FreePats project (freepats.zenvoid.org), VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
+
+Fonts (SIL Open Font License 1.1):
+- Inter (self-hosted in fonts/Inter.ttf, license in fonts/OFL-inter.txt)
+- JetBrains Mono (self-hosted in fonts/JetBrainsMono.ttf, license in fonts/OFL-jetbrainsmono.txt)
+
+Narration Voice Engine:
+- Microsoft Neural TTS (en-US-BrianMultilingualNeural) via edge-tts (online service; check Microsoft terms before commercial distribution)
+
+3D Software & Pipeline:
+- Three.js (MIT License)
+- Procedural 3D geometry, materials, and foley generated deterministically in code.

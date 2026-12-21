@@ -1,0 +1,97 @@
+[
+  {
+    "id": "v01",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Flaw number two shatters the myth that mega-disasters start with mega-failures.",
+    "say": "Flaw number two shatters the myth that mega-disasters start with mega-failures."
+  },
+  {
+    "id": "v02",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "On the MV Dali, a white silicone wire label sat millimeters too close to the tip of Wire 1 in Terminal Block 381",
+    "say": "On the M V Dali, a white silicone wire label sat millimeters too close to the tip of Wire one in Terminal Block three eighty-one",
+    "asr": "On the MV dolly, a white silicone wire label sat millimeters too close to the tip of wire one in terminal block 381."
+  },
+  {
+    "id": "v03",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "until engine vibration shook it free.",
+    "say": "until engine vibration shook it free."
+  },
+  {
+    "id": "v04",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "On Flight 1282, four bolts vanished during an undocumented Renton repair—",
+    "say": "On Flight twelve eighty-two, four bolts vanished during an undocumented Renton repair —",
+    "asr": "On Flight 1282, four bolts vanished during an undocumented rent and repair."
+  },
+  {
+    "id": "v05",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "letting the door plug creep upward millimeter by millimeter across 153 normal flights",
+    "say": "letting the door plug creep upward millimeter by millimeter across one hundred fifty-three normal flights"
+  },
+  {
+    "id": "v06",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "before blowing out on Flight 154.",
+    "say": "before blowing out on Flight one fifty-four."
+  },
+  {
+    "id": "v07",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "And on Titan, tiny inter-layer voids split open on Dive 80,",
+    "say": "And on Titan, tiny inter-layer voids split open on Dive eighty,",
+    "asr": "And on Titan, tiny interlayer voids split open on dive 80."
+  },
+  {
+    "id": "v08",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "grinding adhesive dust across seven more dives",
+    "say": "grinding adhesive dust across seven more dives"
+  },
+  {
+    "id": "v09",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "before buckling at 3,346 meters.",
+    "say": "before buckling at three thousand three hundred forty-six meters."
+  },
+  {
+    "id": "v10",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "When a micro-defect goes unlogged, normal operation doesn't prove a machine is safe...",
+    "say": "When a micro-defect goes unlogged, normal operation doesn't prove a machine is safe.",
+    "asr": "When a micro defect goes unlocked, normal operation doesn't prove a machine is safe."
+  },
+  {
+    "id": "v11",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "it just spends the remaining margin.",
+    "say": "it just spends the remaining margin."
+  },
+  {
+    "id": "v12",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "Even then, all four disasters could have been caught—",
+    "say": "Even then, all four disasters could have been caught —"
+  },
+  {
+    "id": "v13",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "-5%",
+    "text": "if Flaw number three hadn't broken the warning systems.",
+    "say": "if Flaw number three hadn't broken the warning systems."
+  }
+]

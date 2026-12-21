@@ -1,0 +1,124 @@
+[
+  {
+    "id": "v01",
+    "t0": 0.52,
+    "t1": 6.086,
+    "text": "Flaw number two shatters the myth that mega-disasters start with mega-failures.",
+    "lines": [
+      "Flaw number two shatters the myth that",
+      "mega-disasters start with mega-failures."
+    ]
+  },
+  {
+    "id": "v02",
+    "t0": 6.52,
+    "t1": 15.693,
+    "text": "On the MV Dali, a white silicone wire label sat millimeters too close to the tip of Wire 1 in Terminal Block 381",
+    "lines": [
+      "On the MV Dali, a white silicone wire label sat millimeters",
+      "too close to the tip of Wire 1 in Terminal Block 381"
+    ]
+  },
+  {
+    "id": "v03",
+    "t0": 15.72,
+    "t1": 18.929,
+    "text": "until engine vibration shook it free.",
+    "lines": [
+      "until engine vibration shook it free."
+    ]
+  },
+  {
+    "id": "v04",
+    "t0": 24.52,
+    "t1": 30.94,
+    "text": "On Flight 1282, four bolts vanished during an undocumented Renton repair—",
+    "lines": [
+      "On Flight 1282, four bolts vanished",
+      "during an undocumented Renton repair—"
+    ]
+  },
+  {
+    "id": "v05",
+    "t0": 31.12,
+    "t1": 37.793,
+    "text": "letting the door plug creep upward millimeter by millimeter across 153 normal flights",
+    "lines": [
+      "letting the door plug creep upward millimeter",
+      "by millimeter across 153 normal flights"
+    ]
+  },
+  {
+    "id": "v06",
+    "t0": 39.72,
+    "t1": 43.34,
+    "text": "before blowing out on Flight 154.",
+    "lines": [
+      "before blowing out on Flight 154."
+    ]
+  },
+  {
+    "id": "v07",
+    "t0": 46.72,
+    "t1": 51.486,
+    "text": "And on Titan, tiny inter-layer voids split open on Dive 80,",
+    "lines": [
+      "And on Titan, tiny inter-layer voids split open on Dive 80,"
+    ]
+  },
+  {
+    "id": "v08",
+    "t0": 53.32,
+    "t1": 57.377,
+    "text": "grinding adhesive dust across seven more dives",
+    "lines": [
+      "grinding adhesive dust across seven more dives"
+    ]
+  },
+  {
+    "id": "v09",
+    "t0": 59.32,
+    "t1": 64.016,
+    "text": "before buckling at 3,346 meters.",
+    "lines": [
+      "before buckling at 3,346 meters."
+    ]
+  },
+  {
+    "id": "v10",
+    "t0": 65.92,
+    "t1": 72.222,
+    "text": "When a micro-defect goes unlogged, normal operation doesn't prove a machine is safe...",
+    "lines": [
+      "When a micro-defect goes unlogged,",
+      "normal operation doesn't prove a machine is safe..."
+    ]
+  },
+  {
+    "id": "v11",
+    "t0": 72.227,
+    "t1": 74.949,
+    "text": "it just spends the remaining margin.",
+    "lines": [
+      "it just spends the remaining margin."
+    ]
+  },
+  {
+    "id": "v12",
+    "t0": 77.52,
+    "t1": 81.103,
+    "text": "Even then, all four disasters could have been caught—",
+    "lines": [
+      "Even then, all four disasters could have been caught—"
+    ]
+  },
+  {
+    "id": "v13",
+    "t0": 82.52,
+    "t1": 86.58,
+    "text": "if Flaw number three hadn't broken the warning systems.",
+    "lines": [
+      "if Flaw number three hadn't broken the warning systems."
+    ]
+  }
+]
