@@ -1,0 +1,44 @@
+[
+  {
+    "id": "v01",
+    "t0": 0.71,
+    "t1": 6.205,
+    "en": "Put all four reports on one light table, and the pattern is unmistakable."
+  },
+  {
+    "id": "v02",
+    "t0": 8.96,
+    "t1": 13.903,
+    "en": "Every single disaster needed all three flaws lining up at once:"
+  },
+  {
+    "id": "v03",
+    "t0": 14.96,
+    "t1": 18.349,
+    "en": "an untested real-world operating state,"
+  },
+  {
+    "id": "v04",
+    "t0": 24.71,
+    "t1": 28.688,
+    "en": "an unlogged defect quietly spending the margin,"
+  },
+  {
+    "id": "v05",
+    "t0": 32.96,
+    "t1": 37.753,
+    "en": "and a warning or recording loop that failed right when seconds mattered."
+  },
+  {
+    "id": "v06",
+    "t0": 46.76,
+    "t1": 49.55,
+    "en": "Break any one of those three links..."
+  },
+  {
+    "id": "v07",
+    "t0": 49.61,
+    "t1": 52.506,
+    "en": "and the catastrophe never happens."
+  }
+]

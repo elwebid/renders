@@ -1,0 +1,27 @@
+1
+00:00:00,710 --> 00:00:06,205
+Put all four reports on one light table, and the pattern is unmistakable.
+
+2
+00:00:08,960 --> 00:00:13,903
+Every single disaster needed all three flaws lining up at once:
+
+3
+00:00:14,960 --> 00:00:18,349
+an untested real-world operating state,
+
+4
+00:00:24,710 --> 00:00:28,688
+an unlogged defect quietly spending the margin,
+
+5
+00:00:32,960 --> 00:00:37,753
+and a warning or recording loop that failed right when seconds mattered.
+
+6
+00:00:46,760 --> 00:00:49,550
+Break any one of those three links...
+
+7
+00:00:49,610 --> 00:00:52,506
+and the catastrophe never happens.
