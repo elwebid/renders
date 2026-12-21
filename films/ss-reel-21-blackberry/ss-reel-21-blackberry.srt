@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:03,050
+The BlackBerry let your boss follow you home.
+
+2
+00:00:03,050 --> 00:00:06,850
+It started in 1999 as an email pager with a tiny keyboard.
+
+3
+00:00:06,850 --> 00:00:10,350
+By 2002 it was a phone, and work email arrived by itself.
+
+4
+00:00:10,350 --> 00:00:13,850
+Your thumbs learned the keys. The red light learned your attention.
+
+5
+00:00:13,850 --> 00:00:17,800
+BBM added a PIN, delivered and read marks, and a new habit.
+
+6
+00:00:17,800 --> 00:00:21,150
+Then touchscreens gave the whole front of the phone to apps.
+
+7
+00:00:21,150 --> 00:00:22,950
+Real keys or touchscreen?
+
+8
+00:00:22,950 --> 00:00:27,900
+At its peak, 85 million people subscribed. BlackBerry now sells software for cars.
+

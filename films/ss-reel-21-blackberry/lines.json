@@ -1,0 +1,66 @@
+[
+ {
+  "id": "v1",
+  "text": "The BlackBerry let your boss follow you home.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 0.2
+ },
+ {
+  "id": "v2",
+  "text": "It started in 1999 as an email pager with a tiny keyboard.",
+  "say": "It started in nineteen ninety-nine as an email pager with a tiny keyboard.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 3.05,
+  "asr": "It started in 1999 as an email pager with a tiny keyboard."
+ },
+ {
+  "id": "v3",
+  "text": "By 2002 it was a phone, and work email arrived by itself.",
+  "say": "By two thousand two it was a phone and work email arrived by itself.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 6.85,
+  "asr": "By 2002 it was a phone, and work email arrived by itself."
+ },
+ {
+  "id": "v4",
+  "text": "Your thumbs learned the keys. The red light learned your attention.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 10.35
+ },
+ {
+  "id": "v5",
+  "text": "BBM added a PIN, delivered and read marks, and a new habit.",
+  "say": "B B M added a pin delivered and reed marks and a new habit.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 13.85,
+  "asr": "BBM added a PIN, delivered and read marks, and a new habit."
+ },
+ {
+  "id": "v6",
+  "text": "Then touchscreens gave the whole front of the phone to apps.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 17.8
+ },
+ {
+  "id": "v7",
+  "text": "Real keys or touchscreen?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 21.15
+ },
+ {
+  "id": "v8",
+  "text": "At its peak, 85 million people subscribed. BlackBerry now sells software for cars.",
+  "say": "At its peak eighty-five million people subscribed. BlackBerry now sells software for cars.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.15,
+  "t": 22.95,
+  "asr": "At its peak, 85 million people subscribed. BlackBerry now sells software for cars."
+ }
+]
