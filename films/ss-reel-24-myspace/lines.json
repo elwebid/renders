@@ -1,0 +1,67 @@
+[
+ {
+  "id": "v1",
+  "text": "On MySpace, everyone had the same first friend. His name was Tom.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.36,
+  "t": 0.2,
+  "asr": "On my space, everyone had the same first friend. His name was Tom."
+ },
+ {
+  "id": "v2",
+  "text": "You decorated your page, picked a song, and ranked your Top Eight friends in public.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.36,
+  "t": 3.55
+ },
+ {
+  "id": "v3",
+  "text": "Move someone down that list, and it could start a real argument at school.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.36,
+  "t": 7.15,
+  "say": "Move someone down that list and it could start a real argument at school."
+ },
+ {
+  "id": "v4",
+  "text": "By 2006, MySpace was America's most visited website, ahead of Google.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.36,
+  "t": 10.15,
+  "say": "By two thousand six MySpace was America's most visited website ahead of Google.",
+  "asr": "By 2006, MySpace was America's most visited website, ahead of Google."
+ },
+ {
+  "id": "v5",
+  "text": "News Corp had paid five hundred and eighty million dollars for it a year earlier.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.36,
+  "t": 13.8,
+  "asr": "News Corp had paid $580 million for it a year earlier."
+ },
+ {
+  "id": "v6",
+  "text": "Then Facebook arrived, clean and plain, and passed MySpace worldwide in 2008.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.36,
+  "t": 17.0,
+  "say": "Then Facebook arrived clean and plain and passed MySpace worldwide in two thousand eight.",
+  "asr": "Then Facebook arrived, clean and plain, and passed my space worldwide in 2008."
+ },
+ {
+  "id": "v7",
+  "text": "Top Eight or profile song? Which ruled your page?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.36,
+  "t": 21.15
+ },
+ {
+  "id": "v8",
+  "text": "In 2011 it sold for about thirty-five million. The site is still online today.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.36,
+  "t": 23.6,
+  "say": "In two thousand eleven it sold for about thirty-five million. The site is still online today.",
+  "asr": "In 2011 it sold for about thirty-five million. The site is still online today."
+ }
+]
