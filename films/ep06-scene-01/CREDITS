@@ -10,7 +10,7 @@
 - **JetBrains Mono** (Variable, weights 100–800) — SIL Open Font License 1.1 (`fonts/OFL-jetbrainsmono.txt`). Source: Google Fonts (`github.com/google/fonts`).
 
 ## Voice Narration
-- **Microsoft Edge Neural TTS (`en-US-BrianMultilingualNeural`)** via `edge-tts` — synthesized online for `voice/wav/v01.wav`–`v08.wav`. Review Microsoft's terms of service before commercial redistribution.
+- **User-provided voiceover recording** (`audio/ep06-scene-01-vo.mp3`, decoded to `out/user_vo.wav`, 46.602 s mono, kept local and excluded from public render sync). Rights owned/provided by the user.
 
 ## Audio Sample Libraries (CC0 / Public Domain)
 Rendered via `core/audio/sampler.py` (exact library attributions verified from `core/audio/INSTRUMENTS.md`):

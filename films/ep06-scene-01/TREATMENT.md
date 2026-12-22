@@ -1,8 +1,8 @@
 # TREATMENT — *Vanished in Plain Sight* (`ep06-scene-01`)
 
 - **Style:** Radar Sweep Documentary (`styles/dark-documentary/STYLE.md`)
-- **Format:** `1920×1080` (16:9), `24 fps` (`1,080` frames), **45.000 s**, mastered to **−14.0 LUFS** (`≤ −1.2 dBTP`), `grain = 0` per `STYLE.md` §2
-- **Narration:** `en-US-BrianMultilingualNeural` via `edge-tts`, word-for-word script starting at **0.200 s**, synced to mastered `/home/firman/lemo-opuscar/audio/ep06-scene-01.wav`
+- **Format:** `1920×1080` (16:9), `24 fps` (`1,140` frames), **47.500 s**, mastered to **−14.0 LUFS** (`≤ −1.2 dBTP`), `grain = 0` per `STYLE.md` §2
+- **Narration:** User-provided continuous recording (`audio/ep06-scene-01-vo.mp3`, `46.602 s`, placed at `VO_OFFSET = 0.055 s` so speech starts at `0.200 s`), synced to mastered `/home/firman/lemo-opuscar/audio/ep06-scene-01.wav`
 - **Subtitles:** External `ep06-scene-01.srt` only — **NO burned-in bottom captions**
 - **Typography Floor (Mobile-First):** Every on-screen label and number `≥ 38 px` at `1080p` (`38–44 px` callouts, `48–88 px` hero numbers/data), high contrast on dark plates over daylight water or archival photos, max 3–5 words per callout (or exact verified data strings), zero micro-labels
 

@@ -1,7 +1,6 @@
 #!/bin/sh
-# One-command reproducible build for films/ep06-scene-01/ ("Vanished in Plain Sight", 45.0 s, 1920x1080, 24 fps, -14 LUFS)
+# One-command reproducible build for films/ep06-scene-01/ ("Vanished in Plain Sight", 47.50 s, 1920x1080, 24 fps, -14 LUFS)
 #   sh films/ep06-scene-01/build.sh             full local build
-#   VOICE=1 sh films/ep06-scene-01/build.sh     regenerate edge-tts narration before ASR check
 #   CI_VIDEO=1 sh films/ep06-scene-01/build.sh  reuse pre-rendered out/video.mp4 from GitHub Actions
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -15,11 +14,13 @@ WORKERS=${WORKERS:-3}
 cd "$LIB"
 mkdir -p "$HERE/out" "$HERE/stills" "$HERE/voice/wav" "$HERE/fonts" "$HERE/assets"
 
-# 1. Voice synthesis (en-US-BrianMultilingualNeural) & Whisper ASR check
-if [ "${VOICE:-0}" = "1" ] || [ ! -f "$HERE/voice/wav/v08.wav" ]; then
+# 1. Decode user-provided voiceover (audio/ep06-scene-01-vo.mp3) if present, else fallback to edge-tts
+if [ -f "$LIB/audio/ep06-scene-01-vo.mp3" ]; then
+  ffmpeg -v error -y -i "$LIB/audio/ep06-scene-01-vo.mp3" -ar 48000 -ac 1 -c:a pcm_f32le "$HERE/out/user_vo.wav"
+elif [ "${VOICE:-0}" = "1" ] || [ ! -f "$HERE/voice/wav/v08.wav" ]; then
   "$PY" core/tts/tts_zh.py "$HERE/voice/lines.json" "$HERE/voice/wav"
+  WHISPER_MODEL=small.en "$PY" core/tts/asr_check.py "$HERE/voice/lines.json" "$HERE/voice/wav" --lang en
 fi
-WHISPER_MODEL=small.en "$PY" core/tts/asr_check.py "$HERE/voice/lines.json" "$HERE/voice/wav" --lang en
 
 # 2. Export timeline.json, external SRT (NO burned-in captions), ensure CC0 sample packs exist
 node "$HERE/tools/export_timeline.mjs"

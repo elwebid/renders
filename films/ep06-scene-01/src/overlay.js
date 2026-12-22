@@ -555,7 +555,7 @@ export function createOverlay(canvas, images) {
     dataPlate({
       id: 's7-pilot',
       text: 'PILOT AT HOME',
-      t, t0: T.s7 + 0.20, t1: T.callStart - 0.16,
+      t, t0: T.s7 + 0.20, t1: T.deskMove0 - 0.15,
       x: 56, y: 58,
       font: `500 42px ${MONO}`, sp: 0.9, col: C.white, accent: C.echo,
       eh: 42, padX: 30, padY: 18,

@@ -224,7 +224,7 @@ export function buildLakeSpace(U) {
   scene.add(sky);
 
   // ================= 2. Choppy 3-Foot Lake Erie Water Mesh (contours + range rings + yacht wake) =================
-  const waterGeo = new THREE.PlaneGeometry(340, 340, 260, 260);
+  const waterGeo = new THREE.PlaneGeometry(340, 340, 160, 160);
   waterGeo.rotateX(-Math.PI / 2);
   const waterU = {
     ...U,

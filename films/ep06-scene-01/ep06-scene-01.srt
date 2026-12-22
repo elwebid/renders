@@ -1,39 +1,39 @@
 1
-00:00:00,160 --> 00:00:06,200
+00:00:00,180 --> 00:00:05,100
 At 7:12 PM on August 10, 2024, in broad daylight on Lake Erie,
 
 2
-00:00:06,300 --> 00:00:12,400
+00:00:05,360 --> 00:00:12,220
 a 45-foot luxury yacht cruising at 25 miles per hour slammed into something completely invisible.
 
 3
-00:00:12,950 --> 00:00:15,480
-The sudden jolt threw the captain off the helm.
+00:00:12,740 --> 00:00:15,460
+The sudden jolt threw the captain straight off the helm.
 
 4
-00:00:15,560 --> 00:00:19,650
-When his nephew looked over the side, he saw a two-foot square of solar panels
+00:00:15,800 --> 00:00:20,000
+When his nephew leaned over the side, he saw a two-foot square of solar panels
 
 5
-00:00:19,680 --> 00:00:22,620
+00:00:20,020 --> 00:00:22,520
 jammed deep inside their starboard propeller pod.
 
 6
-00:00:22,750 --> 00:00:28,200
+00:00:22,920 --> 00:00:29,120
 They had just split a $186,000 federal government robot boat clean in two.
 
 7
-00:00:28,800 --> 00:00:32,080
-And here is the part investigators could barely believe:
+00:00:29,800 --> 00:00:32,860
+And here's the part investigators could barely believe:
 
 8
-00:00:32,200 --> 00:00:36,450
+00:00:33,340 --> 00:00:38,840
 the NOAA pilot assigned to watch that boat from home had no idea it had been hit,
 
 9
-00:00:36,480 --> 00:00:40,280
+00:00:38,860 --> 00:00:43,260
 until the U.S. Coast Guard called his phone 34 minutes later.
 
 10
-00:00:40,840 --> 00:00:44,300
+00:00:43,500 --> 00:00:46,750
 How does a government drone boat vanish in plain sight?
