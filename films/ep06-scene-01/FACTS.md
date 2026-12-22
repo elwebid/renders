@@ -1,0 +1,19 @@
+# FACTS — `films/ep06-scene-01/` (*Vanished in Plain Sight*)
+
+Primary source: **National Transportation Safety Board (NTSB), Marine Investigation Report MIR-26-32** (`assets/ep06/MIR2632.pdf`, adopted/published October 7, 2026; case no. `DCA24PM057`): *Collision Between National Oceanic and Atmospheric Administration Uncrewed Surface Vessel and Prestige 450 Flybridge Recreational Vessel, Lake Erie, 6 miles east-southeast of Monroe, Michigan, August 10, 2024*.
+
+| On-Screen / Narration Claim | Verified Value | Source Location & Exact Wording in `MIR2632.pdf` |
+|---|---|---|
+| Collision date & time | `7:12 PM EDT \| AUG 10, 2024` | p. vii / p. 1 (Sec. 1.1.1): *"On August 10, 2024, about 1912 local time..."*; fn. 1: *"all times are eastern daylight time, and all miles are statute miles."* |
+| Waterway & visibility | `LAKE ERIE \| 8 MILES VISIBILITY` | p. 23–24 (Sec. 1.6): *"Visibility was 8 miles, and skies had broken clouds."* / *"The collision occurred in Lake Erie, about 6 miles east-southeast of Monroe, Michigan."* |
+| Wind & waves & depth | 18 kt W (gusts 23 kt), 3 ft waves, 16 ft depth | p. 23–24 (Sec. 1.6–1.7): *"sustained wind speed was 18 knots, from the west, with gusts to 23 knots."* / *"the wave height was reported as 3 feet from the west. The waterway depth at the collision location was about 16 feet."* |
+| Sunset / lighting | Broad late-afternoon daylight (~1h 27m before sunset) | p. 24 (Sec. 1.6): *"Sunset was at 2039."* |
+| Recreational vessel | 45-ft Prestige 450 Flybridge, twin Volvo Penta IPS 600 forward-facing pods | p. 5 (Sec. 1.1.2) & p. 15 (Table 2): *"Length (overall): 45.0 ft (13.7 m)"*, *"Breadth: 14.0 ft (4.3 m)"*, *"2 × 435 hp (324 kW) Volvo/Penta IPS 600"*. |
+| Impact speed & heading | `25 MPH IMPACT` (240° SW) | p. 6 (Sec. 1.1.2): *"About 1912, the Prestige 450 Flybridge was on a southwest heading, about 240°, at a speed of about 25 mph when it struck an object."* |
+| Captain thrown / nephew discovery | Thrown from helm; 2-ft square solar panel in starboard prop pod | p. 7 (Sec. 1.1.2): *"this abrupt motion threw the operator from the conning station to the deck near the centerline of the vessel."* / *"‘It was a two-foot square panel of solar panels.’ The object had fouled the recreational vessel’s starboard propeller pod..."* |
+| NOAA USV dimensions & profile | 15.9 ft × 4.6 ft (~16 ft), ~1 ft freeboard, 26-in fwd mast + yellow flag, 3-ft aft mast | p. 12–13 (Sec. 1.4.2) & p. 15 (Table 2): *"15.9 ft (4.8 m)"*, *"freeboard was about 1 foot"*, *"forward mast structure, about 26 inches tall"*, *"flag was about 2.5 feet above the waterline"*, *"second mast extended about 3 feet above the deck"*. |
+| USV loss & split | `$186,000 USV SPLIT IN TWO` | p. vii / p. 9–10 (Sec. 1.3): *"the USV’s fiberglass hull was split into two pieces"* / *"total constructive loss valued at an estimated $186,000."* (Recreational vessel damage est. $100,000.) |
+| Pilot location & delay | `34 MINUTES SILENT` (pilot at home; call at ~19:46 EDT) | p. 8 (Sec. 1.1.2): *"About 1946, the GLERL lead engineer, who was serving as the pilot of the USV at the time (1600 to 2000 shift from his personal residence), received a phone call from Coast Guard Sector Detroit..."* (19:46 − 19:12 = 34 min). |
+| Operational mode | Adapted hold mode, 150-ft radius at WE08 (`41°50.081' N, 83°21.339' W`) | p. 3 (Sec. 1.1.2): *"remained in adapted hold mode within a 150-foot radius of the WE08 site"* (fn. 9 coordinates). |
+| Archival photo `fig04_conjoined.png` | Prestige 450 & GLERL USV conjoined after collision | p. 8, Figure 4: *(Source: NOAA — US government work, public domain)* |
+| Archival photo `fig05_haulout.png` | Split USV fouled in starboard pod at haul-out (Aug 12, 2024) | p. 9, Figure 5: *(Source: Monroe County Sheriff, published in NTSB MIR-26-32)* |

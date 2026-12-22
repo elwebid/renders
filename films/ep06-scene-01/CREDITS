@@ -1,0 +1,21 @@
+# CREDITS — `films/ep06-scene-01/`
+
+## Archival Images & Report Data
+- **NTSB Marine Investigation Report MIR-26-32** (`DCA24PM057`, published October 7, 2026) — National Transportation Safety Board, U.S. Federal Government work (public domain under 17 U.S.C. § 105).
+- **`assets/fig04_conjoined.png`** — Figure 4 from NTSB MIR-26-32 (p. 8): *Prestige 450 Flybridge and GLERL USV conjoined after the collision*. Credit: NOAA (U.S. Federal Government work, public domain).
+- **`assets/fig05_haulout.png`** — Figure 5 from NTSB MIR-26-32 (p. 9): *Recreational vessel and GLERL USV hauled out of the water*. Credit: Monroe County Sheriff (reproduced in NTSB MIR-26-32 public docket).
+
+## Typography (Self-Hosted)
+- **IBM Plex Sans** (Variable, weights 100–700) — SIL Open Font License 1.1 (`fonts/OFL-ibmplexsans.txt`). Source: Google Fonts (`github.com/google/fonts`).
+- **JetBrains Mono** (Variable, weights 100–800) — SIL Open Font License 1.1 (`fonts/OFL-jetbrainsmono.txt`). Source: Google Fonts (`github.com/google/fonts`).
+
+## Voice Narration
+- **Microsoft Edge Neural TTS (`en-US-BrianMultilingualNeural`)** via `edge-tts` — synthesized online for `voice/wav/v01.wav`–`v08.wav`. Review Microsoft's terms of service before commercial redistribution.
+
+## Audio Sample Libraries (CC0 / Public Domain)
+Rendered via `core/audio/sampler.py` (exact library attributions verified from `core/audio/INSTRUMENTS.md`):
+- **VSCO 2 Community Edition (Versilian Studios)** — CC0 1.0 Public Domain (`contrabass`, `cellos`, `violins_trem`, `timpani`).
+- **Versilian Community Sample Library (VCSL)** — CC0 1.0 Public Domain (`vibraphone_bowed`, `vibraphone`, `glockenspiel`).
+
+## Rendering Stack
+- Three.js (MIT License), Playwright/Chromium headless capture, FFmpeg. All 3D geometry, shaders, radar overlays, procedural lake/sonar/desk environments, and procedural foley generated in code.
