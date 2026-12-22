@@ -1,0 +1,241 @@
+{
+  "DUR": 75,
+  "BPM": 80,
+  "BEAT": 0.75,
+  "VO": [
+    {
+      "id": "v01",
+      "t": 0.25,
+      "dur": 5.866,
+      "text": "Six miles east-southeast of Monroe, Michigan, western Lake Erie is only 16 feet deep."
+    },
+    {
+      "id": "v02",
+      "t": 6.5,
+      "dur": 5.607,
+      "text": "Too shallow for giant lake freighters, but prime cruising water for fast recreational boats."
+    },
+    {
+      "id": "v03",
+      "t": 12.65,
+      "dur": 9.129,
+      "text": "That afternoon, a veteran captain with over 60 years on the water left Safe Harbor Toledo Beach in his 45-foot Prestige Flybridge with his nephew aboard."
+    },
+    {
+      "id": "v04",
+      "t": 22.2,
+      "dur": 10.859,
+      "text": "Around 6:00 PM, he cruised out toward the Toledo Harbor Channel, paused to watch an inbound freighter pass, and then turned southwest on a 240-degree heading back toward his marina."
+    },
+    {
+      "id": "v05",
+      "t": 33.45,
+      "dur": 2.95,
+      "text": "He steered by hand at 25 miles per hour."
+    },
+    {
+      "id": "v06",
+      "t": 37.85,
+      "dur": 5.994,
+      "text": "The skies were partly cloudy with eight miles of visibility, sunset still more than an hour away."
+    },
+    {
+      "id": "v07",
+      "t": 44.3,
+      "dur": 3.805,
+      "text": "West winds blew at 18 knots, kicking up three-foot chop."
+    },
+    {
+      "id": "v08",
+      "t": 48.6,
+      "dur": 6.671,
+      "text": "Directly ahead sat site WE08, where NOAA had stationed a robot boat to sample toxic algal blooms."
+    },
+    {
+      "id": "v09",
+      "t": 55.7,
+      "dur": 8.368,
+      "text": "The charted WLE08 marker buoy was not even in the water yet, and the nearest flagged NOAA buoy sat 275 yards away."
+    },
+    {
+      "id": "v10",
+      "t": 65.25,
+      "dur": 3.142,
+      "text": "Ahead of the yacht, the water looked completely empty."
+    },
+    {
+      "id": "v11",
+      "t": 69,
+      "dur": 4.516,
+      "text": "Because the robot boat was built in a way that practically guaranteed nobody would see it."
+    }
+  ],
+  "SUBS": [
+    {
+      "t0": 0.2,
+      "t1": 3.55,
+      "text": "Six miles east-southeast of Monroe, Michigan,"
+    },
+    {
+      "t0": 3.58,
+      "t1": 6.22,
+      "text": "western Lake Erie is only 16 feet deep."
+    },
+    {
+      "t0": 6.46,
+      "t1": 12.22,
+      "text": "Too shallow for giant lake freighters, but prime cruising water for fast recreational boats."
+    },
+    {
+      "t0": 12.6,
+      "t1": 16.95,
+      "text": "That afternoon, a veteran captain with over 60 years on the water"
+    },
+    {
+      "t0": 16.98,
+      "t1": 21.92,
+      "text": "left Safe Harbor Toledo Beach in his 45-foot Prestige Flybridge with his nephew aboard."
+    },
+    {
+      "t0": 22.16,
+      "t1": 26.25,
+      "text": "Around 6:00 PM, he cruised out toward the Toledo Harbor Channel,"
+    },
+    {
+      "t0": 26.28,
+      "t1": 29.15,
+      "text": "paused to watch an inbound freighter pass,"
+    },
+    {
+      "t0": 29.18,
+      "t1": 33.18,
+      "text": "and then turned southwest on a 240-degree heading back toward his marina."
+    },
+    {
+      "t0": 33.4,
+      "t1": 36.55,
+      "text": "He steered by hand at 25 miles per hour."
+    },
+    {
+      "t0": 37.8,
+      "t1": 43.96,
+      "text": "The skies were partly cloudy with eight miles of visibility, sunset still more than an hour away."
+    },
+    {
+      "t0": 44.25,
+      "t1": 48.24,
+      "text": "West winds blew at 18 knots, kicking up three-foot chop."
+    },
+    {
+      "t0": 48.55,
+      "t1": 55.38,
+      "text": "Directly ahead sat site WE08, where NOAA had stationed a robot boat to sample toxic algal blooms."
+    },
+    {
+      "t0": 55.65,
+      "t1": 60.15,
+      "text": "The charted WLE08 marker buoy was not even in the water yet,"
+    },
+    {
+      "t0": 60.18,
+      "t1": 64.22,
+      "text": "and the nearest flagged NOAA buoy sat 275 yards away."
+    },
+    {
+      "t0": 65.2,
+      "t1": 68.55,
+      "text": "Ahead of the yacht, the water looked completely empty."
+    },
+    {
+      "t0": 68.96,
+      "t1": 73.75,
+      "text": "Because the robot boat was built in a way that practically guaranteed nobody would see it."
+    }
+  ],
+  "T": {
+    "b1Range0": 0.45,
+    "b1Depth": 4.55,
+    "b2Cut0": 6.45,
+    "b2CutClose": 12.15,
+    "b3Track0": 15.8,
+    "b3Inset0": 17.55,
+    "b3Inset1": 21.95,
+    "b4ChIgnite": 24.1,
+    "b4Idle0": 26.1,
+    "b5Turn": 29.2,
+    "b5Vec0": 29.7,
+    "b5Speed": 34.4,
+    "hush1_0": 36.42,
+    "hush1_1": 37.82,
+    "b6Vis0": 38.05,
+    "b6VisArc": 39.2,
+    "b7Wind0": 44.15,
+    "b7Wave0": 46.15,
+    "b8We08": 49.15,
+    "b8Inset0": 51.8,
+    "b8Inset1": 55.65,
+    "b9Missing0": 56.1,
+    "b9Buoy0": 60.2,
+    "hush2_0": 64.08,
+    "hush2_1": 65.22,
+    "b10Empty": 65.1,
+    "b11Split0": 69
+  },
+  "SHOTS": [
+    {
+      "id": "B1",
+      "t0": 0,
+      "t1": 6.3
+    },
+    {
+      "id": "B2",
+      "t0": 6.3,
+      "t1": 12.6
+    },
+    {
+      "id": "B3",
+      "t0": 12.6,
+      "t1": 21.85
+    },
+    {
+      "id": "B4",
+      "t0": 21.85,
+      "t1": 29.1
+    },
+    {
+      "id": "B5",
+      "t0": 29.1,
+      "t1": 36.45
+    },
+    {
+      "id": "B6",
+      "t0": 36.45,
+      "t1": 44.1
+    },
+    {
+      "id": "B7",
+      "t0": 44.1,
+      "t1": 49
+    },
+    {
+      "id": "B8",
+      "t0": 49,
+      "t1": 55.6
+    },
+    {
+      "id": "B9",
+      "t0": 55.6,
+      "t1": 64.1
+    },
+    {
+      "id": "B10",
+      "t0": 64.1,
+      "t1": 69
+    },
+    {
+      "id": "B11",
+      "t0": 69,
+      "t1": 76
+    }
+  ]
+}

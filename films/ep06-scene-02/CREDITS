@@ -1,0 +1,38 @@
+3D Map Explainer · Western Lake Erie: Empty Water Ahead (films/ep06-scene-02/)
+Third-party data, assets, instruments, fonts, and sources
+
+## Map data and imagery (downloaded to out/raw/ and processed into assets/; raw tiles excluded from render repo)
+- Elevation and bathymetry: AWS Terrain Tiles (Mapzen / Tilezen "terrarium" PNG), https://registry.opendata.aws/terrain-tiles/
+  zoom 12 for western Lake Erie (tools/fetch.py) and zoom 9 for the regional backdrop (tools/fetch_wide.py).
+  Sources include SRTM (public domain), USGS 3DEP, GMTED, ETOPO1, and GEBCO. Attribution as required by AWS Terrain Tiles.
+- Imagery: Sentinel-2 cloudless 2016 - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data
+  2016 & 2017), CC BY 4.0. Layer s2cloudless_3857: zoom 13 (western Lake Erie) and zoom 10 (regional backdrop).
+  Later Sentinel-2 cloudless releases are CC BY-NC-SA and are not used.
+- Toledo Harbor Entrance Channel project depth (28 ft / 8.53 m, 500 ft width): U.S. Army Corps of Engineers (USACE),
+  Detroit District public navigation specs. Channel centerline and vessel track routes are schematic reconstructions
+  based on NTSB MIR-26-32 Fig. 2, Fig. 3, and Fig. 13.
+- Every download URL and date is logged in out/raw/manifest.jsonl.
+
+## Facts & Archival Imagery
+- Primary investigation report: NTSB Marine Investigation Report MIR-26-32 (case DCA24PM057, October 7, 2026),
+  assets/ep06/MIR2632.pdf (U.S. government work, public domain). Every claim is documented in FACTS.md.
+- Archival vessel comparison photo: assets/fig01_vessels.png (copied from assets/ep06/fig01_vessels.png, MIR-26-32 Figure 1:
+  Prestige 450 Flybridge [recreational vessel owner] and NOAA GLERL SeaTrac SP-48 USV [NOAA], published in NTSB MIR-26-32).
+
+## Voice & Speech Check
+- Microsoft Edge Neural TTS (edge-tts), voice en-US-BrianMultilingualNeural, synthesized via core/tts/tts_zh.py.
+  Speech-to-text verification: faster-whisper small.en (MIT; OpenAI Whisper weights, MIT). Script: voice/lines.json.
+
+## Music Samples (CC0; credit not required, given with thanks)
+- VS Chamber Orchestra: Community Edition (Versilian Studios): contrabass (arco, pizzicato), cellos (arco, spiccato),
+  violins (pizzicato), horn, timpani.
+- Versilian Community Sample Library (Versilian Studios): hand chimes, bowed vibraphone, glockenspiel, harp, frame drum.
+- Ambience, wind/chop wash, foley, and F1 harmonic pedal are procedural (core/audio/sfx.py and mix.py).
+
+## Fonts (SIL Open Font License 1.1; license text in fonts/OFL-barlow.txt)
+- Barlow Condensed Regular / Medium / SemiBold / Bold: The Barlow Project Authors,
+  https://github.com/google/fonts/tree/main/ofl/barlowcondensed
+
+## Code
+- three.js r170 (MIT): loaded from the library's node_modules.
+- Built with Lemo-Opuscar core tools (rendering, audio mixing, muxing). No AI-generated imagery used.

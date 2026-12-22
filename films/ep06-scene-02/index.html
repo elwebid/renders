@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D Map Explainer · Western Lake Erie · Empty Water Ahead</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>
+@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-Regular.ttf);font-weight:400}
+@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-Medium.ttf);font-weight:500}
+@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-Bold.ttf);font-weight:700}
+html,body{margin:0;background:#8eb7d6;overflow:hidden}
+canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
+</style>
+</head>
+<body>
+<script type="module">
+// Western Lake Erie: Empty Water Ahead (films/ep06-scene-02/)
+// 75.000 s · 1920x1080 · 24 fps · 80 BPM · Bright high-contrast daytime 3D Map Explainer
+// NO burned-in bottom captions (external ep06-scene-02.srt only).
+import * as THREE from 'three';
+import { track, mulberry } from '/core/lib.js';
+import { T, DUR as FULL_DUR, clamp, seg, ss, eo, eio, lerp } from './src/timeline.js';
+import { D2R, EX, DEX, FT_KM, PTS, DIR_240, makeMerc } from './src/geo.js';
+
+const Wd = 1920, Ht = 1080, Q = new URLSearchParams(location.search);
+const FULL = FULL_DUR;
+const T0 = +(Q.get('t0') || 0), T1 = Q.has('t1') ? +Q.get('t1') : FULL;
+const NOGL = Q.has('nogl');
+
+// ---------- load map data & archival vessel photo ----------
+const J = u => fetch(u).then(r => r.json());
+const B = u => fetch(u).then(r => r.arrayBuffer());
+const loadImg = u => new Promise((res, rej) => {
+  const im = new Image();
+  im.onload = () => res(im);
+  im.onerror = rej;
+  im.src = u;
+});
+
+const [meta, wmeta, hraw, wraw, fig01] = await Promise.all([
+  J('assets/meta.json'),
+  J('assets/wide_meta.json'),
+  B('assets/height.bin'),
+  B('assets/wide_height.bin'),
+  loadImg('assets/fig01_vessels.png'),
+]);
+const hbuf = new Float32Array(hraw), wbuf = new Float32Array(wraw);
+const { GW, GH, width_km: WK, height_km: HK } = meta;
+const { xz } = makeMerc(meta);
+const [WX0, WZ0] = xz(wmeta.bbox[0], wmeta.bbox[3]);
+const [WX1, WZ1] = xz(wmeta.bbox[2], wmeta.bbox[1]);
+
+function bil(buf, w, h, gx, gz) {
+  const x0 = Math.max(0, Math.min(w - 2, Math.floor(gx)));
+  const z0 = Math.max(0, Math.min(h - 2, Math.floor(gz)));
+  const fx = clamp(gx - x0), fz = clamp(gz - z0);
+  const a = buf[z0 * w + x0], b = buf[z0 * w + x0 + 1];
+  const c = buf[(z0 + 1) * w + x0], d = buf[(z0 + 1) * w + x0 + 1];
+  return (a * (1 - fx) + b * fx) * (1 - fz) + (c * (1 - fx) + d * fx) * fz;
+}
+function hAt(X, Z) {
+  if (Math.abs(X) < WK / 2 && Math.abs(Z) < HK / 2) {
+    return bil(hbuf, GW, GH, (X + WK / 2) / WK * (GW - 1), (Z + HK / 2) / HK * (GH - 1));
+  }
+  return bil(wbuf, wmeta.GW, wmeta.GH, (X - WX0) / (WX1 - WX0) * (wmeta.GW - 1), (Z - WZ0) / (WZ1 - WZ0) * (wmeta.GH - 1));
+}
+const yOf = h => Math.max(h, 0) / 1000 * EX;
+const geo = (ll, lift = 0) => { const [X, Z] = xz(ll[0], ll[1]); return new THREE.Vector3(X, yOf(hAt(X, Z)) + lift, Z); };
+const sea = (ll, y = 0.03) => { const [X, Z] = xz(ll[0], ll[1]); return new THREE.Vector3(X, y, Z); };
+
+// Key world vectors (km)
+const P_MONROE = geo(PTS.monroe, 0.08);
+const P_BOLLES = geo(PTS.bolles, 0.08);
+const P_MARINA = geo(PTS.marinaMouth, 0.05);
+const P_LH     = sea(PTS.lighthouse, 0.06);
+const P_OUTER  = sea(PTS.outerLight, 0.06);
+const P_WE08   = sea(PTS.we08, 0.04);
+const P_BUOY   = sea(PTS.noaaBuoy, 0.04);
+
+// Exact 240° SW heading line passing directly through WE08 (turn point 4.6 km back along 060° NE, extending 4.3 km past WE08)
+const V240 = new THREE.Vector3(DIR_240.x, 0, DIR_240.z).normalize();
+const P_TURN = P_WE08.clone().addScaledVector(V240, -4.65);
+const P_VEC_END = P_WE08.clone().addScaledVector(V240, 4.35);
+
+// Helper geometry builders
+const smooth = (pts, n) => new THREE.CatmullRomCurve3(pts, false, 'centripetal').getSpacedPoints(n);
+function arc(pts) {
+  const s = [0];
+  for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + pts[i].distanceTo(pts[i - 1]));
+  return s;
+}
+function along(pts, S, s) {
+  s = clamp(s, 0, S[S.length - 1]);
+  let lo = 0, hi = S.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (S[mid] <= s) lo = mid; else hi = mid; }
+  const f = (s - S[lo]) / ((S[hi] - S[lo]) || 1);
+  return { p: pts[lo].clone().lerp(pts[hi], f), dir: new THREE.Vector3().subVectors(pts[hi], pts[lo]).normalize() };
+}
+function offset(pts, d) {
+  return pts.map((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    const t = new THREE.Vector3().subVectors(b, a).setY(0).normalize();
+    return new THREE.Vector3(p.x + t.z * d, p.y, p.z - t.x * d);
+  });
+}
+
+// ---------- renderer & bright daytime sky ----------
+let renderer = null;
+const scene = new THREE.Scene();
+const SKY = new THREE.Color(0x9ac1de);
+scene.background = SKY.clone();
+scene.fog = new THREE.Fog(SKY, 24, 92);
+
+const camera = new THREE.PerspectiveCamera(30, Wd / Ht, 0.08, 260);
+const PIXK = 2 * Math.tan(THREE.MathUtils.degToRad(15)) / Ht;
+
+if (!NOGL) {
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(Wd, Ht);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.24;
+  document.body.appendChild(renderer.domElement);
+}
+
+// ---------- cross-section cut uniforms ----------
+const CUT = { p: new THREE.Vector4(0, 0, 0, 0), d: { value: 0 } };
+const cutU = { cutP: { value: CUT.p }, cutD: CUT.d };
+const CUT_GLSL = `uniform vec4 cutP; uniform float cutD;
+  bool cutAway(vec3 w){ if (cutD <= 0.) return false; float s = dot(w.xz - cutP.xy, cutP.zw); return s > 0. && s < cutD; }
+`;
+
+// ---------- terrain meshes + baked WNW late-afternoon shadows ----------
+let waterMaskTex = null;
+if (!NOGL) {
+  const tl = new THREE.TextureLoader();
+  const loadTex = u => new Promise((r, e) => tl.load(u, r, undefined, e));
+  const [albedo, waterTex, shadowTex, walbedo, wwaterTex, wshadowTex] = await Promise.all([
+    'assets/albedo.jpg', 'assets/water.png', 'assets/shadow.png',
+    'assets/wide_albedo.jpg', 'assets/wide_water.png', 'assets/wide_shadow.png',
+  ].map(loadTex));
+  waterMaskTex = waterTex;
+  for (const t of [albedo, walbedo]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; }
+  for (const t of [shadowTex, wshadowTex]) t.anisotropy = 8;
+
+  function roughFrom(tex) {
+    const c = document.createElement('canvas'); c.width = tex.image.width; c.height = tex.image.height;
+    const g = c.getContext('2d'); g.drawImage(tex.image, 0, 0);
+    const id = g.getImageData(0, 0, c.width, c.height);
+    for (let i = 0; i < id.data.length; i += 4) {
+      const w = id.data[i] / 255;
+      // Keep water roughness high enough so low sun never creates a blooming glint blob (STYLE.md §9)
+      id.data[i] = id.data[i + 1] = id.data[i + 2] = 246 * (1 - w) + 206 * w;
+    }
+    g.putImageData(id, 0, 0);
+    return new THREE.CanvasTexture(c);
+  }
+  const LIGHT_CHUNK = THREE.ShaderChunk.lights_fragment_begin.replaceAll(
+    'RE_Direct( directLight,',
+    'directLight.color *= mix( 1.0, texture2D( tShadow, vMapUv ).r, 0.72 );\n\t\tRE_Direct( directLight,'
+  );
+  function terrainMat(map, water, shadow, clipRect) {
+    const m = new THREE.MeshStandardMaterial({ map, roughnessMap: roughFrom(water), roughness: 1, metalness: 0 });
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, cutU, {
+        tShadow: { value: shadow },
+        clipR: { value: clipRect || new THREE.Vector4(1, 1, -1, -1) },
+      });
+      sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace(
+        '#include <project_vertex>',
+        '#include <project_vertex>\n vWp = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+      );
+      sh.fragmentShader = 'uniform sampler2D tShadow; uniform vec4 clipR; varying vec3 vWp;\n' + CUT_GLSL + sh.fragmentShader
+        .replace('void main() {', 'void main() {\n if (vWp.x > clipR.x && vWp.x < clipR.z && vWp.z > clipR.y && vWp.z < clipR.w) discard;\n if (cutAway(vWp)) discard;')
+        .replace('#include <lights_fragment_begin>', LIGHT_CHUNK);
+    };
+    return m;
+  }
+  function terrainMesh(w, h, gw, gh, buf, mat, segX, segZ) {
+    const g = new THREE.PlaneGeometry(w, h, segX, segZ);
+    g.rotateX(-Math.PI / 2);
+    const p = g.attributes.position;
+    for (let j = 0; j <= segZ; j++) {
+      for (let i = 0; i <= segX; i++) {
+        const idx = j * (segX + 1) + i;
+        p.setY(idx, yOf(bil(buf, gw, gh, (i / segX) * (gw - 1), (j / segZ) * (gh - 1))));
+      }
+    }
+    g.computeVertexNormals();
+    return new THREE.Mesh(g, mat);
+  }
+  scene.add(terrainMesh(WK, HK, GW, GH, hbuf, terrainMat(albedo, waterTex, shadowTex), 200, 200));
+  {
+    const inset = 0.5;
+    const clip = new THREE.Vector4(-WK / 2 + inset, -HK / 2 + inset, WK / 2 - inset, HK / 2 - inset);
+    const wm = terrainMesh(WX1 - WX0, WZ1 - WZ0, wmeta.GW, wmeta.GH, wbuf, terrainMat(walbedo, wwaterTex, wshadowTex, clip), 140, 140);
+    wm.position.set((WX0 + WX1) / 2, -0.025, (WZ0 + WZ1) / 2);
+    scene.add(wm);
+  }
+  const sun = new THREE.DirectionalLight(0xfff1d4, 3.25);
+  sun.position.set(-160, 74, -45); // WNW late-afternoon ~24 deg elevation
+  sun.target.position.set(0, 0, 0);
+  scene.add(sun, sun.target, new THREE.HemisphereLight(0xd4ecff, 0x8a755b, 1.15));
+}
+
+// ---------- double-sided ribbon shader (cased normal + glowing additive core) ----------
+const RIB_V = `attribute float aSide; attribute vec3 aNorm; attribute float aAlong;
+  uniform float wW, pxW, pixK; varying float vSide, vAlong; varying vec3 vW;
+  void main(){ vec4 wp = modelMatrix * vec4(position, 1.); float pw = length(cameraPosition - wp.xyz) * pixK;
+    float hw = max(wW * .5, pxW * .5 * pw); wp.xyz += aNorm * aSide * hw; vSide = aSide; vAlong = aAlong; vW = wp.xyz;
+    gl_Position = projectionMatrix * viewMatrix * wp; }`;
+const RIB_F = `varying float vSide, vAlong; varying vec3 vW; uniform vec3 col; uniform float k, inten, revA, revB, soft, head, headAmt, dash, duty,
+  flowSp, flowLen, flowAmt, flowPh, base, L, endFade, normalA;
+  ${CUT_GLSL}
+  void main(){
+    if (cutAway(vW)) discard;
+    float d = vSide; float g = exp(-d * d * k);
+    float vis = smoothstep(revA - soft, revA, vAlong) * (1. - smoothstep(revB, revB + soft, vAlong));
+    if (vis <= 0.) discard;
+    float e = smoothstep(0., endFade, vAlong) * smoothstep(L, L - endFade, vAlong);
+    float a = base;
+    if (dash > 0.) a *= step(fract(vAlong / dash), duty);
+    if (flowAmt > 0.) { float f = fract((vAlong - flowPh) / flowSp); a += flowAmt * smoothstep(1. - flowLen / flowSp, 1., f) * smoothstep(1., .985, f); }
+    a += headAmt * exp(-pow((vAlong - head) / max(.12, soft * 1.4), 2.));
+    if (normalA > 0.) { gl_FragColor = vec4(col, clamp(normalA * g * vis * e * inten, 0., 1.)); return; }
+    gl_FragColor = vec4(col * g * a * inten * vis * e, 1.); }`;
+
+function ribbon(pts, o) {
+  const pos = [], side = [], nrm = [], al = [], idx = [];
+  let L = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    const t = new THREE.Vector3().subVectors(b, a);
+    const n = new THREE.Vector3().crossVectors(t, new THREE.Vector3(0, 1, 0)).normalize();
+    if (i) L += pts[i].distanceTo(pts[i - 1]);
+    const p = pts[i];
+    for (const s of [1, -1]) { pos.push(p.x, p.y, p.z); side.push(s); nrm.push(n.x, n.y, n.z); al.push(L); }
+    if (i) { const q = 2 * i; idx.push(q - 2, q - 1, q, q - 1, q + 1, q); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 1));
+  g.setAttribute('aNorm', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute('aAlong', new THREE.Float32BufferAttribute(al, 1));
+  g.setIndex(idx);
+  const U = {
+    col: new THREE.Color(o.col ?? 0xffa63d), k: o.k ?? 2.8, inten: 0, wW: o.wW ?? 0, pxW: o.pxW ?? 3.0, pixK: PIXK,
+    revA: 0, revB: 1e9, soft: o.soft ?? 0.25, head: -1e6, headAmt: 0, dash: o.dash ?? 0, duty: o.duty ?? 0.55,
+    flowSp: o.flowSp ?? 4.0, flowLen: o.flowLen ?? 1.2, flowAmt: o.flowAmt ?? 0, flowPh: 0,
+    base: o.base ?? 1, L, endFade: o.endFade ?? 0.01, normalA: o.normalA ?? 0,
+  };
+  const uniforms = { ...cutU };
+  for (const k in U) uniforms[k] = { value: U[k] };
+  const normal = (o.normalA ?? 0) > 0;
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
+    uniforms, vertexShader: RIB_V, fragmentShader: RIB_F,
+    side: THREE.DoubleSide, transparent: true, depthWrite: false,
+    blending: normal ? THREE.NormalBlending : THREE.AdditiveBlending,
+    toneMapped: false,
+  }));
+  m.renderOrder = o.order ?? 4;
+  m.frustumCulled = false;
+  scene.add(m);
+  m.L = L; m.u = uniforms;
+  return m;
+}
+const rv = (r, a) => { for (const k in a) r.u[k].value = a[k]; };
+function casedLine(pts, o) {
+  return {
+    pts,
+    S: arc(pts),
+    casing: ribbon(pts, { wW: (o.wW ?? 0) * 1.45, pxW: (o.pxW ?? 5) + 6.5, k: 0.7, normalA: 0.88, col: o.caseCol ?? 0x0c1a27, order: o.order ?? 3, endFade: 0.01, soft: o.soft ?? 0.3 }),
+    glow:   ribbon(pts, { wW: (o.wW ?? 0) * 1.0,  pxW: (o.pxW ?? 5) + 7.0, k: 2.8, base: o.glowBase ?? 0.42, col: o.col ?? 0xffa63d, order: (o.order ?? 3) + 1, soft: o.soft ?? 0.3 }),
+    core:   ribbon(pts, { wW: (o.wW ?? 0) * 0.42, pxW: o.pxW ?? 4.2, k: 1.4, base: o.coreBase ?? 1.25, col: o.coreCol ?? 0xffcf7a, flowAmt: o.flowAmt ?? 0, flowSp: o.flowSp ?? 2.8, flowLen: o.flowLen ?? 0.8, order: (o.order ?? 3) + 2, soft: o.soft ?? 0.3 }),
+  };
+}
+function setCased(c, revB, inten, t, flowSpeed = 0, headAmt = 0) {
+  rv(c.casing, { revB, inten });
+  rv(c.glow,   { revB, inten, flowPh: t * flowSpeed, head: revB, headAmt });
+  rv(c.core,   { revB, inten, flowPh: t * flowSpeed, head: revB, headAmt });
+}
+
+// ---------- data layer colors (high contrast for bright daytime map) ----------
+const AMB = 0xffa63d, AMB2 = 0xffd27a, ICE = 0xf4f8fb, TEAL = 0x45d8e6, CORAL = 0xff7059, ALGAE = 0x86c95e;
+
+// 1. Beat 1: Monroe -> WE08 6-mile range ribbon
+const rangePts = smooth([
+  new THREE.Vector3(P_MONROE.x, 0.14, P_MONROE.z),
+  new THREE.Vector3(lerp(P_MONROE.x, P_WE08.x, 0.5), 0.10, lerp(P_MONROE.z, P_WE08.z, 0.5)),
+  new THREE.Vector3(P_WE08.x, 0.08, P_WE08.z),
+], 120);
+const rangeLine = casedLine(rangePts, { pxW: 4.5, col: AMB, coreCol: 0xfff0cc, flowAmt: 1.4, flowSp: 3.2, flowLen: 0.9, order: 5 });
+
+// 2. Beat 2: Bathymetric cross-section line passing straight through WE08 perpendicular to Toledo Harbor Channel
+const chA = sea(PTS.chPts[1], 0.03), chB = sea(PTS.chPts[2], 0.03);
+const chDir = new THREE.Vector3().subVectors(chB, chA).setY(0).normalize();
+const secDir = new THREE.Vector3(chDir.z, 0, -chDir.x).normalize(); // points SE toward channel (ensure z > 0)
+if (secDir.z < 0) secDir.negate();
+const SEC = (() => {
+  // Find where WE08 + s * secDir intersects channel centerline
+  const det = secDir.x * chDir.z - secDir.z * chDir.x;
+  const rx = chA.x - P_WE08.x, rz = chA.z - P_WE08.z;
+  const sCh = (rx * chDir.z - rz * chDir.x) / det;
+  const s0 = -7.0, s1 = sCh + 3.2; // NW Michigan shore -> WE08 (0) -> channel trench (sCh) -> SE open water
+  const N = 260, pts = [];
+  for (let i = 0; i < N; i++) {
+    const s = lerp(s0, s1, i / (N - 1));
+    const X = P_WE08.x + secDir.x * s;
+    const Z = P_WE08.z + secDir.z * s;
+    pts.push({ s: s - s0, rawS: s, X, Z, h: hAt(X, Z) });
+  }
+  const P0 = pts[0], P1 = pts[N - 1];
+  // Normal pointing SW (camera side, cut away so we look NE at the exposed vertical wall)
+  let nx = -chDir.x, nz = -chDir.z;
+  if (nx > 0) { nx = -nx; nz = -nz; }
+  return { pts, P0, P1, nx, nz, len: s1 - s0, sWe08: -s0, sCh: sCh - s0 };
+})();
+
+const BASE_Y = -2.45;
+const wall = (() => {
+  const pos = [], bed = [], sAl = [], idx = [];
+  for (let i = 0; i < SEC.pts.length; i++) {
+    const p = SEC.pts[i];
+    const top = p.h > 0 ? p.h / 1000 * EX : 0;
+    const bd = p.h > 0 ? top : p.h / 1000 * DEX;
+    pos.push(p.X, top, p.Z, p.X, BASE_Y, p.Z);
+    bed.push(bd, bd);
+    sAl.push(p.s, p.s);
+    if (i) { const q = 2 * i; idx.push(q - 2, q - 1, q, q - 1, q + 1, q); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('aBed', new THREE.Float32BufferAttribute(bed, 1));
+  g.setAttribute('aS', new THREE.Float32BufferAttribute(sAl, 1));
+  g.setIndex(idx);
+  const m = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide, transparent: true, toneMapped: false,
+    uniforms: { op: { value: 0 }, dex: { value: DEX }, chS: { value: SEC.sCh } },
+    vertexShader: `attribute float aBed, aS; varying float vY, vBed, vS;
+      void main(){ vY = position.y; vBed = aBed; vS = aS; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `varying float vY, vBed, vS; uniform float op, dex, chS;
+      void main(){
+        vec3 c;
+        if (vY > 0.008) {
+          c = mix(vec3(.38, .33, .22), vec3(.60, .54, .39), clamp(vY / .25, 0., 1.));
+        } else if (vY > vBed) {
+          float k = clamp(-vY / 1.25, 0., 1.);
+          c = mix(vec3(.13, .49, .58), vec3(.03, .14, .26), pow(k, .75));
+          float ft = -vY / (dex * .0003048);
+          float l16 = 1. - smoothstep(0., 0.55, abs(ft - 16.0));
+          float l28 = 1. - smoothstep(0., 0.55, abs(ft - 28.0));
+          c += vec3(.45, .82, .90) * l16 * .35;
+          c += vec3(1.0, .74, .32) * l28 * .40;
+          if (vY > -0.045) c = mix(c, vec3(.86, .95, 1.0), .85);
+          if (abs(vS - chS) < 0.24 && vY > -0.10) c = mix(c, vec3(1.0, .72, .25), .9);
+        } else {
+          float q = clamp((vBed - vY) / 1.25, 0., 1.);
+          c = mix(vec3(.42, .33, .22), vec3(.14, .11, .09), q);
+          if (vBed - vY < 0.055) c = vec3(.90, .73, .46);
+          c *= .92 + .08 * sin(vY * 14. + sin(vS * .9) * 1.4);
+        }
+        gl_FragColor = vec4(c, op);
+      }`
+  });
+  const mesh = new THREE.Mesh(g, m);
+  mesh.renderOrder = 6;
+  mesh.visible = false;
+  scene.add(mesh);
+  return { mesh, m };
+})();
+
+// 3. Beat 4: Toledo Harbor Channel (500 ft wide schematic corridor + dashed cool-white edges)
+const chPts = smooth(PTS.chPts.map(ll => sea(ll, 0.04)), 400);
+const chBand = ribbon(chPts, { wW: 0.48, pxW: 16, k: 2.0, base: 0.30, col: 0x0b2033, normalA: 0.72, order: 3 });
+const chCore = ribbon(chPts, { wW: 0.12, pxW: 3.4, k: 1.5, base: 1.05, col: TEAL, flowAmt: 1.6, flowSp: 4.5, flowLen: 1.3, order: 5 });
+const chEdges = [-0.24, 0.24].map(d => ribbon(offset(chPts, d), { wW: 0.05, pxW: 2.4, k: 1.0, base: 0.92, normalA: 0.9, dash: 0.55, duty: 0.55, col: ICE, order: 6 }));
+
+// 4. Captain's Track (MIR-26-32 Fig. 3): Marina -> SE/E out toward Channel -> NE to Idle Zone -> W -> Port Turn -> 240° SW through WE08!
+const P_IDLE = sea([-83.245, 41.862], 0.055);
+const outTrackPts = smooth([
+  new THREE.Vector3(P_MARINA.x, 0.06, P_MARINA.z),
+  sea([-83.385, 41.805], 0.06),
+  sea([-83.345, 41.786], 0.06),
+  sea([-83.290, 41.808], 0.06),
+  sea([-83.249, 41.842], 0.06),
+  P_IDLE,
+], 220);
+const outTrack = casedLine(outTrackPts, { pxW: 4.5, col: AMB, coreCol: AMB2, flowAmt: 1.1, flowSp: 3.6, flowLen: 1.0, order: 7 });
+
+const turnTrackPts = smooth([
+  P_IDLE,
+  sea([-83.260, 41.868], 0.06),
+  sea([-83.278, 41.868], 0.06),
+  P_TURN.clone().addScaledVector(V240, -0.85),
+  new THREE.Vector3(P_TURN.x, 0.06, P_TURN.z),
+], 120);
+const turnTrack = casedLine(turnTrackPts, { pxW: 4.5, col: AMB, coreCol: AMB2, flowAmt: 1.1, flowSp: 2.6, flowLen: 0.7, order: 7 });
+
+// Beat 5: Exact 240° SW Heading Vector (P_TURN -> P_WE08 -> just short of marina shoreline)
+const P_VEC_END_TRIM = P_WE08.clone().addScaledVector(V240, 3.05);
+const vec240Pts = smooth([
+  new THREE.Vector3(P_TURN.x, 0.075, P_TURN.z),
+  new THREE.Vector3(P_WE08.x, 0.075, P_WE08.z),
+  new THREE.Vector3(P_VEC_END_TRIM.x, 0.075, P_VEC_END_TRIM.z),
+], 200);
+const vec240 = casedLine(vec240Pts, { pxW: 6.2, col: AMB, coreCol: 0xffe6a6, flowAmt: 2.2, flowSp: 2.2, flowLen: 0.65, order: 9 });
+// Crisp glowing arrowhead cone at the end of the 240° SW heading vector
+const vecHeadMat = new THREE.MeshBasicMaterial({ color: 0xffe6a6, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+const vecHead = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.56, 3).rotateZ(-Math.PI / 2).rotateX(Math.PI / 2), vecHeadMat);
+vecHead.renderOrder = 10;
+scene.add(vecHead);
+
+// 5. Vessel glyphs (45-ft Prestige Flybridge & Inbound Lake Freighter & tiny SeaTrac SP-48 USV)
+function buildYacht() {
+  const g = new THREE.Group();
+  const hullMat = new THREE.MeshBasicMaterial({ color: 0xfefaf0, toneMapped: false });
+  const trimMat = new THREE.MeshBasicMaterial({ color: 0x162a3e, toneMapped: false });
+  const s = new THREE.Shape();
+  s.moveTo(0.46, 0); s.lineTo(0.16, 0.145); s.lineTo(-0.42, 0.13); s.lineTo(-0.42, -0.13); s.lineTo(0.16, -0.145); s.closePath();
+  const hg = new THREE.ExtrudeGeometry(s, { depth: 0.09, bevelEnabled: false });
+  hg.rotateX(-Math.PI / 2);
+  g.add(new THREE.Mesh(hg, hullMat));
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.09, 0.19), trimMat);
+  cab.position.set(-0.04, 0.11, 0); g.add(cab);
+  const fly = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.055, 0.14), hullMat);
+  fly.position.set(-0.08, 0.175, 0); g.add(fly);
+  g.renderOrder = 11;
+  scene.add(g);
+  return g;
+}
+function buildFreighter() {
+  const g = new THREE.Group();
+  const hullMat = new THREE.MeshBasicMaterial({ color: 0x1b2d3c, toneMapped: false });
+  const deckMat = new THREE.MeshBasicMaterial({ color: 0xe6edf2, toneMapped: false });
+  const s = new THREE.Shape();
+  s.moveTo(1.25, 0); s.lineTo(0.95, 0.20); s.lineTo(-1.18, 0.19); s.lineTo(-1.18, -0.19); s.lineTo(0.95, -0.20); s.closePath();
+  const hg = new THREE.ExtrudeGeometry(s, { depth: 0.16, bevelEnabled: false });
+  hg.rotateX(-Math.PI / 2);
+  g.add(new THREE.Mesh(hg, hullMat));
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.06, 0.28), deckMat);
+  deck.position.set(0.05, 0.165, 0); g.add(deck);
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.24, 0.30), deckMat);
+  bridge.position.set(-0.88, 0.24, 0); g.add(bridge);
+  g.renderOrder = 10;
+  scene.add(g);
+  return g;
+}
+function buildUSV() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 0.04, 0.065),
+    new THREE.MeshBasicMaterial({ color: 0xffd23f, toneMapped: false })
+  );
+  body.position.y = 0.04;
+  const panel = new THREE.Mesh(
+    new THREE.BoxGeometry(0.13, 0.015, 0.052),
+    new THREE.MeshBasicMaterial({ color: 0x13263d, toneMapped: false })
+  );
+  panel.position.y = 0.065;
+  g.add(body, panel);
+  g.renderOrder = 11;
+  scene.add(g);
+  return g;
+}
+const yacht = buildYacht();
+const freighter = buildFreighter();
+const usv = buildUSV();
+usv.position.set(P_WE08.x, 0.04, P_WE08.z);
+
+// 6. Beat 7: 28 Animated West -> East Wind Streamlines + Floating Chevron Arrows
+const windLines = [];
+const windArrows = [];
+const rngW = mulberry(1823);
+const arrowGeo = new THREE.ConeGeometry(0.14, 0.38, 3);
+arrowGeo.rotateZ(-Math.PI / 2); // point +X (East!)
+arrowGeo.rotateX(Math.PI / 2);
+for (let i = 0; i < 26; i++) {
+  const z0 = P_WE08.z + lerp(-8.8, 7.6, i / 25) + (rngW() - 0.5) * 0.45;
+  const xStart = P_WE08.x - 10.5 + (rngW() - 0.5) * 2.5;
+  const xEnd = P_WE08.x + 11.5 + (rngW() - 0.5) * 2.5;
+  const waveAmp = 0.22 + rngW() * 0.35;
+  const ph = rngW() * 6.28;
+  const pts = [];
+  for (let k = 0; k <= 24; k++) {
+    const f = k / 24;
+    pts.push(new THREE.Vector3(lerp(xStart, xEnd, f), 0.16, z0 + Math.sin(f * 5.0 + ph) * waveAmp));
+  }
+  const col = i % 3 === 0 ? 0xffffff : 0xbcf2ff;
+  const wl = ribbon(pts, {
+    pxW: i % 3 === 0 ? 4.2 : 3.0, k: 1.5, normalA: 0.78, col,
+    base: 0.26, flowAmt: 1.1, flowSp: 4.5 + rngW() * 1.5, flowLen: 1.6, order: 8,
+  });
+  windLines.push({ r: wl, pts, S: arc(pts), speed: 4.6 + rngW() * 1.8, ph: rngW() });
+  const am = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+  const arrow = new THREE.Mesh(arrowGeo, am);
+  arrow.renderOrder = 9;
+  scene.add(arrow);
+  windArrows.push({ mesh: arrow, mat: am });
+}
+
+// 7. Beat 7-11: Realistic Fragment-Shaded 3-Foot Lake Erie Chop (strictly masked to water.png!)
+let waveMat = null;
+if (!NOGL) {
+  const wg = new THREE.PlaneGeometry(WK, HK, 1, 1);
+  wg.rotateX(-Math.PI / 2);
+  waveMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uOp: { value: 0 },
+      uScale: { value: 1.0 },
+      tWater: { value: waterMaskTex },
+    },
+    vertexShader: `varying vec2 vUv; varying vec3 vWp;
+      void main(){
+        vUv = uv;
+        vec4 wp = modelMatrix * vec4(position, 1.);
+        vWp = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }`,
+    fragmentShader: `uniform float uTime, uOp, uScale; uniform sampler2D tWater;
+      varying vec2 vUv; varying vec3 vWp;
+      ${CUT_GLSL}
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vnoise(vec2 p){
+        vec2 i = floor(p), f = fract(p);
+        f = f * f * (3. - 2. * f);
+        float a = hash(i), b = hash(i + vec2(1., 0.)), c = hash(i + vec2(0., 1.)), d = hash(i + vec2(1., 1.));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+      }
+      void main(){
+        if (cutAway(vWp)) discard;
+        float wMask = texture2D(tWater, vUv).r;
+        wMask = smoothstep(0.60, 0.94, wMask);
+        if (wMask <= 0.01) discard;
+        // Directional west -> east wind-driven chop ridges + crisp sunlit whitecap streaks
+        vec2 p = vWp.xz * uScale;
+        float w1 = sin(p.x * 5.8 - uTime * 3.2 + sin(p.y * 2.1 + uTime * 0.4) * 1.15);
+        float w2 = sin(p.x * 11.4 - uTime * 4.4 - p.y * 3.7 + vnoise(p * 1.8) * 2.4) * 0.58;
+        float w3 = sin(p.x * 21.0 - uTime * 5.8 + p.y * 6.5) * 0.30;
+        float n1 = vnoise(vec2(p.x * 2.8 - uTime * 1.3, p.y * 4.2));
+        float n2 = vnoise(vec2(p.x * 6.4 - uTime * 2.1, p.y * 8.6));
+        float ridge = (w1 + w2 + w3) * 0.50 + (n1 - 0.5) * 0.85 + (n2 - 0.5) * 0.40;
+        float trough = smoothstep(0.2, -0.8, ridge);
+        float foam = smoothstep(0.58, 1.05, ridge) * (0.45 + 0.55 * n2);
+        vec3 col = mix(vec3(0.05, 0.25, 0.34), vec3(0.22, 0.56, 0.65), smoothstep(-0.6, 0.6, ridge));
+        col = mix(col, vec3(0.96, 0.98, 1.00), foam);
+        float a = uOp * wMask * (0.14 * trough + 0.20 * smoothstep(-0.2, 0.6, ridge) + 0.62 * foam);
+        gl_FragColor = vec4(col, clamp(a, 0., 0.88));
+      }`,
+  });
+  const waveMesh = new THREE.Mesh(wg, waveMat);
+  waveMesh.position.set(0, 0.036, 0);
+  waveMesh.renderOrder = 3;
+  scene.add(waveMesh);
+}
+
+// 8. Beat 8: Algal Bloom Soft Contour Rings + WE08 150-ft Adapted Hold Circle (scaled slightly for legibility from aerial)
+const bloomGrp = new THREE.Group();
+const bloomMats = [];
+for (const [ox, oz, rad, col] of [
+  [0.18, 0.10, 1.55, ALGAE], [-0.45, -0.35, 1.15, 0x97d66b], [0.65, -0.55, 0.85, 0x76b850],
+]) {
+  const rg = new THREE.RingGeometry(rad * 0.84, rad, 64); rg.rotateX(-Math.PI / 2);
+  const rm = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(rg, rm);
+  m.position.set(P_WE08.x + ox, 0.055, P_WE08.z + oz);
+  m.renderOrder = 4;
+  bloomGrp.add(m);
+  bloomMats.push(rm);
+}
+scene.add(bloomGrp);
+
+// Hold circle ring at WE08 + Flagged NOAA Buoy 275 yds NNE
+const holdRingMat = new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+const holdRing = new THREE.Mesh(new THREE.RingGeometry(0.19, 0.25, 48).rotateX(-Math.PI / 2), holdRingMat);
+holdRing.position.set(P_WE08.x, 0.065, P_WE08.z); holdRing.renderOrder = 9; scene.add(holdRing);
+
+// Orange-flagged NOAA buoy pole marker (sleek, scaled cleanly so it never obscures the WE08 X or ruler)
+const buoyGrp = new THREE.Group();
+const bBase = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.06, 16), new THREE.MeshBasicMaterial({ color: 0xffd23f, toneMapped: false }));
+const bPole = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.22, 8), new THREE.MeshBasicMaterial({ color: 0xf4f4f4, toneMapped: false }));
+bPole.position.y = 0.13;
+const bFlag = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.075, 0.016), new THREE.MeshBasicMaterial({ color: 0xff6b2b, toneMapped: false }));
+bFlag.position.set(0.055, 0.21, 0);
+buoyGrp.add(bBase, bPole, bFlag);
+buoyGrp.position.set(P_BUOY.x, 0.04, P_BUOY.z);
+buoyGrp.renderOrder = 12;
+scene.add(buoyGrp);
+
+// ---------- continuous camera track (ZERO hard cuts, log-distance interpolation) ----------
+const WALL_YAW = Math.atan2(SEC.nx, SEC.nz) / D2R; // exact perpendicular broadside view of the vertical cross-section wall!
+const CAM_KEYS = [
+  // Beat 1 (0.0 -> 6.3): Bright daytime oblique dive framing Monroe, Marina, Channel & WE08
+  [0.00,  [Math.log(33.0), 56, -8,  P_WE08.x - 1.2, P_WE08.z - 2.2, 0.0]],
+  [5.80,  [Math.log(23.5), 44, -12, P_WE08.x - 0.5, P_WE08.z - 1.6, 0.0]],
+  // Beat 2 (6.3 -> 12.6): Swing WSW to look exact broadside ENE onto the bathymetric cross-section wall!
+  [7.40,  [Math.log(26.5), 14, WALL_YAW - 5, (SEC.P0.X + SEC.P1.X) * 0.5 + 0.2, (SEC.P0.Z + SEC.P1.Z) * 0.5 + 0.4, -0.35]],
+  [11.75, [Math.log(24.8), 12.5, WALL_YAW + 2, (SEC.P0.X + SEC.P1.X) * 0.5 + 0.1, (SEC.P0.Z + SEC.P1.Z) * 0.5 + 0.2, -0.35]],
+  // Beat 3 (12.6 -> 21.85): Crane up over Safe Harbor Toledo Beach & marina departure
+  [14.00, [Math.log(17.5), 42, -16, P_MARINA.x + 1.8, P_MARINA.z + 0.2, 0.0]],
+  [21.20, [Math.log(19.5), 44, -10, P_MARINA.x + 3.8, P_MARINA.z + 0.6, 0.0]],
+  // Beat 4 (21.85 -> 29.10): Frame Toledo Harbor Channel, Toledo Lighthouse, Inbound Freighter & Idle Point
+  [24.40, [Math.log(29.0), 47, -2,  P_WE08.x + 2.8, P_WE08.z + 2.4, 0.0]],
+  [28.60, [Math.log(27.0), 44,  3,  P_WE08.x + 2.4, P_WE08.z + 1.8, 0.0]],
+  // Beat 5 (29.10 -> 36.45): Frame the exact 240° SW heading vector cutting straight through WE08!
+  [30.60, [Math.log(18.5), 39,  16, P_WE08.x + 0.4, P_WE08.z - 0.2, 0.0]],
+  [36.20, [Math.log(16.2), 36,  20, P_WE08.x - 0.2, P_WE08.z + 0.0, 0.0]],
+  // Beat 6 (36.45 -> 44.10): Pull wide slightly to show bright 8-mile daylight visibility radius
+  [39.20, [Math.log(27.5), 50,  10, P_WE08.x - 0.4, P_WE08.z - 0.4, 0.0]],
+  [43.80, [Math.log(25.8), 47,   8, P_WE08.x + 0.0, P_WE08.z - 0.2, 0.0]],
+  // Beat 7 (44.10 -> 49.00): Tilt oblique over WE08 as west->east wind & 3-ft chop surge across frame
+  [45.60, [Math.log(19.5), 34,  18, P_WE08.x + 0.2, P_WE08.z + 0.0, 0.0]],
+  [48.80, [Math.log(17.5), 30,  22, P_WE08.x + 0.2, P_WE08.z + 0.0, 0.0]],
+  // Beat 8 (49.00 -> 55.60): Tight aerial orbit onto Site WE08 hold circle & algae bloom zone
+  [51.40, [Math.log(9.2),  34,  14, P_WE08.x + 0.9, P_WE08.z - 0.1, 0.0]],
+  [55.30, [Math.log(7.8),  32,  18, P_WE08.x + 0.8, P_WE08.z - 0.1, 0.0]],
+  // Beat 9 (55.60 -> 64.10): Crisp overhead-oblique separating WE08 X and 275-yd orange-flagged NOAA buoy cleanly!
+  [57.80, [Math.log(2.55), 52,  16, P_WE08.x + 0.10, P_WE08.z - 0.13, 0.0]],
+  [63.80, [Math.log(2.35), 50,  10, P_WE08.x + 0.06, P_WE08.z - 0.12, 0.0]],
+  // Beat 10 (64.10 -> 69.00): Low over sunlit open Lake Erie water looking SE across stark rolling chop!
+  [66.20, [Math.log(5.2),  11, -148, P_WE08.x + 1.8, P_WE08.z + 2.4, 0.06]],
+  [68.80, [Math.log(4.8),  10, -142, P_WE08.x + 2.4, P_WE08.z + 2.9, 0.06]],
+  // Beat 11 (69.00 -> 75.00): Lift gently over bright sunlit chop behind full fig01_vessels.png comparison
+  [71.50, [Math.log(12.5), 24, -135, P_WE08.x + 1.2, P_WE08.z + 1.4, 0.0]],
+  [75.00, [Math.log(14.5), 26, -130, P_WE08.x + 1.0, P_WE08.z + 1.2, 0.0]],
+];
+const CAM = track(CAM_KEYS);
+
+function setCamera(t) {
+  const [ld, pd, yd, X, Z, ty] = CAM(clamp(t, 0, FULL));
+  const d = Math.exp(ld), p = pd * D2R, y = yd * D2R;
+  camera.position.set(
+    X + Math.sin(y) * Math.cos(p) * d,
+    ty + Math.sin(p) * d,
+    Z + Math.cos(y) * Math.cos(p) * d
+  );
+  camera.near = Math.max(0.12, d * 0.025);
+  camera.far = d * 6 + 160;
+  camera.lookAt(X, ty, Z);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  scene.fog.near = Math.max(16, d * 1.15);
+  scene.fog.far = Math.max(60, d * 3.8 + 45);
+  return d;
+}
+
+// ---------- 2x Retina 2D Overlay (Mobile-First >= 36 px Floor · ZERO Burned-In Bottom Captions) ----------
+const ov = document.createElement('canvas');
+ov.width = Wd * 2; ov.height = Ht * 2;
+ov.style.width = Wd + 'px'; ov.style.height = Ht + 'px';
+document.body.appendChild(ov);
+const g = ov.getContext('2d');
+
+await Promise.all([
+  '400 36px Barlow', '500 36px Barlow', '600 36px Barlow', '700 36px Barlow',
+].map(f => document.fonts.load(f, '0123456789°′ABCDEFGHIJKLMNOPQRSTUVWXYZ')));
+
+const scr = v => {
+  const p = v.clone().project(camera);
+  return [(p.x + 1) / 2 * Wd, (1 - p.y) / 2 * Ht, p.z];
+};
+
+const COL = {
+  plate: 'rgba(8, 19, 30, 0.90)',
+  plateHi: 'rgba(10, 24, 38, 0.94)',
+  light: '#F7F3E8',
+  amber: '#FFC36B',
+  teal: '#5BE2EF',
+  coral: '#FF7B66',
+  dim: '#C9D6E0',
+};
+let TX = [];
+
+function measure(s, size, w = 600, sp = 1.2) {
+  g.save();
+  g.font = `${w} ${size}px Barlow`;
+  g.letterSpacing = sp + 'px';
+  const r = g.measureText(s).width;
+  g.restore();
+  return r;
+}
+
+function plate(s, x, y, o = {}) {
+  const a = clamp(o.a ?? 1);
+  if (a <= 0.01) return null;
+  const size = o.size ?? 38;
+  const w = o.w ?? 600;
+  const sp = o.sp ?? 1.4;
+  const padX = o.padX ?? 20;
+  const padY = o.padY ?? 12;
+  const bar = o.bar ?? 5;
+  const tw = measure(s, size, w, sp);
+  const bw = tw + padX * 2 + bar;
+  const bh = size + padY * 2;
+  const align = o.align || 'left';
+  let x0 = align === 'center' ? x - bw / 2 : align === 'right' ? x - bw : x;
+  let y0 = o.valign === 'middle' ? y - bh / 2 : y;
+  x0 = clamp(x0, 24, Wd - bw - 24);
+  y0 = clamp(y0, 24, Ht - bh - 56);
+  g.save();
+  g.globalAlpha = a;
+  g.fillStyle = o.bg || COL.plate;
+  g.fillRect(x0, y0, bw, bh);
+  if (bar > 0) {
+    g.fillStyle = o.accent || COL.amber;
+    g.fillRect(x0, y0, bar, bh);
+  }
+  g.strokeStyle = 'rgba(255,255,255,0.14)';
+  g.lineWidth = 1.5;
+  g.strokeRect(x0, y0, bw, bh);
+  g.font = `${w} ${size}px Barlow`;
+  g.letterSpacing = sp + 'px';
+  g.fillStyle = o.col || COL.light;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.fillText(s, x0 + bar + padX, y0 + bh / 2 + 1);
+  g.restore();
+  if (a > 0.5 && !o.nobox) {
+    TX.push({ id: o.id || s, text: s, x0, y0, x1: x0 + bw, y1: y0 + bh });
+  }
+  return { x0, y0, x1: x0 + bw, y1: y0 + bh, bw, bh };
+}
+
+function drawLine(pts, col, lw = 3, a = 1, dash = null) {
+  g.save(); g.globalAlpha = clamp(a); g.strokeStyle = col; g.lineWidth = lw;
+  if (dash) g.setLineDash(dash);
+  g.beginPath();
+  pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+  g.stroke();
+  g.restore();
+}
+function drawDot(x, y, r, col, a = 1) {
+  g.save(); g.globalAlpha = clamp(a); g.fillStyle = col;
+  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+function pinLabel(pos3, s, dx, dy, o = {}) {
+  const a = clamp(o.a ?? 1);
+  if (a <= 0.01) return;
+  const [x, y, z] = scr(pos3);
+  if (z > 1) return;
+  if (x < -40 || x > Wd + 40 || y < -40 || y > Ht + 40) return;
+  const col = o.accent || COL.amber;
+  drawDot(x, y, 7, '#08131e', a);
+  drawDot(x, y, 4.5, col, a);
+  if (dx || dy) drawLine([[x, y], [x + dx, y + dy]], col, 2.5, a * 0.9);
+  plate(s, x + dx, y + dy, { ...o, align: o.align || (dx < 0 ? 'right' : 'left'), valign: 'middle', a });
+}
+
+// Archival inset card helper using assets/fig01_vessels.png (1862 x 689; divider white cols 892..921)
+function drawVesselInset(t, tIn, tOut, crop, rect, caption, accent, target3) {
+  const a = ss(seg(t, tIn, tIn + 0.35)) * (1 - ss(seg(t, tOut - 0.32, tOut)));
+  if (a <= 0.01) return;
+  const { x, y, w, h } = rect;
+  const slide = (1 - eo(seg(t, tIn, tIn + 0.42))) * 24;
+  const rx = x + slide, ry = y;
+  if (target3) {
+    const [tx, ty, tz] = scr(target3);
+    if (tz < 1) {
+      drawLine([[rx, ry + h * 0.55], [tx, ty]], '#08131e', 6, a * 0.85);
+      drawLine([[rx, ry + h * 0.55], [tx, ty]], accent, 2.5, a);
+      drawDot(tx, ty, 8, accent, a);
+    }
+  }
+  g.save();
+  g.globalAlpha = a;
+  g.fillStyle = COL.plateHi;
+  g.fillRect(rx - 6, ry - 6, w + 12, h + 12 + 62);
+  g.strokeStyle = accent;
+  g.lineWidth = 4;
+  g.strokeRect(rx - 6, ry - 6, w + 12, h + 12 + 62);
+  g.drawImage(fig01, crop.sx, crop.sy, crop.sw, crop.sh, rx, ry, w, h);
+  g.restore();
+  plate(caption, rx + w / 2, ry + h + 31, {
+    size: 38, w: 700, sp: 1.5, align: 'center', valign: 'middle',
+    bar: 0, bg: 'rgba(0,0,0,0)', col: COL.light, a, id: 'ins-' + caption,
+  });
+}
+
+// ---------- subtle drifting broken-cloud shadows (Beat 6) ----------
+function drawCloudWash(t) {
+  const a = ss(seg(t, T.b6Vis0, T.b6Vis0 + 0.8)) * (1 - ss(seg(t, 44.2, 45.2)));
+  if (a <= 0.01) return;
+  g.save();
+  for (let i = 0; i < 4; i++) {
+    const cx = ((t * 58 + i * 520) % (Wd + 700)) - 350;
+    const cy = 220 + (i % 2) * 310 + Math.sin(i * 2.1) * 80;
+    const gr = g.createRadialGradient(cx, cy, 40, cx, cy, 340);
+    gr.addColorStop(0, `rgba(18, 36, 52, ${0.14 * a})`);
+    gr.addColorStop(1, 'rgba(18, 36, 52, 0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, Wd, Ht);
+  }
+  g.restore();
+}
+
+// ---------- Beat-by-beat 2D Overlay ----------
+function overlay(t) {
+  const fade = (t0, t1, d = 0.28) => ss(seg(t, t0, t0 + d)) * (1 - ss(seg(t, t1 - d, t1)));
+
+  // Beat 1 (0.00 -> 6.30): Monroe -> WE08 6 miles + Depth 16 feet
+  if (t < 6.40) {
+    const a1 = fade(0.35, 6.20, 0.25);
+    plate('6 MILES ESE OF MONROE, MI', 72, 64, { size: 46, w: 700, accent: COL.amber, a: a1, id: 'b1-loc' });
+    plate('DEPTH: 16 FEET', 72, 148, { size: 54, w: 700, accent: COL.teal, col: COL.teal, a: fade(1.25, 6.20, 0.25), id: 'b1-dep' });
+    pinLabel(P_MONROE, 'MONROE, MI', -26, -34, { size: 36, accent: COL.light, a: fade(0.55, 6.15), id: 'pin-monroe' });
+    pinLabel(P_WE08, 'SITE WE08', 32, 34, { size: 38, accent: COL.amber, a: fade(0.95, 6.15), id: 'pin-we08-b1' });
+  }
+
+  // Beat 2 (6.30 -> 12.60): Bathymetric Cross-Section Cut (16 FT basin vs 28 FT channel)
+  if (t >= 6.40 && t < 12.60) {
+    const a2 = fade(6.75, 12.35, 0.3);
+    plate('16 FT BASIN · 28 FT CHANNEL', 72, 64, { size: 48, w: 700, accent: COL.teal, a: a2, id: 'b2-hdr' });
+    // World-projected sounding ticks directly on the vertical wall
+    const wPt = (s, y) => new THREE.Vector3(SEC.P0.X + secDir.x * s, y, SEC.P0.Z + secDir.z * s);
+    const [wx0, wy0] = scr(wPt(SEC.sWe08, 0.0));
+    const [wx1, wy1] = scr(wPt(SEC.sWe08, -16 * FT_KM * DEX));
+    const [cx0, cy0] = scr(wPt(SEC.sCh, 0.0));
+    const [cx1, cy1] = scr(wPt(SEC.sCh, -28 * FT_KM * DEX));
+    if (wy0 < Ht && cy0 < Ht) {
+      drawLine([[wx0, wy0], [wx1, wy1]], '#08131e', 7, a2 * 0.85);
+      drawLine([[wx0, wy0], [wx1, wy1]], COL.teal, 3, a2, [8, 6]);
+      plate('16 FT FLAT', wx1, wy1 + 48, { size: 38, w: 700, accent: COL.teal, align: 'center', valign: 'middle', a: a2, id: 'b2-16' });
+
+      drawLine([[cx0, cy0], [cx1, cy1]], '#08131e', 7, a2 * 0.85);
+      drawLine([[cx0, cy0], [cx1, cy1]], COL.amber, 3, a2, [8, 6]);
+      plate('28 FT CHANNEL', cx1, cy1 + 52, { size: 38, w: 700, accent: COL.amber, align: 'center', valign: 'middle', a: a2, id: 'b2-28' });
+    }
+    // Schematic depth silhouettes above water surface: freighter confined to 28-ft channel, fast cruiser on 16-ft flat
+    if (wy0 > 180 && cy0 > 180) {
+      g.save(); g.globalAlpha = a2;
+      // Fast cruiser icon above WE08 flat
+      g.fillStyle = COL.light;
+      g.beginPath(); g.moveTo(wx0 + 40, wy0 - 10); g.lineTo(wx0 + 60, wy0 - 28); g.lineTo(wx0 - 44, wy0 - 28); g.lineTo(wx0 - 44, wy0 - 10); g.closePath(); g.fill();
+      // Freighter icon above 28-ft channel
+      g.fillStyle = COL.amber;
+      g.fillRect(cx0 - 85, cy0 - 52, 170, 42);
+      g.fillRect(cx0 - 78, cy0 - 82, 34, 30);
+      g.restore();
+      plate('FAST CRUISERS', wx0, wy0 - 72, { size: 36, w: 600, accent: COL.light, align: 'center', valign: 'middle', a: a2, id: 'b2-cr' });
+      plate('LAKE FREIGHTERS', cx0, cy0 - 122, { size: 36, w: 600, accent: COL.amber, align: 'center', valign: 'middle', a: a2, id: 'b2-fr' });
+    }
+  }
+
+  // Beat 3 (12.60 -> 21.95): Veteran captain leaves Safe Harbor Toledo Beach + Prestige 450 inset
+  if (t >= 12.60 && t < 22.05) {
+    plate('60+ YEARS EXPERIENCE', 72, 64, { size: 46, w: 700, accent: COL.amber, a: fade(12.80, 17.55), id: 'b3-exp' });
+    plate('SAFE HARBOR TOLEDO BEACH', 72, 148, { size: 40, w: 600, accent: COL.light, a: fade(13.20, 21.85), id: 'b3-marina' });
+    pinLabel(P_MARINA, 'TOLEDO BEACH', -28, 34, { size: 36, accent: COL.amber, a: fade(13.40, 21.75), id: 'pin-marina' });
+    pinLabel(P_BOLLES, 'BOLLES HARBOR', -24, -34, { size: 36, accent: COL.light, a: fade(14.00, 19.60), id: 'pin-bolles' });
+    drawVesselInset(
+      t, T.b3Inset0, T.b3Inset1,
+      { sx: 0, sy: 0, sw: 890, sh: 689 },
+      { x: 1300, y: 120, w: 540, h: 418 },
+      '45-FT PRESTIGE FLYBRIDGE', COL.amber,
+      yacht.position.clone().setY(0.14)
+    );
+  }
+
+  // Beat 4 (21.95 -> 29.15): Toledo Harbor Channel ignition + inbound freighter + idle point
+  if (t >= 21.95 && t < 29.20) {
+    plate('TOLEDO HARBOR CHANNEL', 72, 64, { size: 46, w: 700, accent: COL.teal, a: fade(22.25, 29.05), id: 'b4-ch' });
+    pinLabel(P_LH, 'TOLEDO LIGHTHOUSE', -28, -32, { size: 36, accent: COL.teal, a: fade(22.60, 28.95), id: 'pin-lh' });
+    pinLabel(P_IDLE.clone().add(new THREE.Vector3(0.45, 0.1, -0.35)), 'YACHT PAUSED', 26, -42, { size: 36, accent: COL.amber, a: fade(25.10, 29.00), id: 'pin-idle' });
+    const frPos = freighter.position.clone().setY(0.32);
+    pinLabel(frPos, 'INBOUND FREIGHTER', 28, 42, { size: 38, accent: COL.light, a: fade(24.30, 29.05), id: 'pin-fr' });
+  }
+
+  // Beat 5 (29.15 -> 36.45): Exact 240° SW Heading Vector lock at 25 MPH
+  if (t >= 29.15 && t < 36.50) {
+    const a5 = fade(29.40, 36.30, 0.25);
+    plate('HEADING: 240° SW AT 25 MPH', 72, 64, { size: 48, w: 700, accent: COL.amber, col: COL.amber, a: a5, id: 'b5-hdg' });
+    plate('HAND STEERING', 72, 150, { size: 38, w: 600, accent: COL.light, a: fade(32.10, 36.30, 0.25), id: 'b5-hand' });
+    pinLabel(P_WE08, 'SITE WE08', 28, 36, { size: 38, accent: COL.teal, a: fade(29.80, 36.25), id: 'pin-we08-b5' });
+    // Crisp 2D compass rose arc around the turn point showing exact 240° SW bearing
+    const [tx, ty, tz] = scr(P_TURN);
+    const [wx, wy] = scr(P_WE08);
+    if (tz < 1) {
+      const ang240 = Math.atan2(wy - ty, wx - tx);
+      const R = 108;
+      g.save();
+      g.globalAlpha = a5 * 0.94;
+      g.strokeStyle = 'rgba(255,255,255,0.40)';
+      g.lineWidth = 3;
+      g.beginPath(); g.arc(tx, ty, R, 0, Math.PI * 2); g.stroke();
+      // North tick
+      drawLine([[tx, ty - R - 14], [tx, ty - R + 12]], COL.light, 4, a5);
+      // Swept amber bearing arc clockwise from North (-PI/2) to 240°
+      let endA = ang240; while (endA < -Math.PI / 2) endA += Math.PI * 2;
+      g.strokeStyle = COL.amber; g.lineWidth = 6;
+      g.beginPath(); g.arc(tx, ty, R, -Math.PI / 2, lerp(-Math.PI / 2, endA, eo(seg(t, 29.4, 30.4)))); g.stroke();
+      g.restore();
+      plate('240° SW', tx + Math.cos(ang240) * (R + 40), ty + Math.sin(ang240) * (R + 40), {
+        size: 38, w: 700, accent: COL.amber, align: 'center', valign: 'middle', a: a5, id: 'b5-240',
+      });
+    }
+  }
+
+  // Beat 6 (37.85 -> 44.10): Daylight visibility 8 miles + sunset 8:39 PM
+  if (t >= 37.80 && t < 44.20) {
+    drawCloudWash(t);
+    const a6 = fade(38.05, 43.95, 0.25);
+    plate('8 MILES VISIBILITY', 72, 64, { size: 48, w: 700, accent: COL.light, a: a6, id: 'b6-vis' });
+    plate('SUNSET: 8:39 PM', 72, 150, { size: 40, w: 600, accent: COL.amber, a: fade(39.40, 43.95, 0.25), id: 'b6-sun' });
+    // Sweeping daylight visibility ring around WE08
+    const [cx, cy] = scr(P_WE08);
+    const [rx] = scr(P_WE08.clone().add(new THREE.Vector3(6.2, 0, 0)));
+    const rad = Math.abs(rx - cx) * eo(seg(t, 38.6, 40.4));
+    if (rad > 20) {
+      g.save();
+      g.globalAlpha = a6 * 0.85;
+      g.strokeStyle = COL.light;
+      g.lineWidth = 3.5;
+      g.setLineDash([16, 12]);
+      g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+    pinLabel(P_WE08, 'SITE WE08', 28, 34, { size: 36, accent: COL.amber, a: a6, id: 'pin-we08-b6' });
+  }
+
+  // Beat 7 (44.10 -> 49.05): Wind 18 KTS WEST (Gusts 23) + Waves 3 FT
+  if (t >= 44.10 && t < 49.40) {
+    plate('WIND: 18 KTS WEST (GUSTS 23 KTS)', 72, 64, { size: 44, w: 700, accent: COL.teal, col: COL.teal, a: fade(44.20, 49.25, 0.25), id: 'b7-wind' });
+    plate('WAVES: 3 FEET', 72, 148, { size: 52, w: 700, accent: COL.light, a: fade(44.65, 49.25, 0.25), id: 'b7-wave' });
+    pinLabel(P_WE08, 'SITE WE08', 26, 36, { size: 36, accent: COL.amber, a: fade(44.40, 48.85, 0.25), id: 'pin-we08-b7' });
+  }
+
+  // Beat 8 (49.05 -> 55.65): Site WE08 coordinates + algal blooms + right-half USV inset
+  if (t >= 49.05 && t < 55.70) {
+    const a8 = fade(49.25, 55.50, 0.25);
+    plate("41°50.08' N, 83°21.33' W", 72, 64, { size: 46, w: 700, accent: COL.amber, a: a8, id: 'b8-coord' });
+    plate('TOXIC ALGAL BLOOMS', 72, 148, { size: 38, w: 600, accent: '#A6E67A', a: fade(51.40, 55.50, 0.25), id: 'b8-algae' });
+    pinLabel(P_WE08, '150-FT HOLD CIRCLE', -32, 74, { size: 36, accent: COL.teal, a: fade(49.40, 55.40, 0.25), id: 'pin-hold' });
+    drawVesselInset(
+      t, T.b8Inset0, T.b8Inset1,
+      { sx: 923, sy: 0, sw: 939, sh: 689 },
+      { x: 1280, y: 120, w: 560, h: 411 },
+      'NOAA ROBOT BOAT', COL.teal,
+      P_WE08
+    );
+  }
+
+  // Beat 9 (55.65 -> 64.15): Missing WLE08 coral alert + 275-yard orange-flagged NOAA buoy ruler
+  if (t >= 55.65 && t < 64.20) {
+    const a9 = fade(55.85, 64.00, 0.25);
+    plate('WLE08 BUOY: NOT ON STATION', 72, 64, { size: 46, w: 700, accent: COL.coral, col: COL.coral, a: a9, id: 'b9-miss' });
+    // Draw hollow dashed coral circle + crisp animated X directly at WE08
+    const [wx, wy, wz] = scr(P_WE08);
+    if (wz < 1) {
+      const pulse = 1 + 0.08 * Math.sin(t * 7.0);
+      g.save();
+      g.globalAlpha = a9;
+      g.strokeStyle = COL.coral;
+      g.lineWidth = 6;
+      g.setLineDash([12, 10]);
+      g.beginPath(); g.arc(wx, wy, 56 * pulse, 0, Math.PI * 2); g.stroke();
+      g.setLineDash([]);
+      const xe = eo(seg(t, 56.1, 56.6));
+      drawLine([[wx - 28 * xe, wy - 28 * xe], [wx + 28 * xe, wy + 28 * xe]], COL.coral, 8, a9);
+      drawLine([[wx + 28 * xe, wy - 28 * xe], [wx - 28 * xe, wy + 28 * xe]], COL.coral, 8, a9);
+      g.restore();
+    }
+    // 275-yard ruler to nearest flagged NOAA buoy (offset slightly right so marker pole never hides the line!)
+    const ab = fade(58.40, 64.00, 0.28);
+    if (ab > 0.01) {
+      const [bx, by, bz] = scr(P_BUOY.clone().setY(0.06));
+      if (bz < 1) {
+        const ang = Math.atan2(by - wy, bx - wx);
+        const px = -Math.sin(ang) * 26, py = Math.cos(ang) * 26;
+        const sx = wx + px, sy = wy + py, ex = bx + px, ey = by + py;
+        const re = eio(seg(t, 58.6, 59.5));
+        const qx = lerp(sx, ex, re), qy = lerp(sy, ey, re);
+        drawLine([[sx, sy], [qx, qy]], '#08131e', 8, ab * 0.9);
+        drawLine([[sx, sy], [qx, qy]], COL.light, 4, ab);
+        const nx = -Math.sin(ang) * 14, ny = Math.cos(ang) * 14;
+        drawLine([[sx - nx, sy - ny], [sx + nx, sy + ny]], COL.light, 4, ab);
+        if (re > 0.9) drawLine([[ex - nx, ey - ny], [ex + nx, ey + ny]], COL.light, 4, ab);
+        plate('NOAA BUOY: 275 YDS', bx + 54, by - 64, { size: 38, w: 700, accent: '#FF8A3D', align: 'left', valign: 'middle', a: ab, id: 'b9-buoy' });
+      }
+    }
+  }
+
+  // Beat 10 (64.95 -> 68.95): Empty water ahead (clean stark low-angle sightline)
+  if (t >= 64.95 && t < 69.05) {
+    plate('EMPTY WATER AHEAD', Wd / 2, 74, { size: 54, w: 700, accent: COL.amber, align: 'center', a: fade(65.10, 68.95, 0.25), id: 'b10-emp' });
+  }
+
+  // Beat 11 (69.00 -> 75.00): Full side-by-side fig01_vessels.png scale reveal held cleanly through 75.000 s
+  if (t >= 69.00) {
+    const a11 = ss(seg(t, 69.05, 69.55));
+    g.save();
+    g.globalAlpha = a11 * 0.42;
+    g.fillStyle = '#071420';
+    g.fillRect(0, 0, Wd, Ht);
+    g.restore();
+    plate('WHY NOBODY SAW IT', Wd / 2, 66, { size: 54, w: 700, accent: COL.amber, align: 'center', a: a11, id: 'b11-hdr' });
+    const cardW = 1580, cardH = 584;
+    const x0 = (Wd - cardW) / 2, y0 = 216;
+    const halfW = 782;
+    g.save();
+    g.globalAlpha = a11;
+    g.fillStyle = COL.plateHi;
+    g.fillRect(x0 - 10, y0 - 10, cardW + 20, cardH + 20);
+    g.strokeStyle = 'rgba(255,255,255,0.28)';
+    g.lineWidth = 3;
+    g.strokeRect(x0 - 10, y0 - 10, cardW + 20, cardH + 20);
+    // Left half: Prestige 450 Flybridge
+    g.drawImage(fig01, 0, 0, 890, 689, x0, y0, halfW, cardH);
+    // Right half: NOAA SeaTrac SP-48 USV
+    g.drawImage(fig01, 923, 0, 939, 689, x0 + halfW + 16, y0, halfW, cardH);
+    g.fillStyle = COL.amber; g.fillRect(x0, y0 + cardH - 6, halfW, 6);
+    g.fillStyle = COL.teal;  g.fillRect(x0 + halfW + 16, y0 + cardH - 6, halfW, 6);
+    g.restore();
+    plate('45 FT YACHT', x0 + halfW / 2, y0 + cardH + 62, { size: 44, w: 700, accent: COL.amber, align: 'center', valign: 'middle', a: a11, id: 'b11-left' });
+    plate('16 FT · 1 FT FREEBOARD', x0 + halfW + 16 + halfW / 2, y0 + cardH + 62, { size: 44, w: 700, accent: COL.teal, align: 'center', valign: 'middle', a: a11, id: 'b11-right' });
+  }
+
+  // Legal CC BY 4.0 credit strip (bottom-right, slim unobtrusive 13 px)
+  const cred = 'DATA NTSB MIR-26-32 · ELEVATION AWS TERRAIN TILES · IMAGERY SENTINEL-2 CLOUDLESS 2016 BY EOX (CC BY 4.0) · ROUTES SCHEMATIC · VERTICAL ×14';
+  g.save();
+  g.font = '500 13px Barlow'; g.letterSpacing = '0.9px';
+  const cw = g.measureText(cred).width;
+  g.fillStyle = 'rgba(7, 16, 26, 0.62)';
+  g.fillRect(Wd - cw - 42, Ht - 34, cw + 22, 24);
+  g.fillStyle = 'rgba(244, 240, 232, 0.85)';
+  g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+  g.fillText(cred, Wd - 31, Ht - 17);
+  g.restore();
+}
+
+// ---------- frame update ----------
+function updateScene(t, dist) {
+  // 1. Beat 1: Monroe -> WE08 6-mile range line
+  const rK = eio(seg(t, T.b1Range0, 2.2));
+  const rInt = ss(seg(t, T.b1Range0 - 0.1, T.b1Range0 + 0.3)) * (1 - ss(seg(t, 6.2, 6.8)));
+  setCased(rangeLine, rK * rangeLine.L, rInt, t, 2.6, 1.3 * (1 - ss(seg(rK, 0.85, 1))));
+
+  // 2. Beat 2: Cross-section cut sweeps open 6.45 -> 7.45, closes 12.10 -> 12.75
+  const cutOpen = eio(seg(t, T.b2Cut0, T.b2Cut0 + 0.95));
+  const cutClose = 1 - eio(seg(t, T.b2CutClose, T.b2CutClose + 0.65));
+  const cutAmt = cutOpen * cutClose;
+  CUT.p.set(SEC.P0.X, SEC.P0.Z, SEC.nx, SEC.nz);
+  CUT.d.value = cutAmt > 0.001 ? 0.05 + 34.0 * cutAmt : 0;
+  wall.mesh.visible = cutAmt > 0.001;
+  wall.m.uniforms.op.value = ss(seg(cutAmt, 0.02, 0.28));
+
+  // 3. Beat 3-4: Captain's outbound track & yacht sailing
+  const outK = eio(seg(t, T.b3Track0, 25.8));
+  const outInt = ss(seg(t, T.b3Track0 - 0.2, T.b3Track0 + 0.35)) * (1 - 0.55 * ss(seg(t, 48.0, 50.0))) * (1 - cutAmt);
+  setCased(outTrack, outK * outTrack.L, outInt, t, 1.8, 1.2 * (1 - ss(seg(outK, 0.88, 1))));
+
+  const turnK = eio(seg(t, 28.1, 29.8));
+  const turnInt = ss(seg(t, 28.0, 28.5)) * (1 - 0.55 * ss(seg(t, 48.0, 50.0))) * (1 - cutAmt);
+  setCased(turnTrack, turnK * turnTrack.L, turnInt, t, 1.6, 1.0 * (1 - ss(seg(turnK, 0.88, 1))));
+
+  // 4. Beat 4: Toledo Harbor Channel ignites NE -> SW
+  const chK = eo(seg(t, 22.2, 24.4));
+  const chOn = ss(seg(t, 22.0, 22.6)) * (1 - 0.72 * ss(seg(t, 49.0, 52.0))) * (1 - cutAmt);
+  rv(chBand, { revB: chK * chBand.L, inten: chOn });
+  rv(chCore, { revB: chK * chCore.L, inten: chOn, flowPh: -t * 2.2, head: chK * chCore.L, headAmt: 1.2 * (1 - ss(seg(chK, 0.85, 1))) });
+  for (const e of chEdges) rv(e, { revB: chK * e.L, inten: chOn });
+
+  // Inbound lake freighter steaming SW down Toledo Harbor Channel (Beat 4)
+  const frVis = ss(seg(t, 22.2, 23.2)) * (1 - ss(seg(t, 36.5, 39.0))) * (1 - cutAmt);
+  freighter.visible = frVis > 0.02;
+  const frS = lerp(chPts.length * 0.045, chPts.length * 0.015, seg(t, 22.2, 34.0));
+  const chArc = arc(chPts);
+  const frSt = along(chPts, chArc, lerp(chArc[chArc.length - 1] * 0.72, chArc[chArc.length - 1] * 0.25, seg(t, 22.0, 35.0)));
+  freighter.position.set(frSt.p.x, 0.04, frSt.p.z);
+  freighter.rotation.y = Math.atan2(frSt.dir.z, -frSt.dir.x); // bow faces SW
+  freighter.scale.setScalar(clamp(dist / 15.0, 0.9, 1.5));
+
+  // 5. Beat 5: Exact 240° SW Heading Vector through WE08!
+  const vK = eio(seg(t, T.b5Vec0, 31.8));
+  const vInt = ss(seg(t, T.b5Vec0 - 0.15, T.b5Vec0 + 0.35)) * (1 - ss(seg(t, 63.8, 65.1))) * (1 - cutAmt);
+  setCased(vec240, vK * vec240.L, vInt, t, 3.8, 1.5 * (1 - ss(seg(vK, 0.86, 1))));
+  vecHead.visible = vInt > 0.04 && vK > 0.85;
+  vecHead.position.set(P_VEC_END_TRIM.x, 0.08, P_VEC_END_TRIM.z);
+  vecHead.rotation.y = Math.atan2(-V240.z, V240.x);
+  vecHeadMat.opacity = vInt * ss(seg(vK, 0.85, 1.0));
+
+  // Yacht position along exact route (stays cleanly clear NE of WE08 during Beat 9 ruler!)
+  let yPos, yDir;
+  if (t < 25.8) {
+    const st = along(outTrackPts, outTrack.S, outK * outTrack.S[outTrack.S.length - 1]);
+    yPos = st.p; yDir = st.dir;
+  } else if (t < 29.8) {
+    const st = along(turnTrackPts, turnTrack.S, turnK * turnTrack.S[turnTrack.S.length - 1]);
+    yPos = st.p; yDir = st.dir;
+  } else {
+    const u = clamp(seg(t, 29.8, 65.0), 0, 1);
+    const st = along(vec240Pts, vec240.S, lerp(0.0, vec240.S[vec240.S.length - 1] * 0.38, u));
+    yPos = st.p; yDir = st.dir;
+  }
+  yacht.visible = t >= 13.0 && cutAmt < 0.25 && t < 64.9;
+  yacht.position.set(yPos.x, 0.055, yPos.z);
+  yacht.rotation.y = Math.atan2(-yDir.z, yDir.x);
+  yacht.scale.setScalar(clamp(dist / 12.0, 0.60, 1.30));
+
+  // 6. Beat 7: Animated West -> East Wind Streamlines + Arrow Heads
+  const wOn = ss(seg(t, T.b7Wind0, T.b7Wind0 + 0.65)) * (1 - ss(seg(t, 50.8, 52.8)));
+  for (let i = 0; i < windLines.length; i++) {
+    const wl = windLines[i];
+    rv(wl.r, { inten: wOn, flowPh: t * wl.speed });
+    const f = ((t * 0.22 + wl.ph) % 1.0);
+    const st = along(wl.pts, wl.S, f * wl.S[wl.S.length - 1]);
+    const wa = windArrows[i];
+    wa.mesh.visible = wOn > 0.02;
+    wa.mesh.position.set(st.p.x, 0.19, st.p.z);
+    wa.mesh.rotation.y = Math.atan2(-st.dir.z, st.dir.x);
+    wa.mat.opacity = wOn * Math.sin(f * Math.PI) * 0.92;
+  }
+
+  // 7. Beat 7-11: Realistic Fragment-Shaded 3-Foot Chop (strictly water-masked!)
+  if (waveMat) {
+    const wv = ss(seg(t, T.b7Wave0 - 0.9, T.b7Wave0 + 0.9));
+    const lowBoost = ss(seg(t, 64.5, 66.0));
+    waveMat.uniforms.uTime.value = t;
+    waveMat.uniforms.uOp.value = wv * (0.82 + 0.18 * lowBoost);
+    waveMat.uniforms.uScale.value = lerp(1.0, 1.45, ss(seg(t, 50.0, 66.0)));
+  }
+
+  // 8. Beat 8-9: Algal bloom rings + WE08 USV + Hold circle + Orange-flagged NOAA buoy
+  const alOn = ss(seg(t, T.b8We08, T.b8We08 + 0.8)) * (1 - ss(seg(t, 56.0, 58.0)));
+  bloomMats.forEach((m, i) => { m.opacity = alOn * (0.34 - i * 0.06); });
+
+  const hOn = ss(seg(t, T.b8We08, T.b8We08 + 0.5)) * (1 - ss(seg(t, 64.2, 65.2)));
+  holdRingMat.opacity = hOn * (0.85 + 0.15 * Math.sin(t * 4.5));
+  usv.visible = t >= 48.0 && t < 64.8; // vanishes into empty water ahead in Beat 10!
+  buoyGrp.visible = t >= 55.6 && t < 64.8;
+
+  if (!NOGL) renderer.render(scene, camera);
+}
+
+function frame(t) {
+  TX = [];
+  const dist = setCamera(t);
+  updateScene(t, dist);
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  g.clearRect(0, 0, Wd, Ht);
+  overlay(t);
+}
+
+window.DUR = T1 - T0;
+window.render = t => frame(t + T0);
+window.TEXTS = t => { window.render(t); return TX.map(o => ({ ...o })); };
+
+// Cue events for mix.py (locked to visual beats & 80 BPM grid)
+const EVF = [
+  { t: 0.20, type: 'open' },
+  { t: T.b1Range0, type: 'range' },
+  { t: T.b1Depth, type: 'tick' },
+  { t: T.b2Cut0, type: 'cut' },
+  { t: T.b2CutClose, type: 'closeCut' },
+  { t: T.b3Track0, type: 'depart' },
+  { t: T.b3Inset0, type: 'inset' },
+  { t: 22.4, type: 'ignite' },
+  { t: 25.0, type: 'freighterHorn' },
+  { t: T.b5Vec0, type: 'vector' },
+  { t: T.b5Speed, type: 'planing' },
+  { t: T.b6Vis0, type: 'visOpen' },
+  { t: T.b7Wind0, type: 'windSurge' },
+  { t: T.b7Wave0, type: 'waveSurge' },
+  { t: T.b8We08, type: 'we08Pin' },
+  { t: T.b8Inset0, type: 'inset' },
+  { t: T.b9Missing0, type: 'missingAlert' },
+  { t: T.b9Buoy0, type: 'buoyTick' },
+  { t: T.b10Empty, type: 'emptyLow' },
+  { t: T.b11Split0, type: 'splitReveal' },
+];
+window.EV = EVF.map(e => ({ ...e, t: e.t - T0 })).filter(e => e.t >= 0 && e.t <= T1 - T0);
+window.render(0);
+window.READY = true;
+</script>
+</body>
+</html>
