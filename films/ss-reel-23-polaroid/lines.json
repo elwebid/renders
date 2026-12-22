@@ -1,0 +1,67 @@
+[
+ {
+  "id": "v1",
+  "speed": 1.15,
+  "t": 0.2,
+  "text": "A three-year-old asked why she had to wait for her photo.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "say": "Her father was Edwin Land the founder of Polaroid.",
+  "speed": 1.15,
+  "t": 3.25,
+  "text": "Her father was Edwin Land, the founder of Polaroid.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "In 1948, his Model 95 printed a photo in about a minute.",
+  "id": "v3",
+  "say": "In nineteen forty-eight his Model ninety-five printed a photo in about a minute.",
+  "speed": 1.15,
+  "t": 6.35,
+  "text": "In 1948, his Model 95 printed a photo in about a minute.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "speed": 1.15,
+  "t": 10.25,
+  "text": "The darkroom was hiding inside the film itself.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "The dark room was hiding inside the film itself."
+ },
+ {
+  "asr": "In 1972, the folding SX-70 spat out prints that developed in your hand.",
+  "id": "v5",
+  "say": "In nineteen seventy-two the folding S X seventy spat out prints that developed in your hand.",
+  "speed": 1.15,
+  "t": 13.05,
+  "text": "In 1972, the folding SX-70 spat out prints that developed in your hand.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "asr": "Then digital arrived, and film production ended in 2008.",
+  "id": "v6",
+  "say": "Then digital arrived and film production ended in two thousand eight.",
+  "speed": 1.15,
+  "t": 17.75,
+  "text": "Then digital arrived, and film production ended in 2008.",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "speed": 1.15,
+  "t": 21.15,
+  "text": "Shake it, or leave it alone?",
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "say": "Fans bought the last factory reinvented the film and Polaroid came back.",
+  "speed": 1.15,
+  "t": 22.95,
+  "text": "Fans bought the last factory, reinvented the film, and Polaroid came back.",
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
