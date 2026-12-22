@@ -1,0 +1,267 @@
+{
+  "DUR": 60,
+  "BPM": 100,
+  "BAR": 2.4,
+  "BEAT": 0.6,
+  "VO_OFFSET": 0.2,
+  "VO_DUR": 59.402,
+  "VO": [
+    {
+      "id": "user_vo",
+      "t": 0.2,
+      "dur": 59.402,
+      "file": "voice/user_vo.mp3",
+      "text": "User-uploaded narration (59.402 s)"
+    }
+  ],
+  "SUBS": [
+    {
+      "t0": 0.2,
+      "t1": 3,
+      "text": "On paper, the NOAA vessel sounded easy to spot."
+    },
+    {
+      "t0": 3.45,
+      "t1": 8.8,
+      "text": "The SeaTrac SP-48 was nearly 16 feet long, roughly the length of a small skiff,"
+    },
+    {
+      "t0": 9,
+      "t1": 13.15,
+      "text": "painted bright yellow with \"UNCREWED SURFACE VESSEL\" stenciled across the stern."
+    },
+    {
+      "t0": 13.95,
+      "t1": 16.65,
+      "text": "In the water, it was a completely different story."
+    },
+    {
+      "t0": 17.25,
+      "t1": 18.4,
+      "text": "Look at the side profile."
+    },
+    {
+      "t0": 18.8,
+      "t1": 21.4,
+      "text": "Only one foot of hull sat above the waterline."
+    },
+    {
+      "t0": 21.8,
+      "t1": 26.3,
+      "text": "Almost the entire top deck was covered in dark solar panels that hid the yellow paint"
+    },
+    {
+      "t0": 26.3,
+      "t1": 28.5,
+      "text": "and blended straight into dark lake water."
+    },
+    {
+      "t0": 28.5,
+      "t1": 33.48,
+      "text": "In three-foot waves, the entire craft dropped out of sight inside every trough."
+    },
+    {
+      "t0": 34.2,
+      "t1": 36.08,
+      "text": "So why not bolt on a taller mast?"
+    },
+    {
+      "t0": 36.9,
+      "t1": 39.72,
+      "text": "SeaTrac's co-founder gave investigators a blunt answer."
+    },
+    {
+      "t0": 40.05,
+      "t1": 45.5,
+      "text": "A taller mast would cast a shadow across the solar panels and hurt the power the boat could harvest during the day."
+    },
+    {
+      "t0": 45.95,
+      "t1": 48.8,
+      "text": "So the forward mast stood just 26 inches tall,"
+    },
+    {
+      "t0": 48.95,
+      "t1": 52.42,
+      "text": "with a small yellow flag barely two and a half feet above the water."
+    },
+    {
+      "t0": 53.05,
+      "t1": 56.1,
+      "text": "Even if the captain looked right at it, there was a second problem."
+    },
+    {
+      "t0": 56.1,
+      "t1": 59.35,
+      "text": "Neither electronics nor sound could save them."
+    }
+  ],
+  "T": {
+    "ruler0": 0.05,
+    "sweep0": 0.35,
+    "sweep1": 2.55,
+    "spec1": [
+      0.4,
+      6.2
+    ],
+    "stern0": 6.6,
+    "stencilLbl": [
+      6.75,
+      10.1
+    ],
+    "yachtIn": [
+      8.85,
+      9.95
+    ],
+    "scaleLbl": [
+      9.15,
+      13.05
+    ],
+    "yachtOut": [
+      13.1,
+      13.85
+    ],
+    "hush1_0": 13.12,
+    "hush1_1": 13.98,
+    "profileLock": 13.95,
+    "fig10In": 14.05,
+    "fig10Out": 18.55,
+    "b3Lbl": [
+      14.1,
+      18.25
+    ],
+    "magIn": 18.55,
+    "magOut": 22.95,
+    "freeboardLbl": [
+      18.6,
+      22.85
+    ],
+    "topDown0": 23.2,
+    "solarLbl": [
+      23.35,
+      28.35
+    ],
+    "hidesLbl": [
+      24.55,
+      28.35
+    ],
+    "wavesIn": 28.55,
+    "wavesOut": 34.05,
+    "waveLbl": [
+      28.7,
+      33.9
+    ],
+    "fig15In": 29.95,
+    "fig15Out": 33.95,
+    "fig15Lbl": [
+      30.05,
+      33.85
+    ],
+    "tallMastIn": [
+      34.25,
+      35.6
+    ],
+    "whyLbl": [
+      34.3,
+      39.9
+    ],
+    "hush2_0": 36.06,
+    "hush2_1": 36.92,
+    "explode0": 37,
+    "explode1": 38.4,
+    "powerFlow0": 38.5,
+    "shadowSweep0": 40.3,
+    "shadowSweep1": 44.8,
+    "shadowLbl": [
+      40.4,
+      45.8
+    ],
+    "motorLbl": [
+      40.6,
+      45.8
+    ],
+    "tallMastOut": [
+      45.8,
+      46.5
+    ],
+    "closeDeck0": 46,
+    "closeDeck1": 47,
+    "mastLbl": [
+      46.15,
+      52.55
+    ],
+    "antLbl": [
+      46.75,
+      52.55
+    ],
+    "flagLbl": [
+      48.7,
+      52.55
+    ],
+    "hush3_0": 52.42,
+    "hush3_1": 53.08,
+    "waves2In": 53.1,
+    "probLbl": [
+      53.2,
+      60
+    ],
+    "elecFail0": 56.1,
+    "soundFail0": 57.65,
+    "failLbl": [
+      56.15,
+      60
+    ]
+  },
+  "SHOTS": [
+    {
+      "id": "B1",
+      "t0": 0,
+      "t1": 6.6
+    },
+    {
+      "id": "B2",
+      "t0": 6.6,
+      "t1": 13.3
+    },
+    {
+      "id": "B3",
+      "t0": 13.3,
+      "t1": 18.5
+    },
+    {
+      "id": "B4",
+      "t0": 18.5,
+      "t1": 23.2
+    },
+    {
+      "id": "B5",
+      "t0": 23.2,
+      "t1": 28.6
+    },
+    {
+      "id": "B6",
+      "t0": 28.6,
+      "t1": 34.1
+    },
+    {
+      "id": "B7",
+      "t0": 34.1,
+      "t1": 40.3
+    },
+    {
+      "id": "B8",
+      "t0": 40.3,
+      "t1": 46.1
+    },
+    {
+      "id": "B9",
+      "t0": 46.1,
+      "t1": 52.9
+    },
+    {
+      "id": "B10",
+      "t0": 52.9,
+      "t1": 60
+    }
+  ]
+}

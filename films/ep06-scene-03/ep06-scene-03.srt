@@ -1,0 +1,63 @@
+1
+00:00:00,200 --> 00:00:03,000
+On paper, the NOAA vessel sounded easy to spot.
+
+2
+00:00:03,450 --> 00:00:08,800
+The SeaTrac SP-48 was nearly 16 feet long, roughly the length of a small skiff,
+
+3
+00:00:09,000 --> 00:00:13,150
+painted bright yellow with "UNCREWED SURFACE VESSEL" stenciled across the stern.
+
+4
+00:00:13,950 --> 00:00:16,650
+In the water, it was a completely different story.
+
+5
+00:00:17,250 --> 00:00:18,400
+Look at the side profile.
+
+6
+00:00:18,800 --> 00:00:21,400
+Only one foot of hull sat above the waterline.
+
+7
+00:00:21,800 --> 00:00:26,300
+Almost the entire top deck was covered in dark solar panels that hid the yellow paint
+
+8
+00:00:26,300 --> 00:00:28,500
+and blended straight into dark lake water.
+
+9
+00:00:28,500 --> 00:00:33,480
+In three-foot waves, the entire craft dropped out of sight inside every trough.
+
+10
+00:00:34,200 --> 00:00:36,080
+So why not bolt on a taller mast?
+
+11
+00:00:36,900 --> 00:00:39,720
+SeaTrac's co-founder gave investigators a blunt answer.
+
+12
+00:00:40,050 --> 00:00:45,500
+A taller mast would cast a shadow across the solar panels and hurt the power the boat could harvest during the day.
+
+13
+00:00:45,950 --> 00:00:48,800
+So the forward mast stood just 26 inches tall,
+
+14
+00:00:48,950 --> 00:00:52,420
+with a small yellow flag barely two and a half feet above the water.
+
+15
+00:00:53,050 --> 00:00:56,100
+Even if the captain looked right at it, there was a second problem.
+
+16
+00:00:56,100 --> 00:00:59,350
+Neither electronics nor sound could save them.

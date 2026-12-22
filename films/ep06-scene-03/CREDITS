@@ -1,0 +1,18 @@
+# CREDITS — `films/ep06-scene-03/` (*Hidden by Design: The SeaTrac SP-48*)
+
+## Primary Source Material & Archival Photos
+- **NTSB Marine Investigation Report MIR-26-32** (case no. `DCA24PM057`, adopted October 7, 2026): *Collision Between National Oceanic and Atmospheric Administration Uncrewed Surface Vessel and Prestige 450 Flybridge Recreational Vessel, Lake Erie, 6 miles east-southeast of Monroe, Michigan, August 10, 2024* — U.S. Federal Government work (public domain).
+  - `assets/fig10_usv_profile.png`: MIR-26-32, Figure 10 (p. 14), *Profile view of USV showing forward and aft masts* (Background source: NOAA).
+  - `assets/fig15_usv_waves.png`: MIR-26-32, Figure 15 (p. 37), *Portside view of the GLERL USV while underway* (Source: SeaTrac, reproduced in public NTSB docket report).
+
+## Narration Audio
+- `voice/user_vo.mp3`: User-provided narration recording (`59.402 s`, unaltered voice & pacing).
+
+## Fonts (SIL Open Font License 1.1, self-hosted in `fonts/`)
+- **IBM Plex Sans** (`IBMPlexSans-VF.ttf`, `OFL-IBMPlexSans.txt`) — IBM Corp., via Google Fonts.
+- **IBM Plex Mono** (`IBMPlexMono-Regular.ttf`, `IBMPlexMono-Medium.ttf`, `OFL-IBMPlexMono.txt`) — IBM Corp., via Google Fonts.
+
+## Audio Sample Libraries (CC0 1.0 Universal)
+- **Karoryfer Samples / sfzinstruments** (`jazz_bass`).
+- **VS Chamber Orchestra: Community Edition (Versilian Studios)** (`contrabass_pizz`, `harp`).
+- **Versilian Community Sample Library (Versilian Studios)** (`glockenspiel`, `vibraphone`, `vibraphone_bowed`, `vibraphone_hard`).
