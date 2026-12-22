@@ -20,8 +20,8 @@ Third-party data, assets, instruments, fonts, and sources
   Prestige 450 Flybridge [recreational vessel owner] and NOAA GLERL SeaTrac SP-48 USV [NOAA], published in NTSB MIR-26-32).
 
 ## Voice & Speech Check
-- Microsoft Edge Neural TTS (edge-tts), voice en-US-BrianMultilingualNeural, synthesized via core/tts/tts_zh.py.
-  Speech-to-text verification: faster-whisper small.en (MIT; OpenAI Whisper weights, MIT). Script: voice/lines.json.
+- User-supplied narration recording: voice/user_vo.mp3 (74.031 s, 44.1 kHz mono MP3, placed unaltered at t = 0.250 s).
+  Timestamps verified via faster-whisper small.en (MIT; OpenAI Whisper weights, MIT).
 
 ## Music Samples (CC0; credit not required, given with thanks)
 - VS Chamber Orchestra: Community Edition (Versilian Studios): contrabass (arco, pizzicato), cellos (arco, spiccato),

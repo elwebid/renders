@@ -1,63 +1,59 @@
 1
-00:00:00,200 --> 00:00:03,550
-Six miles east-southeast of Monroe, Michigan,
+00:00:00,250 --> 00:00:05,950
+Six miles east-southeast of Monroe, Michigan, western Lake Erie is only 16 feet deep.
 
 2
-00:00:03,580 --> 00:00:06,220
-western Lake Erie is only 16 feet deep.
-
-3
-00:00:06,460 --> 00:00:12,220
+00:00:06,450 --> 00:00:11,300
 Too shallow for giant lake freighters, but prime cruising water for fast recreational boats.
 
+3
+00:00:12,150 --> 00:00:17,210
+That afternoon, a veteran captain with over 60 years on the water left Safe Harbor Toledo
+
 4
-00:00:12,600 --> 00:00:16,950
-That afternoon, a veteran captain with over 60 years on the water
+00:00:17,210 --> 00:00:21,250
+Beach in his 45-foot Prestige Flybridge with his nephew aboard.
 
 5
-00:00:16,980 --> 00:00:21,920
-left Safe Harbor Toledo Beach in his 45-foot Prestige Flybridge with his nephew aboard.
+00:00:21,850 --> 00:00:26,450
+Around 6:00 PM, he cruised out toward the Toledo Harbor Channel, paused to watch an
 
 6
-00:00:22,160 --> 00:00:26,250
-Around 6:00 PM, he cruised out toward the Toledo Harbor Channel,
+00:00:26,550 --> 00:00:32,150
+inbound freighter pass, and then turned southwest on a 240-degree heading back toward his marina.
 
 7
-00:00:26,280 --> 00:00:29,150
-paused to watch an inbound freighter pass,
-
-8
-00:00:29,180 --> 00:00:33,180
-and then turned southwest on a 240-degree heading back toward his marina.
-
-9
-00:00:33,400 --> 00:00:36,550
+00:00:32,850 --> 00:00:35,800
 He steered by hand at 25 miles per hour.
 
-10
-00:00:37,800 --> 00:00:43,960
-The skies were partly cloudy with eight miles of visibility, sunset still more than an hour away.
+8
+00:00:36,900 --> 00:00:40,050
+The skies were partly cloudy with eight miles of visibility,
 
-11
-00:00:44,250 --> 00:00:48,240
+9
+00:00:40,450 --> 00:00:42,450
+sunset still more than an hour away.
+
+10
+00:00:43,200 --> 00:00:46,450
 West winds blew at 18 knots, kicking up three-foot chop.
 
-12
-00:00:48,550 --> 00:00:55,380
+11
+00:00:47,200 --> 00:00:54,650
 Directly ahead sat site WE08, where NOAA had stationed a robot boat to sample toxic algal blooms.
 
-13
-00:00:55,650 --> 00:01:00,150
+12
+00:00:55,150 --> 00:01:01,050
 The charted WLE08 marker buoy was not even in the water yet,
 
-14
-00:01:00,180 --> 00:01:04,220
+13
+00:01:01,500 --> 00:01:05,500
 and the nearest flagged NOAA buoy sat 275 yards away.
 
-15
-00:01:05,200 --> 00:01:08,550
+14
+00:01:06,300 --> 00:01:08,900
 Ahead of the yacht, the water looked completely empty.
 
-16
-00:01:08,960 --> 00:01:13,750
+15
+00:01:09,550 --> 00:01:14,350
 Because the robot boat was built in a way that practically guaranteed nobody would see it.

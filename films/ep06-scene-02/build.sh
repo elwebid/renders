@@ -34,11 +34,13 @@ if [ ! -f "$HERE/fonts/BarlowCondensed-SemiBold.ttf" ]; then
   "$PY" -I "$HERE/tools/fonts.py" "$HERE"
 fi
 
-# 3. Voice synthesis (en-US-BrianMultilingualNeural, +2%) & Whisper ASR check
-if [ "${VOICE:-0}" = "1" ] || [ ! -f "$HERE/voice/wav/v11.wav" ]; then
-  "$PY" core/tts/tts_zh.py "$HERE/voice/lines.json" "$HERE/voice/wav"
+# 3. Narration: uses user-provided voice/user_vo.mp3 (fallback to edge-tts only if missing)
+if [ ! -f "$HERE/voice/user_vo.mp3" ]; then
+  if [ "${VOICE:-0}" = "1" ] || [ ! -f "$HERE/voice/wav/v11.wav" ]; then
+    "$PY" core/tts/tts_zh.py "$HERE/voice/lines.json" "$HERE/voice/wav"
+  fi
+  WHISPER_MODEL=small.en "$PY" core/tts/asr_check.py "$HERE/voice/lines.json" "$HERE/voice/wav" --lang en
 fi
-WHISPER_MODEL=small.en "$PY" core/tts/asr_check.py "$HERE/voice/lines.json" "$HERE/voice/wav" --lang en
 
 # 4. Export timeline.json, external SRT (NO burned-in bottom captions), ensure CC0 sample packs exist
 node "$HERE/tools/export_timeline.mjs"
@@ -59,5 +61,5 @@ fi
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/$NAME.mp4" 24 1
 
 # 8. Hero poster frame (Beat 5 signature daytime 240° SW heading vector over Lake Erie)
-ffmpeg -v error -y -ss 32.5 -i "$HERE/$NAME.mp4" -frames:v 1 -q:v 2 "$HERE/poster.jpg"
+ffmpeg -v error -y -ss 31.5 -i "$HERE/$NAME.mp4" -frames:v 1 -q:v 2 "$HERE/poster.jpg"
 echo "done: $HERE/$NAME.mp4"

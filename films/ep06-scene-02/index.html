@@ -592,38 +592,38 @@ scene.add(buoyGrp);
 // ---------- continuous camera track (ZERO hard cuts, log-distance interpolation) ----------
 const WALL_YAW = Math.atan2(SEC.nx, SEC.nz) / D2R; // exact perpendicular broadside view of the vertical cross-section wall!
 const CAM_KEYS = [
-  // Beat 1 (0.0 -> 6.3): Bright daytime oblique dive framing Monroe, Marina, Channel & WE08
+  // Beat 1 (0.0 -> 6.15): Bright daytime oblique dive framing Monroe, Marina, Channel & WE08
   [0.00,  [Math.log(33.0), 56, -8,  P_WE08.x - 1.2, P_WE08.z - 2.2, 0.0]],
-  [5.80,  [Math.log(23.5), 44, -12, P_WE08.x - 0.5, P_WE08.z - 1.6, 0.0]],
-  // Beat 2 (6.3 -> 12.6): Swing WSW to look exact broadside ENE onto the bathymetric cross-section wall!
-  [7.40,  [Math.log(26.5), 14, WALL_YAW - 5, (SEC.P0.X + SEC.P1.X) * 0.5 + 0.2, (SEC.P0.Z + SEC.P1.Z) * 0.5 + 0.4, -0.35]],
-  [11.75, [Math.log(24.8), 12.5, WALL_YAW + 2, (SEC.P0.X + SEC.P1.X) * 0.5 + 0.1, (SEC.P0.Z + SEC.P1.Z) * 0.5 + 0.2, -0.35]],
-  // Beat 3 (12.6 -> 21.85): Crane up over Safe Harbor Toledo Beach & marina departure
-  [14.00, [Math.log(17.5), 42, -16, P_MARINA.x + 1.8, P_MARINA.z + 0.2, 0.0]],
-  [21.20, [Math.log(19.5), 44, -10, P_MARINA.x + 3.8, P_MARINA.z + 0.6, 0.0]],
-  // Beat 4 (21.85 -> 29.10): Frame Toledo Harbor Channel, Toledo Lighthouse, Inbound Freighter & Idle Point
-  [24.40, [Math.log(29.0), 47, -2,  P_WE08.x + 2.8, P_WE08.z + 2.4, 0.0]],
-  [28.60, [Math.log(27.0), 44,  3,  P_WE08.x + 2.4, P_WE08.z + 1.8, 0.0]],
-  // Beat 5 (29.10 -> 36.45): Frame the exact 240° SW heading vector cutting straight through WE08!
-  [30.60, [Math.log(18.5), 39,  16, P_WE08.x + 0.4, P_WE08.z - 0.2, 0.0]],
-  [36.20, [Math.log(16.2), 36,  20, P_WE08.x - 0.2, P_WE08.z + 0.0, 0.0]],
-  // Beat 6 (36.45 -> 44.10): Pull wide slightly to show bright 8-mile daylight visibility radius
-  [39.20, [Math.log(27.5), 50,  10, P_WE08.x - 0.4, P_WE08.z - 0.4, 0.0]],
-  [43.80, [Math.log(25.8), 47,   8, P_WE08.x + 0.0, P_WE08.z - 0.2, 0.0]],
-  // Beat 7 (44.10 -> 49.00): Tilt oblique over WE08 as west->east wind & 3-ft chop surge across frame
-  [45.60, [Math.log(19.5), 34,  18, P_WE08.x + 0.2, P_WE08.z + 0.0, 0.0]],
-  [48.80, [Math.log(17.5), 30,  22, P_WE08.x + 0.2, P_WE08.z + 0.0, 0.0]],
-  // Beat 8 (49.00 -> 55.60): Tight aerial orbit onto Site WE08 hold circle & algae bloom zone
-  [51.40, [Math.log(9.2),  34,  14, P_WE08.x + 0.9, P_WE08.z - 0.1, 0.0]],
-  [55.30, [Math.log(7.8),  32,  18, P_WE08.x + 0.8, P_WE08.z - 0.1, 0.0]],
-  // Beat 9 (55.60 -> 64.10): Crisp overhead-oblique separating WE08 X and 275-yd orange-flagged NOAA buoy cleanly!
-  [57.80, [Math.log(2.55), 52,  16, P_WE08.x + 0.10, P_WE08.z - 0.13, 0.0]],
-  [63.80, [Math.log(2.35), 50,  10, P_WE08.x + 0.06, P_WE08.z - 0.12, 0.0]],
-  // Beat 10 (64.10 -> 69.00): Low over sunlit open Lake Erie water looking SE across stark rolling chop!
-  [66.20, [Math.log(5.2),  11, -148, P_WE08.x + 1.8, P_WE08.z + 2.4, 0.06]],
-  [68.80, [Math.log(4.8),  10, -142, P_WE08.x + 2.4, P_WE08.z + 2.9, 0.06]],
-  // Beat 11 (69.00 -> 75.00): Lift gently over bright sunlit chop behind full fig01_vessels.png comparison
-  [71.50, [Math.log(12.5), 24, -135, P_WE08.x + 1.2, P_WE08.z + 1.4, 0.0]],
+  [5.65,  [Math.log(23.5), 44, -12, P_WE08.x - 0.5, P_WE08.z - 1.6, 0.0]],
+  // Beat 2 (6.15 -> 11.95): Swing WSW to look exact broadside ENE onto the bathymetric cross-section wall!
+  [7.05,  [Math.log(26.5), 14, WALL_YAW - 5, (SEC.P0.X + SEC.P1.X) * 0.5 + 0.2, (SEC.P0.Z + SEC.P1.Z) * 0.5 + 0.4, -0.35]],
+  [11.20, [Math.log(24.8), 12.5, WALL_YAW + 2, (SEC.P0.X + SEC.P1.X) * 0.5 + 0.1, (SEC.P0.Z + SEC.P1.Z) * 0.5 + 0.2, -0.35]],
+  // Beat 3 (11.95 -> 21.55): Crane up over Safe Harbor Toledo Beach & marina departure
+  [13.40, [Math.log(17.5), 42, -16, P_MARINA.x + 1.8, P_MARINA.z + 0.2, 0.0]],
+  [20.80, [Math.log(19.5), 44, -10, P_MARINA.x + 3.8, P_MARINA.z + 0.6, 0.0]],
+  // Beat 4 (21.55 -> 28.45): Frame Toledo Harbor Channel, Toledo Lighthouse, Inbound Freighter & Idle Point
+  [23.80, [Math.log(29.0), 47, -2,  P_WE08.x + 2.8, P_WE08.z + 2.4, 0.0]],
+  [27.95, [Math.log(27.0), 44,  3,  P_WE08.x + 2.4, P_WE08.z + 1.8, 0.0]],
+  // Beat 5 (28.45 -> 35.85): Frame the exact 240° SW heading vector cutting straight through WE08!
+  [29.90, [Math.log(18.5), 39,  16, P_WE08.x + 0.4, P_WE08.z - 0.2, 0.0]],
+  [35.60, [Math.log(16.2), 36,  20, P_WE08.x - 0.2, P_WE08.z + 0.0, 0.0]],
+  // Beat 6 (35.85 -> 42.85): Pull wide slightly to show bright 8-mile daylight visibility radius
+  [38.10, [Math.log(27.5), 50,  10, P_WE08.x - 0.4, P_WE08.z - 0.4, 0.0]],
+  [42.50, [Math.log(25.8), 47,   8, P_WE08.x + 0.0, P_WE08.z - 0.2, 0.0]],
+  // Beat 7 (42.85 -> 47.45): Tilt oblique over WE08 as west->east wind & 3-ft chop surge across frame
+  [44.20, [Math.log(19.5), 34,  18, P_WE08.x + 0.2, P_WE08.z + 0.0, 0.0]],
+  [47.20, [Math.log(17.5), 30,  22, P_WE08.x + 0.2, P_WE08.z + 0.0, 0.0]],
+  // Beat 8 (47.45 -> 54.95): Tight aerial orbit onto Site WE08 hold circle & algae bloom zone
+  [49.80, [Math.log(9.2),  34,  14, P_WE08.x + 0.9, P_WE08.z - 0.1, 0.0]],
+  [54.60, [Math.log(7.8),  32,  18, P_WE08.x + 0.8, P_WE08.z - 0.1, 0.0]],
+  // Beat 9 (54.95 -> 65.55): Crisp overhead-oblique separating WE08 X and 275-yd orange-flagged NOAA buoy cleanly!
+  [57.00, [Math.log(2.55), 52,  16, P_WE08.x + 0.10, P_WE08.z - 0.13, 0.0]],
+  [65.10, [Math.log(2.35), 50,  10, P_WE08.x + 0.06, P_WE08.z - 0.12, 0.0]],
+  // Beat 10 (65.55 -> 69.35): Low over sunlit open Lake Erie water looking SE across stark rolling chop!
+  [66.85, [Math.log(5.2),  11, -148, P_WE08.x + 1.8, P_WE08.z + 2.4, 0.06]],
+  [69.15, [Math.log(4.8),  10, -142, P_WE08.x + 2.4, P_WE08.z + 2.9, 0.06]],
+  // Beat 11 (69.35 -> 75.00): Lift gently over bright sunlit chop behind full fig01_vessels.png comparison
+  [71.60, [Math.log(12.5), 24, -135, P_WE08.x + 1.2, P_WE08.z + 1.4, 0.0]],
   [75.00, [Math.log(14.5), 26, -130, P_WE08.x + 1.0, P_WE08.z + 1.2, 0.0]],
 ];
 const CAM = track(CAM_KEYS);
@@ -781,7 +781,7 @@ function drawVesselInset(t, tIn, tOut, crop, rect, caption, accent, target3) {
 
 // ---------- subtle drifting broken-cloud shadows (Beat 6) ----------
 function drawCloudWash(t) {
-  const a = ss(seg(t, T.b6Vis0, T.b6Vis0 + 0.8)) * (1 - ss(seg(t, 44.2, 45.2)));
+  const a = ss(seg(t, T.b6Vis0, T.b6Vis0 + 0.7)) * (1 - ss(seg(t, 42.6, 43.4)));
   if (a <= 0.01) return;
   g.save();
   for (let i = 0; i < 4; i++) {
@@ -796,24 +796,23 @@ function drawCloudWash(t) {
   g.restore();
 }
 
-// ---------- Beat-by-beat 2D Overlay ----------
+// ---------- Beat-by-beat 2D Overlay (locked to user_vo.mp3 + 0.250 s) ----------
 function overlay(t) {
-  const fade = (t0, t1, d = 0.28) => ss(seg(t, t0, t0 + d)) * (1 - ss(seg(t, t1 - d, t1)));
+  const fade = (t0, t1, d = 0.26) => ss(seg(t, t0, t0 + d)) * (1 - ss(seg(t, t1 - d, t1)));
 
-  // Beat 1 (0.00 -> 6.30): Monroe -> WE08 6 miles + Depth 16 feet
-  if (t < 6.40) {
-    const a1 = fade(0.35, 6.20, 0.25);
+  // Beat 1 (0.00 -> 6.15): Monroe -> WE08 6 miles + Depth 16 feet
+  if (t < 6.18) {
+    const a1 = fade(0.30, 6.00, 0.24);
     plate('6 MILES ESE OF MONROE, MI', 72, 64, { size: 46, w: 700, accent: COL.amber, a: a1, id: 'b1-loc' });
-    plate('DEPTH: 16 FEET', 72, 148, { size: 54, w: 700, accent: COL.teal, col: COL.teal, a: fade(1.25, 6.20, 0.25), id: 'b1-dep' });
-    pinLabel(P_MONROE, 'MONROE, MI', -26, -34, { size: 36, accent: COL.light, a: fade(0.55, 6.15), id: 'pin-monroe' });
-    pinLabel(P_WE08, 'SITE WE08', 32, 34, { size: 38, accent: COL.amber, a: fade(0.95, 6.15), id: 'pin-we08-b1' });
+    plate('DEPTH: 16 FEET', 72, 148, { size: 54, w: 700, accent: COL.teal, col: COL.teal, a: fade(1.15, 6.00, 0.24), id: 'b1-dep' });
+    pinLabel(P_MONROE, 'MONROE, MI', -26, -34, { size: 36, accent: COL.light, a: fade(0.50, 5.95), id: 'pin-monroe' });
+    pinLabel(P_WE08, 'SITE WE08', 32, 34, { size: 38, accent: COL.amber, a: fade(0.90, 5.95), id: 'pin-we08-b1' });
   }
 
-  // Beat 2 (6.30 -> 12.60): Bathymetric Cross-Section Cut (16 FT basin vs 28 FT channel)
-  if (t >= 6.40 && t < 12.60) {
-    const a2 = fade(6.75, 12.35, 0.3);
+  // Beat 2 (6.15 -> 11.95): Bathymetric Cross-Section Cut (16 FT basin vs 28 FT channel)
+  if (t >= 6.18 && t < 11.95) {
+    const a2 = fade(6.50, 11.75, 0.28);
     plate('16 FT BASIN · 28 FT CHANNEL', 72, 64, { size: 48, w: 700, accent: COL.teal, a: a2, id: 'b2-hdr' });
-    // World-projected sounding ticks directly on the vertical wall
     const wPt = (s, y) => new THREE.Vector3(SEC.P0.X + secDir.x * s, y, SEC.P0.Z + secDir.z * s);
     const [wx0, wy0] = scr(wPt(SEC.sWe08, 0.0));
     const [wx1, wy1] = scr(wPt(SEC.sWe08, -16 * FT_KM * DEX));
@@ -828,13 +827,10 @@ function overlay(t) {
       drawLine([[cx0, cy0], [cx1, cy1]], COL.amber, 3, a2, [8, 6]);
       plate('28 FT CHANNEL', cx1, cy1 + 52, { size: 38, w: 700, accent: COL.amber, align: 'center', valign: 'middle', a: a2, id: 'b2-28' });
     }
-    // Schematic depth silhouettes above water surface: freighter confined to 28-ft channel, fast cruiser on 16-ft flat
     if (wy0 > 180 && cy0 > 180) {
       g.save(); g.globalAlpha = a2;
-      // Fast cruiser icon above WE08 flat
       g.fillStyle = COL.light;
       g.beginPath(); g.moveTo(wx0 + 40, wy0 - 10); g.lineTo(wx0 + 60, wy0 - 28); g.lineTo(wx0 - 44, wy0 - 28); g.lineTo(wx0 - 44, wy0 - 10); g.closePath(); g.fill();
-      // Freighter icon above 28-ft channel
       g.fillStyle = COL.amber;
       g.fillRect(cx0 - 85, cy0 - 52, 170, 42);
       g.fillRect(cx0 - 78, cy0 - 82, 34, 30);
@@ -844,12 +840,12 @@ function overlay(t) {
     }
   }
 
-  // Beat 3 (12.60 -> 21.95): Veteran captain leaves Safe Harbor Toledo Beach + Prestige 450 inset
-  if (t >= 12.60 && t < 22.05) {
-    plate('60+ YEARS EXPERIENCE', 72, 64, { size: 46, w: 700, accent: COL.amber, a: fade(12.80, 17.55), id: 'b3-exp' });
-    plate('SAFE HARBOR TOLEDO BEACH', 72, 148, { size: 40, w: 600, accent: COL.light, a: fade(13.20, 21.85), id: 'b3-marina' });
-    pinLabel(P_MARINA, 'TOLEDO BEACH', -28, 34, { size: 36, accent: COL.amber, a: fade(13.40, 21.75), id: 'pin-marina' });
-    pinLabel(P_BOLLES, 'BOLLES HARBOR', -24, -34, { size: 36, accent: COL.light, a: fade(14.00, 19.60), id: 'pin-bolles' });
+  // Beat 3 (11.95 -> 21.55): Veteran captain leaves Safe Harbor Toledo Beach + Prestige 450 inset
+  if (t >= 11.95 && t < 21.60) {
+    plate('60+ YEARS EXPERIENCE', 72, 64, { size: 46, w: 700, accent: COL.amber, a: fade(12.20, 17.00), id: 'b3-exp' });
+    plate('SAFE HARBOR TOLEDO BEACH', 72, 148, { size: 40, w: 600, accent: COL.light, a: fade(12.60, 21.45), id: 'b3-marina' });
+    pinLabel(P_MARINA, 'TOLEDO BEACH', -28, 34, { size: 36, accent: COL.amber, a: fade(12.80, 21.35), id: 'pin-marina' });
+    pinLabel(P_BOLLES, 'BOLLES HARBOR', -24, -34, { size: 36, accent: COL.light, a: fade(13.30, 19.00), id: 'pin-bolles' });
     drawVesselInset(
       t, T.b3Inset0, T.b3Inset1,
       { sx: 0, sy: 0, sw: 890, sh: 689 },
@@ -859,22 +855,21 @@ function overlay(t) {
     );
   }
 
-  // Beat 4 (21.95 -> 29.15): Toledo Harbor Channel ignition + inbound freighter + idle point
-  if (t >= 21.95 && t < 29.20) {
-    plate('TOLEDO HARBOR CHANNEL', 72, 64, { size: 46, w: 700, accent: COL.teal, a: fade(22.25, 29.05), id: 'b4-ch' });
-    pinLabel(P_LH, 'TOLEDO LIGHTHOUSE', -28, -32, { size: 36, accent: COL.teal, a: fade(22.60, 28.95), id: 'pin-lh' });
-    pinLabel(P_IDLE.clone().add(new THREE.Vector3(0.45, 0.1, -0.35)), 'YACHT PAUSED', 26, -42, { size: 36, accent: COL.amber, a: fade(25.10, 29.00), id: 'pin-idle' });
+  // Beat 4 (21.60 -> 28.45): Toledo Harbor Channel ignition + inbound freighter + idle point
+  if (t >= 21.60 && t < 28.50) {
+    plate('TOLEDO HARBOR CHANNEL', 72, 64, { size: 46, w: 700, accent: COL.teal, a: fade(21.85, 28.35), id: 'b4-ch' });
+    pinLabel(P_LH, 'TOLEDO LIGHTHOUSE', -28, -32, { size: 36, accent: COL.teal, a: fade(22.15, 28.25), id: 'pin-lh' });
+    pinLabel(P_IDLE.clone().add(new THREE.Vector3(0.45, 0.1, -0.35)), 'YACHT PAUSED', 26, -42, { size: 36, accent: COL.amber, a: fade(24.30, 28.30), id: 'pin-idle' });
     const frPos = freighter.position.clone().setY(0.32);
-    pinLabel(frPos, 'INBOUND FREIGHTER', 28, 42, { size: 38, accent: COL.light, a: fade(24.30, 29.05), id: 'pin-fr' });
+    pinLabel(frPos, 'INBOUND FREIGHTER', 28, 42, { size: 38, accent: COL.light, a: fade(23.55, 28.35), id: 'pin-fr' });
   }
 
-  // Beat 5 (29.15 -> 36.45): Exact 240° SW Heading Vector lock at 25 MPH
-  if (t >= 29.15 && t < 36.50) {
-    const a5 = fade(29.40, 36.30, 0.25);
+  // Beat 5 (28.45 -> 35.85): Exact 240° SW Heading Vector lock at 25 MPH
+  if (t >= 28.45 && t < 35.90) {
+    const a5 = fade(28.70, 35.70, 0.24);
     plate('HEADING: 240° SW AT 25 MPH', 72, 64, { size: 48, w: 700, accent: COL.amber, col: COL.amber, a: a5, id: 'b5-hdg' });
-    plate('HAND STEERING', 72, 150, { size: 38, w: 600, accent: COL.light, a: fade(32.10, 36.30, 0.25), id: 'b5-hand' });
-    pinLabel(P_WE08, 'SITE WE08', 28, 36, { size: 38, accent: COL.teal, a: fade(29.80, 36.25), id: 'pin-we08-b5' });
-    // Crisp 2D compass rose arc around the turn point showing exact 240° SW bearing
+    plate('HAND STEERING', 72, 150, { size: 38, w: 600, accent: COL.light, a: fade(31.40, 35.70, 0.24), id: 'b5-hand' });
+    pinLabel(P_WE08, 'SITE WE08', 28, 36, { size: 38, accent: COL.teal, a: fade(29.05, 35.65), id: 'pin-we08-b5' });
     const [tx, ty, tz] = scr(P_TURN);
     const [wx, wy] = scr(P_WE08);
     if (tz < 1) {
@@ -885,12 +880,10 @@ function overlay(t) {
       g.strokeStyle = 'rgba(255,255,255,0.40)';
       g.lineWidth = 3;
       g.beginPath(); g.arc(tx, ty, R, 0, Math.PI * 2); g.stroke();
-      // North tick
       drawLine([[tx, ty - R - 14], [tx, ty - R + 12]], COL.light, 4, a5);
-      // Swept amber bearing arc clockwise from North (-PI/2) to 240°
       let endA = ang240; while (endA < -Math.PI / 2) endA += Math.PI * 2;
       g.strokeStyle = COL.amber; g.lineWidth = 6;
-      g.beginPath(); g.arc(tx, ty, R, -Math.PI / 2, lerp(-Math.PI / 2, endA, eo(seg(t, 29.4, 30.4)))); g.stroke();
+      g.beginPath(); g.arc(tx, ty, R, -Math.PI / 2, lerp(-Math.PI / 2, endA, eo(seg(t, 28.7, 29.7)))); g.stroke();
       g.restore();
       plate('240° SW', tx + Math.cos(ang240) * (R + 40), ty + Math.sin(ang240) * (R + 40), {
         size: 38, w: 700, accent: COL.amber, align: 'center', valign: 'middle', a: a5, id: 'b5-240',
@@ -898,16 +891,15 @@ function overlay(t) {
     }
   }
 
-  // Beat 6 (37.85 -> 44.10): Daylight visibility 8 miles + sunset 8:39 PM
-  if (t >= 37.80 && t < 44.20) {
+  // Beat 6 (36.70 -> 42.85): Daylight visibility 8 miles + sunset 8:39 PM
+  if (t >= 36.70 && t < 42.90) {
     drawCloudWash(t);
-    const a6 = fade(38.05, 43.95, 0.25);
+    const a6 = fade(36.90, 42.75, 0.24);
     plate('8 MILES VISIBILITY', 72, 64, { size: 48, w: 700, accent: COL.light, a: a6, id: 'b6-vis' });
-    plate('SUNSET: 8:39 PM', 72, 150, { size: 40, w: 600, accent: COL.amber, a: fade(39.40, 43.95, 0.25), id: 'b6-sun' });
-    // Sweeping daylight visibility ring around WE08
+    plate('SUNSET: 8:39 PM', 72, 150, { size: 40, w: 600, accent: COL.amber, a: fade(38.30, 42.75, 0.24), id: 'b6-sun' });
     const [cx, cy] = scr(P_WE08);
     const [rx] = scr(P_WE08.clone().add(new THREE.Vector3(6.2, 0, 0)));
-    const rad = Math.abs(rx - cx) * eo(seg(t, 38.6, 40.4));
+    const rad = Math.abs(rx - cx) * eo(seg(t, 37.5, 39.3));
     if (rad > 20) {
       g.save();
       g.globalAlpha = a6 * 0.85;
@@ -920,19 +912,19 @@ function overlay(t) {
     pinLabel(P_WE08, 'SITE WE08', 28, 34, { size: 36, accent: COL.amber, a: a6, id: 'pin-we08-b6' });
   }
 
-  // Beat 7 (44.10 -> 49.05): Wind 18 KTS WEST (Gusts 23) + Waves 3 FT
-  if (t >= 44.10 && t < 49.40) {
-    plate('WIND: 18 KTS WEST (GUSTS 23 KTS)', 72, 64, { size: 44, w: 700, accent: COL.teal, col: COL.teal, a: fade(44.20, 49.25, 0.25), id: 'b7-wind' });
-    plate('WAVES: 3 FEET', 72, 148, { size: 52, w: 700, accent: COL.light, a: fade(44.65, 49.25, 0.25), id: 'b7-wave' });
-    pinLabel(P_WE08, 'SITE WE08', 26, 36, { size: 36, accent: COL.amber, a: fade(44.40, 48.85, 0.25), id: 'pin-we08-b7' });
+  // Beat 7 (42.85 -> 47.45): Wind 18 KTS WEST (Gusts 23) + Waves 3 FT
+  if (t >= 42.85 && t < 47.55) {
+    plate('WIND: 18 KTS WEST (GUSTS 23 KTS)', 72, 64, { size: 44, w: 700, accent: COL.teal, col: COL.teal, a: fade(42.90, 47.50, 0.22), id: 'b7-wind' });
+    plate('WAVES: 3 FEET', 72, 148, { size: 52, w: 700, accent: COL.light, a: fade(43.45, 47.50, 0.22), id: 'b7-wave' });
+    pinLabel(P_WE08, 'SITE WE08', 26, 36, { size: 36, accent: COL.amber, a: fade(43.15, 47.45, 0.22), id: 'pin-we08-b7' });
   }
 
-  // Beat 8 (49.05 -> 55.65): Site WE08 coordinates + algal blooms + right-half USV inset
-  if (t >= 49.05 && t < 55.70) {
-    const a8 = fade(49.25, 55.50, 0.25);
+  // Beat 8 (47.55 -> 54.95): Site WE08 coordinates + algal blooms + right-half USV inset
+  if (t >= 47.55 && t < 55.00) {
+    const a8 = fade(47.60, 54.85, 0.24);
     plate("41°50.08' N, 83°21.33' W", 72, 64, { size: 46, w: 700, accent: COL.amber, a: a8, id: 'b8-coord' });
-    plate('TOXIC ALGAL BLOOMS', 72, 148, { size: 38, w: 600, accent: '#A6E67A', a: fade(51.40, 55.50, 0.25), id: 'b8-algae' });
-    pinLabel(P_WE08, '150-FT HOLD CIRCLE', -32, 74, { size: 36, accent: COL.teal, a: fade(49.40, 55.40, 0.25), id: 'pin-hold' });
+    plate('TOXIC ALGAL BLOOMS', 72, 148, { size: 38, w: 600, accent: '#A6E67A', a: fade(49.80, 54.85, 0.24), id: 'b8-algae' });
+    pinLabel(P_WE08, '150-FT HOLD CIRCLE', -32, 74, { size: 36, accent: COL.teal, a: fade(47.75, 54.75, 0.24), id: 'pin-hold' });
     drawVesselInset(
       t, T.b8Inset0, T.b8Inset1,
       { sx: 923, sy: 0, sw: 939, sh: 689 },
@@ -942,11 +934,10 @@ function overlay(t) {
     );
   }
 
-  // Beat 9 (55.65 -> 64.15): Missing WLE08 coral alert + 275-yard orange-flagged NOAA buoy ruler
-  if (t >= 55.65 && t < 64.20) {
-    const a9 = fade(55.85, 64.00, 0.25);
+  // Beat 9 (55.00 -> 65.55): Missing WLE08 coral alert + 275-yard orange-flagged NOAA buoy ruler
+  if (t >= 55.00 && t < 65.60) {
+    const a9 = fade(55.20, 65.40, 0.24);
     plate('WLE08 BUOY: NOT ON STATION', 72, 64, { size: 46, w: 700, accent: COL.coral, col: COL.coral, a: a9, id: 'b9-miss' });
-    // Draw hollow dashed coral circle + crisp animated X directly at WE08
     const [wx, wy, wz] = scr(P_WE08);
     if (wz < 1) {
       const pulse = 1 + 0.08 * Math.sin(t * 7.0);
@@ -957,20 +948,19 @@ function overlay(t) {
       g.setLineDash([12, 10]);
       g.beginPath(); g.arc(wx, wy, 56 * pulse, 0, Math.PI * 2); g.stroke();
       g.setLineDash([]);
-      const xe = eo(seg(t, 56.1, 56.6));
+      const xe = eo(seg(t, 55.4, 55.9));
       drawLine([[wx - 28 * xe, wy - 28 * xe], [wx + 28 * xe, wy + 28 * xe]], COL.coral, 8, a9);
       drawLine([[wx + 28 * xe, wy - 28 * xe], [wx - 28 * xe, wy + 28 * xe]], COL.coral, 8, a9);
       g.restore();
     }
-    // 275-yard ruler to nearest flagged NOAA buoy (offset slightly right so marker pole never hides the line!)
-    const ab = fade(58.40, 64.00, 0.28);
+    const ab = fade(60.65, 65.40, 0.24);
     if (ab > 0.01) {
       const [bx, by, bz] = scr(P_BUOY.clone().setY(0.06));
       if (bz < 1) {
         const ang = Math.atan2(by - wy, bx - wx);
         const px = -Math.sin(ang) * 26, py = Math.cos(ang) * 26;
         const sx = wx + px, sy = wy + py, ex = bx + px, ey = by + py;
-        const re = eio(seg(t, 58.6, 59.5));
+        const re = eio(seg(t, 60.8, 61.6));
         const qx = lerp(sx, ex, re), qy = lerp(sy, ey, re);
         drawLine([[sx, sy], [qx, qy]], '#08131e', 8, ab * 0.9);
         drawLine([[sx, sy], [qx, qy]], COL.light, 4, ab);
@@ -982,14 +972,14 @@ function overlay(t) {
     }
   }
 
-  // Beat 10 (64.95 -> 68.95): Empty water ahead (clean stark low-angle sightline)
-  if (t >= 64.95 && t < 69.05) {
-    plate('EMPTY WATER AHEAD', Wd / 2, 74, { size: 54, w: 700, accent: COL.amber, align: 'center', a: fade(65.10, 68.95, 0.25), id: 'b10-emp' });
+  // Beat 10 (65.55 -> 69.38): Empty water ahead (clean stark low-angle sightline)
+  if (t >= 65.55 && t < 69.40) {
+    plate('EMPTY WATER AHEAD', Wd / 2, 74, { size: 54, w: 700, accent: COL.amber, align: 'center', a: fade(65.65, 69.32, 0.20), id: 'b10-emp' });
   }
 
-  // Beat 11 (69.00 -> 75.00): Full side-by-side fig01_vessels.png scale reveal held cleanly through 75.000 s
-  if (t >= 69.00) {
-    const a11 = ss(seg(t, 69.05, 69.55));
+  // Beat 11 (69.35 -> 75.00): Full side-by-side fig01_vessels.png scale reveal held cleanly through 75.000 s
+  if (t >= 69.35) {
+    const a11 = ss(seg(t, 69.40, 69.85));
     g.save();
     g.globalAlpha = a11 * 0.42;
     g.fillStyle = '#071420';
@@ -1033,13 +1023,13 @@ function overlay(t) {
 // ---------- frame update ----------
 function updateScene(t, dist) {
   // 1. Beat 1: Monroe -> WE08 6-mile range line
-  const rK = eio(seg(t, T.b1Range0, 2.2));
-  const rInt = ss(seg(t, T.b1Range0 - 0.1, T.b1Range0 + 0.3)) * (1 - ss(seg(t, 6.2, 6.8)));
+  const rK = eio(seg(t, T.b1Range0, 2.0));
+  const rInt = ss(seg(t, T.b1Range0 - 0.1, T.b1Range0 + 0.3)) * (1 - ss(seg(t, 5.95, 6.40)));
   setCased(rangeLine, rK * rangeLine.L, rInt, t, 2.6, 1.3 * (1 - ss(seg(rK, 0.85, 1))));
 
-  // 2. Beat 2: Cross-section cut sweeps open 6.45 -> 7.45, closes 12.10 -> 12.75
-  const cutOpen = eio(seg(t, T.b2Cut0, T.b2Cut0 + 0.95));
-  const cutClose = 1 - eio(seg(t, T.b2CutClose, T.b2CutClose + 0.65));
+  // 2. Beat 2: Cross-section cut sweeps open 6.15 -> 7.05, closes 11.35 -> 11.95
+  const cutOpen = eio(seg(t, T.b2Cut0, T.b2Cut0 + 0.85));
+  const cutClose = 1 - eio(seg(t, T.b2CutClose, T.b2CutClose + 0.60));
   const cutAmt = cutOpen * cutClose;
   CUT.p.set(SEC.P0.X, SEC.P0.Z, SEC.nx, SEC.nz);
   CUT.d.value = cutAmt > 0.001 ? 0.05 + 34.0 * cutAmt : 0;
@@ -1047,34 +1037,33 @@ function updateScene(t, dist) {
   wall.m.uniforms.op.value = ss(seg(cutAmt, 0.02, 0.28));
 
   // 3. Beat 3-4: Captain's outbound track & yacht sailing
-  const outK = eio(seg(t, T.b3Track0, 25.8));
-  const outInt = ss(seg(t, T.b3Track0 - 0.2, T.b3Track0 + 0.35)) * (1 - 0.55 * ss(seg(t, 48.0, 50.0))) * (1 - cutAmt);
+  const outK = eio(seg(t, T.b3Track0, 24.8));
+  const outInt = ss(seg(t, T.b3Track0 - 0.2, T.b3Track0 + 0.35)) * (1 - 0.55 * ss(seg(t, 47.0, 49.0))) * (1 - cutAmt);
   setCased(outTrack, outK * outTrack.L, outInt, t, 1.8, 1.2 * (1 - ss(seg(outK, 0.88, 1))));
 
-  const turnK = eio(seg(t, 28.1, 29.8));
-  const turnInt = ss(seg(t, 28.0, 28.5)) * (1 - 0.55 * ss(seg(t, 48.0, 50.0))) * (1 - cutAmt);
+  const turnK = eio(seg(t, 27.1, 28.8));
+  const turnInt = ss(seg(t, 27.0, 27.5)) * (1 - 0.55 * ss(seg(t, 47.0, 49.0))) * (1 - cutAmt);
   setCased(turnTrack, turnK * turnTrack.L, turnInt, t, 1.6, 1.0 * (1 - ss(seg(turnK, 0.88, 1))));
 
   // 4. Beat 4: Toledo Harbor Channel ignites NE -> SW
-  const chK = eo(seg(t, 22.2, 24.4));
-  const chOn = ss(seg(t, 22.0, 22.6)) * (1 - 0.72 * ss(seg(t, 49.0, 52.0))) * (1 - cutAmt);
+  const chK = eo(seg(t, 21.6, 23.8));
+  const chOn = ss(seg(t, 21.4, 22.0)) * (1 - 0.72 * ss(seg(t, 48.0, 50.5))) * (1 - cutAmt);
   rv(chBand, { revB: chK * chBand.L, inten: chOn });
   rv(chCore, { revB: chK * chCore.L, inten: chOn, flowPh: -t * 2.2, head: chK * chCore.L, headAmt: 1.2 * (1 - ss(seg(chK, 0.85, 1))) });
   for (const e of chEdges) rv(e, { revB: chK * e.L, inten: chOn });
 
   // Inbound lake freighter steaming SW down Toledo Harbor Channel (Beat 4)
-  const frVis = ss(seg(t, 22.2, 23.2)) * (1 - ss(seg(t, 36.5, 39.0))) * (1 - cutAmt);
+  const frVis = ss(seg(t, 21.6, 22.6)) * (1 - ss(seg(t, 35.8, 38.0))) * (1 - cutAmt);
   freighter.visible = frVis > 0.02;
-  const frS = lerp(chPts.length * 0.045, chPts.length * 0.015, seg(t, 22.2, 34.0));
   const chArc = arc(chPts);
-  const frSt = along(chPts, chArc, lerp(chArc[chArc.length - 1] * 0.72, chArc[chArc.length - 1] * 0.25, seg(t, 22.0, 35.0)));
+  const frSt = along(chPts, chArc, lerp(chArc[chArc.length - 1] * 0.72, chArc[chArc.length - 1] * 0.25, seg(t, 21.5, 34.5)));
   freighter.position.set(frSt.p.x, 0.04, frSt.p.z);
-  freighter.rotation.y = Math.atan2(frSt.dir.z, -frSt.dir.x); // bow faces SW
+  freighter.rotation.y = Math.atan2(frSt.dir.z, -frSt.dir.x);
   freighter.scale.setScalar(clamp(dist / 15.0, 0.9, 1.5));
 
   // 5. Beat 5: Exact 240° SW Heading Vector through WE08!
-  const vK = eio(seg(t, T.b5Vec0, 31.8));
-  const vInt = ss(seg(t, T.b5Vec0 - 0.15, T.b5Vec0 + 0.35)) * (1 - ss(seg(t, 63.8, 65.1))) * (1 - cutAmt);
+  const vK = eio(seg(t, T.b5Vec0, 30.8));
+  const vInt = ss(seg(t, T.b5Vec0 - 0.15, T.b5Vec0 + 0.35)) * (1 - ss(seg(t, 64.9, 65.8))) * (1 - cutAmt);
   setCased(vec240, vK * vec240.L, vInt, t, 3.8, 1.5 * (1 - ss(seg(vK, 0.86, 1))));
   vecHead.visible = vInt > 0.04 && vK > 0.85;
   vecHead.position.set(P_VEC_END_TRIM.x, 0.08, P_VEC_END_TRIM.z);
@@ -1083,24 +1072,24 @@ function updateScene(t, dist) {
 
   // Yacht position along exact route (stays cleanly clear NE of WE08 during Beat 9 ruler!)
   let yPos, yDir;
-  if (t < 25.8) {
+  if (t < 24.8) {
     const st = along(outTrackPts, outTrack.S, outK * outTrack.S[outTrack.S.length - 1]);
     yPos = st.p; yDir = st.dir;
-  } else if (t < 29.8) {
+  } else if (t < 28.8) {
     const st = along(turnTrackPts, turnTrack.S, turnK * turnTrack.S[turnTrack.S.length - 1]);
     yPos = st.p; yDir = st.dir;
   } else {
-    const u = clamp(seg(t, 29.8, 65.0), 0, 1);
+    const u = clamp(seg(t, 28.8, 65.4), 0, 1);
     const st = along(vec240Pts, vec240.S, lerp(0.0, vec240.S[vec240.S.length - 1] * 0.38, u));
     yPos = st.p; yDir = st.dir;
   }
-  yacht.visible = t >= 13.0 && cutAmt < 0.25 && t < 64.9;
+  yacht.visible = t >= 12.2 && cutAmt < 0.25 && t < 65.6;
   yacht.position.set(yPos.x, 0.055, yPos.z);
   yacht.rotation.y = Math.atan2(-yDir.z, yDir.x);
   yacht.scale.setScalar(clamp(dist / 12.0, 0.60, 1.30));
 
   // 6. Beat 7: Animated West -> East Wind Streamlines + Arrow Heads
-  const wOn = ss(seg(t, T.b7Wind0, T.b7Wind0 + 0.65)) * (1 - ss(seg(t, 50.8, 52.8)));
+  const wOn = ss(seg(t, T.b7Wind0, T.b7Wind0 + 0.60)) * (1 - ss(seg(t, 49.5, 51.5)));
   for (let i = 0; i < windLines.length; i++) {
     const wl = windLines[i];
     rv(wl.r, { inten: wOn, flowPh: t * wl.speed });
@@ -1115,21 +1104,21 @@ function updateScene(t, dist) {
 
   // 7. Beat 7-11: Realistic Fragment-Shaded 3-Foot Chop (strictly water-masked!)
   if (waveMat) {
-    const wv = ss(seg(t, T.b7Wave0 - 0.9, T.b7Wave0 + 0.9));
-    const lowBoost = ss(seg(t, 64.5, 66.0));
+    const wv = ss(seg(t, T.b7Wave0 - 0.8, T.b7Wave0 + 0.9));
+    const lowBoost = ss(seg(t, 65.2, 66.5));
     waveMat.uniforms.uTime.value = t;
     waveMat.uniforms.uOp.value = wv * (0.82 + 0.18 * lowBoost);
-    waveMat.uniforms.uScale.value = lerp(1.0, 1.45, ss(seg(t, 50.0, 66.0)));
+    waveMat.uniforms.uScale.value = lerp(1.0, 1.45, ss(seg(t, 49.0, 66.0)));
   }
 
   // 8. Beat 8-9: Algal bloom rings + WE08 USV + Hold circle + Orange-flagged NOAA buoy
-  const alOn = ss(seg(t, T.b8We08, T.b8We08 + 0.8)) * (1 - ss(seg(t, 56.0, 58.0)));
+  const alOn = ss(seg(t, T.b8We08, T.b8We08 + 0.7)) * (1 - ss(seg(t, 55.2, 57.0)));
   bloomMats.forEach((m, i) => { m.opacity = alOn * (0.34 - i * 0.06); });
 
-  const hOn = ss(seg(t, T.b8We08, T.b8We08 + 0.5)) * (1 - ss(seg(t, 64.2, 65.2)));
+  const hOn = ss(seg(t, T.b8We08, T.b8We08 + 0.5)) * (1 - ss(seg(t, 65.0, 65.8)));
   holdRingMat.opacity = hOn * (0.85 + 0.15 * Math.sin(t * 4.5));
-  usv.visible = t >= 48.0 && t < 64.8; // vanishes into empty water ahead in Beat 10!
-  buoyGrp.visible = t >= 55.6 && t < 64.8;
+  usv.visible = t >= 47.0 && t < 65.5;
+  buoyGrp.visible = t >= 55.0 && t < 65.5;
 
   if (!NOGL) renderer.render(scene, camera);
 }
@@ -1147,7 +1136,7 @@ window.DUR = T1 - T0;
 window.render = t => frame(t + T0);
 window.TEXTS = t => { window.render(t); return TX.map(o => ({ ...o })); };
 
-// Cue events for mix.py (locked to visual beats & 80 BPM grid)
+// Cue events for mix.py (locked to user_vo.mp3 + 0.250 s & 80 BPM grid)
 const EVF = [
   { t: 0.20, type: 'open' },
   { t: T.b1Range0, type: 'range' },
@@ -1156,8 +1145,8 @@ const EVF = [
   { t: T.b2CutClose, type: 'closeCut' },
   { t: T.b3Track0, type: 'depart' },
   { t: T.b3Inset0, type: 'inset' },
-  { t: 22.4, type: 'ignite' },
-  { t: 25.0, type: 'freighterHorn' },
+  { t: 21.8, type: 'ignite' },
+  { t: 24.4, type: 'freighterHorn' },
   { t: T.b5Vec0, type: 'vector' },
   { t: T.b5Speed, type: 'planing' },
   { t: T.b6Vis0, type: 'visOpen' },
