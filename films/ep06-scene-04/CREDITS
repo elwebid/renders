@@ -1,0 +1,18 @@
+# CREDITS — `films/ep06-scene-04/` (*Three Layers, All Failed*)
+
+## Primary Source Material & Archival Photographs
+- **NTSB Marine Investigation Report MIR-26-32** (case no. `DCA24PM057`, adopted October 7, 2026): *Collision Between National Oceanic and Atmospheric Administration Uncrewed Surface Vessel and Prestige 450 Flybridge Recreational Vessel, Lake Erie, 6 miles east-southeast of Monroe, Michigan, August 10, 2024* — U.S. Federal Government work (public domain).
+  - `assets/fig07_pod_damage.png`: MIR-26-32, Figure 7 (p. 11), *Recreational vessel propeller pod damage*.
+  - `assets/fig06_usv_damage.png`: MIR-26-32, Figure 6 (p. 10), *GLERL USV after the collision*.
+
+## Narration Audio
+- `voice/user_vo.mp3`: User-provided narration recording (`70.191 s`), sliced cleanly at silence points with unaltered voice and speed.
+
+## Fonts (SIL Open Font License 1.1, self-hosted in `fonts/`)
+- **IBM Plex Sans** (`IBMPlexSans-VF.ttf`, `OFL-IBMPlexSans.txt`) — IBM Corp., via Google Fonts.
+- **IBM Plex Mono** (`IBMPlexMono-Regular.ttf`, `IBMPlexMono-Medium.ttf`, `OFL-IBMPlexMono.txt`) — IBM Corp., via Google Fonts.
+
+## Audio Sample Libraries (CC0 1.0 Universal)
+- **Versilian Community Sample Library (VCSL)** (Versilian Studios): `glockenspiel`, `hihat`, `marimba`, `vibraphone`, `vibraphone_bowed`.
+- **VS Chamber Orchestra: Community Edition (VSCO 2 CE)** (Versilian Studios): `claves`.
+- **FreePats** (`freepats.zenvoid.org`): `electric_bass`, `glass`.

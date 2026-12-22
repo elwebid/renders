@@ -1,0 +1,83 @@
+1
+00:00:00,200 --> 00:00:03,950
+Maritime collision rules rely on three layers of perception:
+
+2
+00:00:04,240 --> 00:00:06,550
+sight, electronics, and sound.
+
+3
+00:00:06,700 --> 00:00:10,100
+On August 10, all three failed at once.
+
+4
+00:00:11,720 --> 00:00:12,880
+First, electronics.
+
+5
+00:00:12,920 --> 00:00:18,000
+The robot boat carried a Class B AIS transmitter broadcasting its GPS position.
+
+6
+00:00:18,080 --> 00:00:21,850
+That works great for commercial freighters, which carry Class A receivers.
+
+7
+00:00:21,960 --> 00:00:25,050
+Recreational motorboats do not have to carry AIS,
+
+8
+00:00:25,140 --> 00:00:27,950
+and the Prestige 450 did not have it.
+
+9
+00:00:28,040 --> 00:00:29,360
+The yacht did have radar,
+
+10
+00:00:29,360 --> 00:00:34,450
+though the owner kept his radar dome hinged down so he could fit into his covered marina slip.
+
+11
+00:00:35,600 --> 00:00:39,120
+Yet the NTSB found that even if his radar had been spinning,
+
+12
+00:00:39,200 --> 00:00:42,700
+the small fiberglass robot boat carried no radar reflector,
+
+13
+00:00:42,780 --> 00:00:46,750
+and NOAA staff did not even know if it showed up on radar at all.
+
+14
+00:00:49,040 --> 00:00:50,000
+Next, sound.
+
+15
+00:00:50,080 --> 00:00:52,880
+Powered by a silent 1,000-watt electric motor,
+
+16
+00:00:52,960 --> 00:00:56,900
+the USV carried no horn or whistle to warn an approaching boat.
+
+17
+00:00:58,620 --> 00:01:02,900
+At 7:12 PM, the yacht's forward-facing Volvo Penta propeller pods
+
+18
+00:01:02,900 --> 00:01:06,860
+caught the robot boat dead on, splitting the fiberglass hull in two
+
+19
+00:01:06,860 --> 00:01:11,250
+and causing $286,000 in combined damage.
+
+20
+00:01:13,780 --> 00:01:16,020
+So if the yacht captain could not see it,
+
+21
+00:01:16,100 --> 00:01:19,350
+why did the robot boat not simply steer out of the way?
