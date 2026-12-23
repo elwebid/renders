@@ -1,0 +1,70 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "VHS won by being worse for longer.",
+  "say": "VHS won by being worse for longer.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "VHS 1 by being worse for longer."
+ },
+ {
+  "id": "v2",
+  "t": 2.1,
+  "text": "Sony's Betamax arrived in 1975 with the sharper picture, but its tape stopped after one hour.",
+  "say": "Sony's Betamax arrived in 1975 with the sharper picture but its tape stopped after one hour.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Sony's Betamax arrived in 1975 with a sharper picture, but its tape stopped after one hour."
+ },
+ {
+  "id": "v3",
+  "t": 6.62,
+  "text": "That was fine for a TV show. A whole film did not fit.",
+  "say": "That was fine for a TV show. A whole film did not fit.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "t": 9.38,
+  "text": "JVC's VHS arrived a year later holding two hours. RCA then stretched it to four.",
+  "say": "JVC's VHS arrived a year later holding two hours. RCA then stretched it to four.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.88,
+  "text": "JVC also let rival companies build VHS players, so the machines got cheaper.",
+  "say": "JVC also let rival companies build VHS players so the machines got cheaper.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "JBC also let rival companies build VHS players, so the machines got cheaper."
+ },
+ {
+  "id": "v6",
+  "t": 17.71,
+  "text": "Rental shops stocked more VHS films, and shoppers followed the shelves.",
+  "say": "Rental shops stocked more VHS films and shoppers followed the shelves.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Rental shops stocked more VHS films, and shoppers follow the shelves."
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Team VHS or team Betamax?",
+  "say": "Team VHS or team Betamax?",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.05,
+  "text": "In 1988, even Sony started selling VHS. The sharper tape lost to the longer one.",
+  "say": "In 1988 even Sony started selling VHS. The sharper tape lost to the longer one.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
