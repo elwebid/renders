@@ -1,0 +1,65 @@
+[
+ {
+  "id": "v1",
+  "text": "The iPod promised a thousand songs in your pocket.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.28,
+  "t": 0.2
+ },
+ {
+  "id": "v2",
+  "text": "It cost three hundred ninety-nine dollars, and it only worked with a Mac.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.28,
+  "t": 3.15,
+  "say": "It cost three hundred ninety-nine dollars and it only worked with a Mac.",
+  "asr": "It cost $399 and it only worked with a Mac."
+ },
+ {
+  "id": "v3",
+  "text": "Inside sat a tiny five-gigabyte hard drive, and a wheel your thumb could spin.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.28,
+  "t": 6.65,
+  "say": "Inside sat a tiny five-gigabyte hard drive and a wheel your thumb could spin.",
+  "asr": "Inside sat a tiny 5GB hard drive and a wheel your thumb could spin."
+ },
+ {
+  "id": "v4",
+  "text": "Two years later, iTunes sold single songs for ninety-nine cents each.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.28,
+  "t": 10.7,
+  "say": "Two years later iTunes sold single songs for ninety-nine cents each."
+ },
+ {
+  "id": "v5",
+  "text": "No more buying a whole album just to own one good track.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.28,
+  "t": 14.45
+ },
+ {
+  "id": "v6",
+  "text": "The white earbuds became a badge you could spot across a train.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.28,
+  "t": 17.45
+ },
+ {
+  "id": "v7",
+  "text": "Click wheel or shuffle?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.28,
+  "t": 21.15
+ },
+ {
+  "id": "v8",
+  "text": "Apple sold more than four hundred million iPods, then retired the last one in twenty twenty-two. Your phone finished the job.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "speed": 1.28,
+  "t": 22.4,
+  "say": "Apple sold more than four hundred million iPods, then retired the last one in twenty twenty-two your phone finished the job.",
+  "asr": "Apple sold more than 400 million iPods, then retired the last one in 2022 your phone finished the job."
+ }
+]

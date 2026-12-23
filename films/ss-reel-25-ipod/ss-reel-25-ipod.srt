@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:03,150
+The iPod promised a thousand songs in your pocket.
+
+2
+00:00:03,150 --> 00:00:06,650
+It cost three hundred ninety-nine dollars, and it only worked with a Mac.
+
+3
+00:00:06,650 --> 00:00:10,700
+Inside sat a tiny five-gigabyte hard drive, and a wheel your thumb could spin.
+
+4
+00:00:10,700 --> 00:00:14,450
+Two years later, iTunes sold single songs for ninety-nine cents each.
+
+5
+00:00:14,450 --> 00:00:17,450
+No more buying a whole album just to own one good track.
+
+6
+00:00:17,450 --> 00:00:21,150
+The white earbuds became a badge you could spot across a train.
+
+7
+00:00:21,150 --> 00:00:22,400
+Click wheel or shuffle?
+
+8
+00:00:22,400 --> 00:00:27,900
+Apple sold more than four hundred million iPods, then retired the last one in twenty twenty-two. Your phone finished the job.
+
