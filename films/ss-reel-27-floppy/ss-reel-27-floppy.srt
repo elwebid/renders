@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:02,910
+The save button is a floppy disk many people have never held.
+
+2
+00:00:02,910 --> 00:00:06,730
+IBM's first, in 1971, was eight inches wide and held eighty kilobytes.
+
+3
+00:00:06,730 --> 00:00:10,520
+The 1976 five-and-a-quarter-inch disk brought software home, and really could bend.
+
+4
+00:00:10,520 --> 00:00:13,950
+Sony's 1981 version hid the flexible disk inside a hard shell.
+
+5
+00:00:13,950 --> 00:00:17,920
+By 1987 it held 1.44 megabytes, too little for many phone photos.
+
+6
+00:00:17,920 --> 00:00:21,150
+For years, homework, games and whole programs travelled on that little square.
+
+7
+00:00:21,150 --> 00:00:23,600
+Thin disk or hard shell?
+
+8
+00:00:23,600 --> 00:00:27,900
+Sony stopped making floppies in 2011. The save icon never left.
+

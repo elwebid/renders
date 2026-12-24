@@ -1,0 +1,68 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "The save button is a floppy disk many people have never held.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 2.91,
+  "text": "IBM's first, in 1971, was eight inches wide and held eighty kilobytes.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "IBM's first in nineteen seventy-one was eight inches wide and held eighty kilobytes."
+ },
+ {
+  "id": "v3",
+  "t": 6.73,
+  "text": "The 1976 five-and-a-quarter-inch disk brought software home, and really could bend.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "The nineteen seventy-six five-and-a-quarter-inch disk brought software home and really could bend.",
+  "asr": "The 1976 five-and-a-quarter-inch disc brought software home and really could bend."
+ },
+ {
+  "id": "v4",
+  "t": 10.52,
+  "text": "Sony's 1981 version hid the flexible disk inside a hard shell.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Sony's nineteen eighty-one version hid the flexible disk inside a hard shell.",
+  "asr": "Sony's 1981 version hid the flexible disc inside a hard shell."
+ },
+ {
+  "id": "v5",
+  "t": 13.95,
+  "text": "By 1987 it held 1.44 megabytes, too little for many phone photos.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "By nineteen eighty-seven it held one point four four megabytes too little for many phone photos."
+ },
+ {
+  "id": "v6",
+  "t": 17.92,
+  "text": "For years, homework, games and whole programs travelled on that little square.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "For years homework games and whole programs travelled on that little square.",
+  "asr": "Four years homework games and whole programs traveled on that little square."
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Thin disk or hard shell?",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "In disc or hard shell."
+ },
+ {
+  "id": "v8",
+  "t": 23.6,
+  "text": "Sony stopped making floppies in 2011. The save icon never left.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Sony stopped making floppies in two thousand eleven. The save icon never left."
+ }
+]
