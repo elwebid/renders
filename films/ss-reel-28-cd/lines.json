@@ -1,0 +1,64 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "The shiny side of a CD is not where the music lives.",
+  "speed": 1.2,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 3.35,
+  "text": "Philips and Sony launched the CD in Japan in 1982.",
+  "speed": 1.2,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Philips and Sony launched the CD in Japan in nineteen eighty-two.",
+  "asr": "Phillips and Sony launched the CD in Japan in 1982."
+ },
+ {
+  "id": "v3",
+  "t": 6.9,
+  "text": "One small disc held seventy-four minutes of music, no flipping, no rewinding.",
+  "speed": 1.2,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "One small disc held seventy-four minutes of music no flipping no rewinding."
+ },
+ {
+  "id": "v4",
+  "t": 11.0,
+  "text": "A laser reads tiny pits along one spiral track.",
+  "speed": 1.2,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 14.15,
+  "text": "Unwound, that spiral would stretch more than five kilometres.",
+  "speed": 1.2,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Unwound that spiral would stretch more than five kilometers.",
+  "asr": "Unwound that spiral would stretch more than 5 km."
+ },
+ {
+  "id": "v6",
+  "t": 17.35,
+  "text": "But the music sits just under the printed label, above thick clear plastic.",
+  "speed": 1.2,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "But the music sits just under the printed label above thick clear plastic."
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "CD or cassette?",
+  "speed": 1.2,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 24.29,
+  "text": "A scratch there could erase the song. You guarded the wrong side.",
+  "speed": 1.2,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]

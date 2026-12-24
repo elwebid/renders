@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:03,350
+The shiny side of a CD is not where the music lives.
+
+2
+00:00:03,350 --> 00:00:06,900
+Philips and Sony launched the CD in Japan in 1982.
+
+3
+00:00:06,900 --> 00:00:11,000
+One small disc held seventy-four minutes of music, no flipping, no rewinding.
+
+4
+00:00:11,000 --> 00:00:14,150
+A laser reads tiny pits along one spiral track.
+
+5
+00:00:14,150 --> 00:00:17,350
+Unwound, that spiral would stretch more than five kilometres.
+
+6
+00:00:17,350 --> 00:00:21,150
+But the music sits just under the printed label, above thick clear plastic.
+
+7
+00:00:21,150 --> 00:00:24,290
+CD or cassette?
+
+8
+00:00:24,290 --> 00:00:27,900
+A scratch there could erase the song. You guarded the wrong side.
+
