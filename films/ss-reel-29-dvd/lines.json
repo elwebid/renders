@@ -1,0 +1,68 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "The DVD was built to stop a war.",
+  "say": "The DVD was built to stop a war.",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 2.2,
+  "text": "Two rival discs wanted your living room in 1995, and neither side would back down.",
+  "say": "Two rival discs wanted your living room in 1995 and neither side would back down.",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "t": 6.35,
+  "text": "Computer makers demanded one format, so the rivals built a single compromise disc.",
+  "say": "Computer makers demanded one format so the rivals built a single compromise disc.",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Computer makers demanded one format, so the rivals built a single compromise disk."
+ },
+ {
+  "id": "v4",
+  "t": 10.5,
+  "text": "It held a whole film, with room for menus, extras and commentaries.",
+  "say": "It held a whole film with room for menus extras and commentaries.",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.75,
+  "text": "Watching now started with arrows, chapters and deleted scenes before the opening shot.",
+  "say": "Watching now started with arrows chapters and deleted scenes before the opening shot.",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.65,
+  "text": "Shops sold the same film wide or cropped to fit square televisions.",
+  "say": "Shops sold the same film wide or cropped to fit square televisions.",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Widescreen or full screen?",
+  "say": "Widescreen or full screen?",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "White screen or full screen."
+ },
+ {
+  "id": "v8",
+  "t": 24.65,
+  "text": "The war never reached your shelf. The menu made you wait.",
+  "say": "The war never reached your shelf. The menu made you wait.",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
