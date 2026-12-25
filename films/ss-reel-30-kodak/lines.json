@@ -1,0 +1,67 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "Kodak invented the digital camera, then feared it.",
+  "say": "Kodak invented the digital camera then feared it.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 2.5,
+  "text": "In 1975, engineer Steven Sasson built one from a movie lens and a sensor.",
+  "say": "In nineteen seventy-five engineer Steven Sasson built one from a movie lens and a sensor.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "In 1975 engineer Steven Sassen built one from a movie lens and a sensor."
+ },
+ {
+  "id": "v3",
+  "t": 6.53,
+  "text": "It weighed eight pounds, held a tiny black-and-white image, and needed twenty-three seconds.",
+  "say": "It weighed eight pounds held a tiny black-and-white image and needed twenty-three seconds.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "t": 10.13,
+  "text": "Kodak made its money selling film, so a filmless camera threatened the business.",
+  "say": "Kodak made its money selling film so a filmless camera threatened the business.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.46,
+  "text": "Kodak patented the idea and later held over a thousand digital imaging patents.",
+  "say": "Kodak patented the idea and later held over a thousand digital imaging patents.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.3,
+  "text": "But phones took the photos, film sales collapsed, and bankruptcy followed in 2012.",
+  "say": "But phones took the photos film sales collapsed and bankruptcy followed in two thousand twelve.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Film roll or phone camera?",
+  "say": "Film roll or phone camera?",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 24.2,
+  "text": "Kodak still makes film today. The thing it feared never quite killed it.",
+  "say": "Kodak still makes film today. The thing it feared never quite killed it.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]

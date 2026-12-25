@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:02,500
+Kodak invented the digital camera, then feared it.
+
+2
+00:00:02,500 --> 00:00:06,530
+In 1975, engineer Steven Sasson built one from a movie lens and a sensor.
+
+3
+00:00:06,530 --> 00:00:10,130
+It weighed eight pounds, held a tiny black-and-white image, and needed twenty-three seconds.
+
+4
+00:00:10,130 --> 00:00:13,460
+Kodak made its money selling film, so a filmless camera threatened the business.
+
+5
+00:00:13,460 --> 00:00:17,300
+Kodak patented the idea and later held over a thousand digital imaging patents.
+
+6
+00:00:17,300 --> 00:00:21,150
+But phones took the photos, film sales collapsed, and bankruptcy followed in 2012.
+
+7
+00:00:21,150 --> 00:00:24,200
+Film roll or phone camera?
+
+8
+00:00:24,200 --> 00:00:27,900
+Kodak still makes film today. The thing it feared never quite killed it.
+
