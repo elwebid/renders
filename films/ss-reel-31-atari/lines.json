@@ -1,0 +1,67 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "Atari buried its own games under concrete.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 2.45,
+  "text": "By 1982, American home video games were a 3.2 billion dollar business.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "By nineteen eighty-two American home video games were a three point two billion dollar business.",
+  "asr": "By 1982 American home video games were a $3.2 billion business."
+ },
+ {
+  "id": "v3",
+  "t": 6.37,
+  "text": "Then shelves filled with rushed, weak games nobody wanted.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Then shelves filled with rushed weak games nobody wanted."
+ },
+ {
+  "id": "v4",
+  "t": 9.02,
+  "text": "Atari gave one programmer about five weeks to make the E.T. game.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Atari gave one programmer about five weeks to make the E T game."
+ },
+ {
+  "id": "v5",
+  "t": 12.1,
+  "text": "Millions of cartridges went unsold, and returns piled up.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Millions of cartridges went unsold and returns piled up."
+ },
+ {
+  "id": "v6",
+  "t": 15.16,
+  "text": "In September 1983, trucks dumped unsold games in a New Mexico landfill, under concrete.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "In September nineteen eighty-three trucks dumped unsold games in a New Mexico landfill under concrete."
+ },
+ {
+  "id": "v7",
+  "t": 19.77,
+  "text": "Atari or Nintendo?",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Atari, or Nintendo?"
+ },
+ {
+  "id": "v8",
+  "t": 21.2,
+  "text": "The market fell about ninety-seven percent, until Nintendo revived it in 1985. In 2014, diggers found the buried cartridges.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "The market fell about ninety-seven percent until Nintendo revived it in nineteen eighty-five. In twenty fourteen diggers found the buried cartridges.",
+  "asr": "The market fell about 97% until Nintendo revived it in 1985, in 2014 diggers found the buried cartridges."
+ }
+]
