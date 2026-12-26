@@ -1,0 +1,69 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "Computers thought the year 2000 was 1900.",
+  "say": "Computers thought the year two thousand was nineteen hundred.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 3.1,
+  "text": "To save expensive memory, programmers stored only the last two digits of a year.",
+  "say": "To save expensive memory programmers stored only the last two digits of a year.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "t": 7.15,
+  "text": "So ninety-nine rolled over to double zero, and the machine jumped back a century.",
+  "say": "So ninety-nine rolled over to double zero and the machine jumped back a century.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "So 99 rolled over to 00 and the machine jumped back a century."
+ },
+ {
+  "id": "v4",
+  "t": 10.9,
+  "text": "Banks, power grids and airlines all ran on that shortcut.",
+  "say": "Banks power grids and airlines all ran on that shortcut.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 14.05,
+  "text": "Fixing it meant hunting dates through millions of lines of old code.",
+  "say": "Fixing it meant hunting dates through millions of lines of old code.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.65,
+  "text": "The United States alone spent about one hundred billion dollars.",
+  "say": "The United States alone spent about one hundred billion dollars.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "The United States alone spent about $100 billion."
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Hoax, or near miss?",
+  "say": "A hoax, or a near miss?",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "A hoax, or a near miss."
+ },
+ {
+  "id": "v8",
+  "t": 24.55,
+  "text": "Then midnight came, almost nothing broke, and that was the proof the fix had worked.",
+  "say": "Then midnight came almost nothing broke and that was the proof the fix had worked.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]

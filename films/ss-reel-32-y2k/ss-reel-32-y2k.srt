@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:03,100
+Computers thought the year 2000 was 1900.
+
+2
+00:00:03,100 --> 00:00:07,150
+To save expensive memory, programmers stored only the last two digits of a year.
+
+3
+00:00:07,150 --> 00:00:10,900
+So ninety-nine rolled over to double zero, and the machine jumped back a century.
+
+4
+00:00:10,900 --> 00:00:14,050
+Banks, power grids and airlines all ran on that shortcut.
+
+5
+00:00:14,050 --> 00:00:17,650
+Fixing it meant hunting dates through millions of lines of old code.
+
+6
+00:00:17,650 --> 00:00:21,150
+The United States alone spent about one hundred billion dollars.
+
+7
+00:00:21,150 --> 00:00:24,550
+Hoax, or near miss?
+
+8
+00:00:24,550 --> 00:00:27,900
+Then midnight came, almost nothing broke, and that was the proof the fix had worked.
+
