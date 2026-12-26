@@ -196,10 +196,10 @@ function cardBoom(t, lt) {
   headline('$' + val + ' BILLION', 540, 458, 138, T.yellow, T.red, seg(lt, .05, .45));
   slip('AMERICAN HOME VIDEO GAMES', 540, 592, 40, seg(lt, .5, .95), -.03, T.red);
   pop.save(); pop.translate(540, 905 + bob(t) * 4); pop.rotate(-.012);
-  pop.line([[-120, -215], [-200, -285]], 10);
-  pop.line([[120, -215], [200, -285]], 10);
-  pop.fill(disc(-200, -285, 15), T.yellow); pop.outline(disc(-200, -285, 15), 6, { closed: true });
-  pop.fill(disc(200, -285, 15), T.yellow); pop.outline(disc(200, -285, 15), 6, { closed: true });
+  pop.line([[-120, -215], [-195, -258]], 10);
+  pop.line([[120, -215], [195, -258]], 10);
+  pop.fill(disc(-195, -258, 15), T.yellow); pop.outline(disc(-195, -258, 15), 6, { closed: true });
+  pop.fill(disc(195, -258, 15), T.yellow); pop.outline(disc(195, -258, 15), 6, { closed: true });
   pop.shape(rrect(-330, -215, 660, 430, 34), T.paper, 11, { closed: true });
   pop.fill(rrect(-288, -172, 470, 344, 22), { b: .55 });
   pop.outline(rrect(-288, -172, 470, 344, 22), 7, { closed: true });
@@ -234,7 +234,7 @@ function cardShelves(t, lt) {
     for (let i = 0; i < 5; i++) {
       const p = E(seg(lt, .55 + row * .35 + i * .13, 1.0 + row * .35 + i * .13));
       if (p <= 0) continue;
-      const x = 168 + i * 186, drop = (1 - p) * -130;
+      const x = 168 + i * 186, drop = (1 - p) * -45;
       const tilt = ((i * 29 + row * 17) % 5 - 2) * .045;
       cartridge(x, sy - 112 + drop + bob(t + i * .4 + row) * 2, 172, t,
         { tilt, body: inks[(i + row) % 5], label: labels[(i + row) % 5], title: 'GAME', titleSize: .16 });
@@ -432,9 +432,10 @@ function drawCue(t) {
   let size = 43, lines = wrap(size);
   if (lines.length > 2) { size = 37; lines = wrap(size); }
   if (lines.length > 2) { size = 32; lines = wrap(size); }
+  if (lines.length > 2) { size = 28; lines = wrap(size); }
   let idx = 0;
   lines.forEach((lineWords, li) => {
-    let x = 78; const y = lines.length === 1 ? 1346 : 1322 + li * 52;
+    let x = 78; const y = lines.length === 1 ? 1346 : lines.length === 2 ? 1322 + li * 52 : 1306 + li * 42;
     for (const w of lineWords) {
       if (t >= cue.t + (times[idx] ?? idx * .3)) pop.text(w, x, y, { size, font: 'Archivo', weight: '700', align: 'left' });
       x += pop.measure(w + ' ', { size, font: 'Archivo', weight: '700' }); idx++;
