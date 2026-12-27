@@ -1,0 +1,68 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "Google Glass was banned from bars before most people could buy it.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 3.15,
+  "text": "In 2013, early buyers paid 1,500 dollars for a tiny screen above one eye.",
+  "say": "In twenty thirteen early buyers paid fifteen hundred dollars for a tiny screen above one eye.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "In 2013 early buyers paid $1,500 for a tiny screen above one eye."
+ },
+ {
+  "id": "v3",
+  "t": 7.32,
+  "text": "Say OK Glass, and it could take photos, record video, or show directions.",
+  "say": "Say okay Glass and it could take photos record video or show directions.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "t": 10.54,
+  "text": "That camera pointed wherever you looked, with no clear sign it was recording.",
+  "say": "That camera pointed wherever you looked with no clear sign it was recording.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.75,
+  "text": "Bars and restaurants started turning wearers away, worried about secret filming.",
+  "say": "Bars and restaurants started turning wearers away worried about secret filming.",
+  "speed": 1.28,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.35,
+  "text": "Google ended public sales in 2015, less than two years after launch.",
+  "say": "Google ended public sales in twenty fifteen less than two years after launch.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Google ended public sales in 2015 less than two years after launch."
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Camera glasses or phone camera?",
+  "say": "Camera glasses, or phone camera?",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.35,
+  "text": "Glass survived at work in factories and hospitals, until Google ended sales in 2023.",
+  "say": "Glass survived at work in factories and hospitals until Google ended sales in twenty twenty-three.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Glass survived at work in factories and hospitals until Google ended sales in 2023."
+ }
+]
