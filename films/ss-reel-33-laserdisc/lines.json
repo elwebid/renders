@@ -1,0 +1,69 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "The LaserDisc was as big as a record, and you flipped it halfway through the film.",
+  "say": "The LaserDisc was as big as a record and you flipped it halfway through the film.",
+  "speed": 1.4,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "The laser disc was as big as a record and you flipped it halfway through the film."
+ },
+ {
+  "id": "v2",
+  "t": 3.45,
+  "text": "It arrived in 1978, four years before the CD, with Jaws as the first title in North America.",
+  "say": "It arrived in nineteen seventy-eight four years before the CD with Jaws as the first title in North America.",
+  "speed": 1.4,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "It arrived in 1978, four years before the CD, with Jaws as the first title in North America."
+ },
+ {
+  "id": "v3",
+  "t": 7.85,
+  "text": "A laser read the shiny disc without touching it, so the picture was far sharper than VHS.",
+  "say": "A laser read the shiny disc without touching it so the picture was far sharper than VHS.",
+  "speed": 1.4,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "t": 11.75,
+  "text": "You could jump straight to a scene. No rewinding. No fast-forwarding.",
+  "say": "You could jump straight to a scene, no rewinding, no fast-forwarding.",
+  "speed": 1.4,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 14.5,
+  "text": "But it could not record television, and the players cost hundreds of dollars.",
+  "say": "But it could not record television and the players cost hundreds of dollars.",
+  "speed": 1.4,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.45,
+  "text": "Most sides held about an hour, so longer films meant getting up to flip the disc.",
+  "say": "Most sides held about an hour. So longer films meant getting up to flip the disc.",
+  "speed": 1.48,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "LaserDisc or VHS?",
+  "say": "LaserDisc or VHS?",
+  "speed": 1.4,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.35,
+  "text": "DVD took its tricks smaller. Pioneer still made LaserDisc players until 2009.",
+  "say": "DVD took its tricks, smaller! Pioneer still made LaserDisc players until two thousand nine.",
+  "speed": 1.4,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "DVD took its tricks smaller, Pioneer still made laser disc players until 2009."
+ }
+]
