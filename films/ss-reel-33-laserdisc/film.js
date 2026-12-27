@@ -385,12 +385,12 @@ function hookFrame(t, mode, p) {
   hookVinyl.g.position.set(40, -30 + bob(t + .5) * 1.0, -16);
   hookVinyl.g.rotation.y = -.16 + bob(t) * .02;
   hookVinyl.g.scale.setScalar(.98);
-  hookVinyl.spin.rotation.z = -t * Math.PI * 2 / 6;
+  hookVinyl.spin.rotation.z = -t * Math.PI * 2 / 7.5;
   hookDisc.g.position.set(-36, -26 + bob(t) * 1.1, 8);
-  hookDisc.g.rotation.y = Math.sin(Math.PI * t) * .55;
+  hookDisc.g.rotation.y = Math.sin(Math.PI * t) * .38;
   hookDisc.g.rotation.x = .04;
   hookDisc.g.scale.setScalar(1.02);
-  hookDisc.spin.rotation.z = t * Math.PI * 2 / 5;
+  hookDisc.spin.rotation.z = t * Math.PI * 2 / 6;
   cam(-.05, .10, 620, -20);
   const hookText = hp => {
     headline('YOU FLIPPED', 438, 128, hp);
