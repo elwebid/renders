@@ -1,0 +1,67 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "Dial-up internet was a phone call your computer made out loud.",
+  "say": "Dial up internet was a phone call your computer made out loud.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Dial up internet was a phone call your computer made out loud."
+ },
+ {
+  "id": "v2",
+  "t": 3.5,
+  "text": "Your modem dialled another modem, then both screamed their introductions.",
+  "say": "Your modem dialed another modem, then both screamed their introductions.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Your modem dialed another modem, then both screamed their introductions."
+ },
+ {
+  "id": "v3",
+  "t": 7.4,
+  "text": "That noise was negotiation: testing the line and agreeing a speed.",
+  "say": "That noise was negotiation, testing the line and agreeing a speed.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "t": 11.3,
+  "text": "Phone lines were built for voices, so data had to travel as sound.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Phone lines were built for voices, so data had to travel AS sound."
+ },
+ {
+  "id": "v5",
+  "t": 14.9,
+  "text": "While you were online, nobody else could use the phone.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 18.3,
+  "text": "Pick up another handset, and the connection could drop.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "The screech or the silence?",
+  "say": "The screech, or the silence?",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.2,
+  "text": "A 56k modem rarely reached 56k, but that scream still brought the web home.",
+  "say": "A fifty six K modem rarely reached fifty six K, but that scream, still brought the web home.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "A 56K modem rarely reached 56K, but that scream still brought the web home."
+ }
+]
