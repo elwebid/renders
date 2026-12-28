@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:03,200
+The Game Boy beat colour screens by having no colour at all.
+
+2
+00:00:03,200 --> 00:00:07,050
+In 1989, Nintendo sold a grey brick with four shades and no backlight.
+
+3
+00:00:07,050 --> 00:00:10,400
+Rivals from Atari and Sega soon offered bright colour screens.
+
+4
+00:00:10,400 --> 00:00:14,350
+But colour drank power: six AA batteries lasted only a few hours.
+
+5
+00:00:14,350 --> 00:00:18,050
+The Game Boy used four AA batteries and could run for up to thirty hours.
+
+6
+00:00:18,050 --> 00:00:21,150
+It cost about ninety dollars, and Tetris came in the box.
+
+7
+00:00:21,150 --> 00:00:23,200
+Tetris or Super Mario Land?
+
+8
+00:00:23,200 --> 00:00:27,900
+Cheap, tough and long-lasting, the Game Boy family sold over one hundred eighteen million. The plain screen was the point.
+

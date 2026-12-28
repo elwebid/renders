@@ -1,0 +1,71 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "The Game Boy beat colour screens by having no colour at all.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "The Game Boy beat color screens by having no color at all."
+ },
+ {
+  "id": "v2",
+  "t": 3.2,
+  "text": "In 1989, Nintendo sold a grey brick with four shades and no backlight.",
+  "say": "In nineteen eighty-nine Nintendo sold a grey brick with four shades and no backlight.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "In 1989 Nintendo sold a grey brick with four shades and no backlight."
+ },
+ {
+  "id": "v3",
+  "t": 7.05,
+  "text": "Rivals from Atari and Sega soon offered bright colour screens.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Rivals from Atari and Sega soon offered bright color screens."
+ },
+ {
+  "id": "v4",
+  "t": 10.4,
+  "text": "But colour drank power: six AA batteries lasted only a few hours.",
+  "say": "But colour drank power, six A A batteries lasted only a few hours.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "But color-drank power, 6AA batteries lasted only a few hours."
+ },
+ {
+  "id": "v5",
+  "t": 14.35,
+  "text": "The Game Boy used four AA batteries and could run for up to thirty hours.",
+  "say": "The Game Boy used four double A batteries and could run for up to thirty hours.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "The Game Boy used four AA batteries and could run for up to 30 hours."
+ },
+ {
+  "id": "v6",
+  "t": 18.05,
+  "text": "It cost about ninety dollars, and Tetris came in the box.",
+  "say": "It, cost about ninety dollars and Tetris came in the box.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "It cost about $90 and Tetris came in the box."
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Tetris or Super Mario Land?",
+  "say": "Tetris, or Super Mario Land?",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.2,
+  "text": "Cheap, tough and long-lasting, the Game Boy family sold over one hundred eighteen million. The plain screen was the point.",
+  "say": "Cheap tough and long lasting the Game Boy family sold over one hundred eighteen million, the plain screen, was the point.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Cheap tough and long-lasting the Game Boy family sold over 118 million, the plain screen was the point."
+ }
+]
