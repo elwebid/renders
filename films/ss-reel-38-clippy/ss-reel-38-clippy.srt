@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:03,800
+Clippy was an AI assistant, years before AI assistants were normal.
+
+2
+00:00:03,800 --> 00:00:07,720
+In Office 97, the paperclip named Clippit watched what you typed.
+
+3
+00:00:07,720 --> 00:00:11,330
+Behind it, Microsoft Research used probability maths to guess your goal.
+
+4
+00:00:11,330 --> 00:00:14,350
+But the shipped version guessed from simple triggers instead.
+
+5
+00:00:14,350 --> 00:00:17,780
+Type Dear, and up it popped, offering help with your letter.
+
+6
+00:00:17,780 --> 00:00:21,150
+It interrupted often, learned little, and was hard to switch off.
+
+7
+00:00:21,150 --> 00:00:23,050
+Helpful or annoying?
+
+8
+00:00:23,050 --> 00:00:27,900
+Microsoft switched it off by default in 2001, removed it in 2007, then brought Clippy back as an emoji.
+
