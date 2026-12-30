@@ -1,0 +1,67 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "Half the CDs made on Earth were AOL junk mail.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 2.75,
+  "text": "In 1993, Jan Brandt mailed free trial disks. About one in ten people responded.",
+  "say": "In nineteen ninety-three, Jan Brandt mailed free trial disks, about one in ten people responded.",
+  "asr": "In 1993, Jan Brant mailed free trial discs, about 1 in 10 people responded.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "t": 6.9,
+  "text": "Soon the discs were in mailboxes, magazines, cereal boxes, even airline seat pockets.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Soon the discs were in mailboxes, magazines, cereal boxes, even airline seat pockets."
+ },
+ {
+  "id": "v4",
+  "t": 10.8,
+  "text": "Each promised free hours online, climbing past a thousand.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.65,
+  "text": "AOL spent over $300 million and, at its peak, added a member every six seconds.",
+  "say": "AOL spent over three hundred million dollars and at its peak added a member every six seconds.",
+  "asr": "AOL spent over $300 million and at its peak added a member every six seconds.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.55,
+  "text": "The rest became coasters. Protesters collected eighty thousand to send back.",
+  "asr": "The rest became coasters. Protesters collected 80,000 to send back.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "The rest became coasters, protesters collected eighty thousand to send back."
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Coaster or frisbee?",
+  "say": "Coaster, or frisbee?",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.2,
+  "text": "It worked: over twenty-five million members, and the junk mail is collectible now.",
+  "asr": "It worked: over 25 million members, and the junk mail is collectible now.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
