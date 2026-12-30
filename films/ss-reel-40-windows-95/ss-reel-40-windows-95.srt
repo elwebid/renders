@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:02,850
+In Windows 95, you clicked Start to shut down.
+
+2
+00:00:02,850 --> 00:00:07,000
+Before it, open programs hid behind other windows, and filenames stopped at eight letters.
+
+3
+00:00:07,000 --> 00:00:09,300
+One bar along the bottom showed everything running.
+
+4
+00:00:09,300 --> 00:00:13,800
+The Start menu, taskbar and Recycle Bin arrived together, with a clock in the corner.
+
+5
+00:00:13,800 --> 00:00:16,650
+Files could have real names, up to 255 characters.
+
+6
+00:00:16,650 --> 00:00:21,150
+On 24 August 1995, shops opened at midnight, and people queued to buy software.
+
+7
+00:00:21,150 --> 00:00:23,200
+Start menu or desktop icons?
+
+8
+00:00:23,200 --> 00:00:27,900
+Seven million copies sold in five weeks. That bottom bar still anchors Windows today.
+
