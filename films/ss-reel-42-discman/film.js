@@ -297,7 +297,7 @@ function hookFrame(t, mode, p) {
     g.beginPath(); g.moveTo(865 - off * .35, 900 + i * 120); g.lineTo(960 - off * .35, 900 + i * 120); g.stroke();
   }
   g.restore();
-  player(540 + wob, 1025 + bob(tt * 2) * 5, 540, tt, 1, Math.sin(tt * 7) * .018, 'CD PLAYER', 'TRACK 3', BLUE);
+  player(540 + wob, 1025 + bob(tt * 2) * 2, 540, tt, 1, Math.sin(tt * 7) * .008, 'CD PLAYER', 'TRACK 3', BLUE);
   note(215, 820 + bob(tt * 2) * 4, 52, .9, MAG);
   note(865, 820 + bob(tt * 2 + 1) * 4, 52, .9, TEAL);
   const hookText = hp => {
