@@ -190,7 +190,7 @@ function player(cx, cy, w, t, alpha = 1, tilt = 0, name = 'CD PLAYER', track = '
   const r = w * .335, wy = h * .02;
   g.fillStyle = '#FFFFFF'; g.lineWidth = Math.max(4, w * .009);
   g.beginPath(); g.arc(0, wy, r, 0, 7); g.fill(); g.stroke();
-  const rot = t * 2.4;
+  const rot = t * 1.1;
   const cols = [SKY, PINK, YEL, TEAL];
   g.globalAlpha = alpha * .85;
   cols.forEach((c, i) => {
@@ -285,21 +285,21 @@ function battery(x, y, w, frac, alpha, col = GRASS) {
 }
 function hookFrame(t, mode, p) {
   const tt = t > 15 ? t - 30 : t; // loop phase: frame 899 sits next to frame 0
-  const wob = Math.sin(tt * 7) * 4;
+  const wob = Math.sin(tt * 7) * 2;
   g.save(); g.strokeStyle = '#CFCBC2'; g.lineWidth = 3; g.setLineDash([3, 14]); g.lineCap = 'round';
   g.beginPath(); g.arc(540, 1025, 345, 0, 7); g.stroke(); g.restore();
   // walking motion lines either side, centre third
   g.save(); g.strokeStyle = GREY; g.lineWidth = 8; g.lineCap = 'round';
   for (let i = 0; i < 3; i++) {
-    const off = ((tt * 120 + i * 90) % 270 + 270) % 270;
+    const off = ((tt * 60 + i * 90) % 270 + 270) % 270;
     g.globalAlpha = .65 - off / 500;
     g.beginPath(); g.moveTo(120 + off * .35, 900 + i * 120); g.lineTo(215 + off * .35, 900 + i * 120); g.stroke();
     g.beginPath(); g.moveTo(865 - off * .35, 900 + i * 120); g.lineTo(960 - off * .35, 900 + i * 120); g.stroke();
   }
   g.restore();
   player(540 + wob, 1025 + bob(tt * 2) * 5, 540, tt, 1, Math.sin(tt * 7) * .018, 'CD PLAYER', 'TRACK 3', BLUE);
-  note(215, 820 + bob(tt * 2) * 8, 52, .9, MAG);
-  note(865, 820 + bob(tt * 2 + 1) * 8, 52, .9, TEAL);
+  note(215, 820 + bob(tt * 2) * 4, 52, .9, MAG);
+  note(865, 820 + bob(tt * 2 + 1) * 4, 52, .9, TEAL);
   const hookText = hp => {
     headline('WALK SLOWLY', 438, 118, hp);
     headline('OR IT', 572, 128, hp);
