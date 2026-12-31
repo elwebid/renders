@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:02,750
+Your Discman skipped if you walked too fast.
+
+2
+00:00:02,750 --> 00:00:06,900
+Sony launched the first portable CD player, the D-50, in November 1984.
+
+3
+00:00:06,900 --> 00:00:10,800
+It was about four CD cases thick, and the first one needed its own separate power.
+
+4
+00:00:10,800 --> 00:00:13,650
+Bump it, and the laser lost its place. The song stuttered.
+
+5
+00:00:13,650 --> 00:00:17,550
+Later, anti-skip memory read ahead, covering bumps while the laser recovered.
+
+6
+00:00:17,550 --> 00:00:21,150
+But that buffer drained batteries faster, so many players even let you switch it off.
+
+7
+00:00:21,150 --> 00:00:23,200
+Discman or Walkman?
+
+8
+00:00:23,200 --> 00:00:27,900
+By 2000, Sony had renamed the Discman the CD Walkman.
+

@@ -1,0 +1,64 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "Your Discman skipped if you walked too fast.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Your Discman skipped, if you walked too fast."
+ },
+ {
+  "id": "v2",
+  "t": 2.75,
+  "text": "Sony launched the first portable CD player, the D-50, in November 1984.",
+  "say": "Sony launched the first portable C D player, the D fifty, in November nineteen eighty-four.",
+  "asr": "Sony launched the first portable CD player, the D50, in November 1984.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "t": 6.9,
+  "text": "It was about four CD cases thick, and the first one needed its own separate power.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "t": 10.8,
+  "text": "Bump it, and the laser lost its place. The song stuttered.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.65,
+  "text": "Later, anti-skip memory read ahead, covering bumps while the laser recovered.",
+  "speed": 1.48,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.55,
+  "text": "But that buffer drained batteries faster, so many players even let you switch it off.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Discman or Walkman?",
+  "say": "Discman, or Walkman?",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.2,
+  "text": "By 2000, Sony had renamed the Discman the CD Walkman.",
+  "say": "By two thousand, Sony had renamed the Discman the C D Walkman.",
+  "asr": "By 2000, Sony had renamed the Discman the CD Walkman.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
