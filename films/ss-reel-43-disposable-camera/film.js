@@ -416,7 +416,7 @@ function hookFrame(t, mode, p) {
   camH.g.scale.setScalar(.95);
   camH.g.rotation.y = .05 + Math.sin(Math.PI * t) * .03;
   const c = t % 2.5;                                   // 2.5 s cycle divides 30 s: loop-safe
-  camH.wheel.rotation.z = -E(seg(c, 0, .65)) * 2.4;
+  camH.wheel.rotation.z = -E(seg(c, 0, .65)) * 2.513; // 4 tooth pitches: identical at loop
   const charged = c > 1.25 && c < 2.3;
   setCol(camH.ready, charged ? PAL.accent : PAL.grey);
   setCol(camH.flash, c > 1.7 && c < 1.95 ? '#FFF3B0' : PAL.cream);
@@ -449,11 +449,11 @@ function stage(t, idx, lt) {
     // QuickSnap 1986, Kodak follows a year later (Fling, then FunSaver)
     const pa = E(seg(lt, .1, .8)), pb = E(seg(lt, 2.35, 3.05));
     camA.g.visible = true;
-    camA.g.position.set(lerp(-95, -40, pa), -24 + bob(t) * .7, 0);
+    camA.g.position.set(lerp(-72, -40, pa), -24 + bob(t) * .7, 0);
     camA.g.scale.setScalar(.58); camA.g.rotation.y = .1;
     const swap = seg(lt, 3.55, 3.8);
     camB.g.visible = pb > 0 && swap < .5;
-    camB.g.position.set(lerp(95, 40, pb), -24 - bob(t) * .7, 0);
+    camB.g.position.set(lerp(72, 40, pb), -24 - bob(t) * .7, 0);
     camB.g.scale.setScalar(.58); camB.g.rotation.y = -.1;
     camB2.g.visible = swap >= .5;
     camB2.g.position.set(40, -24 - bob(t) * .7, 0);
@@ -553,11 +553,11 @@ function stage(t, idx, lt) {
     const p = E(seg(lt, .3, .85));
     printsQ.forEach((pr, i) => {
       pr.g.visible = true;
-      pr.g.position.set(lerp(-95, -42 + i * 14, p), -36 + i * 7 - bob(t + i * .3) * .6, 6 + i * 4);
+      pr.g.position.set(lerp(-70, -42 + i * 14, p), -36 + i * 7 - bob(t + i * .3) * .6, 6 + i * 4);
       pr.g.scale.setScalar(.8); pr.g.rotation.z = (i ? .1 : -.12);
     });
     phoneQ.g.visible = true;
-    phoneQ.g.position.set(lerp(95, 40, p), -38 + bob(t) * .6, 6);
+    phoneQ.g.position.set(lerp(70, 40, p), -38 + bob(t) * .6, 6);
     phoneQ.g.scale.setScalar(.68); phoneQ.g.rotation.z = .05;
     cam(0, .10, 640, -20);
     headline('PRINTS', 438, 128, seg(lt, .02, .3));
@@ -587,7 +587,7 @@ function stage(t, idx, lt) {
     });
     const cp = E(seg(lt, 2.6, 3.3));
     cam8.g.visible = cp > 0;
-    cam8.g.position.set(lerp(100, 44, cp), -48 + bob(t + .5) * .6, 10);
+    cam8.g.position.set(lerp(78, 44, cp), -48 + bob(t + .5) * .6, 10);
     cam8.g.scale.setScalar(.5); cam8.g.rotation.y = -.1;
     cam8.wheel.rotation.z = -E(seg(lt, 3.4, 4.2)) * 2.4;
     cam(-.03, .10, 640, -20);
