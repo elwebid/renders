@@ -1,0 +1,64 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "The phone company hid the answering machine.",
+  "speed": 1.38,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 2.85,
+  "text": "In 1934, Bell Labs built one that recorded messages on tape.",
+  "say": "In nineteen thirty-four, Bell Labs built one that recorded messages on tape.",
+  "asr": "In 1934, Bell Labs built one that recorded messages on tape.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "t": 6.55,
+  "text": "The company kept it under wraps, afraid it would mean fewer calls.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v4",
+  "t": 9.85,
+  "text": "After the 1984 breakup, the little box finally came home to stay.",
+  "say": "After the nineteen eighty-four breakup, the little box finally came home to stay.",
+  "asr": "After the 1984 breakup, the little box finally came home to stay.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.15,
+  "text": "Your greeting lived on one tiny cassette. Incoming messages landed on another.",
+  "speed": 1.5,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 16.75,
+  "text": "A blinking light counted them while you listened live, hand hovering over the phone.",
+  "speed": 1.42,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Screen it or pick up?",
+  "say": "Screen it, or pick up?",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.2,
+  "text": "Voicemail swallowed the box, and the blinking light became a phone notification.",
+  "say": "Voicemail swallowed the box, and the blinking light became a phone notification.",
+  "speed": 1.4,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]

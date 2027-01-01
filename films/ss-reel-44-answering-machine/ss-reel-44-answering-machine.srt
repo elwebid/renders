@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:02,850
+The phone company hid the answering machine.
+
+2
+00:00:02,850 --> 00:00:06,550
+In 1934, Bell Labs built one that recorded messages on tape.
+
+3
+00:00:06,550 --> 00:00:09,850
+The company kept it under wraps, afraid it would mean fewer calls.
+
+4
+00:00:09,850 --> 00:00:13,150
+After the 1984 breakup, the little box finally came home to stay.
+
+5
+00:00:13,150 --> 00:00:16,750
+Your greeting lived on one tiny cassette. Incoming messages landed on another.
+
+6
+00:00:16,750 --> 00:00:21,150
+A blinking light counted them while you listened live, hand hovering over the phone.
+
+7
+00:00:21,150 --> 00:00:23,200
+Screen it or pick up?
+
+8
+00:00:23,200 --> 00:00:27,900
+Voicemail swallowed the box, and the blinking light became a phone notification.
+
