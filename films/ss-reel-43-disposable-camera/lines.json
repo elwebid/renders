@@ -1,0 +1,67 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "You threw away the camera to see your photos.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "You threw away the camera, to see your photos."
+ },
+ {
+  "id": "v2",
+  "t": 2.85,
+  "text": "Fujifilm launched the QuickSnap in 1986. Kodak followed a year later.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Fujifilm launched the Quick Snap in nineteen eighty-six. Kodak followed a year later.",
+  "asr": "Fujifilm launched the quick snap in 1986. Kodak followed a year later."
+ },
+ {
+  "id": "v3",
+  "t": 7.0,
+  "text": "You got 27 shots. That was it.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "You got twenty-seven shots. That was it.",
+  "asr": "You got 27 shots. That was it."
+ },
+ {
+  "id": "v4",
+  "t": 9.3,
+  "text": "Turn the thumb wheel, charge the flash, and wait for the little light.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.8,
+  "text": "There was no screen, and no way to check the shot.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 16.65,
+  "text": "When the counter reached zero, you handed the whole camera to the lab.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "When the counter reached 0, you handed the whole camera to the lab.",
+  "say": "When the counter reached zero, you handed the whole camera to the lab."
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Prints or phone photos?",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Prints, or phone photos?"
+ },
+ {
+  "id": "v8",
+  "t": 23.2,
+  "text": "The prints came back days later. Now a new generation is buying them again.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "The prints came back days later, now a new generation is buying them again."
+ }
+]
