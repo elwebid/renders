@@ -71,9 +71,9 @@ function star(x, y, s, ink, tilt = 0) {
   pop.shape(pts, ink, Math.max(4, s * .10), { closed: true });
   pop.restore();
 }
-function stamp(str, x, y, size, p, ink = T.red, tilt = -.09) {
+function stamp(str, x, y, size, p, ink = T.red, tilt = -.09, pulse = 0) {
   if (p <= 0) return;
-  const s = 1 + (1 - E(p)) * .55;
+  const s = (1 + (1 - E(p)) * .55) * (1 + pulse);
   pop.save(); pop.translate(x, y); pop.rotate(tilt); pop.scale(s);
   const w = pop.measure(str, { size, font: 'ArchivoBlack' }) + 56, h = size * 1.66;
   pop.fill(rectPts(-w / 2, -h / 2, w, h), T.paper);
@@ -203,7 +203,7 @@ function hookFrame(t, mode, p, te = t) {
     headline('THE PHONE', 540, 420, 126, T.blue, T.yellow, p);
     headline('COMPANY', 540, 546, 126, T.red, T.yellow, p);
     headline('HID IT', 540, 672, 126, T.blue, T.yellow, p);
-    stamp('UNDER WRAPS', 858, 760, 34, seg(t, .70, 1.05), T.red, -.10);
+    stamp('UNDER WRAPS', 858, 760, 34, 1, T.red, -.10, .14 * Math.sin(Math.PI * seg(t, .70, 1.05)));
   } else {
     const out = E(seg(p, 0, .55));
     pop.save(); pop.translate(0, -out * 860);
