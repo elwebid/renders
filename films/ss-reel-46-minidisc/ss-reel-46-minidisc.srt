@@ -1,0 +1,32 @@
+1
+00:00:00,200 --> 00:00:02,850
+The MiniDisc threw away most of the music, on purpose.
+
+2
+00:00:02,850 --> 00:00:06,600
+Sony launched it in 1992: a tiny disc sealed in a shell.
+
+3
+00:00:06,600 --> 00:00:10,600
+Compression kept about a fifth of a CD's data, dropping sounds your ears would miss.
+
+4
+00:00:10,600 --> 00:00:15,050
+A laser heated a spot; a magnet wrote there. Tracks could be erased or moved.
+
+5
+00:00:15,050 --> 00:00:17,800
+It read ahead into memory, so bumps rarely made it skip.
+
+6
+00:00:17,800 --> 00:00:21,150
+Japan loved it. Elsewhere, it never caught on the same way.
+
+7
+00:00:21,150 --> 00:00:23,200
+MiniDisc or MP3 player?
+
+8
+00:00:23,200 --> 00:00:27,900
+Sony made blank MiniDiscs until 2025, long after the players ended.
+

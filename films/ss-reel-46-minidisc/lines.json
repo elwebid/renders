@@ -1,0 +1,66 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "The MiniDisc threw away most of the music, on purpose.",
+  "speed": 1.33,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "The mini disc threw away most of the music, on purpose."
+ },
+ {
+  "id": "v2",
+  "t": 2.85,
+  "text": "Sony launched it in 1992: a tiny disc sealed in a shell.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Sony launched it in nineteen ninety-two: a tiny disc sealed in a shell.",
+  "asr": "Sony launched it in 1992, a tiny disk sealed in a shell."
+ },
+ {
+  "id": "v3",
+  "t": 6.6,
+  "text": "Compression kept about a fifth of a CD's data, dropping sounds your ears would miss.",
+  "speed": 1.33,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Compression kept about a fifth of a C D's data, dropping sounds your ears would miss."
+ },
+ {
+  "id": "v4",
+  "t": 10.6,
+  "text": "A laser heated a spot; a magnet wrote there. Tracks could be erased or moved.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 15.05,
+  "text": "It read ahead into memory, so bumps rarely made it skip.",
+  "speed": 1.33,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.8,
+  "text": "Japan loved it. Elsewhere, it never caught on the same way.",
+  "speed": 1.33,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "MiniDisc or MP3 player?",
+  "speed": 1.33,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "MiniDisc or MP3 player?",
+  "asr": "Mini Disk or MP3 player?"
+ },
+ {
+  "id": "v8",
+  "t": 23.2,
+  "text": "Sony made blank MiniDiscs until 2025, long after the players ended.",
+  "speed": 1.36,
+  "voice": "en-US-BrianMultilingualNeural",
+  "say": "Sony made blank MiniDiscs until twenty twenty-five, long after the players ended.",
+  "asr": "Sony made blank mini-discs until 2025, long after the players ended."
+ }
+]
