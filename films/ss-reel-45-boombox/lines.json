@@ -1,0 +1,63 @@
+[
+ {
+  "id": "v1",
+  "t": 0.2,
+  "text": "Some cities banned boomboxes from public places.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v2",
+  "t": 2.75,
+  "text": "By the 1980s, the biggest boxes had grown to suitcase size.",
+  "say": "By the nineteen eighties, the biggest boxes had grown to suitcase size.",
+  "asr": "By the 1980s, the biggest boxes had grown to suitcase size.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v3",
+  "t": 6.9,
+  "text": "Louder bass meant bigger speakers, and ten D batteries to feed them.",
+  "say": "Louder bass, meant bigger speakers, and ten D batteries to feed them.",
+  "speed": 1.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "asr": "Louder bass meant bigger speakers, and 10D batteries to feed them."
+ },
+ {
+  "id": "v4",
+  "t": 10.8,
+  "text": "On one shoulder, it turned a tape into a street party.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v5",
+  "t": 13.65,
+  "text": "Two tape decks made copies. The radio recorded straight to cassette.",
+  "speed": 1.32,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v6",
+  "t": 17.55,
+  "text": "That helped carry early hip hop far beyond one street.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v7",
+  "t": 21.15,
+  "text": "Shoulder or shelf?",
+  "say": "Shoulder, or shelf?",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ },
+ {
+  "id": "v8",
+  "t": 23.2,
+  "text": "Headphones made music private. The boombox made it public.",
+  "speed": 1.3,
+  "voice": "en-US-BrianMultilingualNeural"
+ }
+]
